@@ -1,0 +1,16 @@
+{
+ "n": 64,
+ "frames": [
+  440,
+  503
+ ],
+ "period_frames": 47.5,
+ "period_s": 1.583,
+ "amplitude_at_start": 10.285,
+ "offset": -1.8778,
+ "decay_per_frame": -0.009003814830529717,
+ "zeta_est": -0.0681,
+ "first_peak_frame": 450.0,
+ "rmse": 0.68869,
+ "r2": 0.9954
+}

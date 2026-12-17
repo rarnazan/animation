@@ -1,0 +1,21 @@
+{
+  "duration_frames": 38,
+  "best_fit": {
+    "cubic_bezier": [
+      0.5,
+      0.3,
+      0.5,
+      0.7
+    ],
+    "rmse": 0.009
+  },
+  "preset_rmse": {
+    "ease-in-out": 0.0381,
+    "linear": 0.0481,
+    "ease-in": 0.1405,
+    "ease-out": 0.1405,
+    "ease": 0.1987
+  },
+  "overshoot": false,
+  "confidence": "measured"
+}

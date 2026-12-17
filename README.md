@@ -4,7 +4,7 @@ Bu repo tek bir referans videonun tersine mühendislik **sonuçlarını** içeri
 Sonuçları üreten motor (araçlar, şemalar, agent tanımları):
 https://github.com/rarnazan/tersinem-hendislik
 
-> Durum: **ara sonuç: FAZ 0–2 tamam, FAZ 3'te süreç ve anlatı tamam, fizik sürüyor**.
+> Durum: **ara sonuç: FAZ 0–3 tamam (13 DNA), FAZ 4 sürüyor**.
 > Referans video ve çıkarılan kareler bu repoda yoktur.
 
 ## Referans
@@ -28,6 +28,7 @@ https://github.com/rarnazan/tersinem-hendislik
 | `dna/lighting_dna.json` | complete | 14 | 13 | 7 | 7 |
 | `dna/motion_dna.json` | complete | 16 | 20 | 11 | 9 |
 | `dna/narrative_dna.json` | complete | 26 | 12 | 7 | 6 |
+| `dna/physics_dna.json` | complete | 14 | 18 | 14 | 12 |
 | `dna/process_dna.json` | complete | 17 | 10 | 9 | 8 |
 | `dna/style_dna.json` | complete | 9 | 14 | 6 | 7 |
 | `dna/timing_dna.json` | complete | 15 | 18 | 8 | 7 |

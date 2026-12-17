@@ -1,0 +1,124 @@
+{
+ "frames": [
+  1030,
+  1103
+ ],
+ "board_peak": [
+  1061,
+  24.26
+ ],
+ "lean_min": [
+  1071,
+  -7.08
+ ],
+ "best_anticorr_lag_frames": 14,
+ "best_r": -0.878,
+ "gain_lean_per_board_deg": -0.292,
+ "xcorr": [
+  {
+   "lag_frames": -5,
+   "r": -0.122
+  },
+  {
+   "lag_frames": -4,
+   "r": -0.195
+  },
+  {
+   "lag_frames": -3,
+   "r": -0.264
+  },
+  {
+   "lag_frames": -2,
+   "r": -0.328
+  },
+  {
+   "lag_frames": -1,
+   "r": -0.389
+  },
+  {
+   "lag_frames": 0,
+   "r": -0.444
+  },
+  {
+   "lag_frames": 1,
+   "r": -0.491
+  },
+  {
+   "lag_frames": 2,
+   "r": -0.537
+  },
+  {
+   "lag_frames": 3,
+   "r": -0.582
+  },
+  {
+   "lag_frames": 4,
+   "r": -0.626
+  },
+  {
+   "lag_frames": 5,
+   "r": -0.668
+  },
+  {
+   "lag_frames": 6,
+   "r": -0.71
+  },
+  {
+   "lag_frames": 7,
+   "r": -0.748
+  },
+  {
+   "lag_frames": 8,
+   "r": -0.781
+  },
+  {
+   "lag_frames": 9,
+   "r": -0.812
+  },
+  {
+   "lag_frames": 10,
+   "r": -0.838
+  },
+  {
+   "lag_frames": 11,
+   "r": -0.857
+  },
+  {
+   "lag_frames": 12,
+   "r": -0.871
+  },
+  {
+   "lag_frames": 13,
+   "r": -0.877
+  },
+  {
+   "lag_frames": 14,
+   "r": -0.878
+  },
+  {
+   "lag_frames": 15,
+   "r": -0.869
+  },
+  {
+   "lag_frames": 16,
+   "r": -0.854
+  },
+  {
+   "lag_frames": 17,
+   "r": -0.83
+  },
+  {
+   "lag_frames": 18,
+   "r": -0.788
+  },
+  {
+   "lag_frames": 19,
+   "r": -0.736
+  },
+  {
+   "lag_frames": 20,
+   "r": -0.673
+  }
+ ],
+ "note": "negatif r = eğilme tahtaya zıt; lag>0 = eğilme tahtadan sonra"
+}

@@ -1,0 +1,3109 @@
+{
+  "agent": "PROCESS",
+  "version": 1,
+  "status": "complete",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "fps": 30.0,
+    "frame_count": 1665,
+    "story_processes": [
+      "PRC-SM-001 top kurulumu",
+      "PRC-SM-002 tasarım ikilemi",
+      "PRC-PAR-001 11 yıl zaman atlaması (3 paralel alt süreç)",
+      "PRC-SM-003 tayfun→salınım→sayaç→panik→engelleme→sakinleşme",
+      "PRC-SM-004 denge tahtası + maket analojisi",
+      "PRC-SM-005 bilet gişesi kapanış",
+      "PRC-SM-006 patron duygusal arkı"
+    ],
+    "production_order": [
+      "senaryo/seslendirme",
+      "seslendirmeye kilitli kurgu",
+      "shot başına sahne+sabit dolly",
+      "karakter katmanı ∥ sahne içi prop'lar",
+      "kelime altyazı ∥ müzik altlığı",
+      "render"
+    ],
+    "key_finding": "Video iki katmanlı süreç mimarisiyle çalışıyor: ön plan durum geçişleri cümle sonu kesimlerine kilitli, arka plan fiziksel süreçler (küre salınımı, tahta eğimi) kesimler boyunca sürekli; zaman atlaması ise tabela kayması + yürüyüş + kademeli saç ağarması (k544-576) paralel demetiyle kodlanmış.",
+    "measurement_note": "Betikler analysis/scripts/prc/ (gen_process.py, hair_grey.py); geçici kareler /tmp/claude-0/s/029102691507/scratchpad/prc/",
+    "component_count": 17,
+    "unknown_count": 8
+  },
+  "scope": [
+    "İşlem sırası",
+    "Alt süreçler",
+    "Ön koşullar",
+    "Bağımlılıklar",
+    "Paralel işlemler",
+    "Geçiş koşulları",
+    "Fiziksel değişimler",
+    "Durum makineleri",
+    "Süreç başlangıcı ve bitişi",
+    "Her sürecin süresi"
+  ],
+  "observations": [
+    {
+      "id": "PRC-OBS-001",
+      "statement": "SHOT-010'da yıl tabelası kayması (k504-604), yürüyüş döngüsü (k504-604) ve saç ağarması (k544-576) kesişiyor; saç ağarması tabela aralığının tamamen içinde.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/prc/hair_grey.py"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-TRAJ-001"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-CYC-001"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-OBS-002",
+      "statement": "Saç ağarması ani swap değil kademeli: L_p50 90.7→153.9, %10-%90 yükselişi k544→k576 (33 kare, 1.10 s).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/prc/hair_grey.py"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/sheet10.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-OBS-003",
+      "statement": "SAPMA sayacı küre sağ ekstremumunda (k716.3) saymaya başlar, 38 karede 100'e ulaşır (k754); sonraki ekstremum k758.5.",
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "MOT-CNT-001"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-OSC-001"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-OBS-004",
+      "statement": "Küre salınımı (k710-898) sayaç, panik ve engelleme durumlarının tamamıyla kesişir ve kesimler k777, k830'da faz kopmadan sürer.",
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "MOT-OSC-001"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-OBS-005",
+      "statement": "Denge tahtası: temas k1032-1039, tahta tepkisi k1036, tepe 24.3° k1061, gövde karşı eğilme tepe −7.1° k1070 (9 kare gecikme), sönüm k1097 3.3°.",
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "MOT-PUSH-001"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-BAL-001"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-LEAN-001"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1061.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-OBS-006",
+      "statement": "Kapanışta konuşma k1603'te biter, altyazı k1607'de söner, gözler k1617'de büyür, ter k1626, müzik fade k1656-1665; tilt-up k1600-1664 hepsiyle kesişir.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1620.png"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1662.png"
+        },
+        {
+          "source": "component",
+          "ref": "AUD-BED-001"
+        },
+        {
+          "source": "component",
+          "ref": "CAM-TILT-001"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "PRC-OBS-007",
+      "statement": "24 gerçek kesimin 23'ü cümle sonunda (medyan ofset 0.007 s); tek istisna k150 cümle içi.",
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "TIM-CUT-001"
+        },
+        {
+          "source": "component",
+          "ref": "EDT-CUTSYNC-001"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-OBS-008",
+      "statement": "Altyazı kelimesi konuşulan kelimeden ~2 kare önce değişir (−3..+1), kesimlerde kaybolmaz; altyazı metni 'yıkılacaktık?' soru işaretini taşırken transkript nokta taşır.",
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "EDT-CAPTIME-001"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-017"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-OBS-009",
+      "statement": "Görsel olaylar anlatı kelimesinden medyan 0.13 s önce/aynı anda gerçekleşir (10 eşleşme).",
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-001"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-010"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-OBS-010",
+      "statement": "Sahne içi prop'lar (SAPMA sayacı, BİLET tabelası) dolly-in ile sahneyle birlikte ölçeklenir; altyazı ölçeklenmez.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_716.png"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_754.png"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1539.png"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1662.png"
+        }
+      ],
+      "confidence": "observed"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "PRC-INF-001",
+      "statement": "11 yıllık zaman akışı iki bağımsız kanalda doğrusal kodlanmış (tabela −11.6 px/kare sabit; saç parlaklığı yaklaşık doğrusal rampa) ve tek shotta paralel oynatılıyor: 'zaman atlaması = paralel doğrusal süreç demeti' kalıbı.",
+      "based_on": [
+        "PRC-OBS-001",
+        "PRC-OBS-002"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "PRC-INF-002",
+      "statement": "SAPMA sayacı bağımsız bir sayaç değil, küre salınımının yarım periyoduna bağlı türetilmiş süreçtir (yarım salınım içinde 34→100); 100'e ekstremumdan 4.5 kare önce kilitlenmesi okunabilirlik için tutma süresi sağlar.",
+      "based_on": [
+        "PRC-OBS-003",
+        "PRC-OBS-004"
+      ],
+      "alternatives": [
+        "Sayaç anlatı kelimesine ('savruluyor' −0.167 s) göre elle anahtarlandı, küre ile uyum dolaylı"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "PRC-INF-003",
+      "statement": "Kriz sürecinde ön plan durum geçişleri kesimlerle (cümle sonları) yapılırken arka plan fiziksel süreç (küre) kesimler arası sürekli simüle/anahtarlanmış: iki katmanlı süreç mimarisi.",
+      "based_on": [
+        "PRC-OBS-004",
+        "PRC-OBS-007"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "PRC-INF-004",
+      "statement": "Denge tahtası süreci neden→tepki gecikmeli zincir olarak kurgulanmış: itme→tahta (0 gecikme, temas içinde) → gövde karşı eğilme (9 kare gecikme); bu gecikme 'refleks' anlamını taşır ve maket analojisine (kule sağa, top sola) aktarılır.",
+      "based_on": [
+        "PRC-OBS-005"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "PRC-INF-005",
+      "statement": "Üretim sırası: senaryo/seslendirme kök adımdır; kurgu seslendirmeye kilitlidir (ses → görüntü yönü).",
+      "based_on": [
+        "PRC-OBS-007",
+        "PRC-OBS-009"
+      ],
+      "alternatives": [
+        "Animatik önce yapılıp seslendirme ona göre kaydedildi (dar cümle-arası boşluk dağılımı bunu zayıflatır)"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "PRC-INF-006",
+      "statement": "Altyazı katmanı senaryo metninden ve kelime zaman damgalarından, final zaman çizelgesi üzerinde en son üretilmiştir (2 kare öne çekme sabit ofset kuralı).",
+      "based_on": [
+        "PRC-OBS-008"
+      ],
+      "alternatives": [
+        "Otomatik altyazı aracı transkripti senaryoyla düzeltti"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "PRC-INF-007",
+      "statement": "Karakter ve sahne içi prop animasyonu kamera kurulumundan sonra, kelime zamanlarına göre yerleştirilmiş; prop'lar sahneye gömülü olduğundan kompozit değil sahne aşamasında üretilmiş.",
+      "based_on": [
+        "PRC-OBS-009",
+        "PRC-OBS-010"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "PRC-INF-008",
+      "statement": "Müzik altlığı kurgudan bağımsız, süre kesinleştikten sonra eklenmiş ve sona fade uygulanmış.",
+      "based_on": [
+        "PRC-OBS-006"
+      ],
+      "alternatives": [
+        "Müzik baştan sabit uzunlukta seçildi, kurgu ona sığdırıldı"
+      ],
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "PRC-INF-009",
+      "statement": "Kapanış süreci 'konuşma biter → altyazı söner → sözsüz tepki' sırasıyla tasarlanmış: ironik ters köşe yalnız görüntüye bırakılmış, kamera tilt-up ve müzik fade bu sözsüz aralığa paralel bindirilmiş.",
+      "based_on": [
+        "PRC-OBS-006"
+      ],
+      "confidence": "inferred_high"
+    }
+  ],
+  "unknowns": [
+    {
+      "parameter": "Top kurulumunda son diskin yerleştiği kare (k150-k207 arası)",
+      "reason": "SHOT-003 içinde vinç/disk takibi yapılmadı",
+      "how_to_resolve": "k150-209 kareleri çıkarıp disk sayısını/üst kenar y'sini kare kare izle"
+    },
+    {
+      "parameter": "Fırtına dinerken (k899-961) küre salınımı devam ediyor mu",
+      "reason": "SHOT-016 dış çekim; küre görünmüyor",
+      "how_to_resolve": "Ölçülemez; reconstruction'da salınımı k898 sonrası tanımsız bırak"
+    },
+    {
+      "parameter": "Saç ağarmasının k540 öncesi gerçek başlangıcı",
+      "reason": "k504-538 kafa kısmen sabit kırpıntı dışında (n_px<2200)",
+      "how_to_resolve": "Kafa izleyici (MOT track.py) ile kafaya göre kırpıntı kaydırarak yeniden ölç"
+    },
+    {
+      "parameter": "Üretim adımlarının gerçek iş sırası ve emek süresi",
+      "reason": "Videodan yalnız bağımlılıklar çıkarılabilir; gerçek iş akışı (iterasyon, paralel ekip) görünmez",
+      "how_to_resolve": "Ölçülemez; reconstruction'da DAG topolojik sırasıyla yürüt"
+    },
+    {
+      "parameter": "Seslendirme kaynağı (TTS / insan) ve alıntı replikleri ayrı ses mi",
+      "reason": "Tek anlatıcı doğrulanmadı (AUD)",
+      "how_to_resolve": "Speaker diarization / F0 kümeleme"
+    },
+    {
+      "parameter": "Üretim aracı (3D yazılım, kompozit, altyazı aracı)",
+      "reason": "O-6: kanıt yok",
+      "how_to_resolve": "Ölçülemez; render artefaktlarından dolaylı ipucu ara"
+    },
+    {
+      "parameter": "SAPMA sayacının sürücüsü (küre konumuna prosedürel bağ mı, elle anahtar mı)",
+      "reason": "Yalnız korelasyon (r=0.993) var",
+      "how_to_resolve": "Sayaç örneklerini cos modeline fit edip artıkları incele"
+    },
+    {
+      "parameter": "Müzik tempo/tür ve kurgu ile ilişkisi",
+      "reason": "AUD-BED-001 tempo null",
+      "how_to_resolve": "Konuşma bastırılmış kaynak ayrımı (Demucs) sonrası beat tracking"
+    }
+  ],
+  "components": [
+    {
+      "id": "PRC-SM-001",
+      "type": "state_machine",
+      "function": "Top kurulumu: vinçle disk plakalarının istiflenip kürenin asılı hâle gelmesi ve bunun patron itirazını tetiklemesi",
+      "initial_state": "ayrık disk plakaları, kanca üstte (k150)",
+      "final_state": "tam küre asılı; patron kadrajda itiraz ediyor (k219+)",
+      "parameters": {
+        "states": {
+          "value": [
+            "montaj_alani_tanitim",
+            "disk_istifleme",
+            "kure_tamam_asili",
+            "patron_girisi"
+          ],
+          "confidence": "observed"
+        },
+        "transitions": {
+          "value": [
+            {
+              "from": "montaj_alani_tanitim",
+              "to": "disk_istifleme",
+              "condition": "cümle içi kesim (5.0 sn, 'binasının') → istif görüntüsü",
+              "frame": 150
+            },
+            {
+              "from": "disk_istifleme",
+              "to": "kure_tamam_asili",
+              "condition": "son disk yerleşti, kanca üstte (en geç)",
+              "frame": 207
+            },
+            {
+              "from": "kure_tamam_asili",
+              "to": "patron_girisi",
+              "condition": "kesim (7.0 sn) + 'Patron' kelimesi; rulo ucu kadraja girer",
+              "frame": 219
+            }
+          ],
+          "confidence": "observed"
+        },
+        "duration_build": {
+          "value": {
+            "frames": 117,
+            "s": 3.9
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "trigger_to_result_gap": {
+          "value": {
+            "frames": 12,
+            "s": 0.4
+          },
+          "confidence": "measured",
+          "unit": "k207→k219 (EVT-TRIG-001)"
+        }
+      },
+      "trigger": "anlatı S02 'Bu mühendis ... dev bir top asıyor' (3.38 sn)",
+      "dependencies": [
+        "EVT-EVENT-002",
+        "EVT-EVENT-003",
+        "TIM-CUT-002"
+      ],
+      "constraints": [
+        "İstiflemenin hangi karede tamamlandığı k150-k207 arasında ölçülmedi (bkz. unknowns)"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 284,
+        "start_s": 3.1,
+        "end_s": 9.467
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_150.png",
+          "note": "ayrık diskler, altyazı 'binasının'"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_207.png",
+          "note": "tam küre, 'asıyor.'"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-TRIG-001"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "PRC-SM-002",
+      "type": "state_machine",
+      "function": "Tasarım ikilemi gösterimi: sert maket deprem sarsıntısıyla kırılır, esnek maket rüzgârla büyüyen genlikte sallanır ve patronun midesi bulanır",
+      "initial_state": "iki maket dik (k381)",
+      "final_state": "sert maket kırık; esnek maket ±16° salınımda, patron yeşil yüzlü (k503)",
+      "parameters": {
+        "states": {
+          "value": [
+            "iki_maket_dik",
+            "sert_maket_isaret",
+            "deprem_sarsintisi",
+            "sert_maket_kirik",
+            "esnek_maket_ruzgar",
+            "esnek_salinim_buyuyen",
+            "patron_yuz_yesil"
+          ],
+          "confidence": "observed"
+        },
+        "transitions": {
+          "value": [
+            {
+              "from": "iki_maket_dik",
+              "to": "sert_maket_isaret",
+              "condition": "'sert' kelimesi; mühendis işaret eder",
+              "frame": 399
+            },
+            {
+              "from": "sert_maket_isaret",
+              "to": "deprem_sarsintisi",
+              "condition": "kare farkı 1.5→15.4 ('deprem' −0.213 sn)",
+              "frame": 407
+            },
+            {
+              "from": "deprem_sarsintisi",
+              "to": "sert_maket_kirik",
+              "condition": "üst bölüm yerinden çıkar",
+              "frame": 429
+            },
+            {
+              "from": "sert_maket_kirik",
+              "to": "esnek_maket_ruzgar",
+              "condition": "kesim 14.4 sn (cümle sonu)",
+              "frame": 432
+            },
+            {
+              "from": "esnek_maket_ruzgar",
+              "to": "esnek_salinim_buyuyen",
+              "condition": "vantilatör; tilt 0.34° → ilk tepe 10.4°",
+              "frame": 440
+            },
+            {
+              "from": "esnek_salinim_buyuyen",
+              "to": "patron_yuz_yesil",
+              "condition": "'gemi' kelimesi; maket −16.7° tepede",
+              "frame": 474
+            }
+          ],
+          "confidence": "observed"
+        },
+        "shake_duration": {
+          "value": {
+            "frames": 14,
+            "s": 0.467
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "sway_period": {
+          "value": 47.5,
+          "confidence": "measured",
+          "unit": "kare (≈1.583 s)"
+        },
+        "sway_growth_rate": {
+          "value": 0.009,
+          "confidence": "measured",
+          "unit": "1/kare"
+        },
+        "sway_peaks": {
+          "value": [
+            [
+              450,
+              10.4
+            ],
+            [
+              474,
+              -16.7
+            ],
+            [
+              496,
+              15.7
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kare, °]"
+        }
+      },
+      "trigger": "anlatı S09-S10 (12.94-16.72 sn)",
+      "dependencies": [
+        "EVT-EVENT-006",
+        "EVT-EVENT-007",
+        "MOT-OSC-002",
+        "EDT-FX-001",
+        "EVT-SYNC-003",
+        "EVT-SYNC-005"
+      ],
+      "constraints": [
+        "Yeşil yüz geçişi esnek salınımın 2. tepesine (k474) denk: salınım sürerken başlar"
+      ],
+      "time_range": {
+        "start_frame": 381,
+        "end_frame": 503,
+        "start_s": 12.7,
+        "end_s": 16.767
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "MOT-OSC-002"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-TRIG-002",
+          "note": "k407→k429 22 kare"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-TRIG-003",
+          "note": "k450→k474 24 kare"
+        },
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOTFIX-001",
+          "note": "k409 sahte kesim"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "PRC-PAR-001",
+      "type": "parallel_process",
+      "function": "11 yıllık zaman atlaması: yıl tabelası kayması, parmak ucu yürüyüş döngüsü ve saç ağarması aynı shot içinde eşzamanlı çalışan üç alt süreç",
+      "initial_state": "2004/2007 tabelaları görünür, saç siyah (#1f192e), yürüyüş başlıyor (k504)",
+      "final_state": "2013/2015 tabelaları, saç gri (#a6a3a9), yürüyüş döngüsü sürüyor (k604)",
+      "parameters": {
+        "subprocesses": {
+          "value": [
+            {
+              "id": "yil_tabelasi_kaymasi",
+              "states": [
+                "ramp_in",
+                "dogrusal_kayma",
+                "ramp_out"
+              ],
+              "transitions": [
+                {
+                  "from": "ramp_in",
+                  "to": "dogrusal_kayma",
+                  "condition": "hız 6→11 px/kare",
+                  "frame": 511
+                },
+                {
+                  "from": "dogrusal_kayma",
+                  "to": "ramp_out",
+                  "condition": "hız 11→7 px/kare",
+                  "frame": 600
+                }
+              ],
+              "range": [
+                504,
+                604
+              ],
+              "speed_px_per_frame": -11.62,
+              "total_px": -1139
+            },
+            {
+              "id": "parmak_ucu_yuruyus",
+              "states": [
+                "dongu"
+              ],
+              "transitions": [],
+              "range": [
+                504,
+                604
+              ],
+              "step_period_frames": 7.8,
+              "dip_frames": [
+                521,
+                529,
+                537,
+                544,
+                552,
+                560,
+                568,
+                576,
+                583,
+                591,
+                599
+              ]
+            },
+            {
+              "id": "sac_agarmasi",
+              "states": [
+                "siyah",
+                "agariyor",
+                "gri"
+              ],
+              "transitions": [
+                {
+                  "from": "siyah",
+                  "to": "agariyor",
+                  "condition": "L_p50 %10 eşiği aşıldı",
+                  "frame": 544
+                },
+                {
+                  "from": "agariyor",
+                  "to": "gri",
+                  "condition": "L_p50 %90 eşiği aşıldı",
+                  "frame": 576
+                }
+              ],
+              "range": [
+                544,
+                576
+              ]
+            }
+          ],
+          "confidence": "measured"
+        },
+        "intersections": {
+          "value": [
+            {
+              "a": "yil_tabelasi_kaymasi",
+              "a_range": [
+                504,
+                604
+              ],
+              "b": "parmak_ucu_yuruyus",
+              "b_range": [
+                504,
+                604
+              ],
+              "intersection": [
+                504,
+                604
+              ],
+              "overlap": {
+                "frames": 101,
+                "s": 3.367
+              },
+              "parallel": true
+            },
+            {
+              "a": "yil_tabelasi_kaymasi",
+              "a_range": [
+                504,
+                604
+              ],
+              "b": "sac_agarmasi",
+              "b_range": [
+                544,
+                576
+              ],
+              "intersection": [
+                544,
+                576
+              ],
+              "overlap": {
+                "frames": 33,
+                "s": 1.1
+              },
+              "parallel": true
+            },
+            {
+              "a": "parmak_ucu_yuruyus",
+              "a_range": [
+                504,
+                604
+              ],
+              "b": "sac_agarmasi",
+              "b_range": [
+                544,
+                576
+              ],
+              "intersection": [
+                544,
+                576
+              ],
+              "overlap": {
+                "frames": 33,
+                "s": 1.1
+              },
+              "parallel": true
+            },
+            {
+              "a": "anlati_S11",
+              "a_range": [
+                511,
+                605
+              ],
+              "b": "yil_tabelasi_kaymasi",
+              "b_range": [
+                504,
+                604
+              ],
+              "intersection": [
+                511,
+                604
+              ],
+              "overlap": {
+                "frames": 94,
+                "s": 3.133
+              },
+              "parallel": true
+            }
+          ],
+          "confidence": "measured",
+          "unit": "kare aralığı kesişimi"
+        },
+        "hair_L_black_p50": {
+          "value": 90.7,
+          "confidence": "measured",
+          "unit": "parlaklık 0-255 (k540-542)"
+        },
+        "hair_L_grey_p50": {
+          "value": 153.9,
+          "confidence": "measured",
+          "unit": "parlaklık 0-255 (k584-604 plato)"
+        },
+        "hair_rise_10pct_frame": {
+          "value": 544,
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "hair_rise_90pct_frame": {
+          "value": 576,
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "hair_rise_10_90": {
+          "value": {
+            "frames": 33,
+            "s": 1.1
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "hair_curve": {
+          "value": "kademeli, yaklaşık doğrusal rampa (ani swap değil)",
+          "confidence": "measured",
+          "curve": "linear"
+        },
+        "hair_samples": {
+          "value": [
+            {
+              "frame": 504,
+              "value": 82.7
+            },
+            {
+              "frame": 508,
+              "value": 72.7
+            },
+            {
+              "frame": 512,
+              "value": 76.5
+            },
+            {
+              "frame": 516,
+              "value": 92.0
+            },
+            {
+              "frame": 520,
+              "value": 94.3
+            },
+            {
+              "frame": 524,
+              "value": 92.0
+            },
+            {
+              "frame": 528,
+              "value": 89.3
+            },
+            {
+              "frame": 532,
+              "value": 83.7
+            },
+            {
+              "frame": 536,
+              "value": 87.3
+            },
+            {
+              "frame": 540,
+              "value": 90.7
+            },
+            {
+              "frame": 544,
+              "value": 97.3
+            },
+            {
+              "frame": 548,
+              "value": 101.0
+            },
+            {
+              "frame": 552,
+              "value": 108.0
+            },
+            {
+              "frame": 556,
+              "value": 107.0
+            },
+            {
+              "frame": 560,
+              "value": 120.0
+            },
+            {
+              "frame": 564,
+              "value": 125.0
+            },
+            {
+              "frame": 568,
+              "value": 133.0
+            },
+            {
+              "frame": 572,
+              "value": 136.3
+            },
+            {
+              "frame": 576,
+              "value": 159.0
+            },
+            {
+              "frame": 580,
+              "value": 162.7
+            },
+            {
+              "frame": 584,
+              "value": 168.7
+            },
+            {
+              "frame": 588,
+              "value": 154.0
+            },
+            {
+              "frame": 592,
+              "value": 155.0
+            },
+            {
+              "frame": 596,
+              "value": 153.0
+            },
+            {
+              "frame": 600,
+              "value": 153.0
+            },
+            {
+              "frame": 604,
+              "value": 152.3
+            }
+          ],
+          "confidence": "measured",
+          "unit": "L_p50 (k504-538 kırpıntı kısmi: n_px<2200, güvenilmez)"
+        },
+        "hair_measurement_limit": {
+          "value": "k504-538 arası kafa kısmen kırpıntı dışında (dolly + sürüklenme); başlangıç kenarı ≤k540 olabilir",
+          "confidence": "observed"
+        },
+        "steps_in_shot": {
+          "value": 11,
+          "confidence": "measured",
+          "unit": "baş düşüşü sayısı k521-599"
+        }
+      },
+      "trigger": "anlatı S11 'Patron 11 yıl boyunca...' (17.02 sn, k511)",
+      "dependencies": [
+        "MOT-TRAJ-001",
+        "MOT-CYC-001",
+        "CHR-VAR-001",
+        "EDT-GFX-001",
+        "EVT-EVENT-008"
+      ],
+      "constraints": [
+        "Üç alt süreç aynı shot (SHOT-010) sınırları içinde başlar/biter; saç ağarması tabela kaymasının iç aralığına gömülü",
+        "Tabela kayması doğrusal (easing yok), saç rampası da yaklaşık doğrusal → ikisi de 'sabit hızda zaman akışı' kodlar"
+      ],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.133
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/sheet10.png",
+          "note": "k506,530,545,560,575,600 kontak"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/prc/hair_grey.py",
+          "note": "saç L_p50 zaman serisi"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-TRAJ-001"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-CYC-001"
+        },
+        {
+          "source": "component",
+          "ref": "CHR-VAR-001"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-SM-003",
+      "type": "state_machine",
+      "function": "Kriz zinciri: tayfun → çevre hasarı → küre salınımı ölçümü (SAPMA sayacı) → panik/kement → mühendis engellemesi → fırtınanın dinmesi",
+      "initial_state": "gece şehir, kule dik (k605)",
+      "final_state": "fırtına dindi, kule ayakta, hasar yok (k961)",
+      "parameters": {
+        "states": {
+          "value": [
+            "tayfun_baslangic",
+            "cevre_hasari",
+            "sayac_bekleme",
+            "sayac_sayma",
+            "doruk_100_bekleme",
+            "panik_kement",
+            "engelleme",
+            "sakinlesme"
+          ],
+          "confidence": "observed"
+        },
+        "state_durations": {
+          "value": {
+            "tayfun_baslangic": {
+              "frames": 48,
+              "s": 1.6
+            },
+            "cevre_hasari": {
+              "frames": 57,
+              "s": 1.9
+            },
+            "sayac_bekleme": {
+              "frames": 7,
+              "s": 0.233
+            },
+            "sayac_sayma": {
+              "frames": 39,
+              "s": 1.3
+            },
+            "doruk_100_bekleme": {
+              "frames": 23,
+              "s": 0.767
+            },
+            "panik_kement": {
+              "frames": 53,
+              "s": 1.767
+            },
+            "engelleme": {
+              "frames": 69,
+              "s": 2.3
+            },
+            "sakinlesme": {
+              "frames": 63,
+              "s": 2.1
+            }
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "transitions": {
+          "value": [
+            {
+              "from": "tayfun_baslangic",
+              "to": "cevre_hasari",
+              "condition": "kesim 21.767 sn; ağaç devrilmeye başlar",
+              "frame": 653
+            },
+            {
+              "from": "cevre_hasari",
+              "to": "sayac_bekleme",
+              "condition": "kesim 23.667 sn ('Yukarıda'); sayaç 34 CM sarı",
+              "frame": 710
+            },
+            {
+              "from": "sayac_bekleme",
+              "to": "sayac_sayma",
+              "condition": "küre sağ tepe (salınım ekstremumu k716.3)",
+              "frame": 716
+            },
+            {
+              "from": "sayac_sayma",
+              "to": "doruk_100_bekleme",
+              "condition": "değer 100 cm (renk sarı→kırmızı eşiği k746 @91)",
+              "frame": 754
+            },
+            {
+              "from": "doruk_100_bekleme",
+              "to": "panik_kement",
+              "condition": "cümle sonu kesimi 25.9 sn; 'Patron bağırıyor'",
+              "frame": 777
+            },
+            {
+              "from": "panik_kement",
+              "to": "engelleme",
+              "condition": "kesim 27.667 sn; mühendis kadraja girer k837",
+              "frame": 830
+            },
+            {
+              "from": "engelleme",
+              "to": "sakinlesme",
+              "condition": "kesim 29.967 sn; 'Fırtına diniyor'",
+              "frame": 899
+            }
+          ],
+          "confidence": "observed"
+        },
+        "counter_hold_before": {
+          "value": 7,
+          "confidence": "measured",
+          "unit": "kare (k710-716)"
+        },
+        "counter_count_duration": {
+          "value": {
+            "frames": 39,
+            "s": 1.3
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "counter_easing": {
+          "value": [
+            0.5,
+            0.3,
+            0.5,
+            0.7
+          ],
+          "confidence": "measured",
+          "curve": "cubic-bezier(0.5,0.3,0.5,0.7)"
+        },
+        "counter_vs_half_swing": {
+          "value": {
+            "count_frames": 38,
+            "half_swing_frames": 42.2,
+            "count_end_minus_ball_extremum": -4.5
+          },
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "ball_extrema": {
+          "value": [
+            716.3,
+            758.5,
+            800.7,
+            846.7,
+            893.1
+          ],
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "ball_period": {
+          "value": 88.4,
+          "confidence": "measured",
+          "unit": "kare (≈2.947 s)"
+        },
+        "intersections": {
+          "value": [
+            {
+              "a": "kure_salinimi(MOT-OSC-001)",
+              "a_range": [
+                710,
+                898
+              ],
+              "b": "sayac_bekleme",
+              "b_range": [
+                710,
+                716
+              ],
+              "intersection": [
+                710,
+                716
+              ],
+              "overlap": {
+                "frames": 7,
+                "s": 0.233
+              },
+              "parallel": true
+            },
+            {
+              "a": "kure_salinimi(MOT-OSC-001)",
+              "a_range": [
+                710,
+                898
+              ],
+              "b": "sayac_sayma",
+              "b_range": [
+                716,
+                754
+              ],
+              "intersection": [
+                716,
+                754
+              ],
+              "overlap": {
+                "frames": 39,
+                "s": 1.3
+              },
+              "parallel": true
+            },
+            {
+              "a": "kure_salinimi(MOT-OSC-001)",
+              "a_range": [
+                710,
+                898
+              ],
+              "b": "doruk_100_bekleme",
+              "b_range": [
+                754,
+                776
+              ],
+              "intersection": [
+                754,
+                776
+              ],
+              "overlap": {
+                "frames": 23,
+                "s": 0.767
+              },
+              "parallel": true
+            },
+            {
+              "a": "kure_salinimi(MOT-OSC-001)",
+              "a_range": [
+                710,
+                898
+              ],
+              "b": "panik_kement",
+              "b_range": [
+                777,
+                829
+              ],
+              "intersection": [
+                777,
+                829
+              ],
+              "overlap": {
+                "frames": 53,
+                "s": 1.767
+              },
+              "parallel": true
+            },
+            {
+              "a": "kure_salinimi(MOT-OSC-001)",
+              "a_range": [
+                710,
+                898
+              ],
+              "b": "engelleme",
+              "b_range": [
+                830,
+                898
+              ],
+              "intersection": [
+                830,
+                898
+              ],
+              "overlap": {
+                "frames": 69,
+                "s": 2.3
+              },
+              "parallel": true
+            },
+            {
+              "a": "sayac_sayma",
+              "a_range": [
+                716,
+                754
+              ],
+              "b": "kure_yari_salinim(tepe→tepe)",
+              "b_range": [
+                716,
+                758
+              ],
+              "intersection": [
+                716,
+                754
+              ],
+              "overlap": {
+                "frames": 39,
+                "s": 1.3
+              },
+              "parallel": true
+            }
+          ],
+          "confidence": "measured",
+          "unit": "kare aralığı kesişimi"
+        },
+        "boss_face_sequence": {
+          "value": [
+            {
+              "frame": 711,
+              "state": "dehşet"
+            },
+            {
+              "frame": 807,
+              "state": "öfke/bağırma"
+            },
+            {
+              "frame": 843,
+              "state": "şaşkın"
+            },
+            {
+              "frame": 849,
+              "state": "irkilme"
+            },
+            {
+              "frame": 852,
+              "state": "korku"
+            },
+            {
+              "frame": 897,
+              "state": "kement kendine dolanmış"
+            }
+          ],
+          "confidence": "observed"
+        }
+      },
+      "trigger": "anlatı S12 'Derken tayfun bastırıyor' (20.48 sn)",
+      "dependencies": [
+        "EVT-EVENT-009",
+        "EVT-EVENT-010",
+        "EVT-EVENT-011",
+        "EVT-EVENT-012",
+        "EVT-EVENT-013",
+        "EVT-EVENT-014",
+        "MOT-OSC-001",
+        "MOT-CNT-001",
+        "EVT-TRIG-004",
+        "EVT-TRIG-005",
+        "EVT-TRIG-006"
+      ],
+      "constraints": [
+        "Küre salınımı 3 shot (013-015) boyunca faz-sürekli → arka plan süreci kesimlerden bağımsız akar; ön plan durumları kesimlerle değişir",
+        "Sayaç sayma süresi (38 kare) yarım salınımdan (42.2 kare) 4.5 kare kısa: 100 cm küre ekstremumundan önce kilitlenir"
+      ],
+      "time_range": {
+        "start_frame": 605,
+        "end_frame": 961,
+        "start_s": 20.167,
+        "end_s": 32.033
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_716.png",
+          "note": "SAPMA 34 CM sarı"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_754.png",
+          "note": "100 CM kırmızı"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_807.png",
+          "note": "kement, 'Bağlayın'"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_852.png",
+          "note": "mühendis araya girdi, patron korku"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-OSC-001"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-CNT-001"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-SM-004",
+      "type": "state_machine",
+      "function": "Denge tahtası gösterimi: çıkış → itme → tahta eğilmesi → karşı eğilme → denge; ardından aynı ilkenin kule-top maketine aktarılması",
+      "initial_state": "patron tahtanın yanında gülümsüyor (k962)",
+      "final_state": "tahta ~3°, patron zıt yönde −4° dengede (k1103); maket kule sağa, top sola (k1150-1160)",
+      "parameters": {
+        "states": {
+          "value": [
+            "bekleme",
+            "tahtaya_cikis",
+            "tahtada_bekleme",
+            "kol_uzatma",
+            "itme_temas",
+            "tahta_egilme",
+            "karsi_egilme",
+            "sonum_denge",
+            "analoji_maket_bukulme",
+            "maket_tutma",
+            "maket_geri_donus"
+          ],
+          "confidence": "observed"
+        },
+        "transitions": {
+          "value": [
+            {
+              "from": "bekleme",
+              "to": "tahtaya_cikis",
+              "condition": "'çıkarıp' bölgesi; baş x yükselmeye başlar",
+              "frame": 975
+            },
+            {
+              "from": "tahtaya_cikis",
+              "to": "tahtada_bekleme",
+              "condition": "ease-out oturma",
+              "frame": 995
+            },
+            {
+              "from": "tahtada_bekleme",
+              "to": "kol_uzatma",
+              "condition": "mühendis kolu uzanır (anticipation yok)",
+              "frame": 1030
+            },
+            {
+              "from": "kol_uzatma",
+              "to": "itme_temas",
+              "condition": "el teması ('itiyor' −0.027 sn)",
+              "frame": 1032
+            },
+            {
+              "from": "itme_temas",
+              "to": "tahta_egilme",
+              "condition": "tahta tepkisi başlar (temas içinde)",
+              "frame": 1036
+            },
+            {
+              "from": "tahta_egilme",
+              "to": "karsi_egilme",
+              "condition": "tahta tepe 24.3° (k1061); gövde zıt yöne geçer",
+              "frame": 1061
+            },
+            {
+              "from": "karsi_egilme",
+              "to": "sonum_denge",
+              "condition": "gövde tepe −7.1° (k1070, 9 kare gecikme) sonrası sönüm",
+              "frame": 1070
+            },
+            {
+              "from": "sonum_denge",
+              "to": "analoji_maket_bukulme",
+              "condition": "kesim 36.8 sn; 'Top da bunu yapıyor'; 'sağa' kelimesi",
+              "frame": 1137
+            },
+            {
+              "from": "analoji_maket_bukulme",
+              "to": "maket_tutma",
+              "condition": "kule tepe x 0.729'a ulaştı",
+              "frame": 1150
+            },
+            {
+              "from": "maket_tutma",
+              "to": "maket_geri_donus",
+              "condition": "tutma bitti",
+              "frame": 1160
+            }
+          ],
+          "confidence": "measured"
+        },
+        "step_duration": {
+          "value": {
+            "frames": 21,
+            "s": 0.7
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "push_contact": {
+          "value": {
+            "frames": 8,
+            "s": 0.267
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "board_rise": {
+          "value": {
+            "frames": 26,
+            "s": 0.867
+          },
+          "confidence": "measured",
+          "unit": "kare/s (10.66°@1046 kesim → 24.3°@1061)"
+        },
+        "board_peak_deg": {
+          "value": 24.3,
+          "confidence": "measured",
+          "unit": "°"
+        },
+        "board_settle": {
+          "value": {
+            "frames": 37,
+            "s": 1.233
+          },
+          "confidence": "measured",
+          "unit": "kare/s (24.3°→3.3°)"
+        },
+        "lean_peak_deg": {
+          "value": -7.1,
+          "confidence": "measured",
+          "unit": "°"
+        },
+        "lean_lag": {
+          "value": 9,
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "cut_inside_process": {
+          "value": {
+            "frame": 1047,
+            "board_deg_before": 10.66,
+            "board_deg_after": 13.49
+          },
+          "confidence": "measured",
+          "unit": "°"
+        },
+        "intersections": {
+          "value": [
+            {
+              "a": "tahta_egilmesi",
+              "a_range": [
+                1036,
+                1097
+              ],
+              "b": "karsi_egilme",
+              "b_range": [
+                1053,
+                1101
+              ],
+              "intersection": [
+                1053,
+                1097
+              ],
+              "overlap": {
+                "frames": 45,
+                "s": 1.5
+              },
+              "parallel": true
+            },
+            {
+              "a": "itme_temas",
+              "a_range": [
+                1032,
+                1039
+              ],
+              "b": "tahta_egilmesi",
+              "b_range": [
+                1036,
+                1097
+              ],
+              "intersection": [
+                1036,
+                1039
+              ],
+              "overlap": {
+                "frames": 4,
+                "s": 0.133
+              },
+              "parallel": true
+            },
+            {
+              "a": "maket_kule_bukulme",
+              "a_range": [
+                1137,
+                1169
+              ],
+              "b": "top_dunya_x_sabit",
+              "b_range": [
+                1130,
+                1169
+              ],
+              "intersection": [
+                1137,
+                1169
+              ],
+              "overlap": {
+                "frames": 33,
+                "s": 1.1
+              },
+              "parallel": true
+            }
+          ],
+          "confidence": "measured"
+        },
+        "model_bend_duration": {
+          "value": {
+            "frames": 14,
+            "s": 0.467
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "ball_world_x": {
+          "value": 0.634,
+          "confidence": "measured",
+          "unit": "normalize (sabit)"
+        }
+      },
+      "trigger": "anlatı S21 'Mühendis patronu denge tahtasına çıkarıp hafifçe itiyor' (32.3 sn)",
+      "dependencies": [
+        "MOT-STEP-001",
+        "MOT-PUSH-001",
+        "MOT-BAL-001",
+        "MOT-LEAN-001",
+        "MOT-BEND-001",
+        "EVT-EVENT-015",
+        "EVT-EVENT-016",
+        "EVT-TRIG-007"
+      ],
+      "constraints": [
+        "İtme süreci kesim (k1046/1047) boyunca devam eder: tahta açısı kesimde 10.66°→13.49° sürekli",
+        "Karşı eğilme tahta tepesinden 9 kare sonra tepe yapar (tepki gecikmesi)"
+      ],
+      "time_range": {
+        "start_frame": 962,
+        "end_frame": 1169,
+        "start_s": 32.067,
+        "end_s": 38.967
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1035.png",
+          "note": "itme, 'itiyor.'"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1061.png",
+          "note": "tahta tepe, 'düşmemek'"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1070.png",
+          "note": "gövde zıt yöne, 'için'"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1146.png",
+          "note": "maket sağa, top sola; 'sağa,'"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-BAL-001"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-LEAN-001"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-SM-005",
+      "type": "state_machine",
+      "function": "Bilet gişesi kapanışı: turistler gelir → 'Ya düşerse?' → patron bilet uzatıp 'Güvenin bana' → konuşma biter → sözsüz korku; kamera yukarı tilt ve müzik fade paralel",
+      "initial_state": "turistler gişeye yürüyor (k1383)",
+      "final_state": "patron yukarı (küreye) bakan korku yüzü, müzik sönmüş (k1664)",
+      "parameters": {
+        "states": {
+          "value": [
+            "turist_yaklasma",
+            "soru",
+            "bilet_uzatilmis",
+            "guvence_repligi",
+            "gulumseme_tutma",
+            "gozler_buyur",
+            "korku_yuzu"
+          ],
+          "confidence": "observed"
+        },
+        "state_ranges": {
+          "value": {
+            "turist_yaklasma": {
+              "range": [
+                1383,
+                1487
+              ],
+              "frames": 105,
+              "s": 3.5
+            },
+            "soru": {
+              "range": [
+                1517,
+                1537
+              ],
+              "frames": 21,
+              "s": 0.7
+            },
+            "bilet_uzatilmis": {
+              "range": [
+                1539,
+                1588
+              ],
+              "frames": 50,
+              "s": 1.667
+            },
+            "guvence_repligi": {
+              "range": [
+                1589,
+                1603
+              ],
+              "frames": 15,
+              "s": 0.5
+            },
+            "gulumseme_tutma": {
+              "range": [
+                1603,
+                1614
+              ],
+              "frames": 12,
+              "s": 0.4
+            },
+            "gozler_buyur": {
+              "range": [
+                1617,
+                1620
+              ],
+              "frames": 4,
+              "s": 0.133
+            },
+            "korku_yuzu": {
+              "range": [
+                1626,
+                1664
+              ],
+              "frames": 39,
+              "s": 1.3
+            }
+          },
+          "confidence": "measured"
+        },
+        "transitions": {
+          "value": [
+            {
+              "from": "turist_yaklasma",
+              "to": "soru",
+              "condition": "kesim 49.6 sn; 'Biri soruyor.'→'Ya düşerse?'",
+              "frame": 1517
+            },
+            {
+              "from": "soru",
+              "to": "bilet_uzatilmis",
+              "condition": "kesim 51.167 sn; bilet shot başında zaten uzatılmış (EVT-SYNC-010)",
+              "frame": 1535
+            },
+            {
+              "from": "bilet_uzatilmis",
+              "to": "guvence_repligi",
+              "condition": "'Güvenin bana.' başlar",
+              "frame": 1589
+            },
+            {
+              "from": "guvence_repligi",
+              "to": "gulumseme_tutma",
+              "condition": "son kelime biter (53.42 sn)",
+              "frame": 1603
+            },
+            {
+              "from": "gulumseme_tutma",
+              "to": "gozler_buyur",
+              "condition": "sözsüz; konuşma bitişinden 14 kare sonra",
+              "frame": 1617
+            },
+            {
+              "from": "gozler_buyur",
+              "to": "korku_yuzu",
+              "condition": "ter damlası k1626",
+              "frame": 1626
+            }
+          ],
+          "confidence": "observed"
+        },
+        "intersections": {
+          "value": [
+            {
+              "a": "korku_donusu(1617-1664)",
+              "a_range": [
+                1617,
+                1664
+              ],
+              "b": "kamera_tilt_up(CAM-TILT-001)",
+              "b_range": [
+                1600,
+                1664
+              ],
+              "intersection": [
+                1617,
+                1664
+              ],
+              "overlap": {
+                "frames": 48,
+                "s": 1.6
+              },
+              "parallel": true
+            },
+            {
+              "a": "korku_donusu(1617-1664)",
+              "a_range": [
+                1617,
+                1664
+              ],
+              "b": "altyazi_katmani",
+              "b_range": [
+                0,
+                1607
+              ],
+              "intersection": null,
+              "overlap": null,
+              "parallel": false
+            },
+            {
+              "a": "korku_donusu(1617-1664)",
+              "a_range": [
+                1617,
+                1664
+              ],
+              "b": "muzik_fade_out",
+              "b_range": [
+                1656,
+                1665
+              ],
+              "intersection": [
+                1656,
+                1664
+              ],
+              "overlap": {
+                "frames": 9,
+                "s": 0.3
+              },
+              "parallel": true
+            },
+            {
+              "a": "korku_donusu(1617-1664)",
+              "a_range": [
+                1617,
+                1664
+              ],
+              "b": "SFX_adayi(k1622)",
+              "b_range": [
+                1622,
+                1622
+              ],
+              "intersection": [
+                1622,
+                1622
+              ],
+              "overlap": {
+                "frames": 1,
+                "s": 0.033
+              },
+              "parallel": true
+            }
+          ],
+          "confidence": "measured"
+        },
+        "speechless_tail": {
+          "value": {
+            "frames": 61,
+            "s": 2.033
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        }
+      },
+      "trigger": "anlatı S29 'Bugün insanlar o topu görmek için...' (46.4 sn)",
+      "dependencies": [
+        "EVT-EVENT-020",
+        "EVT-EVENT-021",
+        "EVT-TRIG-008",
+        "EVT-TRIG-009",
+        "CAM-TILT-001",
+        "AUD-BED-001",
+        "EDT-END-001"
+      ],
+      "constraints": [
+        "Korku dönüşü altyazı bittikten (k1607) sonra başlar: kapanış ironisi yalnız görüntü ile taşınır",
+        "k1622 SFX adayı hypothesis (AUD-SFX-001)"
+      ],
+      "time_range": {
+        "start_frame": 1383,
+        "end_frame": 1664,
+        "start_s": 46.1,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1539.png",
+          "note": "bilet uzatılmış, 'düşerse?'"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1600.png",
+          "note": "'bana.' gülümseme"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1620.png",
+          "note": "gözler büyümüş, altyazı yok"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_1662.png",
+          "note": "korku yüzü, kadraj yukarı açılmış"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-TRIG-009"
+        },
+        {
+          "source": "component",
+          "ref": "AUD-BED-001"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "PRC-SM-006",
+      "type": "state_machine",
+      "function": "Patronun video boyu duygusal durum makinesi (korku→öfke→bulantı→süreğen korku→panik→öfke→korku→şok/ikna→sahiplenme→gizli korku); halka yapı",
+      "initial_state": "korku (genç, siyah saç)",
+      "final_state": "gizli korkuya dönüş (ironik son)",
+      "parameters": {
+        "states": {
+          "value": [
+            {
+              "state": "korku (genç, siyah saç)",
+              "range": [
+                0,
+                92
+              ],
+              "frames": 93,
+              "s": 3.1
+            },
+            {
+              "state": "öfke",
+              "range": [
+                219,
+                284
+              ],
+              "frames": 66,
+              "s": 2.2
+            },
+            {
+              "state": "mide bulantısı (öngörü)",
+              "range": [
+                474,
+                503
+              ],
+              "frames": 30,
+              "s": 1.0
+            },
+            {
+              "state": "süreğen korku + yaşlanma",
+              "range": [
+                504,
+                604
+              ],
+              "frames": 101,
+              "s": 3.367
+            },
+            {
+              "state": "panik",
+              "range": [
+                710,
+                776
+              ],
+              "frames": 67,
+              "s": 2.233
+            },
+            {
+              "state": "öfke (eylem)",
+              "range": [
+                777,
+                840
+              ],
+              "frames": 64,
+              "s": 2.133
+            },
+            {
+              "state": "şaşkınlık→korku",
+              "range": [
+                843,
+                898
+              ],
+              "frames": 56,
+              "s": 1.867
+            },
+            {
+              "state": "rahat/ikna öncesi güven",
+              "range": [
+                962,
+                1034
+              ],
+              "frames": 73,
+              "s": 2.433
+            },
+            {
+              "state": "şok → kavrayış (ikna)",
+              "range": [
+                1038,
+                1219
+              ],
+              "frames": 182,
+              "s": 6.067
+            },
+            {
+              "state": "bıkkın şaka / sahip",
+              "range": [
+                1305,
+                1382
+              ],
+              "frames": 78,
+              "s": 2.6
+            },
+            {
+              "state": "sahiplenme (gişeci, güven veren)",
+              "range": [
+                1434,
+                1614
+              ],
+              "frames": 181,
+              "s": 6.033
+            },
+            {
+              "state": "gizli korkuya dönüş (ironik son)",
+              "range": [
+                1617,
+                1664
+              ],
+              "frames": 48,
+              "s": 1.6
+            }
+          ],
+          "confidence": "observed"
+        },
+        "transitions": {
+          "value": [
+            {
+              "from": "korku (genç, siyah saç)",
+              "to": "öfke",
+              "condition": "EVT-EVENT-003 başlangıcı",
+              "frame": 219
+            },
+            {
+              "from": "öfke",
+              "to": "mide bulantısı (öngörü)",
+              "condition": "EVT-EVENT-007 başlangıcı",
+              "frame": 474
+            },
+            {
+              "from": "mide bulantısı (öngörü)",
+              "to": "süreğen korku + yaşlanma",
+              "condition": "EVT-EVENT-008 başlangıcı",
+              "frame": 504
+            },
+            {
+              "from": "süreğen korku + yaşlanma",
+              "to": "panik",
+              "condition": "EVT-EVENT-011 başlangıcı",
+              "frame": 710
+            },
+            {
+              "from": "panik",
+              "to": "öfke (eylem)",
+              "condition": "EVT-EVENT-012 başlangıcı",
+              "frame": 777
+            },
+            {
+              "from": "öfke (eylem)",
+              "to": "şaşkınlık→korku",
+              "condition": "EVT-EVENT-013 başlangıcı",
+              "frame": 843
+            },
+            {
+              "from": "şaşkınlık→korku",
+              "to": "rahat/ikna öncesi güven",
+              "condition": "EVT-EVENT-015 başlangıcı",
+              "frame": 962
+            },
+            {
+              "from": "rahat/ikna öncesi güven",
+              "to": "şok → kavrayış (ikna)",
+              "condition": "EVT-EVENT-017 başlangıcı",
+              "frame": 1038
+            },
+            {
+              "from": "şok → kavrayış (ikna)",
+              "to": "bıkkın şaka / sahip",
+              "condition": "EVT-EVENT-019 başlangıcı",
+              "frame": 1305
+            },
+            {
+              "from": "bıkkın şaka / sahip",
+              "to": "sahiplenme (gişeci, güven veren)",
+              "condition": "EVT-EVENT-021 başlangıcı",
+              "frame": 1434
+            },
+            {
+              "from": "sahiplenme (gişeci, güven veren)",
+              "to": "gizli korkuya dönüş (ironik son)",
+              "condition": "EVT-EVENT-021 başlangıcı",
+              "frame": 1617
+            }
+          ],
+          "confidence": "observed"
+        },
+        "loop": {
+          "value": "başlangıç (korku, k0-92) ve bitiş (gizli korku, k1617-1664) aynı duygu sınıfı → halka",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "EVT-STATE-001",
+        "EVT-STATE-002",
+        "EVT-STATE-003",
+        "EVT-STATE-004",
+        "EVT-STATE-005",
+        "EVT-STATE-006",
+        "EVT-STATE-007",
+        "EVT-STATE-008",
+        "EVT-STATE-009",
+        "EVT-STATE-010",
+        "EVT-STATE-011",
+        "EVT-STATE-012"
+      ],
+      "constraints": [
+        "Durumlar arasında boşluklar (patronun kadrajda olmadığı shotlar) var; durum kadraj dışında da korunur varsayımı inferred"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "EVT-STATE-001"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-STATE-012"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "PRC-PROD-001",
+      "type": "production_step",
+      "function": "Senaryo metni → seslendirme (anlatıcı + alıntı replikleri)",
+      "initial_state": "konu/olay bilgisi (dış kaynak)",
+      "final_state": "33 cümlelik metin + tek ses kaydı (0-53.42 sn)",
+      "parameters": {
+        "sentences": {
+          "value": 33,
+          "confidence": "measured"
+        },
+        "speech_span": {
+          "value": {
+            "frames": 1604,
+            "s": 53.467
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "speech_ratio": {
+          "value": 0.833,
+          "confidence": "measured"
+        },
+        "sentence_gap_median_s": {
+          "value": 0.2,
+          "confidence": "measured",
+          "unit": "s",
+          "range": [
+            0.0,
+            0.38
+          ]
+        },
+        "sentence_gap_std_s": {
+          "value": 0.079,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "wpm_active": {
+          "value": 180.4,
+          "confidence": "measured",
+          "unit": "kelime/dk"
+        },
+        "voice_source": {
+          "value": "belirlenemedi (TTS/insan)",
+          "confidence": "hypothesis"
+        },
+        "precondition": {
+          "value": [
+            "yok (kök adım)"
+          ],
+          "confidence": "inferred_high"
+        },
+        "input": {
+          "value": "konu/olay bilgisi (dış kaynak)",
+          "confidence": "observed"
+        },
+        "output": {
+          "value": "33 cümlelik metin + tek ses kaydı (0-53.42 sn)",
+          "confidence": "observed"
+        },
+        "timeline_coverage": {
+          "value": {
+            "frames": 1604,
+            "s": 53.467
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "order_evidence": {
+          "value": "Kurgu kesimleri ölçülen ses cümle sonlarına oturuyor (23/24); cümle arası boşluk dar dağılımlı (std 0.079 s) → ses görüntüye göre esnetilmemiş, önce kaydedilmiş",
+          "confidence": "inferred_high"
+        },
+        "labor_time": {
+          "value": "bilinmiyor",
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Sıra iddiası doğrudan görülemez; güven seviyesi 'inferred_high'"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1603,
+        "start_s": 0.0,
+        "end_s": 53.433
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json",
+          "note": "33 segment"
+        },
+        {
+          "source": "component",
+          "ref": "AUD-NARR-001"
+        },
+        {
+          "source": "component",
+          "ref": "TIM-GAP-001"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "PRC-PROD-002",
+      "type": "production_step",
+      "function": "Seslendirmeye kilitli kurgu: kesimler cümle sonlarına, yeni görüntü sonraki cümleden ~0.22 sn önce",
+      "initial_state": "ses kaydı + cümle zaman damgaları",
+      "final_state": "25 shotluk zaman çizelgesi (24 hard cut)",
+      "parameters": {
+        "cuts_on_sentence_end": {
+          "value": "23/24",
+          "confidence": "measured"
+        },
+        "median_offset_from_sentence_end_s": {
+          "value": 0.007,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "lead_before_next_sentence_s": {
+          "value": 0.22,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "mid_sentence_exception": {
+          "value": {
+            "frame": 150,
+            "s": 5.0,
+            "reason": "görsel vuruş 'dev bir top'"
+          },
+          "confidence": "observed"
+        },
+        "shot_duration_median": {
+          "value": {
+            "frames": 60,
+            "s": 2.0
+          },
+          "confidence": "measured"
+        },
+        "shot_count": {
+          "value": 25,
+          "confidence": "measured"
+        },
+        "transition": {
+          "value": "hard cut ×24, dissolve 0",
+          "confidence": "measured"
+        },
+        "precondition": {
+          "value": [
+            "PRC-PROD-001 tamamlanmış"
+          ],
+          "confidence": "inferred_high"
+        },
+        "input": {
+          "value": "ses kaydı + cümle zaman damgaları",
+          "confidence": "observed"
+        },
+        "output": {
+          "value": "25 shotluk zaman çizelgesi (24 hard cut)",
+          "confidence": "observed"
+        },
+        "timeline_coverage": {
+          "value": {
+            "frames": 1665,
+            "s": 55.5
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "order_evidence": {
+          "value": "Kesim zamanı = cümle sonu + ~0 sn (medyan 0.007 s); shot süreleri cümle sürelerinden türetiliyor",
+          "confidence": "inferred_high"
+        },
+        "labor_time": {
+          "value": "bilinmiyor",
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": "PRC-PROD-001",
+      "dependencies": [
+        "PRC-PROD-001"
+      ],
+      "constraints": [
+        "Sıra iddiası doğrudan görülemez; güven seviyesi 'inferred_high'"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "TIM-CUT-001"
+        },
+        {
+          "source": "component",
+          "ref": "EDT-CUTSYNC-001"
+        },
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOTFIX-001"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "PRC-PROD-003",
+      "type": "production_step",
+      "function": "Shot başına 3D sahne kurulumu + sabit hızlı doğrusal dolly-in",
+      "initial_state": "shot listesi + süreler",
+      "final_state": "25 kamera kurulumu; her biri easing'siz dolly-in",
+      "parameters": {
+        "dolly_rate_median": {
+          "value": 4.35,
+          "confidence": "measured",
+          "unit": "%/s ölçek"
+        },
+        "dolly_easing": {
+          "value": "yok (doğrusal)",
+          "confidence": "measured",
+          "curve": "linear"
+        },
+        "push_in_shots": {
+          "value": 21,
+          "confidence": "measured"
+        },
+        "fast_dolly_shots": {
+          "value": [
+            "SHOT-001",
+            "SHOT-024"
+          ],
+          "confidence": "measured"
+        },
+        "camera_duration_equals_shot": {
+          "value": true,
+          "confidence": "inferred_low"
+        },
+        "precondition": {
+          "value": [
+            "PRC-PROD-002 tamamlanmış"
+          ],
+          "confidence": "inferred_low"
+        },
+        "input": {
+          "value": "shot listesi + süreler",
+          "confidence": "observed"
+        },
+        "output": {
+          "value": "25 kamera kurulumu; her biri easing'siz dolly-in",
+          "confidence": "observed"
+        },
+        "timeline_coverage": {
+          "value": {
+            "frames": 1665,
+            "s": 55.5
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "order_evidence": {
+          "value": "Dolly hızı shot süresinden bağımsız sabit (4.35 %/s) → kamera hız parametresiyle, shot süresi belli olduktan sonra uygulanmış olabilir; alternatif: kamera önce, kurgu sonra kırpıldı",
+          "confidence": "inferred_low"
+        },
+        "labor_time": {
+          "value": "bilinmiyor",
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": "PRC-PROD-002",
+      "dependencies": [
+        "PRC-PROD-002"
+      ],
+      "constraints": [
+        "Sıra iddiası doğrudan görülemez; güven seviyesi 'inferred_low'"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "CAM-RULE-001"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.json"
+        }
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "PRC-PROD-004",
+      "type": "production_step",
+      "function": "Karakter katmanı: tek parametrik şablondan türetilmiş 2D kartlar, ifade swap'ları kelimelere zamanlı",
+      "initial_state": "karakter şablonu + kelime zaman damgaları + sahne",
+      "final_state": "poz/ifade swap'lı karakter animasyonu (on ones)",
+      "parameters": {
+        "visual_vs_word_offset_median_s": {
+          "value": -0.13,
+          "confidence": "measured",
+          "unit": "s (EVT-SYNC-001..010)"
+        },
+        "lip_sync": {
+          "value": "fonem senkronu yok; ~10/s generic flap",
+          "confidence": "measured"
+        },
+        "render": {
+          "value": "3D derinlikte 2D billboard",
+          "confidence": "inferred_low"
+        },
+        "animation_rate": {
+          "value": "ones",
+          "confidence": "measured"
+        },
+        "precondition": {
+          "value": [
+            "PRC-PROD-003 tamamlanmış",
+            "PRC-PROD-001 tamamlanmış"
+          ],
+          "confidence": "inferred_high"
+        },
+        "input": {
+          "value": "karakter şablonu + kelime zaman damgaları + sahne",
+          "confidence": "observed"
+        },
+        "output": {
+          "value": "poz/ifade swap'lı karakter animasyonu (on ones)",
+          "confidence": "observed"
+        },
+        "timeline_coverage": {
+          "value": {
+            "frames": 1665,
+            "s": 55.5
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "order_evidence": {
+          "value": "İfade/eylem değişimleri kelimelerden medyan 0.13 s önce → animasyon kelime zaman damgalarına göre yerleştirilmiş",
+          "confidence": "inferred_high"
+        },
+        "labor_time": {
+          "value": "bilinmiyor",
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": "PRC-PROD-003",
+      "dependencies": [
+        "PRC-PROD-003",
+        "PRC-PROD-001"
+      ],
+      "constraints": [
+        "Sıra iddiası doğrudan görülemez; güven seviyesi 'inferred_high'"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "CHR-RENDER-001"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-LIP-001"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-008",
+          "note": "'itiyor' ↔ temas −0.027 sn"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "PRC-PROD-005",
+      "type": "production_step",
+      "function": "Sahne içi grafik prop'ları: SAPMA sayacı, yıl tabelaları, TAYVAN 2004 başlığı, BİLET/'TOP DÜŞMEZ' tabelaları",
+      "initial_state": "sahne + anlatı cümle zamanları (+ sayaç için küre salınımı)",
+      "final_state": "sahne içine gömülü animasyonlu tabelalar",
+      "parameters": {
+        "counter_driver": {
+          "value": "küre yer değiştirmesi r=0.993",
+          "confidence": "inferred_low"
+        },
+        "counter_range": {
+          "value": {
+            "start_frame": 710,
+            "end_frame": 776,
+            "start_s": 23.667,
+            "end_s": 25.867
+          },
+          "confidence": "measured"
+        },
+        "year_chips_range": {
+          "value": {
+            "start_frame": 504,
+            "end_frame": 604,
+            "start_s": 16.8,
+            "end_s": 20.133
+          },
+          "confidence": "measured"
+        },
+        "year_chips_speed": {
+          "value": -11.62,
+          "confidence": "measured",
+          "unit": "px/kare"
+        },
+        "title_range": {
+          "value": {
+            "start_frame": 336,
+            "end_frame": 380,
+            "start_s": 11.2,
+            "end_s": 12.667
+          },
+          "confidence": "measured"
+        },
+        "dolly_scaled": {
+          "value": "prop'lar dolly ile birlikte ölçeklenir (sahne içi)",
+          "confidence": "observed"
+        },
+        "precondition": {
+          "value": [
+            "PRC-PROD-003 tamamlanmış",
+            "PRC-PROD-002 tamamlanmış"
+          ],
+          "confidence": "inferred_low"
+        },
+        "input": {
+          "value": "sahne + anlatı cümle zamanları (+ sayaç için küre salınımı)",
+          "confidence": "observed"
+        },
+        "output": {
+          "value": "sahne içine gömülü animasyonlu tabelalar",
+          "confidence": "observed"
+        },
+        "timeline_coverage": {
+          "value": {
+            "frames": 1329,
+            "s": 44.3
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "order_evidence": {
+          "value": "Sayaç küre konumunu izliyor (r=0.993) → küre animasyonundan sonra ya da ona bağlı; yıl tabelaları S11 cümlesi içine sığdırılmış",
+          "confidence": "inferred_low"
+        },
+        "labor_time": {
+          "value": "bilinmiyor",
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": "PRC-PROD-003",
+      "dependencies": [
+        "PRC-PROD-003",
+        "PRC-PROD-002"
+      ],
+      "constraints": [
+        "Sıra iddiası doğrudan görülemez; güven seviyesi 'inferred_low'"
+      ],
+      "time_range": {
+        "start_frame": 336,
+        "end_frame": 1664,
+        "start_s": 11.2,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "EDT-GFX-001"
+        },
+        {
+          "source": "component",
+          "ref": "EDT-GFX-002"
+        },
+        {
+          "source": "component",
+          "ref": "EDT-GFX-003"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-CNT-001"
+        },
+        {
+          "source": "frame",
+          "ref": "/tmp/claude-0/s/029102691507/scratchpad/prc/kf/k_754.png",
+          "note": "sayaç 3D sahnede direk üstünde"
+        }
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "PRC-PROD-006",
+      "type": "production_step",
+      "function": "Tek kelimelik altyazı katmanı: kelime başlangıcından ~2 kare önce pop, sonraki kelimeye kadar tutma, kesimlerden bağımsız",
+      "initial_state": "kelime zaman damgaları + senaryo metni + final zaman çizelgesi",
+      "final_state": "en üst katmanda 138 kelime kartı",
+      "parameters": {
+        "lead_frames": {
+          "value": -2,
+          "confidence": "measured",
+          "unit": "kare",
+          "range": [
+            -3,
+            1
+          ]
+        },
+        "pop_duration": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "kare",
+          "range": [
+            3,
+            5
+          ]
+        },
+        "pop_first_scale": {
+          "value": 1.09,
+          "confidence": "measured"
+        },
+        "y_ratio": {
+          "value": 0.69,
+          "confidence": "observed"
+        },
+        "caption_span": {
+          "value": {
+            "start_frame": 0,
+            "end_frame": 1607,
+            "start_s": 0.0,
+            "end_s": 53.567
+          },
+          "confidence": "measured"
+        },
+        "hold_across_cuts": {
+          "value": true,
+          "confidence": "observed"
+        },
+        "text_source": {
+          "value": "senaryo metni (transkript değil: 'yıkılacaktık?' soru işareti)",
+          "confidence": "inferred_high"
+        },
+        "precondition": {
+          "value": [
+            "PRC-PROD-001 tamamlanmış",
+            "PRC-PROD-002 tamamlanmış"
+          ],
+          "confidence": "inferred_high"
+        },
+        "input": {
+          "value": "kelime zaman damgaları + senaryo metni + final zaman çizelgesi",
+          "confidence": "observed"
+        },
+        "output": {
+          "value": "en üst katmanda 138 kelime kartı",
+          "confidence": "observed"
+        },
+        "timeline_coverage": {
+          "value": {
+            "frames": 1608,
+            "s": 53.6
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "order_evidence": {
+          "value": "Altyazı kesimlerde kaybolmuyor ve kelimeden ~2 kare önce değişiyor → final zaman çizelgesi + kelime zamanlarıyla en son üst katman",
+          "confidence": "inferred_high"
+        },
+        "labor_time": {
+          "value": "bilinmiyor",
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": "PRC-PROD-001",
+      "dependencies": [
+        "PRC-PROD-001",
+        "PRC-PROD-002"
+      ],
+      "constraints": [
+        "Sıra iddiası doğrudan görülemez; güven seviyesi 'inferred_high'"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1607,
+        "start_s": 0.0,
+        "end_s": 53.567
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "EDT-CAPTIME-001"
+        },
+        {
+          "source": "component",
+          "ref": "EDT-CAPPOP-001"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-POP-001"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-017"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "PRC-PROD-007",
+      "type": "production_step",
+      "function": "Müzik altlığı: sürekli alçak frekans yatağı, sonda fade-out; kesimlerle ritmik bağ yok",
+      "initial_state": "final süre (1665 kare)",
+      "final_state": "müzik + ses miksi (−13 LUFS)",
+      "parameters": {
+        "low_band_level": {
+          "value": -20.5,
+          "confidence": "measured",
+          "unit": "dBFS"
+        },
+        "fade_out": {
+          "value": {
+            "start_frame": 1656,
+            "end_frame": 1664,
+            "start_s": 55.2,
+            "end_s": 55.467
+          },
+          "confidence": "measured"
+        },
+        "tempo_bpm": {
+          "value": null,
+          "confidence": "hypothesis"
+        },
+        "integrated_lufs": {
+          "value": -13.0,
+          "confidence": "measured",
+          "unit": "LUFS"
+        },
+        "speech_over_bed_db": {
+          "value": 5.0,
+          "confidence": "measured",
+          "unit": "dB (−15.5 vs −20.5)"
+        },
+        "precondition": {
+          "value": [
+            "PRC-PROD-002 tamamlanmış"
+          ],
+          "confidence": "hypothesis"
+        },
+        "input": {
+          "value": "final süre (1665 kare)",
+          "confidence": "observed"
+        },
+        "output": {
+          "value": "müzik + ses miksi (−13 LUFS)",
+          "confidence": "observed"
+        },
+        "timeline_coverage": {
+          "value": {
+            "frames": 1665,
+            "s": 55.5
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "order_evidence": {
+          "value": "Müzikte tempo/kesim bağı bulunamadı; fade-out son 9 karede → süre kesinleştikten sonra eklenmiş olabilir",
+          "confidence": "hypothesis"
+        },
+        "labor_time": {
+          "value": "bilinmiyor",
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": "PRC-PROD-002",
+      "dependencies": [
+        "PRC-PROD-002"
+      ],
+      "constraints": [
+        "Sıra iddiası doğrudan görülemez; güven seviyesi 'hypothesis'"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "AUD-BED-001"
+        },
+        {
+          "source": "component",
+          "ref": "AUD-LVL-001"
+        }
+      ],
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "PRC-PROD-008",
+      "type": "production_step",
+      "function": "Çıktı: 720×1280, 30 fps, h264 + AAC 44.1 kHz stereo",
+      "initial_state": "tüm katmanlar",
+      "final_state": "input/reference.mp4",
+      "parameters": {
+        "resolution": {
+          "value": "720x1280",
+          "confidence": "measured"
+        },
+        "fps": {
+          "value": 30,
+          "confidence": "measured"
+        },
+        "frames": {
+          "value": 1665,
+          "confidence": "measured"
+        },
+        "duration_s": {
+          "value": 55.5,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "precondition": {
+          "value": [
+            "PRC-PROD-004 tamamlanmış",
+            "PRC-PROD-005 tamamlanmış",
+            "PRC-PROD-006 tamamlanmış",
+            "PRC-PROD-007 tamamlanmış"
+          ],
+          "confidence": "measured"
+        },
+        "input": {
+          "value": "tüm katmanlar",
+          "confidence": "observed"
+        },
+        "output": {
+          "value": "input/reference.mp4",
+          "confidence": "observed"
+        },
+        "timeline_coverage": {
+          "value": {
+            "frames": 1665,
+            "s": 55.5
+          },
+          "confidence": "measured",
+          "unit": "kare/s"
+        },
+        "order_evidence": {
+          "value": "Dosya meta verisi",
+          "confidence": "measured"
+        },
+        "labor_time": {
+          "value": "bilinmiyor",
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": "PRC-PROD-004",
+      "dependencies": [
+        "PRC-PROD-004",
+        "PRC-PROD-005",
+        "PRC-PROD-006",
+        "PRC-PROD-007"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/probe.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "PRC-DAG-001",
+      "type": "production_dag",
+      "function": "Üretim adımlarının bağımlılık grafiği, kritik yol ve paralelleştirilebilir dallar",
+      "initial_state": "senaryo",
+      "final_state": "render",
+      "parameters": {
+        "edges": {
+          "value": [
+            [
+              "PRC-PROD-001",
+              "PRC-PROD-002"
+            ],
+            [
+              "PRC-PROD-002",
+              "PRC-PROD-003"
+            ],
+            [
+              "PRC-PROD-003",
+              "PRC-PROD-004"
+            ],
+            [
+              "PRC-PROD-001",
+              "PRC-PROD-004"
+            ],
+            [
+              "PRC-PROD-003",
+              "PRC-PROD-005"
+            ],
+            [
+              "PRC-PROD-002",
+              "PRC-PROD-005"
+            ],
+            [
+              "PRC-PROD-001",
+              "PRC-PROD-006"
+            ],
+            [
+              "PRC-PROD-002",
+              "PRC-PROD-006"
+            ],
+            [
+              "PRC-PROD-002",
+              "PRC-PROD-007"
+            ],
+            [
+              "PRC-PROD-004",
+              "PRC-PROD-008"
+            ],
+            [
+              "PRC-PROD-005",
+              "PRC-PROD-008"
+            ],
+            [
+              "PRC-PROD-006",
+              "PRC-PROD-008"
+            ],
+            [
+              "PRC-PROD-007",
+              "PRC-PROD-008"
+            ]
+          ],
+          "confidence": "inferred_low"
+        },
+        "critical_path": {
+          "value": [
+            "PRC-PROD-001",
+            "PRC-PROD-002",
+            "PRC-PROD-003",
+            "PRC-PROD-004",
+            "PRC-PROD-008"
+          ],
+          "confidence": "inferred_low"
+        },
+        "parallel_branches": {
+          "value": [
+            [
+              "PRC-PROD-004",
+              "PRC-PROD-005"
+            ],
+            [
+              "PRC-PROD-006",
+              "PRC-PROD-007"
+            ]
+          ],
+          "confidence": "hypothesis"
+        },
+        "layer_order_bottom_to_top": {
+          "value": [
+            "3D sahne+kamera",
+            "karakter kartları",
+            "sahne içi prop'lar (dolly ile ölçeklenir)",
+            "kelime altyazı"
+          ],
+          "confidence": "inferred_low"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "PRC-PROD-001",
+        "PRC-PROD-002",
+        "PRC-PROD-003",
+        "PRC-PROD-004",
+        "PRC-PROD-005",
+        "PRC-PROD-006",
+        "PRC-PROD-007",
+        "PRC-PROD-008"
+      ],
+      "constraints": [
+        "Topolojik sıra kanıta dayalı; DAG dışı gerçek iş akışı (iterasyon, geri dönüş) gözlenemez"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "EDT-LAYER-001"
+        },
+        {
+          "source": "component",
+          "ref": "TIM-CUT-001"
+        },
+        {
+          "source": "component",
+          "ref": "EDT-CAPTIME-001"
+        }
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "PRC-RULE-001",
+      "type": "process_cut_rule",
+      "function": "Hikâye içi süreçlerin kesimlerle ilişkisi: ön plan durum geçişleri kesimlere (cümle sonlarına) hizalanır, arka plan fiziksel süreçleri (küre salınımı, tahta eğimi) kesimler boyunca sürekli akar",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "continuous_across_cuts": {
+          "value": [
+            {
+              "process": "MOT-OSC-001",
+              "cuts": [
+                777,
+                830
+              ]
+            },
+            {
+              "process": "PRC-SM-004 tahta",
+              "cuts": [
+                1047
+              ]
+            }
+          ],
+          "confidence": "measured"
+        },
+        "transitions_on_cuts": {
+          "value": [
+            653,
+            710,
+            777,
+            830,
+            899,
+            1104
+          ],
+          "confidence": "measured",
+          "unit": "kare (PRC-SM-003/004 geçişleri = kesim)"
+        },
+        "intra_shot_transitions": {
+          "value": [
+            716,
+            754,
+            1036,
+            1061,
+            1070,
+            1617
+          ],
+          "confidence": "measured",
+          "unit": "kare (shot içi, fiziksel/sayısal koşullu)"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "PRC-SM-003",
+        "PRC-SM-004",
+        "TIM-CUT-001",
+        "MOT-TRANS-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "MOT-OSC-001",
+          "note": "3 shotta faz-sürekli"
+        },
+        {
+          "source": "component",
+          "ref": "MOT-BAL-001"
+        }
+      ],
+      "confidence": "inferred_high"
+    }
+  ]
+}

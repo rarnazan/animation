@@ -1,0 +1,13 @@
+{
+ "frames": [
+  1104,
+  1169
+ ],
+ "tower_top_disp_max": 0.1022,
+ "ball_abs_disp_range": 0.0073,
+ "ball_rel_axis_disp_min": -0.0597,
+ "corr_tower_vs_ball_abs": -0.846,
+ "corr_tower_vs_ball_rel_axis": -0.995,
+ "ratio_ball_rel_over_tower": -0.593,
+ "note": "top mutlak konumda ~sabit; kuleye göre ofset = -kule yer değiştirmesi => göreli 180°; mutlak top salınımı yok (sıfır genlik)"
+}

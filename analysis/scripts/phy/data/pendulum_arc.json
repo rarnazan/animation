@@ -1,0 +1,29 @@
+{
+ "s13": {
+  "n": 67,
+  "x_range_framew": 0.3528,
+  "y_range_detrended_frameh": 0.0086,
+  "parabola_c2": -0.0221,
+  "r2_y_vs_x": 0.147,
+  "rise_at_extremes_frameh": -0.0007,
+  "note": "c2<0 => uçlarda küre ekranda yukarı (y küçülür) = sarkaç yayı; |rise| ~0 => saf yatay öteleme"
+ },
+ "s14": {
+  "n": 53,
+  "x_range_framew": 0.3147,
+  "y_range_detrended_frameh": 0.0054,
+  "parabola_c2": -0.0779,
+  "r2_y_vs_x": 0.747,
+  "rise_at_extremes_frameh": -0.0019,
+  "note": "c2<0 => uçlarda küre ekranda yukarı (y küçülür) = sarkaç yayı; |rise| ~0 => saf yatay öteleme"
+ },
+ "s15": {
+  "n": 69,
+  "x_range_framew": 0.4811,
+  "y_range_detrended_frameh": 0.0303,
+  "parabola_c2": -0.1995,
+  "r2_y_vs_x": 0.395,
+  "rise_at_extremes_frameh": -0.0115,
+  "note": "c2<0 => uçlarda küre ekranda yukarı (y küçülür) = sarkaç yayı; |rise| ~0 => saf yatay öteleme"
+ }
+}

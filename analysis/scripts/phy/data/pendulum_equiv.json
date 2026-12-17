@@ -1,0 +1,16 @@
+{
+ "T_video_ball_s": 2.947,
+ "L_equiv_video_m": 2.16,
+ "T_real_ref_s": 6.67,
+ "T_real_source": "Taipei 101 temel mod frekansı ~0.15 Hz (ESC2016-603 özeti, web araması) -> T=1/f; TMD bu moda ayarlı",
+ "L_equiv_real_m": 11.04,
+ "time_scale_real_over_video": 2.26,
+ "T_s09_flex_model_s": 1.583,
+ "L_equiv_s09_m": 0.62,
+ "ratio_ball_over_s09": 1.861,
+ "max_speed_video_if_A1m_mps": 2.13,
+ "max_speed_real_if_A1m_mps": 0.94,
+ "max_acc_video_if_A1m_mps2": 4.55,
+ "max_acc_real_if_A1m_mps2": 0.89,
+ "note": "A=1 m anlatı değeri ('tam 1 metre'); sinüs için v=Aω, a=Aω²"
+}

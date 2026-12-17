@@ -1,0 +1,1387 @@
+{
+  "agent": "AUDIO",
+  "version": 1,
+  "status": "complete",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "has_audio": true,
+    "narration": "tek anlatıcı sesi (doğrulanmadı), 180 kelime/dk aktif hız, sessizlik yok",
+    "pauses": "medyan 0.20 s",
+    "music": "sürekli alçak frekans altlığı + sonda fade-out",
+    "sync": "kesimlerin %64'ü cümle arası duraklamada",
+    "sfx": "belirgin SFX kanıtı yok; 1 güçlü aday (54.07 s)",
+    "component_count": 8,
+    "unknown_count": 6
+  },
+  "scope": [
+    "Anlatıcı ritmi",
+    "Konuşma hızı",
+    "Sessizlikler",
+    "Ses efektleri",
+    "Ortam sesleri",
+    "Müzik yapısı",
+    "Ses-görüntü senkronizasyonu",
+    "Olay-ses bağıntıları"
+  ],
+  "observations": [
+    {
+      "id": "AUD-OBS-001",
+      "statement": "Ses var: AAC 44.1 kHz stereo, 55.565 s; entegre ses yüksekliği -13.0 LUFS, LRA 2.0 LU.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/probe.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "integrated_loudness_lufs, loudness_range_lu"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-002",
+      "statement": "-35 dB / 0.3 s eşiğiyle hiç sessizlik yok (silence_ratio 0.0). En uzun cümle arası boşluk 0.38 s.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "silences=[]"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json",
+          "note": "segment gaps"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-003",
+      "statement": "Transkript: 33 cümle segmenti, 139 kelime, ilk kelime 0.00 s, son kelime sonu 53.42 s. Genel hız 156.1 kelime/dk (toplam süreye göre); yalnızca konuşma segmentleri (46.22 s) üzerinden 180.4 kelime/dk, ~7.07 hece/s (Türkçe ünlü sayımıyla).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json",
+          "note": "words_per_minute=156.1"
+        },
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "segment sürelerinin toplamı"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-004",
+      "statement": "Cümle bazında hız (çok kelimeli 32 cümle): medyan 183 kelime/dk, ortalama 185.7, std 39.8, aralık 116.1 (0.00-3.10 açılış kancası) - 324.3 (37.02-37.76 \"Top da bunu yapıyor.\"); hece/s medyan 7.6 (IQR 6.5-8.1).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "sentences[].wpm, syl_per_s"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-005",
+      "statement": "Cümle arası duraklama (32 adet): ortalama 0.225 s, medyan 0.20 s, std 0.079, min 0.00 (28.82 s, \"atlıyor.\"->\"Sakın\"), max 0.38 s (29.80-30.18). Histogram [0-0.1:1, 0.1-0.15:1, 0.15-0.2:11, 0.2-0.25:8, 0.25-0.3:4, 0.3-0.35:6, 0.35-0.4:1]. Kelime arası boşlukların 104/138 adedi 0 s (ASR bitişik zaman damgası).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "gaps, word_gap_stats"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-006",
+      "statement": "Duraklamalarda kare başına zarf ortalaması -19.8 ile -40.5 dB arasında; hiçbiri -35 dB altında 0.3 s sürmüyor. Boşluk spektrumunda enerjinin %64.8'i <150 Hz, %23.3'ü 150-500 Hz; en güçlü kutular 102-156 Hz.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "envelope_db_per_frame"
+        },
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "gap_energy, gap_band_energy_pct"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-007",
+      "statement": "<150 Hz alçak geçiren bant her 1 s pencerede -17.3 ile -28.7 dBFS arasında sürekli (55 pencerenin tamamı); son kelime sonrası (53.42-55.5 s) zarf -18 ile -41 dB arasında devam ediyor, son ~0.3 s (kare ~1656-1665) -40 dB'den -110 dB'ye iniyor (fade-out). Kuyruk spektrum tepeleri 56-76 Hz.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "low per sec dBFS, tail"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "envelope_db_per_frame[1602:]"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-008",
+      "statement": "Alçak bant onset otokorelasyonunda belirgin tempo tepesi yok (0.3-2.0 s gecikmede en yüksek 0.045 @1.56 s).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "low-band onset autocorr"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-009",
+      "statement": "Perde (F0, 180-3500 Hz bant geçiren + otokorelasyon) medyanları: anlatıcı cümleleri 200.0 Hz (IQR 163-229, cümle medyanları 121-237), patron replikleri 205.1 Hz (IQR 181-255), mühendis replikleri 213.3 Hz (IQR 184-225), \"biri\" 195.1 Hz. Dağılımlar tamamen örtüşüyor. Tek uç değer \"Bağlayın şunu!\" 266.7 Hz. Filtresiz ölçüm aynı segmentlerde ~150 Hz verdi (oktav belirsizliği) -> mutlak F0 güvenilmez, yalnızca göreli karşılaştırma anlamlı.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "an2.py grp medians; an.py f0_med"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-010",
+      "statement": "25 sahne kesiminden 16'sı (±1 kare) cümle arası duraklamanın içine düşüyor (kare 93,210,285,336,504,605,653,777,830,899,962,1047,1170,1220,1305,1383); 9'u cümle ortasında (150,381,409,432,710,1104,1260,1488,1535). Duraklamalar zaman çizelgesinin ~%17'si -> şans beklentisi ~4.2 kesim.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "cut in_gap test"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-011",
+      "statement": "51 ses onsetinden 27'si bir kelime başlangıcına ±2 kare (şans oranı %39.8 -> beklenen ~20.3); 3'ü bir kesime ±2 kare (kare 151, 832, 1221; şans beklentisi ~3.8); 5'i hareket tepesine ±2 kare. 23 onset ne kelime ne kesimle çakışıyor ama çoğu kelime başlangıcına 3-6 kare uzaklıkta.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "onset_coinc, counts"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "peaks"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-012",
+      "statement": "Kelime kelime altyazı ekranda: kare 264 \"başımıza\" (8.8 s, patron repliği), kare 816 \"Bağlayın\" (27.2 s), kare 1221 \"yıkılacaktık?\" (40.7 s), kare 930 \"kule\" (31.0 s, ASR başlangıcı 31.12 s), kare 42 \"altmış\" (1.4 s, ASR tek kelime \"660\").",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000264.png",
+          "note": "başımıza"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000816.png",
+          "note": "Bağlayın, patron bağırıyor yüz ifadesi"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001221.png",
+          "note": "yıkılacaktık?"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000930.png",
+          "note": "kule"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000042.png",
+          "note": "altmış"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "AUD-OBS-013",
+      "statement": "Son kelimeden sonra 54.07 s (kare 1622) konuşma dışı bir onset (-21.4 dB) var; görüntüde patron bilet uzatıyor, \"MERAK ETMEYİN TOP DÜŞMEZ\" tabelası.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "onset frame 1622"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001623.png",
+          "note": "bilet gişesi kapanış"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "AUD-OBS-014",
+      "statement": "Diyalog replikleri ayrı satır olarak, anlatıcı cümlesinden 0.0-0.34 s duraklamayla geliyor: 8.28 \"Binayı başımıza mı yıkacaksın?\", 10.58 \"Güvenin bana.\", 26.96 \"Bağlayın şunu!\", 28.82 \"Sakın dokunmayın!\", 39.24-46.06 patron/mühendis karşılıklı 4 replik, 50.56 \"Ya düşerse?\", 52.96 \"Güvenin bana.\". Replik öncesi anlatıcı cümleleri konuşanı tanıtıyor (\"Patron deliye dönüyor.\", \"Patron bağırıyor.\", \"Biri soruyor.\").",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json",
+          "note": "segments"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-OBS-015",
+      "statement": "Replik segmentlerinin ortalama zarf seviyesi: \"Binayı...\" -15.8 dB, \"Bağlayın şunu!\" -15.2 dB, \"4 milyon...\" -16.0 dB (en yüksek üç cümle); anlatıcı cümleleri -16.9 ile -24.9 dB.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "sentences[].env_mean_db"
+        }
+      ],
+      "confidence": "measured"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "AUD-INF-001",
+      "statement": "Tüm konuşma tek bir ses (aynı anlatıcı/TTS sesi) tarafından seslendiriliyor; patron ve mühendis replikleri ayrı ses kaynağı/ton değil, aynı sesin vurgu/perde/seviye modülasyonu (bağırma repliğinde F0 ve seviye artışı).",
+      "based_on": [
+        "AUD-OBS-009",
+        "AUD-OBS-014",
+        "AUD-OBS-015"
+      ],
+      "alternatives": [
+        "İki benzer perdeli insan seslendirmen (F0 tek başına konuşmacı kimliğini ayırt edemez; MFCC/x-vector speaker embedding ile test edilmeli)"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "AUD-INF-002",
+      "statement": "Konuşmanın altında kesintisiz, alçak frekans ağırlıklı bir müzik/drone altlığı var; video sonunda ~0.3 s fade-out ile bitiyor.",
+      "based_on": [
+        "AUD-OBS-002",
+        "AUD-OBS-006",
+        "AUD-OBS-007"
+      ],
+      "alternatives": [
+        "Ortam uğultusu/rüzgar dokusu (tonal tepe 56-76 Hz drone lehine ama kesin değil)"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "AUD-INF-003",
+      "statement": "Altlığın belirgin vuruş/tempo yapısı yok veya konuşma altında maskelenmiş; ritim konuşmayla değil kurguyla bağlanmamış.",
+      "based_on": [
+        "AUD-OBS-008"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "AUD-INF-004",
+      "statement": "Kurgu sese bağlı: kesimler büyük oranda anlatıcı cümle sınırlarına (duraklama içine) yerleştirilmiş -> görüntü zaman çizelgesi seslendirme zaman çizelgesinden türetilmiş (voiceover-first iş akışı).",
+      "based_on": [
+        "AUD-OBS-010",
+        "AUD-OBS-005"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "AUD-INF-005",
+      "statement": "Ses onsetleri ağırlıkla konuşma hecelerinden kaynaklı; kesim anında vurgulu SFX (whoosh/hit) kullanılmıyor veya altlık/konuşma seviyesinin altında.",
+      "based_on": [
+        "AUD-OBS-011",
+        "AUD-OBS-012"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "AUD-INF-006",
+      "statement": "Anlatım ritmi: kısa cümleler (medyan ~1.2 s) + sabit kısa duraklamalar (~0.2 s) ile yüksek tempo; sessizlik hiç kullanılmıyor -> Short formatı için dikkat koruyan sürekli ses akışı. Açılış kancası belirgin şekilde yavaş (116 kelime/dk).",
+      "based_on": [
+        "AUD-OBS-002",
+        "AUD-OBS-004",
+        "AUD-OBS-005"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "AUD-INF-007",
+      "statement": "Altyazı kelime kelime seslendirmeyle senkron gösteriliyor (kelime zaman damgasına bağlı altyazı üretimi).",
+      "based_on": [
+        "AUD-OBS-012"
+      ],
+      "alternatives": [
+        "Altyazı sabit aralıklı; tüm karelerde karşılaştırma yapılmadı"
+      ],
+      "confidence": "inferred_low"
+    }
+  ],
+  "unknowns": [
+    {
+      "parameter": "Konuşmacı kimliği (tek ses mi, çok ses mi)",
+      "reason": "Yalnızca F0 karşılaştırıldı; F0 altlıktan etkileniyor ve oktav hatalı.",
+      "how_to_resolve": "Demucs ile vokal ayrıştırma, ardından speaker embedding (resemblyzer/pyannote) kosinüs benzerliği."
+    },
+    {
+      "parameter": "Müzik altlığının türü, tonu, tempo/BPM, enstrümantasyon",
+      "reason": "Konuşma altlığı maskeliyor; tempo otokorelasyonu zayıf.",
+      "how_to_resolve": "Kaynak ayrıştırma (demucs) sonrası müzik stemi üzerinde beat tracking (librosa) ve kroma analizi."
+    },
+    {
+      "parameter": "Altlığın seviye otomasyonu (ducking) ve fade-in",
+      "reason": "Konuşma sürekli; altlığı konuşmasız anda ayrı ölçecek >0.38 s aralık yok.",
+      "how_to_resolve": "Ayrıştırılmış müzik stemi zarfını konuşma aktivitesiyle korelasyonla."
+    },
+    {
+      "parameter": "SFX varlığı ve listesi (rüzgar, top sallanma, whoosh vb.)",
+      "reason": "Onsetler konuşma ile açıklanabiliyor; tek net konuşma dışı onset 54.07 s ve türü belirsiz.",
+      "how_to_resolve": "Vokal stemi çıkarıldıktan sonra kalan stem üzerinde onset tespiti; tayfun bölümü (20.5-26 s) özelinde spektrogram incelemesi."
+    },
+    {
+      "parameter": "Ortam sesi (rüzgar/fırtına dokusu tayfun sahnelerinde)",
+      "reason": "20.5-30 s bandında altlıktan ayrı bir ortam katmanı ölçülmedi.",
+      "how_to_resolve": "20.5-30 s ile 46-53 s arasında konuşma-dışı stem spektral düzlük/yüksek frekans enerjisi karşılaştırması."
+    },
+    {
+      "parameter": "Transkript doğruluğu",
+      "reason": "faster-whisper medium çıktısı; \"Taiwan\" gibi ASR hataları ve ~0.1-0.2 s kelime başlangıç sapması (kare 930 altyazı 31.0 s vs ASR 31.12 s) var; cümle hızları buna duyarlı.",
+      "how_to_resolve": "Altyazı karelerinden OCR ile kelime zamanlaması, ya da large-v3 + forced alignment."
+    }
+  ],
+  "components": [
+    {
+      "id": "AUD-NARR-001",
+      "type": "voiceover_track",
+      "function": "Tüm hikâyeyi taşıyan sürekli Türkçe seslendirme; görüntü zaman çizelgesinin ana referansı.",
+      "initial_state": "0.00 s konuşma başlar (önceden sessizlik yok)",
+      "final_state": "53.42 s son kelime biter",
+      "parameters": {
+        "words_total": {
+          "value": 139,
+          "confidence": "measured"
+        },
+        "wpm_overall": {
+          "value": 156.1,
+          "unit": "kelime/dk",
+          "confidence": "measured"
+        },
+        "wpm_active_speech": {
+          "value": 180.4,
+          "unit": "kelime/dk",
+          "confidence": "measured"
+        },
+        "syllables_per_s": {
+          "value": 7.07,
+          "unit": "hece/s",
+          "confidence": "measured"
+        },
+        "sentence_wpm_median": {
+          "value": 183.0,
+          "unit": "kelime/dk",
+          "range": [
+            116.1,
+            324.3
+          ],
+          "confidence": "measured"
+        },
+        "sentence_wpm_std": {
+          "value": 39.8,
+          "confidence": "measured"
+        },
+        "hook_wpm": {
+          "value": 116.1,
+          "unit": "kelime/dk",
+          "confidence": "measured"
+        },
+        "sentence_count": {
+          "value": 33,
+          "confidence": "measured"
+        },
+        "sentences": {
+          "value": [
+            {
+              "start_s": 0.0,
+              "end_s": 3.1,
+              "text": "Tepende 660 ton sallanıyor. Ya düşerse?",
+              "n_words": 6,
+              "wpm": 116.1,
+              "syl_per_s": 3.87,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 200.0
+            },
+            {
+              "start_s": 3.38,
+              "end_s": 7.0,
+              "text": "Bu mühendis dünyanın en yüksek binasının tepesine dev bir top asıyor.",
+              "n_words": 11,
+              "wpm": 182.3,
+              "syl_per_s": 6.63,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 202.5
+            },
+            {
+              "start_s": 7.2,
+              "end_s": 8.12,
+              "text": "Patron deliye dönüyor.",
+              "n_words": 3,
+              "wpm": 195.7,
+              "syl_per_s": 8.7,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 166.7
+            },
+            {
+              "start_s": 8.28,
+              "end_s": 9.44,
+              "text": "Binayı başımıza mı yıkacaksın?",
+              "n_words": 4,
+              "wpm": 206.9,
+              "syl_per_s": 10.34,
+              "role": "patron",
+              "f0_median_hz_hp180": 230.2
+            },
+            {
+              "start_s": 9.66,
+              "end_s": 10.44,
+              "text": "Mühendis sakin.",
+              "n_words": 2,
+              "wpm": 153.8,
+              "syl_per_s": 6.41,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 165.8
+            },
+            {
+              "start_s": 10.58,
+              "end_s": 11.2,
+              "text": "Güvenin bana.",
+              "n_words": 2,
+              "wpm": 193.5,
+              "syl_per_s": 8.06,
+              "role": "muhendis",
+              "f0_median_hz_hp180": 160.0
+            },
+            {
+              "start_s": 11.54,
+              "end_s": 12.24,
+              "text": "Yıl 2004.",
+              "n_words": 2,
+              "wpm": 171.4,
+              "syl_per_s": 1.43,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 220.8
+            },
+            {
+              "start_s": 12.52,
+              "end_s": 12.74,
+              "text": "Taiwan.",
+              "n_words": 1,
+              "wpm": 272.7,
+              "syl_per_s": 13.64,
+              "role": "anlatici",
+              "f0_median_hz_hp180": null
+            },
+            {
+              "start_s": 12.94,
+              "end_s": 14.46,
+              "text": "Kuleyi sert yapsan deprem kırar.",
+              "n_words": 5,
+              "wpm": 197.4,
+              "syl_per_s": 6.58,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 222.2
+            },
+            {
+              "start_s": 14.64,
+              "end_s": 16.72,
+              "text": "Esnek yapsan rüzgarda gemi gibi sallanır.",
+              "n_words": 6,
+              "wpm": 173.1,
+              "syl_per_s": 6.73,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 177.8
+            },
+            {
+              "start_s": 17.02,
+              "end_s": 20.16,
+              "text": "Patron 11 yıl boyunca topun yanından parmak ucunda geçiyor.",
+              "n_words": 9,
+              "wpm": 172.0,
+              "syl_per_s": 6.05,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 205.1
+            },
+            {
+              "start_s": 20.48,
+              "end_s": 21.74,
+              "text": "Derken tayfun bastırıyor.",
+              "n_words": 3,
+              "wpm": 142.9,
+              "syl_per_s": 6.35,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 220.7
+            },
+            {
+              "start_s": 21.98,
+              "end_s": 23.72,
+              "text": "Aşağıda ağaçlar kökünden sökülüyor.",
+              "n_words": 4,
+              "wpm": 137.9,
+              "syl_per_s": 8.05,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 172.0
+            },
+            {
+              "start_s": 23.92,
+              "end_s": 25.88,
+              "text": "Yukarıda top tam 1 metre savruluyor.",
+              "n_words": 6,
+              "wpm": 183.7,
+              "syl_per_s": 6.12,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 206.5
+            },
+            {
+              "start_s": 26.06,
+              "end_s": 26.8,
+              "text": "Patron bağırıyor.",
+              "n_words": 2,
+              "wpm": 162.2,
+              "syl_per_s": 8.11,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 121.2
+            },
+            {
+              "start_s": 26.96,
+              "end_s": 27.58,
+              "text": "Bağlayın şunu!",
+              "n_words": 2,
+              "wpm": 193.5,
+              "syl_per_s": 8.06,
+              "role": "patron",
+              "f0_median_hz_hp180": 266.7
+            },
+            {
+              "start_s": 27.74,
+              "end_s": 28.82,
+              "text": "Mühendis önüne atlıyor.",
+              "n_words": 3,
+              "wpm": 166.7,
+              "syl_per_s": 8.33,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 174.9
+            },
+            {
+              "start_s": 28.82,
+              "end_s": 29.8,
+              "text": "Sakın dokunmayın!",
+              "n_words": 2,
+              "wpm": 122.4,
+              "syl_per_s": 6.12,
+              "role": "muhendis",
+              "f0_median_hz_hp180": 219.2
+            },
+            {
+              "start_s": 30.18,
+              "end_s": 30.96,
+              "text": "Fırtına diniyor.",
+              "n_words": 2,
+              "wpm": 153.8,
+              "syl_per_s": 7.69,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 213.7
+            },
+            {
+              "start_s": 31.12,
+              "end_s": 32.02,
+              "text": "Kule yerli yerinde.",
+              "n_words": 3,
+              "wpm": 200.0,
+              "syl_per_s": 7.78,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 219.2
+            },
+            {
+              "start_s": 32.3,
+              "end_s": 34.92,
+              "text": "Mühendis patronu denge tahtasına çıkarıp hafifçe itiyor.",
+              "n_words": 7,
+              "wpm": 160.3,
+              "syl_per_s": 8.02,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 205.1
+            },
+            {
+              "start_s": 35.12,
+              "end_s": 36.84,
+              "text": "Adam düşmemek için öbür yana yatıyor.",
+              "n_words": 6,
+              "wpm": 209.3,
+              "syl_per_s": 8.14,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 200.0
+            },
+            {
+              "start_s": 37.02,
+              "end_s": 37.76,
+              "text": "Top da bunu yapıyor.",
+              "n_words": 4,
+              "wpm": 324.3,
+              "syl_per_s": 9.46,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 237.1
+            },
+            {
+              "start_s": 37.98,
+              "end_s": 38.96,
+              "text": "Kule sağa, o sola.",
+              "n_words": 4,
+              "wpm": 244.9,
+              "syl_per_s": 7.14,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 183.9
+            },
+            {
+              "start_s": 39.24,
+              "end_s": 40.66,
+              "text": "Yani o olmasa yıkılacaktık.",
+              "n_words": 4,
+              "wpm": 169.0,
+              "syl_per_s": 7.75,
+              "role": "patron",
+              "f0_median_hz_hp180": 144.8
+            },
+            {
+              "start_s": 40.88,
+              "end_s": 42.08,
+              "text": "Yok, kule yine dururdu.",
+              "n_words": 4,
+              "wpm": 200.0,
+              "syl_per_s": 6.67,
+              "role": "muhendis",
+              "f0_median_hz_hp180": 219.2
+            },
+            {
+              "start_s": 42.26,
+              "end_s": 43.46,
+              "text": "Ama hepimizi deniz tutardı.",
+              "n_words": 4,
+              "wpm": 200.0,
+              "syl_per_s": 9.17,
+              "role": "muhendis",
+              "f0_median_hz_hp180": 192.8
+            },
+            {
+              "start_s": 43.8,
+              "end_s": 46.06,
+              "text": "4 milyon doları midemiz bulanmasın diye mi verdim?",
+              "n_words": 8,
+              "wpm": 212.4,
+              "syl_per_s": 7.52,
+              "role": "patron",
+              "f0_median_hz_hp180": 200.0
+            },
+            {
+              "start_s": 46.4,
+              "end_s": 49.64,
+              "text": "Bugün insanlar o topu görmek için Taipei 101'e bilet alıyor.",
+              "n_words": 11,
+              "wpm": 203.7,
+              "syl_per_s": 6.79,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 190.5
+            },
+            {
+              "start_s": 49.82,
+              "end_s": 50.4,
+              "text": "Biri soruyor.",
+              "n_words": 2,
+              "wpm": 206.9,
+              "syl_per_s": 8.62,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 195.1
+            },
+            {
+              "start_s": 50.56,
+              "end_s": 51.24,
+              "text": "Ya düşerse?",
+              "n_words": 2,
+              "wpm": 176.5,
+              "syl_per_s": 5.88,
+              "role": "biri",
+              "f0_median_hz_hp180": 195.1
+            },
+            {
+              "start_s": 51.42,
+              "end_s": 52.62,
+              "text": "Patron bileti uzatıyor.",
+              "n_words": 3,
+              "wpm": 150.0,
+              "syl_per_s": 7.5,
+              "role": "anlatici",
+              "f0_median_hz_hp180": 173.9
+            },
+            {
+              "start_s": 52.96,
+              "end_s": 53.42,
+              "text": "Güvenin bana.",
+              "n_words": 2,
+              "wpm": 260.9,
+              "syl_per_s": 10.87,
+              "role": "patron",
+              "f0_median_hz_hp180": 200.0
+            }
+          ],
+          "confidence": "measured"
+        },
+        "voice_f0_median_hz": {
+          "value": 200.0,
+          "unit": "Hz",
+          "range": [
+            163.3,
+            228.6
+          ],
+          "confidence": "inferred_low"
+        },
+        "voice_identity": {
+          "value": "tek ses (doğrulanmadı)",
+          "confidence": "inferred_low"
+        }
+      },
+      "trigger": "video başlangıcı (kare 0)",
+      "dependencies": [],
+      "constraints": [
+        "Sessizlik yok",
+        "Cümle arası duraklama 0-0.38 s"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1603,
+        "start_s": 0.0,
+        "end_s": 53.42
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-PAUSE-001",
+      "type": "pause_distribution",
+      "function": "Cümleleri ayıran kısa nefes duraklamaları; kesim yerleşim noktaları.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "count": {
+          "value": 32,
+          "confidence": "measured"
+        },
+        "mean_s": {
+          "value": 0.225,
+          "unit": "s",
+          "confidence": "measured"
+        },
+        "median_s": {
+          "value": 0.2,
+          "unit": "s",
+          "range": [
+            0.0,
+            0.38
+          ],
+          "confidence": "measured"
+        },
+        "std_s": {
+          "value": 0.079,
+          "unit": "s",
+          "confidence": "measured"
+        },
+        "values_s": {
+          "value": [
+            0.28,
+            0.2,
+            0.16,
+            0.22,
+            0.14,
+            0.34,
+            0.28,
+            0.2,
+            0.18,
+            0.3,
+            0.32,
+            0.24,
+            0.2,
+            0.18,
+            0.16,
+            0.16,
+            0.0,
+            0.38,
+            0.16,
+            0.28,
+            0.2,
+            0.18,
+            0.22,
+            0.28,
+            0.22,
+            0.18,
+            0.34,
+            0.34,
+            0.18,
+            0.16,
+            0.18,
+            0.34
+          ],
+          "unit": "s",
+          "confidence": "measured"
+        },
+        "total_s": {
+          "value": 7.2,
+          "unit": "s",
+          "confidence": "measured"
+        },
+        "floor_level_db": {
+          "value": "-19.8..-40.5 (gap mean)",
+          "unit": "dB",
+          "confidence": "measured"
+        }
+      },
+      "trigger": "AUD-NARR-001 cümle sonu",
+      "dependencies": [
+        "AUD-NARR-001"
+      ],
+      "constraints": [
+        "Hiçbir duraklama -35 dB altında 0.3 s değil"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 1589,
+        "start_s": 3.1,
+        "end_s": 52.96
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "gaps"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "silences=[]"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-DLG-001",
+      "type": "character_dialogue_lines",
+      "function": "Patron/mühendis/\"biri\" replikleri; anlatıcı tanıtım cümlesinden hemen sonra gelir, aynı ses tarafından seslendirilir (doğrulanmadı).",
+      "initial_state": "anlatıcı tanıtım cümlesi (\"Patron bağırıyor.\" vb.)",
+      "final_state": "anlatıma dönüş",
+      "parameters": {
+        "line_count": {
+          "value": 10,
+          "confidence": "measured"
+        },
+        "lines": {
+          "value": [
+            {
+              "t": 8.28,
+              "role": "patron",
+              "text": "Binayı başımıza mı yıkacaksın?",
+              "f0": 230.2
+            },
+            {
+              "t": 10.58,
+              "role": "muhendis",
+              "text": "Güvenin bana.",
+              "f0": 160.0
+            },
+            {
+              "t": 26.96,
+              "role": "patron",
+              "text": "Bağlayın şunu!",
+              "f0": 266.7
+            },
+            {
+              "t": 28.82,
+              "role": "muhendis",
+              "text": "Sakın dokunmayın!",
+              "f0": 219.2
+            },
+            {
+              "t": 39.24,
+              "role": "patron",
+              "text": "Yani o olmasa yıkılacaktık.",
+              "f0": 144.8
+            },
+            {
+              "t": 40.88,
+              "role": "muhendis",
+              "text": "Yok, kule yine dururdu.",
+              "f0": 219.2
+            },
+            {
+              "t": 42.26,
+              "role": "muhendis",
+              "text": "Ama hepimizi deniz tutardı.",
+              "f0": 192.8
+            },
+            {
+              "t": 43.8,
+              "role": "patron",
+              "text": "4 milyon doları midemiz bulanmasın diye mi verdim?",
+              "f0": 200.0
+            },
+            {
+              "t": 50.56,
+              "role": "biri",
+              "text": "Ya düşerse?",
+              "f0": 195.1
+            },
+            {
+              "t": 52.96,
+              "role": "patron",
+              "text": "Güvenin bana.",
+              "f0": 200.0
+            }
+          ],
+          "confidence": "measured"
+        },
+        "f0_median_patron_hz": {
+          "value": 205.1,
+          "unit": "Hz",
+          "confidence": "measured"
+        },
+        "f0_median_muhendis_hz": {
+          "value": 213.3,
+          "unit": "Hz",
+          "confidence": "measured"
+        },
+        "f0_median_narrator_hz": {
+          "value": 200.0,
+          "unit": "Hz",
+          "confidence": "measured"
+        },
+        "shout_line_f0_hz": {
+          "value": 266.7,
+          "unit": "Hz",
+          "confidence": "measured"
+        },
+        "separate_voice": {
+          "value": false,
+          "confidence": "inferred_low"
+        },
+        "intro_to_line_gap_s": {
+          "value": "0.0-0.34",
+          "unit": "s",
+          "confidence": "measured"
+        }
+      },
+      "trigger": "anlatıcı konuşmacı tanıtımı",
+      "dependencies": [
+        "AUD-NARR-001"
+      ],
+      "constraints": [
+        "Konuşma ataması ASR + bağlam ile yapıldı; ekranda ağız hareketi kontrolü CHARACTER ajanına bırakıldı"
+      ],
+      "time_range": {
+        "start_frame": 248,
+        "end_frame": 1603,
+        "start_s": 8.28,
+        "end_s": 53.42
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "an2.py"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000264.png",
+          "note": "başımıza - patron kızgın"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000816.png",
+          "note": "Bağlayın"
+        }
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "AUD-BED-001",
+      "type": "music_bed",
+      "function": "Konuşma altında kesintisiz alçak frekans altlığı; boşlukları doldurur, sonda fade-out ile kapanır.",
+      "initial_state": "0.0 s'den itibaren mevcut (fade-in ölçülmedi)",
+      "final_state": "~55.2-55.5 s fade-out, -110 dB",
+      "parameters": {
+        "low_band_level_dbfs": {
+          "value": -20.5,
+          "unit": "dBFS (<150 Hz RMS)",
+          "range": [
+            -28.7,
+            -17.3
+          ],
+          "confidence": "measured"
+        },
+        "gap_energy_below_150hz_pct": {
+          "value": 64.8,
+          "unit": "%",
+          "confidence": "measured"
+        },
+        "tail_peak_freqs_hz": {
+          "value": [
+            56,
+            76
+          ],
+          "unit": "Hz",
+          "confidence": "measured"
+        },
+        "fade_out_frames": {
+          "value": [
+            1656,
+            1665
+          ],
+          "confidence": "measured"
+        },
+        "tempo_bpm": {
+          "value": null,
+          "confidence": "hypothesis"
+        },
+        "genre": {
+          "value": null,
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": "video başlangıcı",
+      "dependencies": [],
+      "constraints": [
+        "Konuşmadan ~5 dB aşağıda (low band -20.5 vs tam bant -15.9 dBFS)"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1665,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "low per sec, tail"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "envelope_db_per_frame"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "AUD-SYNC-001",
+      "type": "cut_on_pause_rule",
+      "function": "Sahne kesimlerini anlatıcı cümle arası duraklamalarına hizalar (kurgu sese göre).",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "cuts_in_pause": {
+          "value": 16,
+          "confidence": "measured"
+        },
+        "cuts_total": {
+          "value": 25,
+          "confidence": "measured"
+        },
+        "ratio": {
+          "value": 0.64,
+          "confidence": "measured"
+        },
+        "chance_ratio": {
+          "value": 0.17,
+          "confidence": "measured"
+        },
+        "tolerance_frames": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "mid_sentence_cuts": {
+          "value": [
+            150,
+            381,
+            409,
+            432,
+            710,
+            1104,
+            1260,
+            1488,
+            1535
+          ],
+          "confidence": "measured"
+        }
+      },
+      "trigger": "AUD-PAUSE-001",
+      "dependencies": [
+        "AUD-NARR-001",
+        "AUD-PAUSE-001"
+      ],
+      "constraints": [
+        "Cümle ortası kesimler de var (%36)"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 1535,
+        "start_s": 3.1,
+        "end_s": 51.17
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        },
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "cut in_gap"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-SYNC-002",
+      "type": "onset_coincidence",
+      "function": "Ses onsetlerinin kelime, kesim ve hareket tepeleriyle ±2 kare çakışma tablosu.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "onsets": {
+          "value": 51,
+          "confidence": "measured"
+        },
+        "with_word_start": {
+          "value": 27,
+          "confidence": "measured"
+        },
+        "word_chance_expected": {
+          "value": 20.3,
+          "confidence": "measured"
+        },
+        "with_cut": {
+          "value": 3,
+          "confidence": "measured"
+        },
+        "cut_chance_expected": {
+          "value": 3.8,
+          "confidence": "measured"
+        },
+        "with_motion_peak": {
+          "value": 5,
+          "confidence": "measured"
+        },
+        "sync_points": {
+          "value": [
+            {
+              "frame": 151,
+              "t": 5.0333,
+              "cut": 150,
+              "word": true,
+              "motion_peak": true
+            },
+            {
+              "frame": 625,
+              "t": 20.8333,
+              "cut": null,
+              "word": true,
+              "motion_peak": true
+            },
+            {
+              "frame": 832,
+              "t": 27.7333,
+              "cut": 830,
+              "word": true,
+              "motion_peak": true
+            },
+            {
+              "frame": 1221,
+              "t": 40.7,
+              "cut": 1220,
+              "word": false,
+              "motion_peak": true
+            },
+            {
+              "frame": 1622,
+              "t": 54.0667,
+              "cut": null,
+              "word": false,
+              "motion_peak": true
+            }
+          ],
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "AUD-NARR-001"
+      ],
+      "constraints": [
+        "ASR kelime zamanlaması ~0.1-0.2 s sapabiliyor"
+      ],
+      "time_range": {
+        "start_frame": 1,
+        "end_frame": 1622,
+        "start_s": 0.0333,
+        "end_s": 54.0667
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "onsets"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "peaks"
+        },
+        {
+          "source": "tool",
+          "ref": "tools: ffmpeg mono16k + numpy (analysis/scripts/aud/an.py, an2.py)",
+          "note": "onset_coinc"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "AUD-SFX-001",
+      "type": "sfx_candidates",
+      "function": "Konuşma dışı olası efekt noktaları (doğrulanmadı).",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "candidates": {
+          "value": [
+            {
+              "frame": 1622,
+              "t": 54.0667,
+              "db": -21.37,
+              "note": "son kelimeden 0.65 s sonra, kapanış görüntüsü; en güçlü aday"
+            },
+            {
+              "frame": 1221,
+              "t": 40.7,
+              "db": -30.78,
+              "note": "kesim 1220 ile çakışık, düşük seviye; 0.13 s sonra \"Yok\" kelimesi -> konuşma başlangıcı da olabilir"
+            }
+          ],
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "AUD-SYNC-002"
+      ],
+      "constraints": [
+        "Vokal ayrıştırma olmadan doğrulanamaz"
+      ],
+      "time_range": {
+        "start_frame": 1221,
+        "end_frame": 1622,
+        "start_s": 40.7,
+        "end_s": 54.0667
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "onsets 1221,1622"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001623.png",
+          "note": "kapanış"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001221.png",
+          "note": "kesim sonrası kare"
+        }
+      ],
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "AUD-LVL-001",
+      "type": "loudness_master",
+      "function": "Short platformu için yüksek, sıkıştırılmış miks seviyesi.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "integrated_lufs": {
+          "value": -13.0,
+          "unit": "LUFS",
+          "confidence": "measured"
+        },
+        "lra_lu": {
+          "value": 2.0,
+          "unit": "LU",
+          "confidence": "measured"
+        },
+        "silence_ratio": {
+          "value": 0.0,
+          "confidence": "measured"
+        },
+        "speech_rms_dbfs": {
+          "value": -15.5,
+          "unit": "dBFS",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "AUD-NARR-001",
+        "AUD-BED-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1665,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json"
+        }
+      ],
+      "confidence": "measured"
+    }
+  ]
+}

@@ -1,0 +1,1485 @@
+{
+ "sentences": [
+  {
+   "start": 0.0,
+   "end": 3.1,
+   "text": "Tepende 660 ton sallanıyor. Ya düşerse?",
+   "n_words": 6,
+   "dur": 3.1,
+   "wpm": 116.1,
+   "syl_per_s": 3.87,
+   "f0_med": 168.4,
+   "f0_p10": 112.7,
+   "f0_p90": 225.4,
+   "voiced_frames": 121,
+   "centroid": 2595,
+   "env_mean_db": -20.7
+  },
+  {
+   "start": 3.38,
+   "end": 7.0,
+   "text": "Bu mühendis dünyanın en yüksek binasının tepesine dev bir top asıyor.",
+   "n_words": 11,
+   "dur": 3.62,
+   "wpm": 182.3,
+   "syl_per_s": 6.63,
+   "f0_med": 146.8,
+   "f0_p10": 100.9,
+   "f0_p90": 231.9,
+   "voiced_frames": 206,
+   "centroid": 2449,
+   "env_mean_db": -18.4
+  },
+  {
+   "start": 7.2,
+   "end": 8.12,
+   "text": "Patron deliye dönüyor.",
+   "n_words": 3,
+   "dur": 0.92,
+   "wpm": 195.7,
+   "syl_per_s": 8.7,
+   "f0_med": 122.6,
+   "f0_p10": 103.6,
+   "f0_p90": 159.5,
+   "voiced_frames": 44,
+   "centroid": 2560,
+   "env_mean_db": -18.1
+  },
+  {
+   "start": 8.28,
+   "end": 9.44,
+   "text": "Binayı başımıza mı yıkacaksın?",
+   "n_words": 4,
+   "dur": 1.16,
+   "wpm": 206.9,
+   "syl_per_s": 10.34,
+   "f0_med": 161.6,
+   "f0_p10": 135.6,
+   "f0_p90": 290.9,
+   "voiced_frames": 71,
+   "centroid": 2570,
+   "env_mean_db": -15.8
+  },
+  {
+   "start": 9.66,
+   "end": 10.44,
+   "text": "Mühendis sakin.",
+   "n_words": 2,
+   "dur": 0.78,
+   "wpm": 153.8,
+   "syl_per_s": 6.41,
+   "f0_med": 161.6,
+   "f0_p10": 124.3,
+   "f0_p90": 181.6,
+   "voiced_frames": 32,
+   "centroid": 3377,
+   "env_mean_db": -18.5
+  },
+  {
+   "start": 10.58,
+   "end": 11.2,
+   "text": "Güvenin bana.",
+   "n_words": 2,
+   "dur": 0.62,
+   "wpm": 193.5,
+   "syl_per_s": 8.06,
+   "f0_med": 148.1,
+   "f0_p10": 96.9,
+   "f0_p90": 158.6,
+   "voiced_frames": 20,
+   "centroid": 1333,
+   "env_mean_db": -22.9
+  },
+  {
+   "start": 11.54,
+   "end": 12.24,
+   "text": "Yıl 2004.",
+   "n_words": 2,
+   "dur": 0.7,
+   "wpm": 171.4,
+   "syl_per_s": 1.43,
+   "f0_med": 119.4,
+   "f0_p10": 101.6,
+   "f0_p90": 177.4,
+   "voiced_frames": 28,
+   "centroid": 1762,
+   "env_mean_db": -19.6
+  },
+  {
+   "start": 12.52,
+   "end": 12.74,
+   "text": "Taiwan.",
+   "n_words": 1,
+   "dur": 0.22,
+   "wpm": 272.7,
+   "syl_per_s": 13.64,
+   "f0_med": null,
+   "f0_p10": null,
+   "f0_p90": null,
+   "voiced_frames": 0,
+   "centroid": 1530,
+   "env_mean_db": -24.9
+  },
+  {
+   "start": 12.94,
+   "end": 14.46,
+   "text": "Kuleyi sert yapsan deprem kırar.",
+   "n_words": 5,
+   "dur": 1.52,
+   "wpm": 197.4,
+   "syl_per_s": 6.58,
+   "f0_med": 187.2,
+   "f0_p10": 100.7,
+   "f0_p90": 238.8,
+   "voiced_frames": 66,
+   "centroid": 2296,
+   "env_mean_db": -19.0
+  },
+  {
+   "start": 14.64,
+   "end": 16.72,
+   "text": "Esnek yapsan rüzgarda gemi gibi sallanır.",
+   "n_words": 6,
+   "dur": 2.08,
+   "wpm": 173.1,
+   "syl_per_s": 6.73,
+   "f0_med": 119.0,
+   "f0_p10": 100.6,
+   "f0_p90": 175.8,
+   "voiced_frames": 104,
+   "centroid": 2550,
+   "env_mean_db": -18.2
+  },
+  {
+   "start": 17.02,
+   "end": 20.16,
+   "text": "Patron 11 yıl boyunca topun yanından parmak ucunda geçiyor.",
+   "n_words": 9,
+   "dur": 3.14,
+   "wpm": 172.0,
+   "syl_per_s": 6.05,
+   "f0_med": 129.0,
+   "f0_p10": 82.9,
+   "f0_p90": 231.9,
+   "voiced_frames": 175,
+   "centroid": 2012,
+   "env_mean_db": -17.9
+  },
+  {
+   "start": 20.48,
+   "end": 21.74,
+   "text": "Derken tayfun bastırıyor.",
+   "n_words": 3,
+   "dur": 1.26,
+   "wpm": 142.9,
+   "syl_per_s": 6.35,
+   "f0_med": 114.7,
+   "f0_p10": 96.8,
+   "f0_p90": 144.9,
+   "voiced_frames": 38,
+   "centroid": 2683,
+   "env_mean_db": -19.4
+  },
+  {
+   "start": 21.98,
+   "end": 23.72,
+   "text": "Aşağıda ağaçlar kökünden sökülüyor.",
+   "n_words": 4,
+   "dur": 1.74,
+   "wpm": 137.9,
+   "syl_per_s": 8.05,
+   "f0_med": 156.9,
+   "f0_p10": 126.0,
+   "f0_p90": 187.8,
+   "voiced_frames": 93,
+   "centroid": 2555,
+   "env_mean_db": -16.9
+  },
+  {
+   "start": 23.92,
+   "end": 25.88,
+   "text": "Yukarıda top tam 1 metre savruluyor.",
+   "n_words": 6,
+   "dur": 1.96,
+   "wpm": 183.7,
+   "syl_per_s": 6.12,
+   "f0_med": 173.9,
+   "f0_p10": 104.7,
+   "f0_p90": 237.8,
+   "voiced_frames": 104,
+   "centroid": 2306,
+   "env_mean_db": -18.1
+  },
+  {
+   "start": 26.06,
+   "end": 26.8,
+   "text": "Patron bağırıyor.",
+   "n_words": 2,
+   "dur": 0.74,
+   "wpm": 162.2,
+   "syl_per_s": 8.11,
+   "f0_med": 119.4,
+   "f0_p10": 108.1,
+   "f0_p90": 150.9,
+   "voiced_frames": 46,
+   "centroid": 1634,
+   "env_mean_db": -17.5
+  },
+  {
+   "start": 26.96,
+   "end": 27.58,
+   "text": "Bağlayın şunu!",
+   "n_words": 2,
+   "dur": 0.62,
+   "wpm": 193.5,
+   "syl_per_s": 8.06,
+   "f0_med": 242.4,
+   "f0_p10": 122.6,
+   "f0_p90": 313.7,
+   "voiced_frames": 46,
+   "centroid": 2884,
+   "env_mean_db": -15.2
+  },
+  {
+   "start": 27.74,
+   "end": 28.82,
+   "text": "Mühendis önüne atlıyor.",
+   "n_words": 3,
+   "dur": 1.08,
+   "wpm": 166.7,
+   "syl_per_s": 8.33,
+   "f0_med": 141.6,
+   "f0_p10": 113.0,
+   "f0_p90": 198.2,
+   "voiced_frames": 55,
+   "centroid": 2349,
+   "env_mean_db": -17.4
+  },
+  {
+   "start": 28.82,
+   "end": 29.8,
+   "text": "Sakın dokunmayın!",
+   "n_words": 2,
+   "dur": 0.98,
+   "wpm": 122.4,
+   "syl_per_s": 6.12,
+   "f0_med": 182.9,
+   "f0_p10": 106.1,
+   "f0_p90": 287.8,
+   "voiced_frames": 44,
+   "centroid": 2267,
+   "env_mean_db": -20.9
+  },
+  {
+   "start": 30.18,
+   "end": 30.96,
+   "text": "Fırtına diniyor.",
+   "n_words": 2,
+   "dur": 0.78,
+   "wpm": 153.8,
+   "syl_per_s": 7.69,
+   "f0_med": 141.6,
+   "f0_p10": 108.7,
+   "f0_p90": 181.4,
+   "voiced_frames": 53,
+   "centroid": 2202,
+   "env_mean_db": -17.0
+  },
+  {
+   "start": 31.12,
+   "end": 32.02,
+   "text": "Kule yerli yerinde.",
+   "n_words": 3,
+   "dur": 0.9,
+   "wpm": 200.0,
+   "syl_per_s": 7.78,
+   "f0_med": 104.9,
+   "f0_p10": 91.5,
+   "f0_p90": 147.7,
+   "voiced_frames": 32,
+   "centroid": 2263,
+   "env_mean_db": -19.8
+  },
+  {
+   "start": 32.3,
+   "end": 34.92,
+   "text": "Mühendis patronu denge tahtasına çıkarıp hafifçe itiyor.",
+   "n_words": 7,
+   "dur": 2.62,
+   "wpm": 160.3,
+   "syl_per_s": 8.02,
+   "f0_med": 173.9,
+   "f0_p10": 113.2,
+   "f0_p90": 232.6,
+   "voiced_frames": 110,
+   "centroid": 2529,
+   "env_mean_db": -19.9
+  },
+  {
+   "start": 35.12,
+   "end": 36.84,
+   "text": "Adam düşmemek için öbür yana yatıyor.",
+   "n_words": 6,
+   "dur": 1.72,
+   "wpm": 209.3,
+   "syl_per_s": 8.14,
+   "f0_med": 120.8,
+   "f0_p10": 86.5,
+   "f0_p90": 172.4,
+   "voiced_frames": 80,
+   "centroid": 2470,
+   "env_mean_db": -19.1
+  },
+  {
+   "start": 37.02,
+   "end": 37.76,
+   "text": "Top da bunu yapıyor.",
+   "n_words": 4,
+   "dur": 0.74,
+   "wpm": 324.3,
+   "syl_per_s": 9.46,
+   "f0_med": 225.4,
+   "f0_p10": 110.5,
+   "f0_p90": 242.4,
+   "voiced_frames": 35,
+   "centroid": 1392,
+   "env_mean_db": -20.3
+  },
+  {
+   "start": 37.98,
+   "end": 38.96,
+   "text": "Kule sağa, o sola.",
+   "n_words": 4,
+   "dur": 0.98,
+   "wpm": 244.9,
+   "syl_per_s": 7.14,
+   "f0_med": 141.6,
+   "f0_p10": 103.0,
+   "f0_p90": 236.0,
+   "voiced_frames": 50,
+   "centroid": 2235,
+   "env_mean_db": -18.9
+  },
+  {
+   "start": 39.24,
+   "end": 40.66,
+   "text": "Yani o olmasa yıkılacaktık.",
+   "n_words": 4,
+   "dur": 1.42,
+   "wpm": 169.0,
+   "syl_per_s": 7.75,
+   "f0_med": 139.7,
+   "f0_p10": 130.1,
+   "f0_p90": 230.6,
+   "voiced_frames": 78,
+   "centroid": 2560,
+   "env_mean_db": -21.2
+  },
+  {
+   "start": 40.88,
+   "end": 42.08,
+   "text": "Yok, kule yine dururdu.",
+   "n_words": 4,
+   "dur": 1.2,
+   "wpm": 200.0,
+   "syl_per_s": 6.67,
+   "f0_med": 216.2,
+   "f0_p10": 155.3,
+   "f0_p90": 238.8,
+   "voiced_frames": 61,
+   "centroid": 1830,
+   "env_mean_db": -19.8
+  },
+  {
+   "start": 42.26,
+   "end": 43.46,
+   "text": "Ama hepimizi deniz tutardı.",
+   "n_words": 4,
+   "dur": 1.2,
+   "wpm": 200.0,
+   "syl_per_s": 9.17,
+   "f0_med": 116.8,
+   "f0_p10": 100.0,
+   "f0_p90": 171.2,
+   "voiced_frames": 46,
+   "centroid": 2841,
+   "env_mean_db": -19.5
+  },
+  {
+   "start": 43.8,
+   "end": 46.06,
+   "text": "4 milyon doları midemiz bulanmasın diye mi verdim?",
+   "n_words": 8,
+   "dur": 2.26,
+   "wpm": 212.4,
+   "syl_per_s": 7.52,
+   "f0_med": 186.0,
+   "f0_p10": 120.3,
+   "f0_p90": 254.0,
+   "voiced_frames": 181,
+   "centroid": 2370,
+   "env_mean_db": -16.0
+  },
+  {
+   "start": 46.4,
+   "end": 49.64,
+   "text": "Bugün insanlar o topu görmek için Taipei 101'e bilet alıyor.",
+   "n_words": 11,
+   "dur": 3.24,
+   "wpm": 203.7,
+   "syl_per_s": 6.79,
+   "f0_med": 149.5,
+   "f0_p10": 100.0,
+   "f0_p90": 207.8,
+   "voiced_frames": 198,
+   "centroid": 2249,
+   "env_mean_db": -17.7
+  },
+  {
+   "start": 49.82,
+   "end": 50.4,
+   "text": "Biri soruyor.",
+   "n_words": 2,
+   "dur": 0.58,
+   "wpm": 206.9,
+   "syl_per_s": 8.62,
+   "f0_med": 159.2,
+   "f0_p10": 104.9,
+   "f0_p90": 243.9,
+   "voiced_frames": 24,
+   "centroid": 1656,
+   "env_mean_db": -19.7
+  },
+  {
+   "start": 50.56,
+   "end": 51.24,
+   "text": "Ya düşerse?",
+   "n_words": 2,
+   "dur": 0.68,
+   "wpm": 176.5,
+   "syl_per_s": 5.88,
+   "f0_med": 161.6,
+   "f0_p10": 102.2,
+   "f0_p90": 190.0,
+   "voiced_frames": 23,
+   "centroid": 3347,
+   "env_mean_db": -20.8
+  },
+  {
+   "start": 51.42,
+   "end": 52.62,
+   "text": "Patron bileti uzatıyor.",
+   "n_words": 3,
+   "dur": 1.2,
+   "wpm": 150.0,
+   "syl_per_s": 7.5,
+   "f0_med": 119.4,
+   "f0_p10": 99.4,
+   "f0_p90": 190.5,
+   "voiced_frames": 51,
+   "centroid": 2634,
+   "env_mean_db": -20.2
+  },
+  {
+   "start": 52.96,
+   "end": 53.42,
+   "text": "Güvenin bana.",
+   "n_words": 2,
+   "dur": 0.46,
+   "wpm": 260.9,
+   "syl_per_s": 10.87,
+   "f0_med": 115.1,
+   "f0_p10": 87.0,
+   "f0_p90": 131.1,
+   "voiced_frames": 21,
+   "centroid": 1301,
+   "env_mean_db": -18.5
+  }
+ ],
+ "gaps": [
+  0.28,
+  0.2,
+  0.16,
+  0.22,
+  0.14,
+  0.34,
+  0.28,
+  0.2,
+  0.18,
+  0.3,
+  0.32,
+  0.24,
+  0.2,
+  0.18,
+  0.16,
+  0.16,
+  0.0,
+  0.38,
+  0.16,
+  0.28,
+  0.2,
+  0.18,
+  0.22,
+  0.28,
+  0.22,
+  0.18,
+  0.34,
+  0.34,
+  0.18,
+  0.16,
+  0.18,
+  0.34
+ ],
+ "word_gap_stats": {
+  "n": 138,
+  "zero": 104,
+  "gt0_1": 33,
+  "max": 0.38
+ },
+ "gap_energy": [
+  {
+   "s": 3.1,
+   "e": 3.38,
+   "min_db": -35.26,
+   "mean_db": -28.1
+  },
+  {
+   "s": 7.0,
+   "e": 7.2,
+   "min_db": -33.1,
+   "mean_db": -22.5
+  },
+  {
+   "s": 8.12,
+   "e": 8.28,
+   "min_db": -33.7,
+   "mean_db": -30.4
+  },
+  {
+   "s": 9.44,
+   "e": 9.66,
+   "min_db": -38.59,
+   "mean_db": -31.3
+  },
+  {
+   "s": 10.44,
+   "e": 10.58,
+   "min_db": -35.32,
+   "mean_db": -31.0
+  },
+  {
+   "s": 11.2,
+   "e": 11.54,
+   "min_db": -38.95,
+   "mean_db": -23.1
+  },
+  {
+   "s": 12.24,
+   "e": 12.52,
+   "min_db": -40.31,
+   "mean_db": -23.9
+  },
+  {
+   "s": 12.74,
+   "e": 12.94,
+   "min_db": -33.89,
+   "mean_db": -24.3
+  },
+  {
+   "s": 14.46,
+   "e": 14.64,
+   "min_db": -33.47,
+   "mean_db": -19.8
+  },
+  {
+   "s": 16.72,
+   "e": 17.02,
+   "min_db": -43.64,
+   "mean_db": -28.5
+  },
+  {
+   "s": 20.16,
+   "e": 20.48,
+   "min_db": -36.83,
+   "mean_db": -25.4
+  },
+  {
+   "s": 21.74,
+   "e": 21.98,
+   "min_db": -28.9,
+   "mean_db": -21.3
+  },
+  {
+   "s": 23.72,
+   "e": 23.92,
+   "min_db": -30.28,
+   "mean_db": -21.1
+  },
+  {
+   "s": 25.88,
+   "e": 26.06,
+   "min_db": -32.17,
+   "mean_db": -24.0
+  },
+  {
+   "s": 26.8,
+   "e": 26.96,
+   "min_db": -30.04,
+   "mean_db": -26.5
+  },
+  {
+   "s": 27.58,
+   "e": 27.74,
+   "min_db": -38.46,
+   "mean_db": -35.4
+  },
+  {
+   "s": 29.8,
+   "e": 30.18,
+   "min_db": -42.05,
+   "mean_db": -33.7
+  },
+  {
+   "s": 30.96,
+   "e": 31.12,
+   "min_db": -31.08,
+   "mean_db": -20.4
+  },
+  {
+   "s": 32.02,
+   "e": 32.3,
+   "min_db": -48.78,
+   "mean_db": -31.1
+  },
+  {
+   "s": 34.92,
+   "e": 35.12,
+   "min_db": -36.76,
+   "mean_db": -23.7
+  },
+  {
+   "s": 36.84,
+   "e": 37.02,
+   "min_db": -37.03,
+   "mean_db": -24.3
+  },
+  {
+   "s": 37.76,
+   "e": 37.98,
+   "min_db": -40.87,
+   "mean_db": -31.8
+  },
+  {
+   "s": 38.96,
+   "e": 39.24,
+   "min_db": -40.46,
+   "mean_db": -29.3
+  },
+  {
+   "s": 40.66,
+   "e": 40.88,
+   "min_db": -37.17,
+   "mean_db": -30.7
+  },
+  {
+   "s": 42.08,
+   "e": 42.26,
+   "min_db": -41.75,
+   "mean_db": -25.2
+  },
+  {
+   "s": 43.46,
+   "e": 43.8,
+   "min_db": -46.68,
+   "mean_db": -40.5
+  },
+  {
+   "s": 46.06,
+   "e": 46.4,
+   "min_db": -43.69,
+   "mean_db": -28.0
+  },
+  {
+   "s": 49.64,
+   "e": 49.82,
+   "min_db": -31.59,
+   "mean_db": -22.0
+  },
+  {
+   "s": 50.4,
+   "e": 50.56,
+   "min_db": -36.9,
+   "mean_db": -26.2
+  },
+  {
+   "s": 51.24,
+   "e": 51.42,
+   "min_db": -38.06,
+   "mean_db": -33.5
+  },
+  {
+   "s": 52.62,
+   "e": 52.96,
+   "min_db": -42.55,
+   "mean_db": -27.2
+  }
+ ],
+ "tail": {
+  "last_word_end": 53.42,
+  "env_tail_mean": -30.6,
+  "env_tail": [
+   -26.14,
+   -33.47,
+   -38.61,
+   -39.22,
+   -38.06,
+   -29.85,
+   -26.17,
+   -27.6,
+   -35.93,
+   -41.27,
+   -36.89,
+   -33.49,
+   -39.24,
+   -31.95,
+   -26.99,
+   -25.54,
+   -26.11,
+   -30.73,
+   -24.22,
+   -35.19,
+   -21.37,
+   -19.77,
+   -23.81,
+   -24.85,
+   -30.63,
+   -32.32,
+   -31.69,
+   -24.3,
+   -19.27,
+   -22.42,
+   -20.58,
+   -20.81,
+   -27.15,
+   -25.35,
+   -23.31,
+   -20.95,
+   -25.97,
+   -23.64,
+   -21.05,
+   -18.74,
+   -22.09,
+   -31.15,
+   -23.2,
+   -26.25,
+   -24.04,
+   -18.01,
+   -20.54,
+   -28.75,
+   -23.71,
+   -18.48,
+   -21.03,
+   -28.75,
+   -25.38,
+   -21.29,
+   -27.3,
+   -29.48,
+   -33.73,
+   -35.82,
+   -39.97,
+   -39.76,
+   -42.37,
+   -45.02,
+   -49.13,
+   -50.86,
+   -59.96,
+   -110.11
+  ]
+ },
+ "gap_band_energy_pct": {
+  "0-150": 64.8,
+  "150-500": 23.3,
+  "500-2000": 4.8,
+  "2000-4000": 4.9,
+  "4000-8000": 2.2
+ },
+ "gap_top_freqs": [
+  133,
+  125,
+  141,
+  148,
+  117,
+  109,
+  156,
+  102
+ ],
+ "gap_rms_dbfs": [
+  -19.399999618530273,
+  -17.700000762939453,
+  -31.100000381469727,
+  -14.699999809265137,
+  -16.600000381469727,
+  -18.299999237060547,
+  -18.399999618530273,
+  -17.200000762939453,
+  -15.399999618530273,
+  -32.099998474121094,
+  -15.0,
+  -19.799999237060547,
+  -19.299999237060547,
+  -20.5,
+  -33.400001525878906,
+  -17.5,
+  -18.700000762939453
+ ],
+ "speech_rms_dbfs": -15.5,
+ "onset_coinc": [
+  {
+   "frame": 1,
+   "t": 0.0333,
+   "db": -33.75,
+   "cut": null,
+   "d_cut": -92,
+   "word": true,
+   "d_word": 1,
+   "motion_peak": false
+  },
+  {
+   "frame": 41,
+   "t": 1.3667,
+   "db": -18.01,
+   "cut": null,
+   "d_cut": -52,
+   "word": false,
+   "d_word": -6,
+   "motion_peak": false
+  },
+  {
+   "frame": 99,
+   "t": 3.3,
+   "db": -15.08,
+   "cut": null,
+   "d_cut": 6,
+   "word": true,
+   "d_word": -2,
+   "motion_peak": false
+  },
+  {
+   "frame": 136,
+   "t": 4.5333,
+   "db": -13.44,
+   "cut": null,
+   "d_cut": -14,
+   "word": true,
+   "d_word": 0,
+   "motion_peak": false
+  },
+  {
+   "frame": 151,
+   "t": 5.0333,
+   "db": -17.46,
+   "cut": 150,
+   "d_cut": 1,
+   "word": true,
+   "d_word": -1,
+   "motion_peak": true
+  },
+  {
+   "frame": 169,
+   "t": 5.6333,
+   "db": -16.03,
+   "cut": null,
+   "d_cut": 19,
+   "word": false,
+   "d_word": 4,
+   "motion_peak": false
+  },
+  {
+   "frame": 181,
+   "t": 6.0333,
+   "db": -13.35,
+   "cut": null,
+   "d_cut": -29,
+   "word": true,
+   "d_word": 1,
+   "motion_peak": false
+  },
+  {
+   "frame": 213,
+   "t": 7.1,
+   "db": -20.26,
+   "cut": null,
+   "d_cut": 3,
+   "word": false,
+   "d_word": -3,
+   "motion_peak": false
+  },
+  {
+   "frame": 289,
+   "t": 9.6333,
+   "db": -13.74,
+   "cut": null,
+   "d_cut": 4,
+   "word": true,
+   "d_word": -1,
+   "motion_peak": false
+  },
+  {
+   "frame": 341,
+   "t": 11.3667,
+   "db": -13.77,
+   "cut": null,
+   "d_cut": 5,
+   "word": false,
+   "d_word": -5,
+   "motion_peak": false
+  },
+  {
+   "frame": 349,
+   "t": 11.6333,
+   "db": -15.26,
+   "cut": null,
+   "d_cut": 13,
+   "word": false,
+   "d_word": 3,
+   "motion_peak": false
+  },
+  {
+   "frame": 371,
+   "t": 12.3667,
+   "db": -21.35,
+   "cut": null,
+   "d_cut": -10,
+   "word": false,
+   "d_word": -5,
+   "motion_peak": false
+  },
+  {
+   "frame": 419,
+   "t": 13.9667,
+   "db": -17.34,
+   "cut": null,
+   "d_cut": 10,
+   "word": false,
+   "d_word": 6,
+   "motion_peak": false
+  },
+  {
+   "frame": 436,
+   "t": 14.5333,
+   "db": -14.62,
+   "cut": null,
+   "d_cut": 4,
+   "word": false,
+   "d_word": -3,
+   "motion_peak": false
+  },
+  {
+   "frame": 508,
+   "t": 16.9333,
+   "db": -15.25,
+   "cut": null,
+   "d_cut": 4,
+   "word": false,
+   "d_word": -3,
+   "motion_peak": false
+  },
+  {
+   "frame": 521,
+   "t": 17.3667,
+   "db": -15.72,
+   "cut": null,
+   "d_cut": 17,
+   "word": true,
+   "d_word": 1,
+   "motion_peak": false
+  },
+  {
+   "frame": 550,
+   "t": 18.3333,
+   "db": -22.9,
+   "cut": null,
+   "d_cut": 46,
+   "word": true,
+   "d_word": 0,
+   "motion_peak": false
+  },
+  {
+   "frame": 555,
+   "t": 18.5,
+   "db": -12.37,
+   "cut": null,
+   "d_cut": -50,
+   "word": false,
+   "d_word": 5,
+   "motion_peak": false
+  },
+  {
+   "frame": 581,
+   "t": 19.3667,
+   "db": -18.99,
+   "cut": null,
+   "d_cut": -24,
+   "word": true,
+   "d_word": -1,
+   "motion_peak": false
+  },
+  {
+   "frame": 625,
+   "t": 20.8333,
+   "db": -20.56,
+   "cut": null,
+   "d_cut": 20,
+   "word": true,
+   "d_word": 1,
+   "motion_peak": true
+  },
+  {
+   "frame": 656,
+   "t": 21.8667,
+   "db": -15.34,
+   "cut": null,
+   "d_cut": 3,
+   "word": false,
+   "d_word": -3,
+   "motion_peak": false
+  },
+  {
+   "frame": 682,
+   "t": 22.7333,
+   "db": -18.02,
+   "cut": null,
+   "d_cut": -28,
+   "word": true,
+   "d_word": 0,
+   "motion_peak": false
+  },
+  {
+   "frame": 716,
+   "t": 23.8667,
+   "db": -10.07,
+   "cut": null,
+   "d_cut": 6,
+   "word": true,
+   "d_word": -2,
+   "motion_peak": false
+  },
+  {
+   "frame": 780,
+   "t": 26.0,
+   "db": -14.5,
+   "cut": null,
+   "d_cut": 3,
+   "word": true,
+   "d_word": -2,
+   "motion_peak": false
+  },
+  {
+   "frame": 832,
+   "t": 27.7333,
+   "db": -16.41,
+   "cut": 830,
+   "d_cut": 2,
+   "word": true,
+   "d_word": 0,
+   "motion_peak": true
+  },
+  {
+   "frame": 869,
+   "t": 28.9667,
+   "db": -19.5,
+   "cut": null,
+   "d_cut": -30,
+   "word": false,
+   "d_word": 4,
+   "motion_peak": false
+  },
+  {
+   "frame": 930,
+   "t": 31.0,
+   "db": -31.08,
+   "cut": null,
+   "d_cut": 31,
+   "word": false,
+   "d_word": -4,
+   "motion_peak": false
+  },
+  {
+   "frame": 966,
+   "t": 32.2,
+   "db": -13.65,
+   "cut": null,
+   "d_cut": 4,
+   "word": false,
+   "d_word": -3,
+   "motion_peak": false
+  },
+  {
+   "frame": 980,
+   "t": 32.6667,
+   "db": -14.89,
+   "cut": null,
+   "d_cut": 18,
+   "word": true,
+   "d_word": 0,
+   "motion_peak": false
+  },
+  {
+   "frame": 1000,
+   "t": 33.3333,
+   "db": -14.52,
+   "cut": null,
+   "d_cut": 38,
+   "word": true,
+   "d_word": 0,
+   "motion_peak": false
+  },
+  {
+   "frame": 1005,
+   "t": 33.5,
+   "db": -17.16,
+   "cut": null,
+   "d_cut": -42,
+   "word": false,
+   "d_word": 5,
+   "motion_peak": false
+  },
+  {
+   "frame": 1025,
+   "t": 34.1667,
+   "db": -13.4,
+   "cut": null,
+   "d_cut": -22,
+   "word": true,
+   "d_word": 1,
+   "motion_peak": false
+  },
+  {
+   "frame": 1051,
+   "t": 35.0333,
+   "db": -19.54,
+   "cut": null,
+   "d_cut": 4,
+   "word": false,
+   "d_word": -3,
+   "motion_peak": false
+  },
+  {
+   "frame": 1080,
+   "t": 36.0,
+   "db": -13.13,
+   "cut": null,
+   "d_cut": -24,
+   "word": true,
+   "d_word": 1,
+   "motion_peak": false
+  },
+  {
+   "frame": 1108,
+   "t": 36.9333,
+   "db": -23.12,
+   "cut": null,
+   "d_cut": 4,
+   "word": false,
+   "d_word": -3,
+   "motion_peak": false
+  },
+  {
+   "frame": 1115,
+   "t": 37.1667,
+   "db": -12.27,
+   "cut": null,
+   "d_cut": 11,
+   "word": true,
+   "d_word": 2,
+   "motion_peak": false
+  },
+  {
+   "frame": 1157,
+   "t": 38.5667,
+   "db": -15.39,
+   "cut": null,
+   "d_cut": -13,
+   "word": true,
+   "d_word": -2,
+   "motion_peak": false
+  },
+  {
+   "frame": 1174,
+   "t": 39.1333,
+   "db": -21.74,
+   "cut": null,
+   "d_cut": 4,
+   "word": false,
+   "d_word": -3,
+   "motion_peak": false
+  },
+  {
+   "frame": 1221,
+   "t": 40.7,
+   "db": -30.78,
+   "cut": 1220,
+   "d_cut": 1,
+   "word": false,
+   "d_word": -5,
+   "motion_peak": true
+  },
+  {
+   "frame": 1225,
+   "t": 40.8333,
+   "db": -15.91,
+   "cut": null,
+   "d_cut": 5,
+   "word": true,
+   "d_word": -1,
+   "motion_peak": false
+  },
+  {
+   "frame": 1238,
+   "t": 41.2667,
+   "db": -13.73,
+   "cut": null,
+   "d_cut": 18,
+   "word": false,
+   "d_word": -3,
+   "motion_peak": false
+  },
+  {
+   "frame": 1265,
+   "t": 42.1667,
+   "db": -20.25,
+   "cut": null,
+   "d_cut": 5,
+   "word": false,
+   "d_word": -3,
+   "motion_peak": false
+  },
+  {
+   "frame": 1402,
+   "t": 46.7333,
+   "db": -15.89,
+   "cut": null,
+   "d_cut": 19,
+   "word": true,
+   "d_word": 2,
+   "motion_peak": false
+  },
+  {
+   "frame": 1418,
+   "t": 47.2667,
+   "db": -12.95,
+   "cut": null,
+   "d_cut": 35,
+   "word": false,
+   "d_word": 3,
+   "motion_peak": false
+  },
+  {
+   "frame": 1425,
+   "t": 47.5,
+   "db": -17.13,
+   "cut": null,
+   "d_cut": 42,
+   "word": true,
+   "d_word": 2,
+   "motion_peak": false
+  },
+  {
+   "frame": 1448,
+   "t": 48.2667,
+   "db": -21.06,
+   "cut": null,
+   "d_cut": -40,
+   "word": true,
+   "d_word": 1,
+   "motion_peak": false
+  },
+  {
+   "frame": 1455,
+   "t": 48.5,
+   "db": -12.03,
+   "cut": null,
+   "d_cut": -33,
+   "word": false,
+   "d_word": -4,
+   "motion_peak": false
+  },
+  {
+   "frame": 1472,
+   "t": 49.0667,
+   "db": -12.29,
+   "cut": null,
+   "d_cut": -16,
+   "word": true,
+   "d_word": 1,
+   "motion_peak": false
+  },
+  {
+   "frame": 1515,
+   "t": 50.5,
+   "db": -19.94,
+   "cut": null,
+   "d_cut": -20,
+   "word": true,
+   "d_word": -2,
+   "motion_peak": false
+  },
+  {
+   "frame": 1543,
+   "t": 51.4333,
+   "db": -14.86,
+   "cut": null,
+   "d_cut": 8,
+   "word": true,
+   "d_word": 0,
+   "motion_peak": false
+  },
+  {
+   "frame": 1622,
+   "t": 54.0667,
+   "db": -21.37,
+   "cut": null,
+   "d_cut": 87,
+   "word": false,
+   "d_word": 25,
+   "motion_peak": true
+  }
+ ],
+ "counts": {
+  "onsets": 51,
+  "with_cut": 3,
+  "with_word": 27,
+  "with_motion": 5,
+  "with_cut_not_word": 1,
+  "neither": 23
+ },
+ "cuts_vs_sentence": [
+  {
+   "cut": 93,
+   "d_sent": -8,
+   "d_word": -8
+  },
+  {
+   "cut": 150,
+   "d_sent": 49,
+   "d_word": -2
+  },
+  {
+   "cut": 210,
+   "d_sent": -6,
+   "d_word": -6
+  },
+  {
+   "cut": 285,
+   "d_sent": -5,
+   "d_word": -5
+  },
+  {
+   "cut": 336,
+   "d_sent": -10,
+   "d_word": 7
+  },
+  {
+   "cut": 381,
+   "d_sent": 5,
+   "d_word": 5
+  },
+  {
+   "cut": 409,
+   "d_sent": 21,
+   "d_word": -4
+  },
+  {
+   "cut": 432,
+   "d_sent": -7,
+   "d_word": 7
+  },
+  {
+   "cut": 504,
+   "d_sent": -7,
+   "d_word": -7
+  },
+  {
+   "cut": 605,
+   "d_sent": -9,
+   "d_word": -9
+  },
+  {
+   "cut": 653,
+   "d_sent": -6,
+   "d_word": -6
+  },
+  {
+   "cut": 710,
+   "d_sent": -8,
+   "d_word": -8
+  },
+  {
+   "cut": 777,
+   "d_sent": -5,
+   "d_word": -5
+  },
+  {
+   "cut": 830,
+   "d_sent": -2,
+   "d_word": -2
+  },
+  {
+   "cut": 899,
+   "d_sent": -6,
+   "d_word": -6
+  },
+  {
+   "cut": 962,
+   "d_sent": -7,
+   "d_word": -7
+  },
+  {
+   "cut": 1047,
+   "d_sent": -7,
+   "d_word": -7
+  },
+  {
+   "cut": 1104,
+   "d_sent": -7,
+   "d_word": -7
+  },
+  {
+   "cut": 1170,
+   "d_sent": -7,
+   "d_word": -7
+  },
+  {
+   "cut": 1220,
+   "d_sent": -6,
+   "d_word": -6
+  },
+  {
+   "cut": 1260,
+   "d_sent": -8,
+   "d_word": -8
+  },
+  {
+   "cut": 1305,
+   "d_sent": -9,
+   "d_word": -9
+  },
+  {
+   "cut": 1383,
+   "d_sent": -9,
+   "d_word": -9
+  },
+  {
+   "cut": 1488,
+   "d_sent": -7,
+   "d_word": -7
+  },
+  {
+   "cut": 1535,
+   "d_sent": -8,
+   "d_word": -8
+  }
+ ],
+ "chance_word_pm2": 0.398,
+ "chance_cut_pm2": 0.075
+}

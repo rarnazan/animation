@@ -1,0 +1,148 @@
+{
+  "status": "in_progress",
+  "source_video": "input/reference.mp4",
+  "observations": [
+    {
+      "id": "OBS-001",
+      "statement": "Dikey format 720x1280 (9:16), 30 fps, 1665 kare, 55.5 sn; YouTube Shorts formatı.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/probe.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-002",
+      "statement": "26 sahne kesimi; ortalama sahne 2.135 sn, medyan 1.95 sn, std 0.789; dakikada 27 kesim.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-003",
+      "statement": "Benzersiz kare oranı 0.9994 → animasyon 'on ones' (30 fps), hiç hold yok; sürekli kamera/karakter hareketi.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-004",
+      "statement": "Ses kesintisiz: -35dB eşiğinde 0.3 sn üzeri sessizlik yok; entegre loudness -13 LUFS.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-005",
+      "statement": "Türkçe anlatıcı, 139 kelime, 156 kelime/dk; 35 cümle, ilk kelime 0.0 sn, son kelime 53.4 sn.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-006",
+      "statement": "Ekranda tek kelimelik altyazı (beyaz dolgu, siyah kontur, kalın sans-serif) kare yüksekliğinin ~%68'inde, yatay merkezde.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/contact_sheet.jpg"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-007",
+      "statement": "Ortamlar 3D render (perspektif, gölgeler, PBR benzeri altın top yüzeyi); karakterler beyaz yuvarlak kafa, fasulye gövde, çubuk uzuvlu toon figürler.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/contact_sheet.jpg"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-008",
+      "statement": "Tekrarlayan ana mekân: 660 TON yazılı altın küre (Taipei 101 ayarlı kütle sönümleyicisi) önünde karakterler; zeminde 'TAIPEI 101' yazısı.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/contact_sheet.jpg"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-009",
+      "statement": "'SAPMA' sayacı sahne içinde sayarak artıyor (kare 711: 34 CM sarı → kare 759: 100 CM kırmızı) ve 'savruluyor' kelimesinde 100 CM'ye ulaşıyor; anlatıdaki 'tam 1 metre' ile senkron. (Düzeltme: ilk sürümdeki '69 CM tutarsızlığı' iddiası sayacın ara karesinden okunmuştu, geçersiz.)",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=711",
+          "note": "34 CM sarı, altyazı 'sökülüyor'"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=759",
+          "note": "100 CM kırmızı, altyazı 'savruluyor'"
+        }
+      ],
+      "confidence": "observed",
+      "revision": {
+        "version": 2,
+        "reason": "environment-agent bulgusu, ana agent tarafından kare 711/759 ile doğrulandı"
+      }
+    },
+    {
+      "id": "OBS-010",
+      "statement": "Açılış ve kapanışta aynı soru: 0.0-3.1 sn 'Ya düşerse?' ve 50.56 sn 'Ya düşerse?'; 'Güvenin bana' 10.58 sn'de mühendis, 52.96 sn'de patron tarafından.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-011",
+      "statement": "Ara sahneler (Tayvan 2004 şehir görünümü, tayfun/yağmur, sokak) dış mekân kurulum çekimleri olarak araya giriyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/contact_sheet.jpg"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-012",
+      "statement": "Bilgi grafikleri sahne içi 3D nesne olarak: yıl tabelaları (2004-2015), 'SAPMA 69 CM' ekranı, 'KULE/TOP' oklu pano, '$4.000.000 FATURA', 'BİLET', 'MERAK ETMEYİN TOP DÜŞMEZ'.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/contact_sheet.jpg"
+        }
+      ],
+      "confidence": "observed"
+    }
+  ]
+}

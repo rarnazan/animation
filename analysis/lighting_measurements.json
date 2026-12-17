@@ -1,0 +1,773 @@
+{
+ "status": "measured",
+ "method": "ad-hoc numpy/PIL script (agent scratch, not a tools/ tool) over analysis/frames/keyframes/mid_SHOT-*.png (360x640); luma=BT.601; r_over_b=mean(R)/mean(B); head luma = median Y of low-saturation (s<0.15) pixels with Y>120 inside a manually placed head crop",
+ "per_shot": [
+  {
+   "shot": "SHOT-001",
+   "start_s": 0.0,
+   "end_s": 3.1,
+   "frame": "mid_SHOT-001_000046.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 93.72,
+   "luma_std": 43.57,
+   "saturation_mean": 0.3355,
+   "mean_rgb": [
+    121.9,
+    88.1,
+    66.4
+   ],
+   "r_over_b": 1.835,
+   "luma_p5": 18.6,
+   "luma_p50": 103.2,
+   "luma_p95": 175.4,
+   "clip_ge250": 0.0095,
+   "crush_le10": 0.0202,
+   "luma_top_half": 108.7,
+   "luma_bottom_half": 82.8,
+   "transcript": [
+    "Tepende 660 ton sallanıyor. Ya düşerse?"
+   ]
+  },
+  {
+   "shot": "SHOT-002",
+   "start_s": 3.1,
+   "end_s": 5.0,
+   "frame": "mid_SHOT-002_000121.png",
+   "setting_observed": "rooftop_exterior_day",
+   "luma_mean": 131.18,
+   "luma_std": 47.97,
+   "saturation_mean": 0.3931,
+   "mean_rgb": [
+    164.1,
+    125.7,
+    88.9
+   ],
+   "r_over_b": 1.846,
+   "luma_p5": 28.1,
+   "luma_p50": 131.0,
+   "luma_p95": 218.3,
+   "clip_ge250": 0.0152,
+   "crush_le10": 0.0077,
+   "luma_top_half": 118.8,
+   "luma_bottom_half": 147.2,
+   "transcript": [
+    "Bu mühendis dünyanın en yüksek binasının tepesine dev bir top asıyor."
+   ]
+  },
+  {
+   "shot": "SHOT-003",
+   "start_s": 5.0,
+   "end_s": 7.0,
+   "frame": "mid_SHOT-003_000179.png",
+   "setting_observed": "rooftop_exterior_day",
+   "luma_mean": 151.95,
+   "luma_std": 39.36,
+   "saturation_mean": 0.2875,
+   "mean_rgb": [
+    166.2,
+    150.1,
+    128.1
+   ],
+   "r_over_b": 1.297,
+   "luma_p5": 60.0,
+   "luma_p50": 161.9,
+   "luma_p95": 207.5,
+   "clip_ge250": 0.0023,
+   "crush_le10": 0.0088,
+   "luma_top_half": 155.3,
+   "luma_bottom_half": 149.6,
+   "transcript": [
+    "Bu mühendis dünyanın en yüksek binasının tepesine dev bir top asıyor."
+   ]
+  },
+  {
+   "shot": "SHOT-004",
+   "start_s": 7.0,
+   "end_s": 9.5,
+   "frame": "mid_SHOT-004_000247.png",
+   "setting_observed": "rooftop_exterior_day",
+   "luma_mean": 158.55,
+   "luma_std": 46.74,
+   "saturation_mean": 0.409,
+   "mean_rgb": [
+    184.1,
+    156.3,
+    105.4
+   ],
+   "r_over_b": 1.746,
+   "luma_p5": 38.0,
+   "luma_p50": 183.8,
+   "luma_p95": 230.5,
+   "clip_ge250": 0.0194,
+   "crush_le10": 0.0078,
+   "luma_top_half": 158.0,
+   "luma_bottom_half": 159.7,
+   "transcript": [
+    "Patron deliye dönüyor.",
+    "Binayı başımıza mı yıkacaksın?"
+   ]
+  },
+  {
+   "shot": "SHOT-005",
+   "start_s": 9.5,
+   "end_s": 11.2,
+   "frame": "mid_SHOT-005_000310.png",
+   "setting_observed": "rooftop_exterior_day",
+   "luma_mean": 156.18,
+   "luma_std": 46.52,
+   "saturation_mean": 0.4148,
+   "mean_rgb": [
+    181.9,
+    154.3,
+    99.5
+   ],
+   "r_over_b": 1.828,
+   "luma_p5": 40.0,
+   "luma_p50": 174.8,
+   "luma_p95": 235.3,
+   "clip_ge250": 0.0209,
+   "crush_le10": 0.0062,
+   "luma_top_half": 162.2,
+   "luma_bottom_half": 150.5,
+   "transcript": [
+    "Mühendis sakin.",
+    "Güvenin bana."
+   ]
+  },
+  {
+   "shot": "SHOT-006",
+   "start_s": 11.2,
+   "end_s": 12.7,
+   "frame": "mid_SHOT-006_000358.png",
+   "setting_observed": "exterior_city_landscape_day",
+   "luma_mean": 150.48,
+   "luma_std": 40.96,
+   "saturation_mean": 0.3086,
+   "mean_rgb": [
+    103.6,
+    164.4,
+    150.9
+   ],
+   "r_over_b": 0.686,
+   "luma_p5": 57.1,
+   "luma_p50": 155.5,
+   "luma_p95": 211.0,
+   "clip_ge250": 0.0023,
+   "crush_le10": 0.0022,
+   "luma_top_half": 178.2,
+   "luma_bottom_half": 111.1,
+   "transcript": [
+    "Yıl 2004.",
+    "Taiwan."
+   ]
+  },
+  {
+   "shot": "SHOT-007",
+   "start_s": 12.7,
+   "end_s": 13.6333,
+   "frame": "mid_SHOT-007_000394.png",
+   "setting_observed": "rooftop_or_ball_platform_day",
+   "luma_mean": 152.27,
+   "luma_std": 42.33,
+   "saturation_mean": 0.4471,
+   "mean_rgb": [
+    175.4,
+    151.1,
+    96.0
+   ],
+   "r_over_b": 1.827,
+   "luma_p5": 44.2,
+   "luma_p50": 164.6,
+   "luma_p95": 224.8,
+   "clip_ge250": 0.0171,
+   "crush_le10": 0.0068,
+   "luma_top_half": 157.8,
+   "luma_bottom_half": 146.3,
+   "transcript": [
+    "Taiwan.",
+    "Kuleyi sert yapsan deprem kırar."
+   ]
+  },
+  {
+   "shot": "SHOT-008",
+   "start_s": 13.6333,
+   "end_s": 14.4,
+   "frame": "mid_SHOT-008_000420.png",
+   "setting_observed": "rooftop_or_ball_platform_day",
+   "luma_mean": 151.87,
+   "luma_std": 42.78,
+   "saturation_mean": 0.4473,
+   "mean_rgb": [
+    175.1,
+    150.6,
+    95.9
+   ],
+   "r_over_b": 1.825,
+   "luma_p5": 41.7,
+   "luma_p50": 163.7,
+   "luma_p95": 226.3,
+   "clip_ge250": 0.0186,
+   "crush_le10": 0.0075,
+   "luma_top_half": 158.1,
+   "luma_bottom_half": 145.4,
+   "transcript": [
+    "Kuleyi sert yapsan deprem kırar."
+   ]
+  },
+  {
+   "shot": "SHOT-009",
+   "start_s": 14.4,
+   "end_s": 16.8,
+   "frame": "mid_SHOT-009_000467.png",
+   "setting_observed": "rooftop_or_ball_platform_day",
+   "luma_mean": 149.83,
+   "luma_std": 42.56,
+   "saturation_mean": 0.4549,
+   "mean_rgb": [
+    174.4,
+    147.7,
+    98.5
+   ],
+   "r_over_b": 1.77,
+   "luma_p5": 44.6,
+   "luma_p50": 163.0,
+   "luma_p95": 223.0,
+   "clip_ge250": 0.0087,
+   "crush_le10": 0.0067,
+   "luma_top_half": 153.7,
+   "luma_bottom_half": 146.5,
+   "transcript": [
+    "Kuleyi sert yapsan deprem kırar.",
+    "Esnek yapsan rüzgarda gemi gibi sallanır."
+   ]
+  },
+  {
+   "shot": "SHOT-010",
+   "start_s": 16.8,
+   "end_s": 20.1667,
+   "frame": "mid_SHOT-010_000554.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 100.3,
+   "luma_std": 47.96,
+   "saturation_mean": 0.3576,
+   "mean_rgb": [
+    119.5,
+    96.2,
+    84.7
+   ],
+   "r_over_b": 1.41,
+   "luma_p5": 38.0,
+   "luma_p50": 89.7,
+   "luma_p95": 202.0,
+   "clip_ge250": 0.0092,
+   "crush_le10": 0.0025,
+   "luma_top_half": 129.9,
+   "luma_bottom_half": 73.8,
+   "transcript": [
+    "Patron 11 yıl boyunca topun yanından parmak ucunda geçiyor."
+   ]
+  },
+  {
+   "shot": "SHOT-011",
+   "start_s": 20.1667,
+   "end_s": 21.7667,
+   "frame": "mid_SHOT-011_000628.png",
+   "setting_observed": "exterior_storm",
+   "luma_mean": 124.71,
+   "luma_std": 39.02,
+   "saturation_mean": 0.1439,
+   "mean_rgb": [
+    114.4,
+    125.4,
+    147.8
+   ],
+   "r_over_b": 0.774,
+   "luma_p5": 40.3,
+   "luma_p50": 125.6,
+   "luma_p95": 202.3,
+   "clip_ge250": 0.0027,
+   "crush_le10": 0.004,
+   "luma_top_half": 138.5,
+   "luma_bottom_half": 110.9,
+   "transcript": [
+    "Derken tayfun bastırıyor."
+   ]
+  },
+  {
+   "shot": "SHOT-012",
+   "start_s": 21.7667,
+   "end_s": 23.6667,
+   "frame": "mid_SHOT-012_000681.png",
+   "setting_observed": "exterior_storm_street_night",
+   "luma_mean": 67.5,
+   "luma_std": 35.1,
+   "saturation_mean": 0.1519,
+   "mean_rgb": [
+    57.2,
+    68.8,
+    85.4
+   ],
+   "r_over_b": 0.669,
+   "luma_p5": 15.4,
+   "luma_p50": 55.2,
+   "luma_p95": 145.3,
+   "clip_ge250": 0.0036,
+   "crush_le10": 0.0117,
+   "luma_top_half": 75.2,
+   "luma_bottom_half": 59.2,
+   "transcript": [
+    "Aşağıda ağaçlar kökünden sökülüyor."
+   ]
+  },
+  {
+   "shot": "SHOT-013",
+   "start_s": 23.6667,
+   "end_s": 25.9,
+   "frame": "mid_SHOT-013_000743.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 67.88,
+   "luma_std": 39.38,
+   "saturation_mean": 0.2847,
+   "mean_rgb": [
+    85.1,
+    63.4,
+    61.2
+   ],
+   "r_over_b": 1.391,
+   "luma_p5": 17.7,
+   "luma_p50": 55.4,
+   "luma_p95": 158.2,
+   "clip_ge250": 0.0081,
+   "crush_le10": 0.0174,
+   "luma_top_half": 66.3,
+   "luma_bottom_half": 73.0,
+   "transcript": [
+    "Aşağıda ağaçlar kökünden sökülüyor.",
+    "Yukarıda top tam 1 metre savruluyor."
+   ]
+  },
+  {
+   "shot": "SHOT-014",
+   "start_s": 25.9,
+   "end_s": 27.6667,
+   "frame": "mid_SHOT-014_000803.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 75.95,
+   "luma_std": 45.5,
+   "saturation_mean": 0.3083,
+   "mean_rgb": [
+    92.0,
+    71.7,
+    70.8
+   ],
+   "r_over_b": 1.301,
+   "luma_p5": 20.3,
+   "luma_p50": 58.4,
+   "luma_p95": 188.4,
+   "clip_ge250": 0.019,
+   "crush_le10": 0.0127,
+   "luma_top_half": 90.9,
+   "luma_bottom_half": 64.4,
+   "transcript": [
+    "Patron bağırıyor.",
+    "Bağlayın şunu!"
+   ]
+  },
+  {
+   "shot": "SHOT-015",
+   "start_s": 27.6667,
+   "end_s": 29.9667,
+   "frame": "mid_SHOT-015_000864.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 76.83,
+   "luma_std": 44.56,
+   "saturation_mean": 0.2999,
+   "mean_rgb": [
+    93.9,
+    72.6,
+    69.0
+   ],
+   "r_over_b": 1.36,
+   "luma_p5": 22.7,
+   "luma_p50": 62.1,
+   "luma_p95": 183.0,
+   "clip_ge250": 0.0162,
+   "crush_le10": 0.0086,
+   "luma_top_half": 93.2,
+   "luma_bottom_half": 63.8,
+   "transcript": [
+    "Mühendis önüne atlıyor.",
+    "Sakın dokunmayın!"
+   ]
+  },
+  {
+   "shot": "SHOT-016",
+   "start_s": 29.9667,
+   "end_s": 32.0667,
+   "frame": "mid_SHOT-016_000930.png",
+   "setting_observed": "exterior_street_day",
+   "luma_mean": 99.32,
+   "luma_std": 55.28,
+   "saturation_mean": 0.2789,
+   "mean_rgb": [
+    77.6,
+    103.2,
+    125.0
+   ],
+   "r_over_b": 0.621,
+   "luma_p5": 26.2,
+   "luma_p50": 84.0,
+   "luma_p95": 212.9,
+   "clip_ge250": 0.0117,
+   "crush_le10": 0.0054,
+   "luma_top_half": 130.7,
+   "luma_bottom_half": 65.4,
+   "transcript": [
+    "Fırtına diniyor.",
+    "Kule yerli yerinde."
+   ]
+  },
+  {
+   "shot": "SHOT-017",
+   "start_s": 32.0667,
+   "end_s": 34.9,
+   "frame": "mid_SHOT-017_001004.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 97.69,
+   "luma_std": 47.9,
+   "saturation_mean": 0.3631,
+   "mean_rgb": [
+    118.3,
+    93.4,
+    80.1
+   ],
+   "r_over_b": 1.477,
+   "luma_p5": 25.7,
+   "luma_p50": 87.2,
+   "luma_p95": 202.9,
+   "clip_ge250": 0.0116,
+   "crush_le10": 0.0082,
+   "luma_top_half": 117.7,
+   "luma_bottom_half": 80.9,
+   "transcript": [
+    "Mühendis patronu denge tahtasına çıkarıp hafifçe itiyor."
+   ]
+  },
+  {
+   "shot": "SHOT-018",
+   "start_s": 34.9,
+   "end_s": 36.8,
+   "frame": "mid_SHOT-018_001075.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 97.79,
+   "luma_std": 46.55,
+   "saturation_mean": 0.3768,
+   "mean_rgb": [
+    122.2,
+    92.7,
+    75.6
+   ],
+   "r_over_b": 1.617,
+   "luma_p5": 30.0,
+   "luma_p50": 90.1,
+   "luma_p95": 193.7,
+   "clip_ge250": 0.0078,
+   "crush_le10": 0.0073,
+   "luma_top_half": 115.3,
+   "luma_bottom_half": 83.9,
+   "transcript": [
+    "Mühendis patronu denge tahtasına çıkarıp hafifçe itiyor.",
+    "Adam düşmemek için öbür yana yatıyor."
+   ]
+  },
+  {
+   "shot": "SHOT-019",
+   "start_s": 36.8,
+   "end_s": 39.0,
+   "frame": "mid_SHOT-019_001136.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 85.34,
+   "luma_std": 44.44,
+   "saturation_mean": 0.3563,
+   "mean_rgb": [
+    92.9,
+    82.6,
+    90.0
+   ],
+   "r_over_b": 1.032,
+   "luma_p5": 27.2,
+   "luma_p50": 67.5,
+   "luma_p95": 179.8,
+   "clip_ge250": 0.0079,
+   "crush_le10": 0.0077,
+   "luma_top_half": 103.2,
+   "luma_bottom_half": 69.9,
+   "transcript": [
+    "Adam düşmemek için öbür yana yatıyor.",
+    "Top da bunu yapıyor.",
+    "Kule sağa, o sola."
+   ]
+  },
+  {
+   "shot": "SHOT-020",
+   "start_s": 39.0,
+   "end_s": 40.6667,
+   "frame": "mid_SHOT-020_001194.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 94.86,
+   "luma_std": 44.75,
+   "saturation_mean": 0.3758,
+   "mean_rgb": [
+    119.2,
+    89.9,
+    73.6
+   ],
+   "r_over_b": 1.62,
+   "luma_p5": 28.7,
+   "luma_p50": 85.2,
+   "luma_p95": 184.9,
+   "clip_ge250": 0.0083,
+   "crush_le10": 0.0055,
+   "luma_top_half": 115.8,
+   "luma_bottom_half": 77.8,
+   "transcript": [
+    "Yani o olmasa yıkılacaktık."
+   ]
+  },
+  {
+   "shot": "SHOT-021",
+   "start_s": 40.6667,
+   "end_s": 42.0,
+   "frame": "mid_SHOT-021_001239.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 86.06,
+   "luma_std": 44.38,
+   "saturation_mean": 0.3579,
+   "mean_rgb": [
+    92.9,
+    83.7,
+    89.0
+   ],
+   "r_over_b": 1.043,
+   "luma_p5": 26.0,
+   "luma_p50": 68.3,
+   "luma_p95": 183.7,
+   "clip_ge250": 0.0088,
+   "crush_le10": 0.0073,
+   "luma_top_half": 104.7,
+   "luma_bottom_half": 69.4,
+   "transcript": [
+    "Yok, kule yine dururdu."
+   ]
+  },
+  {
+   "shot": "SHOT-022",
+   "start_s": 42.0,
+   "end_s": 43.5,
+   "frame": "mid_SHOT-022_001282.png",
+   "setting_observed": "interior_ballroom_blue_dark",
+   "luma_mean": 64.59,
+   "luma_std": 40.23,
+   "saturation_mean": 0.2535,
+   "mean_rgb": [
+    57.0,
+    64.0,
+    92.5
+   ],
+   "r_over_b": 0.617,
+   "luma_p5": 21.0,
+   "luma_p50": 47.2,
+   "luma_p95": 176.8,
+   "clip_ge250": 0.0042,
+   "crush_le10": 0.0102,
+   "luma_top_half": 68.4,
+   "luma_bottom_half": 62.0,
+   "transcript": [
+    "Yok, kule yine dururdu.",
+    "Ama hepimizi deniz tutardı."
+   ]
+  },
+  {
+   "shot": "SHOT-023",
+   "start_s": 43.5,
+   "end_s": 46.1,
+   "frame": "mid_SHOT-023_001343.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 102.01,
+   "luma_std": 50.43,
+   "saturation_mean": 0.3853,
+   "mean_rgb": [
+    127.3,
+    97.1,
+    76.2
+   ],
+   "r_over_b": 1.671,
+   "luma_p5": 30.7,
+   "luma_p50": 90.6,
+   "luma_p95": 219.7,
+   "clip_ge250": 0.0151,
+   "crush_le10": 0.0045,
+   "luma_top_half": 120.6,
+   "luma_bottom_half": 86.9,
+   "transcript": [
+    "4 milyon doları midemiz bulanmasın diye mi verdim?"
+   ]
+  },
+  {
+   "shot": "SHOT-024",
+   "start_s": 46.1,
+   "end_s": 49.6,
+   "frame": "mid_SHOT-024_001435.png",
+   "setting_observed": "interior_ballroom_blue",
+   "luma_mean": 103.89,
+   "luma_std": 49.9,
+   "saturation_mean": 0.3892,
+   "mean_rgb": [
+    128.0,
+    98.9,
+    82.7
+   ],
+   "r_over_b": 1.548,
+   "luma_p5": 28.3,
+   "luma_p50": 91.5,
+   "luma_p95": 226.1,
+   "clip_ge250": 0.0156,
+   "crush_le10": 0.0086,
+   "luma_top_half": 121.6,
+   "luma_bottom_half": 89.9,
+   "transcript": [
+    "Bugün insanlar o topu görmek için Taipei 101'e bilet alıyor."
+   ]
+  },
+  {
+   "shot": "SHOT-025",
+   "start_s": 49.6,
+   "end_s": 51.1667,
+   "frame": "mid_SHOT-025_001511.png",
+   "setting_observed": "ticket_counter_window_daylight",
+   "luma_mean": 124.95,
+   "luma_std": 70.35,
+   "saturation_mean": 0.2472,
+   "mean_rgb": [
+    130.0,
+    123.5,
+    124.8
+   ],
+   "r_over_b": 1.042,
+   "luma_p5": 13.9,
+   "luma_p50": 142.4,
+   "luma_p95": 224.3,
+   "clip_ge250": 0.0149,
+   "crush_le10": 0.0123,
+   "luma_top_half": 119.4,
+   "luma_bottom_half": 131.8,
+   "transcript": [
+    "Bugün insanlar o topu görmek için Taipei 101'e bilet alıyor.",
+    "Biri soruyor.",
+    "Ya düşerse?"
+   ]
+  },
+  {
+   "shot": "SHOT-026",
+   "start_s": 51.1667,
+   "end_s": 55.5,
+   "frame": "mid_SHOT-026_001599.png",
+   "setting_observed": "interior_ticket_booth_warm",
+   "luma_mean": 118.77,
+   "luma_std": 54.31,
+   "saturation_mean": 0.5078,
+   "mean_rgb": [
+    176.2,
+    106.3,
+    73.2
+   ],
+   "r_over_b": 2.409,
+   "luma_p5": 35.0,
+   "luma_p50": 111.6,
+   "luma_p95": 240.2,
+   "clip_ge250": 0.0134,
+   "crush_le10": 0.0034,
+   "luma_top_half": 117.9,
+   "luma_bottom_half": 128.9,
+   "transcript": [
+    "Ya düşerse?",
+    "Patron bileti uzatıyor.",
+    "Güvenin bana."
+   ]
+  }
+ ],
+ "character_head": [
+  {
+   "frame": "mid_SHOT-004_000247.png",
+   "crop_xyxy": [
+    240,
+    215,
+    310,
+    285
+   ],
+   "head_luma_median": 251.1,
+   "frame_luma_mean": 158.8,
+   "ratio": 1.58
+  },
+  {
+   "frame": "mid_SHOT-018_001075.png",
+   "crop_xyxy": [
+    100,
+    225,
+    185,
+    300
+   ],
+   "head_luma_median": 248.8,
+   "frame_luma_mean": 99.6,
+   "ratio": 2.5
+  },
+  {
+   "frame": "mid_SHOT-019_001136.png",
+   "crop_xyxy": [
+    85,
+    235,
+    150,
+    300
+   ],
+   "head_luma_median": 248.8,
+   "frame_luma_mean": 86.5,
+   "ratio": 2.88
+  },
+  {
+   "frame": "mid_SHOT-013_000743.png",
+   "crop_xyxy": [
+    110,
+    240,
+    200,
+    360
+   ],
+   "head_luma_median": 249.4,
+   "frame_luma_mean": 69.6,
+   "ratio": 3.58
+  },
+  {
+   "frame": "mid_SHOT-001_000046.png",
+   "crop_xyxy": [
+    120,
+    300,
+    220,
+    390
+   ],
+   "head_luma_median": 249.1,
+   "frame_luma_mean": 95.7,
+   "ratio": 2.6
+  },
+  {
+   "frame": "mid_SHOT-025_001511.png",
+   "crop_xyxy": [
+    170,
+    200,
+    290,
+    300
+   ],
+   "head_luma_median": 248.1,
+   "frame_luma_mean": 125.6,
+   "ratio": 1.98
+  }
+ ]
+}

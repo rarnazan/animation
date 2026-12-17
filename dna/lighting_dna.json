@@ -1,0 +1,1142 @@
+{
+  "agent": "LIGHTING",
+  "version": 1,
+  "status": "complete",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "lighting_model": "Hibrit: fiziksel benzeri 3D ortam ışığı + unlit/flat 2D-toon karakterler",
+    "exposure_curve_luma": [
+      {
+        "shot": "SHOT-001",
+        "t": 0.0,
+        "luma": 93.72,
+        "sat": 0.3355,
+        "r_over_b": 1.835
+      },
+      {
+        "shot": "SHOT-002",
+        "t": 3.1,
+        "luma": 131.18,
+        "sat": 0.3931,
+        "r_over_b": 1.846
+      },
+      {
+        "shot": "SHOT-003",
+        "t": 5.0,
+        "luma": 151.95,
+        "sat": 0.2875,
+        "r_over_b": 1.297
+      },
+      {
+        "shot": "SHOT-004",
+        "t": 7.0,
+        "luma": 158.55,
+        "sat": 0.409,
+        "r_over_b": 1.746
+      },
+      {
+        "shot": "SHOT-005",
+        "t": 9.5,
+        "luma": 156.18,
+        "sat": 0.4148,
+        "r_over_b": 1.828
+      },
+      {
+        "shot": "SHOT-006",
+        "t": 11.2,
+        "luma": 150.48,
+        "sat": 0.3086,
+        "r_over_b": 0.686
+      },
+      {
+        "shot": "SHOT-007",
+        "t": 12.7,
+        "luma": 152.27,
+        "sat": 0.4471,
+        "r_over_b": 1.827
+      },
+      {
+        "shot": "SHOT-008",
+        "t": 13.6333,
+        "luma": 151.87,
+        "sat": 0.4473,
+        "r_over_b": 1.825
+      },
+      {
+        "shot": "SHOT-009",
+        "t": 14.4,
+        "luma": 149.83,
+        "sat": 0.4549,
+        "r_over_b": 1.77
+      },
+      {
+        "shot": "SHOT-010",
+        "t": 16.8,
+        "luma": 100.3,
+        "sat": 0.3576,
+        "r_over_b": 1.41
+      },
+      {
+        "shot": "SHOT-011",
+        "t": 20.1667,
+        "luma": 124.71,
+        "sat": 0.1439,
+        "r_over_b": 0.774
+      },
+      {
+        "shot": "SHOT-012",
+        "t": 21.7667,
+        "luma": 67.5,
+        "sat": 0.1519,
+        "r_over_b": 0.669
+      },
+      {
+        "shot": "SHOT-013",
+        "t": 23.6667,
+        "luma": 67.88,
+        "sat": 0.2847,
+        "r_over_b": 1.391
+      },
+      {
+        "shot": "SHOT-014",
+        "t": 25.9,
+        "luma": 75.95,
+        "sat": 0.3083,
+        "r_over_b": 1.301
+      },
+      {
+        "shot": "SHOT-015",
+        "t": 27.6667,
+        "luma": 76.83,
+        "sat": 0.2999,
+        "r_over_b": 1.36
+      },
+      {
+        "shot": "SHOT-016",
+        "t": 29.9667,
+        "luma": 99.32,
+        "sat": 0.2789,
+        "r_over_b": 0.621
+      },
+      {
+        "shot": "SHOT-017",
+        "t": 32.0667,
+        "luma": 97.69,
+        "sat": 0.3631,
+        "r_over_b": 1.477
+      },
+      {
+        "shot": "SHOT-018",
+        "t": 34.9,
+        "luma": 97.79,
+        "sat": 0.3768,
+        "r_over_b": 1.617
+      },
+      {
+        "shot": "SHOT-019",
+        "t": 36.8,
+        "luma": 85.34,
+        "sat": 0.3563,
+        "r_over_b": 1.032
+      },
+      {
+        "shot": "SHOT-020",
+        "t": 39.0,
+        "luma": 94.86,
+        "sat": 0.3758,
+        "r_over_b": 1.62
+      },
+      {
+        "shot": "SHOT-021",
+        "t": 40.6667,
+        "luma": 86.06,
+        "sat": 0.3579,
+        "r_over_b": 1.043
+      },
+      {
+        "shot": "SHOT-022",
+        "t": 42.0,
+        "luma": 64.59,
+        "sat": 0.2535,
+        "r_over_b": 0.617
+      },
+      {
+        "shot": "SHOT-023",
+        "t": 43.5,
+        "luma": 102.01,
+        "sat": 0.3853,
+        "r_over_b": 1.671
+      },
+      {
+        "shot": "SHOT-024",
+        "t": 46.1,
+        "luma": 103.89,
+        "sat": 0.3892,
+        "r_over_b": 1.548
+      },
+      {
+        "shot": "SHOT-025",
+        "t": 49.6,
+        "luma": 124.95,
+        "sat": 0.2472,
+        "r_over_b": 1.042
+      },
+      {
+        "shot": "SHOT-026",
+        "t": 51.1667,
+        "luma": 118.77,
+        "sat": 0.5078,
+        "r_over_b": 2.409
+      }
+    ],
+    "narrative_light_mapping": "kurulum parlak-sıcak -> tayfun desatüre-soğuk -> kriz karanlık iç -> rahatlama mavi gök -> açıklama orta -> kapanış en sıcak/doygun",
+    "measurements_file": "analysis/lighting_measurements.json"
+  },
+  "scope": [
+    "Işık kaynakları",
+    "Işık yönleri",
+    "Işık yoğunluğu",
+    "Renk sıcaklığı",
+    "Gölge yönü",
+    "Gölge sertliği",
+    "Ortam ışığı",
+    "Yansımalar",
+    "Ambient occlusion",
+    "Pozlama",
+    "Kontrast"
+  ],
+  "observations": [
+    {
+      "id": "LGT-OBS-001",
+      "statement": "Shot bazında ortalama luma (palette.py): açılış SHOT-001 93.72; çatı/gündüz bloğu SHOT-002..009 (006 hariç) ort. 150.26 (aralık 131.18-158.55); SHOT-010 100.3; tayfun SHOT-011 124.71 -> SHOT-012 67.5; kriz iç mekân SHOT-013..015 ort. 73.55; fırtına sonrası dış SHOT-016 99.32; açıklama iç mekân SHOT-017..024 (022 hariç) ort. 95.38; SHOT-022 64.59 (en düşük); SHOT-025 124.95; kapanış SHOT-026 118.77.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json",
+          "note": "per_frame luma_mean, mid_SHOT-* kareleri"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/lighting_measurements.json",
+          "note": "per_shot"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-OBS-002",
+      "statement": "Kontrast (luma_std): gündüz bloğu ort. 44.04, tayfun SHOT-011/012 39.02/35.1 (en düşük), kriz iç 43.15, açıklama iç 46.91, SHOT-016 55.28, SHOT-025 70.35 (en yüksek; pencere-gün ışığı vs koyu tezgâh), SHOT-026 54.31.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json",
+          "note": "luma_std"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-OBS-003",
+      "statement": "Doygunluk: tayfun SHOT-011 0.1439, SHOT-012 0.1519 (videodaki en düşük iki değer); diğer shotlar 0.247-0.508; en yüksek SHOT-026 0.5078.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json",
+          "note": "saturation_mean"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-OBS-004",
+      "statement": "Renk dengesi (R/B oranı, sıcaklık vekili): sıcak shotlar (altın top baskın) 1.30-1.85 (çatı bloğu 1.75-1.85, SHOT-003 1.30); soğuk shotlar SHOT-006 0.686, SHOT-011 0.774, SHOT-012 0.669, SHOT-016 0.621, SHOT-022 0.617; nötr SHOT-019/021 ~1.03-1.04, SHOT-025 1.042; en sıcak SHOT-026 2.409. R/B kadraj içeriğine (altın top alanı) bağlıdır, ışık rengi değil sahne rengidir.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/lighting_measurements.json",
+          "note": "r_over_b"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-OBS-005",
+      "statement": "Karakter beyaz kafa luması ortamdan bağımsız sabit: kafa medyan Y 248.1-251.1 (6 kare) iken kare ortalaması 69.6-158.8. Oran: SHOT-013 3.58, SHOT-019 2.88, SHOT-001 2.60, SHOT-018 2.50, SHOT-025 1.98, SHOT-004 1.58. Kafa RGB ~(235,232,225-235); karanlık sahnede (SHOT-013, frame_Y 69.6) bile kafa 249.4.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/lighting_measurements.json",
+          "note": "character_head"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-013_000743.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-OBS-006",
+      "statement": "Karakterlerde yalnızca düz dolgu + koyu kontur + pembe yanak var; yüz/gövdede yöne bağlı gölge geçişi veya speküler görülmüyor; kafada yön gölgesi yok.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-018_001075.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-019_001136.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "LGT-OBS-007",
+      "statement": "Gündüz çatı shotlarında altın topun sağ-üst çeyreğinde geniş parlak speküler bölge ve kare üst-ortasında güneş parlaması/bloom; top halkalarında yumuşak yuvarlanan gölgelendirme (3D PBR benzeri).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "LGT-OBS-008",
+      "statement": "Gündüz çatı zemininde keskin kenarlı, çapraz uzanan yapı gölgeleri (sol-alt bölgede koyu bantlar) görülüyor; karakterlerin zemine düşen gölgesi bu karelerde seçilemiyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "LGT-OBS-009",
+      "statement": "Tayfun SHOT-012: gri-mavi bulutlu gök, yağmur çizgileri, pencerelerde sıcak sarı iç ışıklar ve pembe/yeşil/kırmızı neon tabelalar (emisif pratik ışıklar); ıslak zeminde yansıma.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-012_000681.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "LGT-OBS-010",
+      "statement": "İç mekân top odası: lacivert/mavi duvar ve zemin, mavi ekran panelleri (emisif), altın top üstünde sıcak highlight; zeminde parlak yansıma şeritleri.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-018_001075.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-019_001136.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "LGT-OBS-011",
+      "statement": "Kırpılma/ezilme düşük: tüm mid karelerde Y>=250 oranı 0.0023-0.0209, Y<=10 oranı 0.0022-0.0202; p95 145-240.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/lighting_measurements.json",
+          "note": "clip_ge250, crush_le10, luma_p95"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-OBS-012",
+      "statement": "Transcript-ton eşlemesi: 'Derken tayfun bastırıyor' (20.48-21.74s, SHOT-011) ile doygunluk 0.358->0.144 ve R/B 1.41->0.77 düşüyor; 'ağaçlar kökünden sökülüyor' (21.98-23.72s, SHOT-012) luma 67.5; 'top 1 metre savruluyor / Patron bağırıyor / Sakın dokunmayın' (23.92-29.8s, SHOT-013..015) iç mekân luma ~67.9-76.8; 'Fırtına diniyor. Kule yerli yerinde' (30.18-32.02s, SHOT-016) luma 99.3, mavi gök; açıklama (32.3-49.64s) iç mekân ~85-104; 'hepimizi deniz tutardı' (42.26-43.46s, SHOT-022) luma 64.6, R/B 0.62; kapanış 'Güvenin bana' (52.96s, SHOT-026) en sıcak/doygun.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/lighting_measurements.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-OBS-013",
+      "statement": "Gündüz bloğunda üst-alt luma farkı küçük (ör. SHOT-004 158.0/159.7); iç mekân ve dış sokak shotlarında üst yarı belirgin daha parlak (SHOT-016 130.7/65.4, SHOT-010 129.9/73.8).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/lighting_measurements.json",
+          "note": "luma_top_half/bottom_half"
+        }
+      ],
+      "confidence": "measured"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "LGT-INF-001",
+      "statement": "Hibrit aydınlatma: ortam (3D render) fiziksel benzeri ışıkla (güneş/gök, pratik emisifler, speküler, yansıma) aydınlatılmış; karakterler ışıktan bağımsız düz-renk (unlit/flat, emission benzeri) katman olarak üstte. Karakterlere ayrı/özel ışık uygulanmıyor, aksine ışık hiç etki etmiyor.",
+      "based_on": [
+        "LGT-OBS-005",
+        "LGT-OBS-006",
+        "LGT-OBS-007"
+      ],
+      "confidence": "inferred_high",
+      "alternatives": [
+        "Karakterler ayrı 2D katman olarak compositing ile bindirilmiş (ışık hesabı yok)",
+        "3D toon shader + yüksek emission"
+      ]
+    },
+    {
+      "id": "LGT-INF-002",
+      "statement": "Ton eğrisi anlatı gerilimini izliyor: sakin/kurulum = parlak sıcak (luma ~150, R/B ~1.8); tayfun = desatüre soğuk (sat ~0.15, R/B <0.8); kriz = karanlık iç (~70-77); rahatlama = mavi gökli gündüz (99); çözüm/kapanış = en sıcak ve doygun (R/B 2.41, sat 0.51).",
+      "based_on": [
+        "LGT-OBS-001",
+        "LGT-OBS-003",
+        "LGT-OBS-004",
+        "LGT-OBS-012"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "LGT-INF-003",
+      "statement": "Aynı iç mekân (top odası) kriz shotlarında (SHOT-013..015, ort. luma ~73.6) açıklama shotlarına (ort. ~95.4) göre ~22 birim daha karanlık; bu kasıtlı bir pozlama/ışık düşürmesi olabilir.",
+      "based_on": [
+        "LGT-OBS-001",
+        "LGT-OBS-012"
+      ],
+      "confidence": "inferred_low",
+      "alternatives": [
+        "Fark kadraj içeriğinden (koyu arka plan oranı) kaynaklanıyor olabilir, ışık seviyesi değişmemiş olabilir"
+      ]
+    },
+    {
+      "id": "LGT-INF-004",
+      "statement": "Gündüz çatı sahnelerinde ana ışık güneş tipi yönlü ışık: kameranın arkasından değil, topun arka-sağ-üstünden (kontra/yan-arka) geliyor; zemin gölgeleri sert.",
+      "based_on": [
+        "LGT-OBS-007",
+        "LGT-OBS-008"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "LGT-INF-005",
+      "statement": "'Işık' karakterlerde boyanmış değil — hiç gölge boyanmamış; gölge/ışık bilgisi yalnızca 3D ortamda. Stilize 2D karakter tarafında aydınlatma = sabit beyaz dolgu + pembe yanak.",
+      "based_on": [
+        "LGT-OBS-005",
+        "LGT-OBS-006"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "LGT-INF-006",
+      "statement": "Pozlama hedefi güvenli aralıkta tutuluyor (kırpılma <%2.1): render/grade orta-tonda, karakter beyazı ~249 tavanında sabitlenmiş.",
+      "based_on": [
+        "LGT-OBS-011",
+        "LGT-OBS-005"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "LGT-INF-007",
+      "statement": "SHOT-022 ('deniz tutardı') karanlık-soğuk düşüş ve yeşil yüzlü karakterler mide bulantısı gag'ini renk/ton ile vurguluyor.",
+      "based_on": [
+        "LGT-OBS-001",
+        "LGT-OBS-004",
+        "LGT-OBS-012"
+      ],
+      "confidence": "inferred_low"
+    }
+  ],
+  "unknowns": [
+    {
+      "parameter": "Gölge yönü açısı (nesne-gölge vektörü)",
+      "reason": "Mid karelerde karakter/nesne ile ona ait cast shadow eşleşmesi net seçilemiyor; zemin gölgeleri kadraj dışı yapılardan.",
+      "how_to_resolve": "analysis/frames/all içinden SHOT-002..009 gündüz karelerinde direk/korkuluk ve gölgesini tespit edip vektör açısını ölç."
+    },
+    {
+      "parameter": "Gölge sertliği (penumbra genişliği px)",
+      "reason": "Kenar profili ölçülmedi, yalnız gözle \"sert\" görüldü.",
+      "how_to_resolve": "Gölge kenarına dik luma profili çıkar, %10-%90 geçiş genişliğini px olarak ölç."
+    },
+    {
+      "parameter": "Renk sıcaklığı (Kelvin)",
+      "reason": "R/B oranı sahne albedo (altın top, mavi duvar) ile karışık; nötr gri referans yok.",
+      "how_to_resolve": "Karakter beyaz kafası ışıktan bağımsız olduğundan referans olamaz; zemindeki beyaz yazı/beton gibi nötr ortam yüzeylerinden white-balance ölç."
+    },
+    {
+      "parameter": "Işık yoğunlukları (lux/EV, ışık sayısı)",
+      "reason": "Render parametreleri görüntüden geri çıkarılamaz.",
+      "how_to_resolve": "Reconstruction aşamasında luma_mean hedeflerine göre ayarla (LGT-EXP bileşenleri)."
+    },
+    {
+      "parameter": "Ambient occlusion varlığı/şiddeti",
+      "reason": "Köşe ve temas koyulaşması gözlendi ama AO ile direkt gölge ayrıştırılamadı.",
+      "how_to_resolve": "Temas bölgelerinde (top ayakları-zemin) luma düşüşünü tam çözünürlüklü karede ölç."
+    },
+    {
+      "parameter": "Shot içi ışık animasyonu (şimşek flaşı vb.)",
+      "reason": "Yalnız shot başına bir mid kare ölçüldü.",
+      "how_to_resolve": "SHOT-011/012 için tüm karelerde palette --luma çalıştırıp kare kare luma eğrisi çıkar."
+    },
+    {
+      "parameter": "Karakter kafa ölçüm kırpıkları",
+      "reason": "Kırpıklar elle yerleştirildi (crop_xyxy kayıtlı); otomatik segmentasyon yok.",
+      "how_to_resolve": "Beyaz-düşük doygunluk blob tespiti ile otomatik kafa maskesi."
+    }
+  ],
+  "components": [
+    {
+      "id": "LGT-EXP-001",
+      "type": "exposure_phase",
+      "function": "Açılış hook: orta-karanlık iç mekân",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "luma_mean": {
+          "value": 93.72,
+          "confidence": "measured"
+        },
+        "luma_std": {
+          "value": 43.57,
+          "confidence": "measured"
+        },
+        "r_over_b": {
+          "value": 1.835,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 92,
+        "start_s": 0.0,
+        "end_s": 3.1
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json",
+          "note": "mid_SHOT-001_000046.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-EXP-002",
+      "type": "exposure_phase",
+      "function": "Kurulum: parlak sıcak gündüz çatı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "luma_mean": {
+          "value": 150.26,
+          "confidence": "measured",
+          "range": [
+            131.18,
+            158.55
+          ]
+        },
+        "luma_std": {
+          "value": 44.04,
+          "confidence": "measured"
+        },
+        "r_over_b": {
+          "value": 1.73,
+          "confidence": "measured",
+          "range": [
+            1.297,
+            1.846
+          ]
+        },
+        "saturation_mean": {
+          "value": 0.41,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "SHOT-006 (dış manzara, R/B 0.686) bu fazın soğuk istisnası"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 503,
+        "start_s": 3.1,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/lighting_measurements.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-EXP-003",
+      "type": "exposure_phase",
+      "function": "11 yıl geçişi: iç mekâna dönüş, orta pozlama",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "luma_mean": {
+          "value": 100.3,
+          "confidence": "measured"
+        },
+        "r_over_b": {
+          "value": 1.41,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.1667
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-GRADE-001",
+      "type": "color_grade_shift",
+      "function": "Tayfun: desatüre, soğuk, kararan ton",
+      "initial_state": {
+        "saturation_mean": 0.3576
+      },
+      "final_state": {
+        "saturation_mean": 0.1519
+      },
+      "parameters": {
+        "saturation_mean": {
+          "value": [
+            0.1439,
+            0.1519
+          ],
+          "confidence": "measured"
+        },
+        "luma_mean": {
+          "value": [
+            124.71,
+            67.5
+          ],
+          "confidence": "measured",
+          "curve": "step-down across cut"
+        },
+        "r_over_b": {
+          "value": [
+            0.774,
+            0.669
+          ],
+          "confidence": "measured"
+        },
+        "luma_std": {
+          "value": [
+            39.02,
+            35.1
+          ],
+          "confidence": "measured"
+        }
+      },
+      "trigger": "transcript 20.48s \"Derken tayfun bastırıyor\"",
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 605,
+        "end_frame": 709,
+        "start_s": 20.1667,
+        "end_s": 23.6667
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-012_000681.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-EXP-004",
+      "type": "exposure_phase",
+      "function": "Kriz: karanlık iç mekân (gerilim zirvesi)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "luma_mean": {
+          "value": 73.55,
+          "confidence": "measured",
+          "range": [
+            67.88,
+            76.83
+          ]
+        },
+        "luma_std": {
+          "value": 43.15,
+          "confidence": "measured"
+        },
+        "r_over_b": {
+          "value": 1.35,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "LGT-GRADE-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 710,
+        "end_frame": 898,
+        "start_s": 23.6667,
+        "end_s": 29.9667
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json",
+          "note": "23.92-29.8s"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-EXP-005",
+      "type": "exposure_phase",
+      "function": "Rahatlama: fırtına sonrası mavi gökli dış sokak",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "luma_mean": {
+          "value": 99.32,
+          "confidence": "measured"
+        },
+        "luma_std": {
+          "value": 55.28,
+          "confidence": "measured"
+        },
+        "r_over_b": {
+          "value": 0.621,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 899,
+        "end_frame": 961,
+        "start_s": 29.9667,
+        "end_s": 32.0667
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json",
+          "note": "30.18s \"Fırtına diniyor\""
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-EXP-006",
+      "type": "exposure_phase",
+      "function": "Açıklama: standart iç mekân pozlaması",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "luma_mean": {
+          "value": 95.38,
+          "confidence": "measured",
+          "range": [
+            85.34,
+            103.89
+          ]
+        },
+        "luma_std": {
+          "value": 46.91,
+          "confidence": "measured"
+        },
+        "r_over_b": {
+          "value": 1.43,
+          "confidence": "measured",
+          "range": [
+            1.032,
+            1.671
+          ]
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "SHOT-022 istisnası LGT-EXP-007"
+      ],
+      "time_range": {
+        "start_frame": 962,
+        "end_frame": 1487,
+        "start_s": 32.0667,
+        "end_s": 49.6
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-EXP-007",
+      "type": "exposure_dip",
+      "function": "Gag vurgusu: deniz tutması, karanlık-soğuk düşüş",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "luma_mean": {
+          "value": 64.59,
+          "confidence": "measured"
+        },
+        "r_over_b": {
+          "value": 0.617,
+          "confidence": "measured"
+        },
+        "saturation_mean": {
+          "value": 0.2535,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1260,
+        "end_frame": 1304,
+        "start_s": 42.0,
+        "end_s": 43.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json",
+          "note": "42.26-43.46s"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-EXP-008",
+      "type": "exposure_phase",
+      "function": "Günümüz: pencere gün ışıklı bilet gişesi, en yüksek kontrast",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "luma_mean": {
+          "value": 124.95,
+          "confidence": "measured"
+        },
+        "luma_std": {
+          "value": 70.35,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1488,
+        "end_frame": 1534,
+        "start_s": 49.6,
+        "end_s": 51.1667
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-025_001511.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-GRADE-002",
+      "type": "color_grade_shift",
+      "function": "Kapanış: en sıcak ve en doygun kare",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "r_over_b": {
+          "value": 2.409,
+          "confidence": "measured"
+        },
+        "saturation_mean": {
+          "value": 0.5078,
+          "confidence": "measured"
+        },
+        "luma_mean": {
+          "value": 118.77,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1535,
+        "end_frame": 1664,
+        "start_s": 51.1667,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/lighting_measurements.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-CHAR-001",
+      "type": "character_flat_shading",
+      "function": "Karakterler ışıktan bağımsız sabit beyaz dolgu; ortamdan 1.6-3.6x parlak okunurluk sağlar",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "head_luma": {
+          "value": 249.1,
+          "confidence": "measured",
+          "range": [
+            248.1,
+            251.1
+          ]
+        },
+        "head_to_frame_ratio": {
+          "value": [
+            1.58,
+            3.58
+          ],
+          "confidence": "measured"
+        },
+        "directional_shading": {
+          "value": false,
+          "confidence": "observed"
+        },
+        "specular": {
+          "value": false,
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Kafa luması sahne pozlamasıyla değişmez; reconstruction da karakter katmanı unlit render edilmeli"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/lighting_measurements.json",
+          "note": "character_head"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-013_000743.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "LGT-KEY-001",
+      "type": "directional_key_light",
+      "function": "Gündüz güneş tipi ana ışık (ortam için)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "direction_screen": {
+          "value": "arka-sağ-üst (topun sağ-üst speküleri, üst-orta parlama)",
+          "confidence": "inferred_low"
+        },
+        "shadow_edge": {
+          "value": "hard",
+          "confidence": "observed"
+        },
+        "shadow_angle_deg": {
+          "value": null,
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "shadow_angle_deg unknowns listesinde"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 503,
+        "start_s": 3.1,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        }
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "LGT-PRAC-001",
+      "type": "practical_emissive_lights",
+      "function": "Tayfun sokağı: sıcak pencere ışıkları + neon tabelalar, ıslak zemin yansıması",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "window_color": {
+          "value": "warm yellow",
+          "confidence": "observed"
+        },
+        "neon_colors": {
+          "value": [
+            "pink",
+            "green",
+            "red"
+          ],
+          "confidence": "observed"
+        },
+        "wet_reflection": {
+          "value": true,
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 653,
+        "end_frame": 709,
+        "start_s": 21.7667,
+        "end_s": 23.6667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-012_000681.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "LGT-AMB-001",
+      "type": "ambient_interior",
+      "function": "Top odası: mavi ortam + mavi emisif ekranlar, parlak zemin yansıması, altın top üzerinde sıcak highlight",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "ambient_hue": {
+          "value": "blue/navy",
+          "confidence": "observed"
+        },
+        "floor_reflection": {
+          "value": true,
+          "confidence": "observed"
+        },
+        "luma_top_vs_bottom": {
+          "value": "üst yarı daha parlak",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 962,
+        "end_frame": 1487,
+        "start_s": 32.0667,
+        "end_s": 49.6
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-018_001075.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/lighting_measurements.json",
+          "note": "luma_top_half/bottom_half"
+        }
+      ],
+      "confidence": "observed"
+    }
+  ]
+}

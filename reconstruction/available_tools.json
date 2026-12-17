@@ -1,0 +1,103 @@
+{
+  "binaries": {
+    "ffmpeg": {
+      "available": true,
+      "path": "/usr/bin/ffmpeg",
+      "version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers"
+    },
+    "ffprobe": {
+      "available": true,
+      "path": "/usr/bin/ffprobe",
+      "version": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers"
+    },
+    "blender": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "node": {
+      "available": true,
+      "path": "/opt/node22/bin/node",
+      "version": "v22.23.5"
+    },
+    "npx": {
+      "available": true,
+      "path": "/opt/node22/bin/npx",
+      "version": "10.9.9"
+    },
+    "python3": {
+      "available": true,
+      "path": "/usr/local/bin/python3",
+      "version": "Python 3.13.18"
+    },
+    "inkscape": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "magick": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "convert": {
+      "available": true,
+      "path": "/usr/bin/convert",
+      "version": "Version: ImageMagick 6.9.12-98 Q16 x86_64 18038 https://legacy.imagemagick.org"
+    },
+    "manim": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "sox": {
+      "available": false,
+      "path": null,
+      "version": null
+    },
+    "chromium": {
+      "available": false,
+      "path": null,
+      "version": null
+    }
+  },
+  "python_modules": {
+    "numpy": {
+      "available": true
+    },
+    "PIL": {
+      "available": true
+    },
+    "cv2": {
+      "available": false
+    },
+    "cairo": {
+      "available": false
+    },
+    "skia": {
+      "available": false
+    },
+    "moviepy": {
+      "available": false
+    },
+    "manim": {
+      "available": false
+    },
+    "pygame": {
+      "available": false
+    },
+    "matplotlib": {
+      "available": false
+    },
+    "scipy": {
+      "available": false
+    },
+    "bpy": {
+      "available": false
+    },
+    "jsonschema": {
+      "available": true
+    }
+  },
+  "remotion_project": false
+}

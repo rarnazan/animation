@@ -1,0 +1,1885 @@
+{
+  "agent": "CHARACTER",
+  "version": 1,
+  "status": "complete",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "cast": "Patron (mor takım, bıyık; finalde gişe görevlisi), Mühendis (mavi tulum, beyaz baret, gözlük, telsiz), 2 İşçi (sarı baret, turuncu yelek), 6 turist varyantı",
+    "template": "yatay elips kafa h/w≈0.89 + fasulye gövde + 0.08 HU çubuk uzuv + top el; boyun/burun/parmak yok",
+    "proportions_HU": "Patron toplam 3.2, çene→ayak 2.33, gövde gen. 0.96; Mühendis çene→ayak 2.79, gövde gen. 0.60",
+    "rig": "root>hips>body>head; spline kollar; dizli bacaklar; yüz swap + ter/yeşil overlay",
+    "render_question": "Dolly'de derinliğe uygun ölçek (×1.70 Patron vs ×1.94 ön tabela); kafa hiç dönmüyor → 3D sahnede 2D billboard en olası (inferred_low)",
+    "key_finding": "Patronun saçı SHOT-010'da siyah→gri: 11 yıllık zaman atlaması karakter varyantıyla anlatılıyor",
+    "measurement_note": "HU = kafa dış genişliği; ölçümler tam çözünürlük ffmpeg karelerinden (scratchpad chr/)"
+  },
+  "scope": [
+    "Anatomik oranlar",
+    "Baş ve gövde oranı (kafa birimi cinsinden boy)",
+    "Kol ve bacak uzunlukları",
+    "Eklem konumları",
+    "İskelet yapısı (kemik hiyerarşisi)",
+    "Silüet",
+    "Yüz geometrisi",
+    "Mimikler (ifade seti)",
+    "Kıyafet geometrisi",
+    "Rig gereksinimleri",
+    "Hareket kısıtlamaları",
+    "Karakter tutarlılığı"
+  ],
+  "observations": [
+    {
+      "id": "CHR-OBS-001",
+      "statement": "Karakter envanteri (48 keyframe + kontak sayfası + tam çözünürlük kareler): Patron (mor takım, sarı kravat, beyaz yaka, kırmızı yaka çiçeği, bıyık) f0-f90, f250, f504-f603, f743, f803, f864, f1047-f1095, f1194, f1343, f1383-f1662; Mühendis (mavi tulum, beyaz baret, yuvarlak gözlük, sarı telsiz) f121, f250, f285-f321, f394, f864, f1136, f1239; İşçi x2 (sarı baret, turuncu yelek, mavi gövde) f803, f864; Turistler (sarı tulum+kırmızı-beyaz hasır şapka+fotoğraf makinesi; turkuaz-siyah küt saç; turuncu-kızıl saç; pembe-kızıl saç; yeşil-kırmızı/beyaz kep; mor-mavi kep-keçi sakal) f960, f1282, f1404, f1485, f1535. Gişe görevlisi ayrı karakter değil: Patron gişe arkasında (SHOT-024..026).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/frames/contact_sheet.jpg"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121",
+          "note": "Mühendis tam boy"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194",
+          "note": "Patron tam boy"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame803",
+          "note": "2 işçi + Patron"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1404",
+          "note": "turist kuyruğu + Patron gişede"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1282",
+          "note": "4 turist deniz tutmuş"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-OBS-002",
+      "statement": "Patron kafası yatay elips: dış kontur genişliği 211 px (x257-467) ve yüksekliği ~185 px (y479-663) @f1194; 201 px × ~180 px @f1343. Yükseklik/genişlik = 0.88-0.90. Kafa alt kenarı gövde üstünü örter, boyun yok.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)",
+          "note": "f_001194 satır y580, sütun x362; f_001343 satır y520-545, sütun x255"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-003",
+      "statement": "Patron (HU = kafa dış genişliği): çene→ayak tabanı 490 px/211 = 2.32 HU @f1194; 468 px/201 = 2.33 HU @f1343. Kafa üstü→ayak 674/211 = 3.19 HU @f1194; 647/201 = 3.22 HU @f1343. Görünen gövde (çene→gövde altı) 1.14 HU @f1194 (663→~900; alt kenar altyazıyla örtülü, bacak başlangıcı y904), 1.10 HU @f1343 (639→~860). Bacak 1.18 HU (904→1153) @f1194, 1.23 HU (860→1107) @f1343. Gövde dış genişliği ~200 px = 0.95 HU @f1194 (y850), 195 px = 0.97 HU @f1343 (y800).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)",
+          "note": "f_001194 sütun x318/x405 bacak y904-1153; f_001343 feet.py en alt siyah y1107"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-004",
+      "statement": "Mühendis (HU = kafa dış genişliği; kafa üstü baretle örtülü): f121 kafa 176 px (x369-545), çene y763, gövde altı y~988, ayak y1255 → gövde 1.28 HU, bacak 1.52 HU, çene→ayak 2.80 HU. f321 kafa 207 px (x262-468), çene y607, gövde altı ~903 (altyazıyla örtülü), ayak y1180 → gövde 1.43 HU, bacak 1.34 HU, çene→ayak 2.77 HU. Gövde genişliği 104 px = 0.59 HU @f121 (y900-940), 127 px = 0.61 HU @f321 (y760).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)",
+          "note": "f_000121 sütun x455/x435/x507; f_000321 sütun x365/x320, feet.py"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame321"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-005",
+      "statement": "Çubuk uzuv kalınlığı: Patron bacak 17 px (f1194 y1000: x306-322, x405-421), 16-17 px (f1343 y1000); kol 17-20 px (f1194 y600-640 dikey kol); el ucu yuvarlak top ~29 px (f1194 x530-558). Mühendis bacak 14-16 px (f121 y1100/1200), 18 px (f321 y1000). → 0.011-0.014·H; HU cinsinden 0.08-0.087 (her iki karakterde aynı oran). El topu ≈0.14 HU.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame321"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-006",
+      "statement": "Kostüm renkleri (kutu medyanı): Patron ceket açık sol yüz #ac4de9/#a847e5, koyu sağ yüz #961fe5 (f1194 y780 profil: sol #a539e7-#bc62f2, sağ #951ee6); f46 #ac4ce7, f1075 #ab4be8 (sahne lumaları farklı); kravat #fccd30; yaka çiçeği #d82d37. Mühendis tulum açık sol #47a1f9/#57b2f9, koyu sağ #2887eb (f121); baret #f7f3e7. İşçi baret #fcbd18, yelek #fe823c, gövde #1d56e8 (f803). Turistler: sarı tulum #fdc90e (f1404), turkuaz #18eac6 (f1404)/#28e8d6 (f1282), turuncu #fe8638/#fc8e45, pembe #f83b69, yeşil #37cc34, mor #8d32e8 + mavi kep #2d73d7 (f1404); hasır şapka bandı #fd4626 (f1485). Yanak allığı #ffe0d8-#fbecee civarı.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "PIL kutu medyanı (ffmpeg tam çözünürlük kare)",
+          "note": "samp.py"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame803"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1404"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1282"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1485"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame46"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1075"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-007",
+      "statement": "Patron saç/bıyık rengi zamanla değişir: SHOT-001 f46 saç #1b102b, SHOT-010 başı f504 (2004 tabelası) #1f192e siyah; SHOT-010 sonu f603 (2015 tabelası) #a6a3a9 gri; sonraki tüm sahnelerde gri (f743, f803, f1194 #b7adb8, f1343, f1560). Bıyık da siyahtan griye geçer (f46 siyah, f1194 gri).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "PIL kutu medyanı (ffmpeg tam çözünürlük kare)",
+          "note": "saç bandı kutuları"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame46"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame504"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame603"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/k_000504.png",
+          "note": "2004/2007 koyu saç"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-010_000554.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-008",
+      "statement": "Yüz geometrisi: gözler siyah konturlu beyaz daire + siyah nokta göz bebeği (Patron, işçiler, turistler); Mühendiste ince siyah yuvarlak gözlük çerçevesi + köprü, gözler dikey oval siyah nokta (f121, f321); kaşlar kalın kısa siyah çubuk (açısı ifadeye göre değişir); burun yok; Patron bıyığı çift kıvrık (f1194, f1343); yanaklarda pembe yumuşak allık; ağız ya tek çizgi (gülümseme/düz) ya da siyah konturlu açık şekil (iç koyu, pembe-kırmızı dil) ya da dişli dikdörtgen (sıkılı dişler). Kadın turistlerde kirpik çizgisi (f1282 pembe, f1404 turkuaz).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194",
+          "note": "3x yakın: crop_1194_head"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121",
+          "note": "crop_121_head"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1282"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1404"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-OBS-009",
+      "statement": "Gövde: dikey hap/fasulye (üst dar, alt geniş yuvarlak), tek renk + sol yüzde açık ton bandı, siyah değişken kontur. Patron: ceket yakası, 2x3 sarı düğme, 2 cep çizgisi, beyaz V yaka, sarı kravat, kırmızı çiçek (f1194, f1343). Mühendis: beyaz yaka uçları, turuncu fermuar çizgisi, kalem cebi, 2 cep + kesikli dikiş çizgisi (f121, f321, f394). İşçi: mavi gövde üstüne turuncu yelek panelleri, sarı şerit (f803).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame394"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame803"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-OBS-010",
+      "statement": "Eklem davranışı: kollar tek parça kıvrımlı 'noodle' eğri, belirgin dirsek köşesi yok, uçta yuvarlak el (f46 iki kol yukarı yay, f121 sol kol bükük yay, f1075 iki kol yanlara yay); bacaklarda yürürken diz kırılması görülüyor (f530 bir bacak geriye bükük, SHOT-010 parmak ucu yürüyüş); ayak küçük siyah oval. Gövde+kafa birlikte kalçadan rijit eğiliyor (SHOT-018 f1047-1095: gövde sağa/sola yatarken kafa gövdeye sabit, düğme/yaka gövdeyle dönüyor).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame46"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1075"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame530",
+          "note": "diz bükülmesi + hareket bulanıklığı"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1047"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1059"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1083"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1095"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-OBS-011",
+      "statement": "Hiçbir incelenen karede kafa profil/3/4 görünüme dönmüyor; yüz her zaman kameraya bakıyor. SHOT-018'de gövde düzlem içinde ±eğilirken kafa dairesi ve yüz öğeleri düzlem içi dönüyor, silüet daralması/genişlemesi yok. SHOT-001 alçak açı (f0-f90) ve SHOT-024 göz hizası çekimlerde kafa silüeti aynı yatay elips.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/frames/contact_sheet.jpg"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1047"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1095"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame0"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame90"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1485"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-OBS-012",
+      "statement": "SHOT-024 dolly-in (f1383→f1485) ölçek oranları: gişe arkasındaki Patron kafa genişliği 83→141 px (×1.70); gişe önündeki 'MERAK ETMEYİN' tabelası iç beyaz yüksekliği 49→95 px (×1.94); turist (sarı) kafa 106→197 px (×1.86). Kameraya daha yakın nesne daha çok büyüyor; Patron gişeden daha derinde.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)",
+          "note": "f_001383 y600-620, f_001485 y560-590 kafa konturları; tabela x140 dikey beyaz koşusu"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1383"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1485"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-013",
+      "statement": "Mühendis gövde/bacak ayrımı kamera açısına göre değişiyor (f121 alçak açı: gövde 1.28/bacak 1.52 HU; f321: 1.43/1.34 HU) ama çene→ayak toplamı sabit (2.80 / 2.77 HU).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame321"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-014",
+      "statement": "Turist boyları aynı karede farklı: f1282 kafa genişlikleri turkuaz 137, pembe 147, yeşil 133, turuncu 148 px; pembe kafa üstü y499→ayak y993 = 3.36 HU; turuncu y568→y995 = 2.89 HU; turkuaz ve yeşil ayakları zemin çizgileri/altyazı nedeniyle güvenilir ölçülemedi.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)",
+          "note": "feet.py bant ölçümleri"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1282"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-015",
+      "statement": "Mide bulantısı varyantı: SHOT-022 f1282'de 4 turistin yüz dolgusu beyaz yerine yeşil #afdc78 (normal yüz #fefaea civarı), yarı kapalı göz kapakları, yukarı eğik kaşlar, küçük aşağı ağız, el ağızda; iki turistte kahverengi kâğıt kusma torbası.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "PIL kutu medyanı (ffmpeg tam çözünürlük kare)",
+          "note": "f_001282 yüz kutuları"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1282"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-016",
+      "statement": "Aksesuar/prop tutma: Mühendis sarı telsiz (f121 sağ el, f321 göğüste asılı); Patron rulo kâğıt kaldırıyor (f250), halat (f803), fatura (f1343), bilet (f1560); turist göğüste fotoğraf makinesi + kırmızı askı (f1404, f1485). El her zaman top; parmak yok, prop ele yapışık.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame321"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame250"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame803"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1560"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1485"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-OBS-017",
+      "statement": "SHOT-010 yürüyüşünde bacaklarda hareket bulanıklığı var (f530), kafa/gövde keskin.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame530"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-OBS-018",
+      "statement": "Kafa kontur kalınlığı f1194: sol 13 px (x257-269), sağ 6 px (x462-467); f1343 sağ kenarda gri saç bölgesinde saf siyah kontur kesiliyor (x346-360 RGB 111-184, siyah koşu yok).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        }
+      ],
+      "confidence": "measured"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "CHR-INF-001",
+      "statement": "Tüm karakterler tek bir parametrik şablondan türetiliyor: yatay elips kafa (h/w≈0.89) + fasulye gövde + 0.08 HU kalınlığında siyah çubuk uzuvlar + top el. Kimlik yalnızca gövde rengi/genişliği, şapka/saç/gözlük/bıyık ve boyla veriliyor.",
+      "based_on": [
+        "CHR-OBS-001",
+        "CHR-OBS-002",
+        "CHR-OBS-005",
+        "CHR-OBS-008",
+        "CHR-OBS-009"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CHR-INF-002",
+      "statement": "Patron 'tıknaz' tip (toplam ≈3.2 HU, gövde genişliği ≈0.96 HU, çene→ayak 2.33 HU); Mühendis 'ince uzun' tip (çene→ayak ≈2.79 HU, gövde genişliği ≈0.60 HU). Oranlar karakter başına iki farklı karede %1-3 içinde tekrarlanıyor → sabit model ölçüleri.",
+      "based_on": [
+        "CHR-OBS-003",
+        "CHR-OBS-004"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CHR-INF-003",
+      "statement": "Karakterler sahne derinliğine doğru yerleştirilmiş (dolly sırasında derinliğe uygun ölçek farkı): ya 3D sahnede kameraya bakan düz kart/billboard üzerinde 2D kesme-figür (cut-out) olarak, ya da yüzü daima kameraya bakan unlit toon mesh olarak. Profil/3/4 dönüş hiç görülmemesi, düzlem içi rijit eğilme ve ışıksız sabit dolgu 2D kart (billboard) hipotezini destekliyor; tam 3D dönüş kanıtı yok.",
+      "based_on": [
+        "CHR-OBS-011",
+        "CHR-OBS-012",
+        "CHR-OBS-010",
+        "STY-OBS-008",
+        "STY-OBS-009"
+      ],
+      "alternatives": [
+        "Karakterler ayrı 2D katman olarak render edilip 3D plakaya kamera izlemeyle kompozit edilmiş ve ölçek elle eşleştirilmiş olabilir",
+        "Tamamen unlit 3D mesh + inverted-hull outline; yüz dokusu kameraya dönük kalacak şekilde animasyonlanmış olabilir"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "CHR-INF-004",
+      "statement": "Mühendisteki gövde/bacak oranı farkı (toplam sabitken) kamera dikey açısından kaynaklanan perspektif kısalması veya gövde-kalça pivotunun farklı karelerde kaydırılması (rig stretch) olabilir; reconstruction'da tek değer yerine aralık kullanılmalı.",
+      "based_on": [
+        "CHR-OBS-013"
+      ],
+      "alternatives": [
+        "Ölçüm hatası: gövde alt kenarı f321'de altyazı altında kaldığından ±15 px belirsiz"
+      ],
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "CHR-INF-005",
+      "statement": "Rig asgari kemik seti (yalnızca gözlenen hareketlerden): root → hips (pivot, gövde+kafa rijit eğilme) → body → head (gövdeye sabit; düzlem içi küçük eğim) ; body → arm_L/arm_R (spline/bezier 'noodle' kol, 2-3 kontrol noktası, uçta hand topu + prop soketi); hips → thigh_L/R → shin_L/R → foot_L/R (diz gözlendi). Yüz: göz/kaş/ağız/bıyık için değiştirilebilir sprite (swap) katmanları; ter damlası ve yüz rengi (yeşil) ayrı overlay. Dirsek, parmak, boyun, omurga bükülmesi, kafa yaw kemiği önerilmez (gözlenmedi).",
+      "based_on": [
+        "CHR-OBS-010",
+        "CHR-OBS-011",
+        "CHR-OBS-015",
+        "CHR-OBS-016"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CHR-INF-006",
+      "statement": "Ceket/tulumda sol açık-sağ koyu iki ton, sahne ışığından bağımsız sabit (Patron mor f46/f1075/f1194 ±2 değer) → ışık değil, boyalı (baked) stilize gölge; karakter unlit.",
+      "based_on": [
+        "CHR-OBS-006",
+        "STY-OBS-008"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CHR-INF-007",
+      "statement": "Patronun saçının siyah→gri geçişi SHOT-010'daki 2004→2015 yıl tabelalarıyla eşzamanlı → zaman atlamasını karakter varyantıyla anlatan kasıtlı yaşlanma mekanizması; SHOT-010 sonrası 'yaşlı' varyant kalıcı.",
+      "based_on": [
+        "CHR-OBS-007"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CHR-INF-008",
+      "statement": "Mimik seti transkript duygusuyla birebir eşleşiyor: korku/şok (Ya düşerse, 0-3 sn), öfke (Binayı başımıza mı yıkacaksın 8.3 sn; Bağlayın şunu 27 sn; midemiz bulanmasın 44 sn), sakin gülümseme (Mühendis sakin / Güvenin bana 9.7-11.2 sn), endişe+ter (tam 1 metre savruluyor 24-26 sn), mide bulantısı (deniz tutardı 42-43 sn), kendinden emin gülümseme (Güvenin bana 53 sn, Patron).",
+      "based_on": [
+        "CHR-OBS-008",
+        "CHR-OBS-015",
+        "CHR-OBS-001"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CHR-INF-009",
+      "statement": "Turistler aynı şablonun boy (≈2.9-3.4 HU) ve renk varyasyonlarıyla üretilmiş arka plan kalabalığı; turkuaz-siyah saç ve turuncu-kızıl saç tasarımları SHOT-022 ve SHOT-024'te tekrar kullanılıyor.",
+      "based_on": [
+        "CHR-OBS-001",
+        "CHR-OBS-006",
+        "CHR-OBS-014"
+      ],
+      "confidence": "inferred_low"
+    }
+  ],
+  "unknowns": [
+    {
+      "parameter": "Karakter render tekniği kesin ayrımı (2D billboard kart vs. unlit 3D mesh vs. 2D kompozit)",
+      "reason": "Kafa hiç dönmüyor; dolly ölçeklemesi üç yöntemde de üretilebilir.",
+      "how_to_resolve": "Kamera orbit yapan bir sahnede (yatay paralaks) karakter genişliğinin cos(açı) ile daralıp daralmadığını ölç; kart ise yatay sıkışma, mesh ise silüet değişimi, billboard ise değişim yok."
+    },
+    {
+      "parameter": "Mühendis ve işçilerin kafa yüksekliği / kafa üstü",
+      "reason": "Baretler kafa üstünü örtüyor.",
+      "how_to_resolve": "Baretsiz bir kare yok; Patron oranı (h/w 0.88-0.90) şablon varsayımı olarak kullanılabilir (hypothesis)."
+    },
+    {
+      "parameter": "Gövde üst sınırı (kafa altında kalan kısım) ve kalça pivot noktası",
+      "reason": "Kafa gövdeyi örtüyor; pivot yalnızca SHOT-018 eğilmesinden tahmin edilebilir.",
+      "how_to_resolve": "SHOT-018 ardışık karelerde gövde ekseni açısını ve sabit kalan noktayı izleyerek pivotu hesapla (MOTION ajanı)."
+    },
+    {
+      "parameter": "Kol uzunluğu (omuz→el) HU cinsinden",
+      "reason": "Kollar sürekli kıvrımlı yay; omuz bağlantı noktası gövde konturu üzerinde belirsiz.",
+      "how_to_resolve": "Kol düz uzandığı bir karede (ör. SHOT-005 f297-309 işaret etme) eğri boyunca yay uzunluğu ölç."
+    },
+    {
+      "parameter": "Gövde alt kenarının kesin y değeri (f1194, f1343, f321)",
+      "reason": "Altyazı (y≈860-910) gövde altını örtüyor.",
+      "how_to_resolve": "Altyazının olmadığı ara karelerde (kelime geçişleri) aynı pozu bul ve tekrar ölç."
+    },
+    {
+      "parameter": "İşçi ve turistlerin tam oranları (gövde genişliği, bacak boyu)",
+      "reason": "Kısmi örtüşme, kalabalık, altyazı ve zemin çizgileri ölçümü bozuyor.",
+      "how_to_resolve": "Maskeleme aracı (renk segmentasyonu + bağlı bileşen) ekleyip SHOT-022/024 karelerinde otomatik ölç."
+    },
+    {
+      "parameter": "Ağız şekillerinin konuşma (lip-sync) ile senkronu",
+      "reason": "Kelime zaman damgaları ile ağız açıklığı kare kare ölçülmedi.",
+      "how_to_resolve": "SHOT-005 ve SHOT-026'da ağız bölgesi siyah/kırmızı piksel alanını kare kare çıkarıp transcript words ile korelasyon hesapla."
+    },
+    {
+      "parameter": "Kontur kalınlığının değişken taraflılığı (sol kalın) karakter dönüşünde korunuyor mu",
+      "reason": "SHOT-018 eğilmesinde kontur ölçülmedi; f1343'te sağ kontur saç bölgesinde kesiliyor.",
+      "how_to_resolve": "f1047 ve f1095'te kafa çevresi radyal kontur ölçümü yap (STY-OBS-007 yöntemi)."
+    }
+  ],
+  "components": [
+    {
+      "id": "CHR-TMPL-001",
+      "type": "character_template",
+      "function": "Tüm karakterlerin ortak geometrik şablonu (kafa+fasulye gövde+çubuk uzuv).",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "head_shape": {
+          "value": "yatay elips, tam beyaz/krem dolgu #FEFAEA",
+          "confidence": "observed"
+        },
+        "head_aspect_h_over_w": {
+          "value": 0.89,
+          "confidence": "measured",
+          "range": [
+            0.88,
+            0.9
+          ]
+        },
+        "head_unit_definition": {
+          "value": "HU = kafa dış kontur genişliği (yatay)",
+          "confidence": "observed"
+        },
+        "neck": {
+          "value": "yok; kafa gövde üstünü örter",
+          "confidence": "observed"
+        },
+        "body_shape": {
+          "value": "dikey fasulye/hap, alt geniş",
+          "confidence": "observed"
+        },
+        "limb_thickness": {
+          "value": 0.083,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            0.08,
+            0.087
+          ]
+        },
+        "limb_thickness_px_per_H": {
+          "value": 0.0125,
+          "confidence": "measured",
+          "unit": "·H",
+          "range": [
+            0.011,
+            0.014
+          ]
+        },
+        "hand": {
+          "value": "siyah dolu top, parmaksız",
+          "confidence": "observed"
+        },
+        "hand_diameter": {
+          "value": 0.14,
+          "confidence": "measured",
+          "unit": "HU"
+        },
+        "foot": {
+          "value": "küçük siyah oval",
+          "confidence": "observed"
+        },
+        "outline": {
+          "value": "siyah, değişken: sol ~13 px, sağ ~6 px @1280 (STY-LINE-001)",
+          "confidence": "measured"
+        },
+        "body_two_tone": {
+          "value": "sol yüz açık, sağ yüz koyu ton (baked)",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "STY-CHAR-001",
+        "STY-LINE-001"
+      ],
+      "constraints": [
+        "Yüz daima kameraya bakar",
+        "Karakter yer gölgesi düşürmez (STY-OBS-009)"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        },
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-CAST-001",
+      "type": "character",
+      "function": "Patron: korkak/öfkeli yatırımcı; anlatının ana tepki karakteri, finalde gişe görevlisi.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "body_color_light": {
+          "value": "#ac4de9",
+          "confidence": "measured"
+        },
+        "body_color_dark": {
+          "value": "#961fe5",
+          "confidence": "measured"
+        },
+        "tie_color": {
+          "value": "#fccd30",
+          "confidence": "measured"
+        },
+        "boutonniere_color": {
+          "value": "#d82d37",
+          "confidence": "measured"
+        },
+        "shirt_collar": {
+          "value": "beyaz V",
+          "confidence": "observed"
+        },
+        "buttons": {
+          "value": "2x3 sarı düğme + 2 cep çizgisi + yaka",
+          "confidence": "observed"
+        },
+        "hair_young": {
+          "value": "#1f192e",
+          "confidence": "measured"
+        },
+        "hair_old": {
+          "value": "#a6a3a9–#b7adb8",
+          "confidence": "measured"
+        },
+        "mustache": {
+          "value": "çift kıvrık; genç siyah, yaşlı gri",
+          "confidence": "observed"
+        },
+        "head_width_px": {
+          "value": 211,
+          "confidence": "measured",
+          "unit": "px@1280 (f1194)",
+          "range": [
+            201,
+            211
+          ]
+        },
+        "total_height": {
+          "value": 3.2,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            3.19,
+            3.22
+          ]
+        },
+        "chin_to_feet": {
+          "value": 2.33,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            2.32,
+            2.33
+          ]
+        },
+        "body_visible_height": {
+          "value": 1.12,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            1.1,
+            1.14
+          ]
+        },
+        "body_width": {
+          "value": 0.96,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            0.95,
+            0.97
+          ]
+        },
+        "leg_length": {
+          "value": 1.2,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            1.18,
+            1.23
+          ]
+        },
+        "leg_thickness_px": {
+          "value": 17,
+          "confidence": "measured",
+          "unit": "px@1280",
+          "range": [
+            16,
+            17
+          ]
+        },
+        "arm_thickness_px": {
+          "value": 18,
+          "confidence": "measured",
+          "unit": "px@1280",
+          "range": [
+            17,
+            20
+          ]
+        },
+        "arm_length": {
+          "value": null,
+          "confidence": "hypothesis",
+          "unit": "HU"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-TMPL-001"
+      ],
+      "constraints": [
+        "arm_length ölçülmedi (unknowns)",
+        "SHOT-010 sonrası yalnız yaşlı varyant"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame46"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame504"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame603"
+        },
+        {
+          "source": "tool",
+          "ref": "PIL kutu medyanı (ffmpeg tam çözünürlük kare)"
+        },
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-CAST-002",
+      "type": "character",
+      "function": "Mühendis: sakin uzman; sönümleyiciyi savunan ve açıklayan karakter.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "body_color_light": {
+          "value": "#57b2f9",
+          "confidence": "measured"
+        },
+        "body_color_dark": {
+          "value": "#2887eb",
+          "confidence": "measured"
+        },
+        "helmet": {
+          "value": "beyaz baret #f7f3e7, geniş siperlik",
+          "confidence": "measured"
+        },
+        "glasses": {
+          "value": "ince siyah yuvarlak çerçeve + köprü",
+          "confidence": "observed"
+        },
+        "hair": {
+          "value": "siyah, sağ yanda görünür",
+          "confidence": "observed"
+        },
+        "accessory": {
+          "value": "sarı telsiz (sağ el / göğüs)",
+          "confidence": "observed"
+        },
+        "suit_details": {
+          "value": "beyaz yaka uçları, turuncu fermuar, kalem cebi, 2 cep, kesikli dikiş",
+          "confidence": "observed"
+        },
+        "head_width_px": {
+          "value": 207,
+          "confidence": "measured",
+          "unit": "px@1280 (f321)",
+          "range": [
+            176,
+            207
+          ]
+        },
+        "chin_to_feet": {
+          "value": 2.79,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            2.77,
+            2.8
+          ]
+        },
+        "body_visible_height": {
+          "value": 1.35,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            1.28,
+            1.43
+          ]
+        },
+        "body_width": {
+          "value": 0.6,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            0.59,
+            0.61
+          ]
+        },
+        "leg_length": {
+          "value": 1.43,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            1.34,
+            1.52
+          ]
+        },
+        "leg_thickness_px": {
+          "value": 16,
+          "confidence": "measured",
+          "unit": "px@1280",
+          "range": [
+            14,
+            18
+          ]
+        },
+        "head_height": {
+          "value": null,
+          "confidence": "hypothesis",
+          "unit": "HU"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-TMPL-001"
+      ],
+      "constraints": [
+        "Kafa yüksekliği baret nedeniyle ölçülemedi",
+        "Gövde/bacak ayrımı kamera açısına duyarlı (CHR-INF-004)"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame321"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame394"
+        },
+        {
+          "source": "tool",
+          "ref": "PIL kutu medyanı (ffmpeg tam çözünürlük kare)"
+        },
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-CAST-003",
+      "type": "character",
+      "function": "İşçi (2 adet, simetrik yerleşim): Patronun 'bağlayın' emrine tepki veren yan karakterler.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "helmet": {
+          "value": "#fcbd18 sarı baret",
+          "confidence": "measured"
+        },
+        "vest": {
+          "value": "#fe823c turuncu yelek + sarı şerit",
+          "confidence": "measured"
+        },
+        "body": {
+          "value": "#1d56e8 mavi",
+          "confidence": "measured"
+        },
+        "expression": {
+          "value": "korku: geniş göz, yana bakış, açık ağız, ter damlası",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-TMPL-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 777,
+        "end_frame": 898,
+        "start_s": 25.9,
+        "end_s": 29.9667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame803"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame864"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-CAST-004",
+      "type": "character_set",
+      "function": "Turistler/kalabalık: final bölümünde bilet kuyruğu, deniz tutması gag'i, sokak sahnesi.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "variant_yellow": {
+          "value": "sarı tulum #fdc90e, kırmızı-beyaz hasır şapka (bant #fd4626), fotoğraf makinesi + kırmızı askı",
+          "confidence": "measured"
+        },
+        "variant_teal": {
+          "value": "turkuaz #18eac6–#28e8d6, siyah küt saç, kirpik",
+          "confidence": "measured"
+        },
+        "variant_orange": {
+          "value": "turuncu #fc8e45–#fe8638, kızıl-kahve saç, yaka",
+          "confidence": "measured"
+        },
+        "variant_pink": {
+          "value": "pembe #f83b69, kızıl saç, kirpik",
+          "confidence": "measured"
+        },
+        "variant_green": {
+          "value": "yeşil #37cc34, kırmızı-beyaz kep",
+          "confidence": "measured"
+        },
+        "variant_purple": {
+          "value": "mor #8d32e8, mavi kep #2d73d7, keçi sakal",
+          "confidence": "measured"
+        },
+        "total_height": {
+          "value": null,
+          "confidence": "measured",
+          "unit": "HU",
+          "range": [
+            2.89,
+            3.36
+          ]
+        },
+        "head_width_px_f1282": {
+          "value": [
+            137,
+            147,
+            133,
+            148
+          ],
+          "confidence": "measured",
+          "unit": "px"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-TMPL-001"
+      ],
+      "constraints": [
+        "Tam oranlar ölçülemedi (unknowns)"
+      ],
+      "time_range": {
+        "start_frame": 899,
+        "end_frame": 1664,
+        "start_s": 29.9667,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1282"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1404"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1485"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1535"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame960"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-VAR-001",
+      "type": "costume_variant",
+      "function": "Patron yaşlanma varyantı: zaman atlamasını saç/bıyık rengiyle anlatma.",
+      "initial_state": "genç: siyah saç/bıyık",
+      "final_state": "yaşlı: gri saç/bıyık",
+      "parameters": {
+        "hair_from": {
+          "value": "#1f192e",
+          "confidence": "measured"
+        },
+        "hair_to": {
+          "value": "#a6a3a9",
+          "confidence": "measured"
+        },
+        "transition_shot": {
+          "value": "SHOT-010 (2004→2015 yıl tabelaları)",
+          "confidence": "observed"
+        },
+        "transition_type": {
+          "value": null,
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": "SHOT-010 yıl tabelası geçişi",
+      "dependencies": [
+        "CHR-CAST-001"
+      ],
+      "constraints": [
+        "Geçişin ani mi kademeli mi olduğu kare kare ölçülmedi"
+      ],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.1667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame504"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame603"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/k_000504.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-FACE-001",
+      "type": "face_geometry",
+      "function": "Yüz öğeleri ve yerleşimi (swap tabanlı).",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "eyes": {
+          "value": "siyah konturlu beyaz daire + siyah nokta bebek; Mühendiste gözlük içinde dikey oval nokta",
+          "confidence": "observed"
+        },
+        "brows": {
+          "value": "kalın kısa siyah çubuk, açı ifadeyle değişir",
+          "confidence": "observed"
+        },
+        "nose": {
+          "value": "yok",
+          "confidence": "observed"
+        },
+        "mouth_types": {
+          "value": [
+            "tek çizgi gülümseme",
+            "düz çizgi",
+            "açık oval (koyu iç + pembe dil)",
+            "dişli dikdörtgen (sıkılı dişler)",
+            "küçük O"
+          ],
+          "confidence": "observed"
+        },
+        "cheeks": {
+          "value": "pembe yumuşak allık #ffe0d8 civarı",
+          "confidence": "measured"
+        },
+        "overlays": {
+          "value": [
+            "mavi ter damlası",
+            "yeşil yüz dolgusu #afdc78"
+          ],
+          "confidence": "measured"
+        },
+        "feature_block_position": {
+          "value": "kafanın orta-alt yarısı; gözler kafa merkezinin hemen üstünde",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-TMPL-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1282"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1047"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-EXPR-001",
+      "type": "expression",
+      "function": "Korku/şaşkınlık: kafa yukarı bakan iri göz, yukarı kaş, açık oval ağız.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "eyes": {
+          "value": "büyük beyaz daire, küçük bebek yukarı",
+          "confidence": "observed"
+        },
+        "mouth": {
+          "value": "açık oval + dil",
+          "confidence": "observed"
+        },
+        "transcript": {
+          "value": "Tepende 660 ton sallanıyor (0.0-3.1 sn)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-FACE-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 92,
+        "start_s": 0.0,
+        "end_s": 3.1
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame46"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame864"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-EXPR-002",
+      "type": "expression",
+      "function": "Endişe/yalvarma: kapalı sıkılmış göz veya iri göz + ter damlası, aşağı ağız.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "overlay": {
+          "value": "ter damlası",
+          "confidence": "observed"
+        },
+        "transcript": {
+          "value": "Ya düşerse? (2.2-3.1 sn); tam 1 metre savruluyor (23.9-25.9 sn); düşmemek için (35.1 sn)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-FACE-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame90"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame743"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1047"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1059"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-EXPR-003",
+      "type": "expression",
+      "function": "Öfke: içe çatık V kaşlar, sıkılı dişli dikdörtgen veya bağıran açık ağız.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "brows": {
+          "value": "V çatık",
+          "confidence": "observed"
+        },
+        "mouth": {
+          "value": "dişli dikdörtgen / açık bağırma",
+          "confidence": "observed"
+        },
+        "transcript": {
+          "value": "Binayı başımıza mı yıkacaksın (8.28 sn); Bağlayın şunu (26.96 sn); midemiz bulanmasın (43.8-46 sn)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-FACE-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame250"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame803"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-EXPR-004",
+      "type": "expression",
+      "function": "Sakin/güven veren gülümseme (Mühendis): nötr kaş, küçük yay ağız; konuşurken açık küçük ağız.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "transcript": {
+          "value": "Mühendis sakin. Güvenin bana. (9.66-11.2 sn)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-FACE-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame321"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-EXPR-005",
+      "type": "expression",
+      "function": "Sertlik/uyarı (Mühendis): düz çizgi ağız, düz kaş; 'Sakın dokunmayın!'",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "transcript": {
+          "value": "Sakın dokunmayın (28.82-29.8 sn)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-FACE-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame250"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame864"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-EXPR-006",
+      "type": "expression",
+      "function": "Kararlılık/zorlanma (Patron denge tahtası): asimetrik çatık kaş, sıkılı düz dişler.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "transcript": {
+          "value": "öbür yana yatıyor (35.1-36.8 sn)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-FACE-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1083"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1095"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-EXPR-007",
+      "type": "expression",
+      "function": "Mide bulantısı: yeşil yüz dolgusu, yarı kapalı göz, yukarı eğik kaş, küçük aşağı ağız, el ağızda, kusma torbası.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "face_fill": {
+          "value": "#afdc78",
+          "confidence": "measured"
+        },
+        "transcript": {
+          "value": "hepimizi deniz tutardı (42.26-43.46 sn)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-FACE-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1260,
+        "end_frame": 1304,
+        "start_s": 42.0,
+        "end_s": 43.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1282"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-EXPR-008",
+      "type": "expression",
+      "function": "Kendinden emin/kurnaz gülümseme (Patron finali): geniş gülümseme, nötr kaş.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "transcript": {
+          "value": "Patron bileti uzatıyor. Güvenin bana. (51.4-53.4 sn)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-FACE-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1535,
+        "end_frame": 1664,
+        "start_s": 51.1667,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1560"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1599"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-EXPR-009",
+      "type": "expression",
+      "function": "Düşünceli tedirginlik: el çenede, parmak ucunda yürüyüş (Patron 11 yıl).",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "transcript": {
+          "value": "topun yanından parmak ucunda geçiyor (17.0-20.2 sn)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-FACE-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.1667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame504"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame546"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame603"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-RIG-001",
+      "type": "rig",
+      "function": "Gözlenen hareketlere dayalı asgari kemik hiyerarşisi.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "hierarchy": {
+          "value": "root>hips>body>head ; body>arm_L,arm_R(spline)>hand_L,hand_R(prop socket) ; hips>thigh_L>shin_L>foot_L ; hips>thigh_R>shin_R>foot_R",
+          "confidence": "inferred_high"
+        },
+        "arm_type": {
+          "value": "bezier/spline noodle, dirseksiz",
+          "confidence": "observed"
+        },
+        "knee": {
+          "value": true,
+          "confidence": "observed"
+        },
+        "elbow": {
+          "value": false,
+          "confidence": "observed"
+        },
+        "head_yaw": {
+          "value": false,
+          "confidence": "observed"
+        },
+        "face_controls": {
+          "value": [
+            "eye_swap",
+            "brow_swap+rotate",
+            "mouth_swap",
+            "mustache_swap",
+            "sweat_overlay",
+            "face_fill_color"
+          ],
+          "confidence": "inferred_high"
+        },
+        "body_tilt_pivot": {
+          "value": "kalça (SHOT-018)",
+          "confidence": "inferred_low"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-TMPL-001",
+        "CHR-FACE-001"
+      ],
+      "constraints": [
+        "Hareket etmeyen eklem için kemik ekleme (parmak, dirsek, boyun, omurga, kafa yaw yok)"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame46"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame530"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1047"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1095"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1282"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CHR-CONS-001",
+      "type": "motion_constraint",
+      "function": "Hareket kısıtları.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "face_always_frontal": {
+          "value": true,
+          "confidence": "observed"
+        },
+        "head_locked_to_body": {
+          "value": true,
+          "confidence": "observed"
+        },
+        "body_rigid": {
+          "value": "gövde bükülmez, yalnız eğilir/döner",
+          "confidence": "observed"
+        },
+        "no_ground_shadow": {
+          "value": true,
+          "confidence": "observed"
+        },
+        "motion_blur_on_limbs": {
+          "value": true,
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-RIG-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1047"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1095"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame530"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CHR-RENDER-001",
+      "type": "render_technique",
+      "function": "Karakterin 2D sprite mı unlit 3D mi olduğu sorusunun kanıt özeti.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "depth_parallax_dolly": {
+          "value": {
+            "patron_behind_counter": 1.7,
+            "sign_front": 1.94,
+            "tourist": 1.86
+          },
+          "confidence": "measured",
+          "unit": "ölçek oranı f1383→f1485"
+        },
+        "head_turn_observed": {
+          "value": false,
+          "confidence": "observed"
+        },
+        "silhouette_change_on_tilt": {
+          "value": false,
+          "confidence": "observed"
+        },
+        "lighting_response": {
+          "value": "yok (sabit renk)",
+          "confidence": "measured"
+        },
+        "verdict": {
+          "value": "3D sahne derinliğine yerleştirilmiş, kameraya bakan 2D kart/billboard (cut-out) en olası; unlit 3D mesh dışlanamaz",
+          "confidence": "inferred_low"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "STY-STRUCT-001"
+      ],
+      "constraints": [
+        "Orbit/yatay paralaks testi yapılmadı"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1383"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1485"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1047"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1095"
+        },
+        {
+          "source": "tool",
+          "ref": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 + PIL satır/sütun siyah-koşu profili (max kanal<70)"
+        }
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "CHR-CONS-002",
+      "type": "consistency",
+      "function": "Karakter tutarlılığı: oranlar ve renkler sahneler arası sabit.",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "patron_chin_to_feet_dev": {
+          "value": 0.004,
+          "confidence": "measured",
+          "unit": "oransal fark (2.32 vs 2.33 HU)"
+        },
+        "engineer_chin_to_feet_dev": {
+          "value": 0.011,
+          "confidence": "measured",
+          "unit": "oransal fark (2.77 vs 2.80 HU)"
+        },
+        "patron_body_color_dev": {
+          "value": "±2 RGB (f46,f1075,f1194)",
+          "confidence": "measured"
+        },
+        "intended_change": {
+          "value": "Patron saç rengi SHOT-010'da (CHR-VAR-001)",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CHR-CAST-001",
+        "CHR-CAST-002"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame46"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1075"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1194"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1343"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame121"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame321"
+        }
+      ],
+      "confidence": "measured"
+    }
+  ]
+}

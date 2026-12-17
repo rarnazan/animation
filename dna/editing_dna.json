@@ -1,0 +1,2012 @@
+{
+  "agent": "EDITING",
+  "version": 1,
+  "status": "complete",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "real_shot_count": 25,
+    "real_cut_count": 24,
+    "transition_types": {
+      "hard_cut": 24,
+      "dissolve": 0,
+      "wipe": 0,
+      "whip": 0,
+      "match_cut": 0
+    },
+    "detect_shots_false_positives": [
+      "SHOT-008 @ frame 409 (deprem sarsıntısı)"
+    ],
+    "dissolve_candidates_rejected": 13,
+    "cut_rule": "cümle sonunda kes, yeni cümleden ~0.22 sn önce (23/24)",
+    "mean_shot_s": 2.22,
+    "main_location_returns": 3,
+    "caption": "tek kelime, beyaz+siyah kontur, y≈%69, pop ~4 kare, kelime start'tan ~2 kare önce"
+  },
+  "scope": [
+    "Sahne sırası",
+    "Kesme noktaları",
+    "Geçiş türleri (kesme, dissolve, wipe, match cut)",
+    "Kurgu ritmi",
+    "Katman sırası",
+    "Maskeleme",
+    "Yakınlaştırma",
+    "Görsel vurgu",
+    "Efekt zamanlaması",
+    "Sahne devamlılığı"
+  ],
+  "observations": [
+    {
+      "id": "OBS-EDT-001",
+      "statement": "detect_shots 26 sahne / 25 kesim adayı raporluyor. 24 adayda per_frame_score tek karede sıçrıyor (0.26–0.69), kesimin ±5 karesindeki diğer değerler ≤0.17; tek-kare sıçrama = hard cut profili.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json",
+          "note": "per_frame_score[f-1] kesim skoru"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-EDT-002",
+      "statement": "Kare 409 (SHOT-008 başlangıcı) kesim değil: 404–414 karelerinde aynı kurulum (mühendis + iki kule maketi, aynı altyazı 'yapsan'); skor 0.14/0.21/0.18/0.11 yayılı; 408→409'da tüm kadraj kayıyor ve yeşil maket eğiliyor → sarsıntı (deprem) efekti/kamera jolt.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000408.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000411.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json",
+          "note": "per_frame_score 407..412"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-003",
+      "statement": "Kesim kareleri 145–155, 205–215, 600–610 tam kare olarak (ffmpeg select) incelendi: bir karede tam görüntü değişimi, üst üste binme/bulanıklık/wipe kenarı/flaş yok.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000147.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000150.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000207.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000210.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000603.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000606.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-004",
+      "statement": "13 dissolve_candidate aralığının hiçbiri dissolve profili (kademeli artış→tepe→azalış) göstermiyor: skorlar 0.06–0.18 arası düz plato. Aralıklar yağmurlu fırtına sahneleri (606–709), zaman-atlama sahnesi (507–594), top indirme (155–209), sayaç (730–744) ve halat (838–852) içinde; görsel incelemede çift pozlama yok.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json",
+          "note": "dissolve_candidates + per_frame_score"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000654.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000534.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-EDT-005",
+      "statement": "Gerçek kesimler (409 hariç 24) için çekim süreleri: n=25, ortalama 2.22 sn, medyan 2.0 sn, std 0.72, min 1.33 (SHOT-021), max 4.33 (son çekim); 25.9 kesim/dk.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-EDT-006",
+      "statement": "24 gerçek kesimin 23'ü cümle sınırında: kesim, önceki cümlenin son kelimesinin bitişinden -0.08…+0.17 sn içinde; sonraki cümlenin ilk kelimesi kesimden medyan 0.22 sn (aralık 0.07–0.34) sonra başlıyor. Tek istisna kare 150 (5.00 sn) — cümle ortası ('yüksek'→'binasının').",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json",
+          "note": "words[].start_s/end_s"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-EDT-007",
+      "statement": "34 cümle / 24 kesim: bazı çekimler 2 cümle kapsıyor (ör. SHOT-004 7.0–9.5: 'Patron deliye dönüyor.'+'Binayı başımıza mı yıkacaksın?'; SHOT-024 'Bugün...' uzun cümle).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-EDT-008",
+      "statement": "Altyazı katmanı: tek kelime, beyaz kalın sans-serif, siyah kontur + gölge, yatay ortalı, dikey ~%69 (y≈885/1280) — tüm çekimlerde aynı; istisna SHOT-024'te ~%74.5 (daha alçak).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000096.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001605.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001470.png",
+          "note": "alçak konum"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-009",
+      "statement": "Altyazı metni anlatıcı metninden (whisper değil) geliyor: rakamlar yazıyla ('660'→'altı', kare 23; '2004'→'iki','bin','dört', kare 345–365; '1 metre'→'bir'); 'Taiwan' altyazıda 'Tayvan.'",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000024.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000351.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000747.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-010",
+      "statement": "Altyazı bölgesi (720x1280'de x60–660, y800–960) beyaz-piksel maskesi taramasında 138 kelime değişim olayı; en yakın whisper word.start_s'e göre fark medyanı -2 kare (~-0.067 sn), 91 olay ±3 kare içinde. Örnek: 'altı' kare 23 (whisper '660' 24.0), 'mühendis' kare 101.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/sh/capscan.py",
+          "note": "ffmpeg rawvideo + numpy; geçici betik"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000099.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-EDT-011",
+      "statement": "Altyazı kelimeyi duraklamalar ve kesimler boyunca tutar: 'düşerse?' kare 96 (SHOT-002 içinde), 'bana.' kare 336 (yeni çekimin ilk karesi), 'geçiyor.' kare 605–607 (fırtına çekiminde) görünür; boşluk/sönme yok.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000096.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000336.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000606.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-012",
+      "statement": "Pop animasyonu: kelime ilk karede büyük görünüp ~4 karede (0.13 sn) nihai boyuta küçülüyor; beyaz piksel alanı oranı olay karesinde nihainin 1.15–1.41 katı (ör. 'mühendis' 101→104: 6617→4827 px), opaklık geçişi gözlenmedi (ilk karede tam opak).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/sh/capscan.py"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000102.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-EDT-013",
+      "statement": "Son kelimeden sonra (≈kare 1605, 53.5 sn) altyazı kayboluyor; kare 1610–1664 (~1.8 sn) altyazısız kuyruk, kamera geri çekilmeye devam ediyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001605.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001626.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001662.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-014",
+      "statement": "SHOT-010 (504–604): topun önünde renkli yıl çipleri (2004 kırmızı, 2007 mor, 2010 yeşil, 2013 kırmızı, 2015 mavi) sağdan sola kayıyor; 504'te 2004/2007, 604'te 2013/2015; aynı sürede patronun saçı siyahtan griye dönüyor; mekân çatı-inşaattan mavi gözlem katına geçmiş.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000504.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000555.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000603.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-015",
+      "statement": "SHOT-006 (336–380): 'TAYVAN' (beyaz) / '2004' (sarı) başlığı sol-orta, kule önünde, tüm çekim boyunca statik (giriş/çıkış animasyonu görülmedi).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000336.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000375.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-016",
+      "statement": "SHOT-013 'SAPMA' dijital göstergesi: kare 710:34, 716:34, 722:40, 728:51, 734:65, 740:79, 746:91 (rakam sarı→kırmızı), 752:98, 758:100 cm, sonra 100'de sabit. 'metre' kelimesi ~kare 752.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000711.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000747.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000759.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-017",
+      "statement": "Sahne içi metin/grafik nesneleri: '660 TON' top yazısı (neredeyse her top çekiminde), 'DİKKAT ASKIDA YÜK' zemin yazısı (L1), 'TAIPEI 101' zemin yazısı (L2), KULE→/←TOP pano (SHOT-019/021), FATURA '$4.000.000' (SHOT-023), 'BİLET' tabelası + 'MERAK ETMEYİN TOP DÜŞMEZ' tezgah yazısı (SHOT-024–026). Hepsi kamera hareketiyle perspektif değiştiriyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000213.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001107.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001386.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001605.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001626.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-018",
+      "statement": "Mekân dizisi (gerçek 25 çekim): top mekânı [SHOT-001..005] → dış kule [006] → top [007..010] → dış fırtına [011,012] → top [013..015] → dış sokak [016] → top [017..026]. Top mekânından 3 kez çıkılıp 3 kez dönülüyor; dış sahneler toplam 5 çekim / 8.4 sn (%15).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/k_000336.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/k_000605.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/k_000653.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/k_000899.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-019",
+      "statement": "Top mekânı iki versiyonda: L1 gündüz çatı-inşaat (kırmızı çelik çatı, gökyüzü, SHOT-002..009) ve L2 mavi gözlem katı (cam, 'TAIPEI 101' zemin, SHOT-010..026). Geçiş SHOT-009→010 kesiminde (kare 504) ve zaman atlamasıyla birlikte.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000501.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000504.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-020",
+      "statement": "İki-kişilik çekimlerde ekran yönü sabit: patron solda, mühendis sağda (SHOT-004 kare 282, SHOT-015 kare 897, SHOT-017 kare 1044). 180° ekseni ihlali gözlenmedi.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000282.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000897.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001044.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-021",
+      "statement": "Kurulum tekrarı / karşı çekim: SHOT-019 (mühendis+KULE pano) → SHOT-020 (patron tek) → SHOT-021 (SHOT-019 kurulumuna dönüş). SHOT-017 iki çekim → SHOT-018 patron tek (cut-in). SHOT-024 geniş gişe → SHOT-025 turist yakın → SHOT-026 patron gişe.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001107.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001173.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001224.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001050.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-022",
+      "statement": "Katman sırası (alttan üste): 3D sahne render (karakterler + sahne içi grafik nesneleri) < altyazı. Altyazı karakter gövdesinin önünde çiziliyor (ör. kare 23 patron gövdesi üstünde), hiçbir nesne altyazıyı örtmüyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000024.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000102.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "OBS-EDT-023",
+      "statement": "İlk çekim (0–92) 3.1 sn = açılış cümlesi 'Tepende 660 ton sallanıyor. Ya düşerse?' ile birebir aynı uzunlukta; SHOT-025 turist 'Ya düşerse?' (50.56–51.24) sorusu açılış sorusunu tekrar ediyor.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/k_001488.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "OBS-EDT-024",
+      "statement": "Hiçbir kesimde dijital punch-in/zoom geçişi, maske/wipe, flash veya whip-pan gözlenmedi; yakınlaşmalar çekim içi kamera hareketi olarak yer alıyor (ör. SHOT-013 göstergeye doğru itme).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000711.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000759.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "observed"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "INF-EDT-001",
+      "statement": "Kurgunun tek geçiş türü hard cut'tır (24/24). Dissolve, wipe, whip, match cut veya maske geçişi yok.",
+      "based_on": [
+        "OBS-EDT-001",
+        "OBS-EDT-003",
+        "OBS-EDT-004",
+        "OBS-EDT-024"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "INF-EDT-002",
+      "statement": "shots.json'daki SHOT-008 (409) yanlış pozitif; gerçek yapı 25 çekim / 24 kesim. Kare 409 olayı 'deprem' kelimesinden ~0.15 sn önce gelen sarsıntı efektidir.",
+      "based_on": [
+        "OBS-EDT-002"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "INF-EDT-003",
+      "statement": "Kesim kuralı: 'her cümle sonunda (veya 1–2 cümlede bir) kes; yeni görüntü sonraki cümleden ~0.22 sn (≈7 kare) önce başlasın'. Kurgu anlatıcı ses parçası üzerine kurulmuş (ses-öncelikli / VO-driven). Tek cümle-içi kesim (150) kelimeyi görselleştiren insert ('dev bir top asıyor').",
+      "based_on": [
+        "OBS-EDT-006",
+        "OBS-EDT-007"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "INF-EDT-004",
+      "statement": "Altyazılar kelime-seviyesi hizalamadan otomatik üretilmiş (kelime başına bir olay, ~2 kare önden başlatma, sonraki kelimeye kadar tutma), metin kaynağı anlatıcı senaryosu.",
+      "based_on": [
+        "OBS-EDT-009",
+        "OBS-EDT-010",
+        "OBS-EDT-011"
+      ],
+      "alternatives": [
+        "Elle zamanlanmış; ancak 138 olayın tutarlılığı otomatik araç lehine"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "INF-EDT-005",
+      "statement": "Anlatı yapısı 'ana mekân + kısa dış insert' ritmidir: dış çekimler yalnızca bağlam/zaman/hava bilgisi veren cümlelerde (yıl/yer, tayfun, fırtına sonrası) kullanılıp hemen top mekânına dönülüyor.",
+      "based_on": [
+        "OBS-EDT-018",
+        "OBS-EDT-006"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "INF-EDT-006",
+      "statement": "11 yıllık zaman atlaması kesimle değil tek çekim içinde (yıl çipi ticker + saç ağarması) anlatılıyor; mekân versiyon değişimi (L1→L2) bu çekimin başındaki hard cut'a gizlenmiş.",
+      "based_on": [
+        "OBS-EDT-014",
+        "OBS-EDT-019"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "INF-EDT-007",
+      "statement": "Görsel vurgu efektleri anlatıcının sayısal anahtar kelimelerine kilitli: SAPMA sayacı 'tam 1 metre' cümlesi boyunca 34→100 cm (ease-in-out benzeri), 100'e 'metre' kelimesi civarında ulaşıyor.",
+      "based_on": [
+        "OBS-EDT-016",
+        "OBS-EDT-010"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "INF-EDT-008",
+      "statement": "Döngüsel kapanış: açılıştaki 'Ya düşerse?' sorusu sonda turist ağzından tekrarlanıyor, son çekim en uzun (4.33 sn) ve altyazısız kuyrukla bitiyor (loop/ikinci izleme için).",
+      "based_on": [
+        "OBS-EDT-023",
+        "OBS-EDT-013",
+        "OBS-EDT-005"
+      ],
+      "confidence": "inferred_low"
+    }
+  ],
+  "unknowns": [
+    {
+      "parameter": "Altyazı fontu (aile/ağırlık), punto, kontur kalınlığı, gölge ofseti",
+      "reason": "Görsel olarak 'kalın sans + siyah kontur' tespit edildi; font kimliği ölçülmedi",
+      "how_to_resolve": "Tam çözünürlükte kelime kırpımı alıp font tanıma (WhatTheFont vb.) veya aday fontlarla piksel karşılaştırması"
+    },
+    {
+      "parameter": "Pop animasyonunun kesin ölçek eğrisi (başlangıç ölçeği, easing, overshoot)",
+      "reason": "Ölçüm beyaz piksel alanından dolaylı (alan oranı 1.15–1.41 → doğrusal ~1.07–1.19); arka plan beyazı gürültü katıyor",
+      "how_to_resolve": "Düz arka planlı çekimlerde (ör. SHOT-022) kelime bbox genişliğini kare kare ölç ve cubic-bezier'e fit et (tools/fit_easing.py)"
+    },
+    {
+      "parameter": "Altyazı dikey konumunun SHOT-024'te neden ~%74.5'e indiği",
+      "reason": "Tek çekimde gözlendi; kural mı (yüzü örtmeme) elle düzeltme mi belirsiz",
+      "how_to_resolve": "Tüm karelerde altyazı bbox merkezini ölçüp karakter yüz konumlarıyla karşılaştır"
+    },
+    {
+      "parameter": "Yıl çiplerinin ve 'TAYVAN 2004' başlığının 2D overlay mi 3D sahne nesnesi mi olduğu",
+      "reason": "Çipler cepheden düz görünüyor; kamera paralaksı ölçülmedi",
+      "how_to_resolve": "Çip köşelerini arka plan noktalarına göre izleyerek paralaks/perspektif değişimi var mı ölç"
+    },
+    {
+      "parameter": "Altyazı-whisper ofsetinin (-2 kare) kaynağı",
+      "reason": "Fark ya altyazının bilinçli önden başlatılması ya da whisper zaman damgası sapması olabilir",
+      "how_to_resolve": "Ses dalga formunda kelime başlangıçlarını (onset) ölçüp altyazı değişim kareleriyle doğrudan karşılaştır"
+    },
+    {
+      "parameter": "SHOT-001 mekânının (top altı, sarı-siyah dikmeler, mavi iç mekân) L1 mi L2 mi olduğu",
+      "reason": "Patron genç (siyah saç) ama arka plan mavi iç mekâna benziyor",
+      "how_to_resolve": "SHOT-001 arka plan elemanlarını L1/L2 kareleriyle (f_000213, f_000713) eşle"
+    },
+    {
+      "parameter": "Kare 409 sarsıntısının kamera shake mi post-prodüksiyon (2D transform) mi olduğu",
+      "reason": "Tüm kadraj kayıyor; altyazı da kayıyor mu ölçülmedi",
+      "how_to_resolve": "405–420 aralığında altyazı bbox konumu ile arka plan kaymasını ayrı ayrı ölç; altyazı sabitse 3D kamera shake"
+    },
+    {
+      "parameter": "Ses tarafında kesimlere eşlik eden whoosh/SFX olup olmadığı",
+      "reason": "Editing kapsamında ses incelenmedi",
+      "how_to_resolve": "audio_dna / analyze_audio onset listesini kesim kareleriyle hizala"
+    }
+  ],
+  "components": [
+    {
+      "id": "EDT-SEQ-001",
+      "type": "shot_sequence",
+      "function": "Gerçek çekim listesi (25 çekim) ve mekân etiketleri; kurgu zaman çizelgesinin omurgası",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shot_count": {
+          "value": 25,
+          "confidence": "inferred_high"
+        },
+        "cut_count": {
+          "value": 24,
+          "confidence": "inferred_high"
+        },
+        "shots": {
+          "value": [
+            {
+              "shot": "SHOT-001",
+              "start_frame": 0,
+              "end_frame": 92,
+              "start_s": 0.0,
+              "duration_s": 3.1,
+              "location": "L0_BALL_UNDERSIDE",
+              "content": "Patron (siyah saç) topun altında, yukarı bakıyor; top alttan, '660 TON' yazısı",
+              "in_transition": null,
+              "keyframe": "analysis/frames/all/f_000003.png"
+            },
+            {
+              "shot": "SHOT-002",
+              "start_frame": 93,
+              "end_frame": 149,
+              "start_s": 3.1,
+              "duration_s": 1.9,
+              "location": "L1_BALL_ROOFTOP_PAST",
+              "content": "Mühendis telsizle, top vinçle iniyor (inşaat çatısı)",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000096.png"
+            },
+            {
+              "shot": "SHOT-003",
+              "start_frame": 150,
+              "end_frame": 209,
+              "start_s": 5.0,
+              "duration_s": 2.0,
+              "location": "L1_BALL_ROOFTOP_PAST",
+              "content": "Top katmanları/diskler halkaya indiriliyor (insert, karakter yok)",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000153.png"
+            },
+            {
+              "shot": "SHOT-004",
+              "start_frame": 210,
+              "end_frame": 284,
+              "start_s": 7.0,
+              "duration_s": 2.5,
+              "location": "L1_BALL_ROOFTOP_PAST",
+              "content": "Mühendis tek; patron rulo kağıtla soldan girip bağırıyor (iki çekim)",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000213.png"
+            },
+            {
+              "shot": "SHOT-005",
+              "start_frame": 285,
+              "end_frame": 335,
+              "start_s": 9.5,
+              "duration_s": 1.7,
+              "location": "L1_BALL_ROOFTOP_PAST",
+              "content": "Mühendis tek, el açıyor 'Güvenin bana'",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000288.png"
+            },
+            {
+              "shot": "SHOT-006",
+              "start_frame": 336,
+              "end_frame": 380,
+              "start_s": 11.2,
+              "duration_s": 1.5,
+              "location": "X1_EXT_TOWER_DAY_2004",
+              "content": "Taipei 101 inşaat halinde dış genel plan + 'TAYVAN 2004' yazısı",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000339.png"
+            },
+            {
+              "shot": "SHOT-007",
+              "start_frame": 381,
+              "end_frame": 408,
+              "start_s": 12.7,
+              "duration_s": 0.933,
+              "location": "L1_BALL_ROOFTOP_PAST",
+              "content": "Mühendis masa başında, iki kule maketi (sert/esnek)",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000384.png"
+            },
+            {
+              "shot": "SHOT-009",
+              "start_frame": 432,
+              "end_frame": 503,
+              "start_s": 14.4,
+              "duration_s": 2.4,
+              "location": "L1_BALL_ROOFTOP_PAST",
+              "content": "Patron masada esnek maketi tutuyor, vantilatör; yüzü yeşile dönüyor",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000435.png"
+            },
+            {
+              "shot": "SHOT-010",
+              "start_frame": 504,
+              "end_frame": 604,
+              "start_s": 16.8,
+              "duration_s": 3.367,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Patron topun yanından geçiyor; yıl çipleri 2004→2015 kayıyor; saçı ağarıyor",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000507.png"
+            },
+            {
+              "shot": "SHOT-011",
+              "start_frame": 605,
+              "end_frame": 652,
+              "start_s": 20.167,
+              "duration_s": 1.6,
+              "location": "X2_EXT_CITY_STORM_NIGHT",
+              "content": "Tayfun: gece, yağmur, şehir silüeti + kule",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000606.png"
+            },
+            {
+              "shot": "SHOT-012",
+              "start_frame": 653,
+              "end_frame": 709,
+              "start_s": 21.767,
+              "duration_s": 1.9,
+              "location": "X3_EXT_STREET_RAIN",
+              "content": "Sokakta yağmur, ağaç devriliyor",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000654.png"
+            },
+            {
+              "shot": "SHOT-013",
+              "start_frame": 710,
+              "end_frame": 776,
+              "start_s": 23.667,
+              "duration_s": 2.233,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Patron 'SAPMA' göstergesi yanında; 34→100 cm",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000711.png"
+            },
+            {
+              "shot": "SHOT-014",
+              "start_frame": 777,
+              "end_frame": 829,
+              "start_s": 25.9,
+              "duration_s": 1.767,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Patron + iki işçi halat/kement ile",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000780.png"
+            },
+            {
+              "shot": "SHOT-015",
+              "start_frame": 830,
+              "end_frame": 898,
+              "start_s": 27.667,
+              "duration_s": 2.3,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Mühendis araya giriyor, halat patronun elinde",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000831.png"
+            },
+            {
+              "shot": "SHOT-016",
+              "start_frame": 899,
+              "end_frame": 961,
+              "start_s": 29.967,
+              "duration_s": 2.1,
+              "location": "X4_EXT_STREET_AFTER_STORM",
+              "content": "Fırtına sonrası sokak, kule ayakta, yerde yapraklar",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000900.png"
+            },
+            {
+              "shot": "SHOT-017",
+              "start_frame": 962,
+              "end_frame": 1046,
+              "start_s": 32.067,
+              "duration_s": 2.833,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Mühendis + patron denge tahtası (iki çekim)",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_000963.png"
+            },
+            {
+              "shot": "SHOT-018",
+              "start_frame": 1047,
+              "end_frame": 1103,
+              "start_s": 34.9,
+              "duration_s": 1.9,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Patron denge tahtasında tek",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_001050.png"
+            },
+            {
+              "shot": "SHOT-019",
+              "start_frame": 1104,
+              "end_frame": 1169,
+              "start_s": 36.8,
+              "duration_s": 2.2,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Mühendis + KULE/TOP pano + kule maketi",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_001107.png"
+            },
+            {
+              "shot": "SHOT-020",
+              "start_frame": 1170,
+              "end_frame": 1219,
+              "start_s": 39.0,
+              "duration_s": 1.667,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Patron tek 'Yani o olmasa yıkılacaktık?'",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_001173.png"
+            },
+            {
+              "shot": "SHOT-021",
+              "start_frame": 1220,
+              "end_frame": 1259,
+              "start_s": 40.667,
+              "duration_s": 1.333,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Mühendis + KULE/TOP pano (SHOT-019 kurulumuna dönüş)",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_001221.png"
+            },
+            {
+              "shot": "SHOT-022",
+              "start_frame": 1260,
+              "end_frame": 1304,
+              "start_s": 42.0,
+              "duration_s": 1.5,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Deniz tutmuş yeşil yüzlü turistler",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_001263.png"
+            },
+            {
+              "shot": "SHOT-023",
+              "start_frame": 1305,
+              "end_frame": 1382,
+              "start_s": 43.5,
+              "duration_s": 2.6,
+              "location": "L2_BALL_OBSERVATORY",
+              "content": "Patron FATURA ($4.000.000) tutuyor",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_001308.png"
+            },
+            {
+              "shot": "SHOT-024",
+              "start_frame": 1383,
+              "end_frame": 1487,
+              "start_s": 46.1,
+              "duration_s": 3.5,
+              "location": "L2_BALL_OBSERVATORY_TICKET_BOOTH",
+              "content": "Bilet gişesi geniş plan, turist kuyruğu",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_001386.png"
+            },
+            {
+              "shot": "SHOT-025",
+              "start_frame": 1488,
+              "end_frame": 1534,
+              "start_s": 49.6,
+              "duration_s": 1.567,
+              "location": "L2_BALL_OBSERVATORY_TICKET_BOOTH",
+              "content": "Turist yakın plan gişe tezgahında 'Ya düşerse?'",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_001491.png"
+            },
+            {
+              "shot": "SHOT-026",
+              "start_frame": 1535,
+              "end_frame": 1664,
+              "start_s": 51.167,
+              "duration_s": 4.333,
+              "location": "L2_BALL_OBSERVATORY_TICKET_BOOTH",
+              "content": "Patron gişede bilet uzatıyor; son kadraj geri çekilme",
+              "in_transition": "hard_cut",
+              "keyframe": "analysis/frames/all/f_001536.png"
+            }
+          ],
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "SHOT-008 SHOT-007 ile birleştirildi"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/contact_sheet.jpg"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EDT-CUT-001",
+      "type": "hard_cut",
+      "function": "Tüm çekim geçişleri: tek karede tam görüntü değişimi",
+      "initial_state": "önceki çekimin son karesi",
+      "final_state": "yeni çekimin ilk karesi",
+      "parameters": {
+        "transition_duration": {
+          "value": 0,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "cuts": {
+          "value": [
+            {
+              "cut_frame": 93,
+              "cut_s": 3.1,
+              "type": "hard_cut",
+              "score_at_cut": 0.692,
+              "max_score_pm5_excl_cut": 0.045,
+              "sentence_position": "cümle sonu 'düşerse?'(3.10) → sonraki 'Bu'(3.38)",
+              "next_sentence_lead_s": 0.28
+            },
+            {
+              "cut_frame": 150,
+              "cut_s": 5.0,
+              "type": "hard_cut",
+              "score_at_cut": 0.563,
+              "max_score_pm5_excl_cut": 0.077,
+              "sentence_position": "CÜMLE İÇİ: 'yüksek'/'binasının' arası; görsel insert",
+              "next_sentence_lead_s": null
+            },
+            {
+              "cut_frame": 210,
+              "cut_s": 7.0,
+              "type": "hard_cut",
+              "score_at_cut": 0.419,
+              "max_score_pm5_excl_cut": 0.125,
+              "sentence_position": "cümle sonu 'asıyor.'(7.00) → 'Patron'(7.20)",
+              "next_sentence_lead_s": 0.2
+            },
+            {
+              "cut_frame": 285,
+              "cut_s": 9.5,
+              "type": "hard_cut",
+              "score_at_cut": 0.32,
+              "max_score_pm5_excl_cut": 0.025,
+              "sentence_position": "cümle sonu 'yıkacaksın?'(9.44) → 'Mühendis'(9.66)",
+              "next_sentence_lead_s": 0.16
+            },
+            {
+              "cut_frame": 336,
+              "cut_s": 11.2,
+              "type": "hard_cut",
+              "score_at_cut": 0.506,
+              "max_score_pm5_excl_cut": 0.019,
+              "sentence_position": "cümle sonu 'bana.'(11.20) → 'Yıl'(11.54)",
+              "next_sentence_lead_s": 0.34
+            },
+            {
+              "cut_frame": 381,
+              "cut_s": 12.7,
+              "type": "hard_cut",
+              "score_at_cut": 0.476,
+              "max_score_pm5_excl_cut": 0.025,
+              "sentence_position": "'Taiwan.' son kelimesi içinde (12.52-12.74), sonraki cümle 12.94",
+              "next_sentence_lead_s": 0.24
+            },
+            {
+              "cut_frame": 432,
+              "cut_s": 14.4,
+              "type": "hard_cut",
+              "score_at_cut": 0.334,
+              "max_score_pm5_excl_cut": 0.039,
+              "sentence_position": "cümle sonu 'kırar.'(14.46) → 'Esnek'(14.64)",
+              "next_sentence_lead_s": 0.24
+            },
+            {
+              "cut_frame": 504,
+              "cut_s": 16.8,
+              "type": "hard_cut",
+              "score_at_cut": 0.653,
+              "max_score_pm5_excl_cut": 0.07,
+              "sentence_position": "cümle sonu 'sallanır.'(16.72) → 'Patron'(17.02)",
+              "next_sentence_lead_s": 0.22
+            },
+            {
+              "cut_frame": 605,
+              "cut_s": 20.167,
+              "type": "hard_cut",
+              "score_at_cut": 0.463,
+              "max_score_pm5_excl_cut": 0.097,
+              "sentence_position": "cümle sonu 'geçiyor.'(20.16) → 'Derken'(20.48)",
+              "next_sentence_lead_s": 0.31
+            },
+            {
+              "cut_frame": 653,
+              "cut_s": 21.767,
+              "type": "hard_cut",
+              "score_at_cut": 0.544,
+              "max_score_pm5_excl_cut": 0.127,
+              "sentence_position": "cümle sonu 'bastırıyor.'(21.74) → 'Aşağıda'(21.98)",
+              "next_sentence_lead_s": 0.21
+            },
+            {
+              "cut_frame": 710,
+              "cut_s": 23.667,
+              "type": "hard_cut",
+              "score_at_cut": 0.36,
+              "max_score_pm5_excl_cut": 0.167,
+              "sentence_position": "cümle sonu 'sökülüyor.'(23.72) → 'Yukarıda'(23.92)",
+              "next_sentence_lead_s": 0.25
+            },
+            {
+              "cut_frame": 777,
+              "cut_s": 25.9,
+              "type": "hard_cut",
+              "score_at_cut": 0.352,
+              "max_score_pm5_excl_cut": 0.078,
+              "sentence_position": "cümle sonu 'savruluyor.'(25.88) → 'Patron'(26.06)",
+              "next_sentence_lead_s": 0.16
+            },
+            {
+              "cut_frame": 830,
+              "cut_s": 27.667,
+              "type": "hard_cut",
+              "score_at_cut": 0.264,
+              "max_score_pm5_excl_cut": 0.075,
+              "sentence_position": "cümle sonu 'şunu!'(27.58) → 'Mühendis'(27.74)",
+              "next_sentence_lead_s": 0.07
+            },
+            {
+              "cut_frame": 899,
+              "cut_s": 29.967,
+              "type": "hard_cut",
+              "score_at_cut": 0.437,
+              "max_score_pm5_excl_cut": 0.039,
+              "sentence_position": "cümle sonu 'dokunmayın!'(29.80) → 'Fırtına'(30.18)",
+              "next_sentence_lead_s": 0.21
+            },
+            {
+              "cut_frame": 962,
+              "cut_s": 32.067,
+              "type": "hard_cut",
+              "score_at_cut": 0.468,
+              "max_score_pm5_excl_cut": 0.043,
+              "sentence_position": "cümle sonu 'yerinde.'(32.02) → 'Mühendis'(32.30)",
+              "next_sentence_lead_s": 0.23
+            },
+            {
+              "cut_frame": 1047,
+              "cut_s": 34.9,
+              "type": "hard_cut",
+              "score_at_cut": 0.314,
+              "max_score_pm5_excl_cut": 0.057,
+              "sentence_position": "cümle sonu 'itiyor.'(34.92) → 'Adam'(35.12)",
+              "next_sentence_lead_s": 0.22
+            },
+            {
+              "cut_frame": 1104,
+              "cut_s": 36.8,
+              "type": "hard_cut",
+              "score_at_cut": 0.375,
+              "max_score_pm5_excl_cut": 0.022,
+              "sentence_position": "cümle sonu 'yatıyor.'(36.84) → 'Top'(37.02)",
+              "next_sentence_lead_s": 0.22
+            },
+            {
+              "cut_frame": 1170,
+              "cut_s": 39.0,
+              "type": "hard_cut",
+              "score_at_cut": 0.325,
+              "max_score_pm5_excl_cut": 0.021,
+              "sentence_position": "cümle sonu 'sola.'(38.96) → 'Yani'(39.24)",
+              "next_sentence_lead_s": 0.24
+            },
+            {
+              "cut_frame": 1220,
+              "cut_s": 40.667,
+              "type": "hard_cut",
+              "score_at_cut": 0.313,
+              "max_score_pm5_excl_cut": 0.027,
+              "sentence_position": "cümle sonu 'yıkılacaktık?'(40.66) → 'Yok,'(40.88)",
+              "next_sentence_lead_s": 0.21
+            },
+            {
+              "cut_frame": 1260,
+              "cut_s": 42.0,
+              "type": "hard_cut",
+              "score_at_cut": 0.483,
+              "max_score_pm5_excl_cut": 0.038,
+              "sentence_position": "cümle sonu 'dururdu.'(42.08) → 'Ama'(42.26)",
+              "next_sentence_lead_s": 0.26
+            },
+            {
+              "cut_frame": 1305,
+              "cut_s": 43.5,
+              "type": "hard_cut",
+              "score_at_cut": 0.535,
+              "max_score_pm5_excl_cut": 0.053,
+              "sentence_position": "cümle sonu 'tutardı.'(43.46) → '4'(43.80)",
+              "next_sentence_lead_s": 0.3
+            },
+            {
+              "cut_frame": 1383,
+              "cut_s": 46.1,
+              "type": "hard_cut",
+              "score_at_cut": 0.36,
+              "max_score_pm5_excl_cut": 0.062,
+              "sentence_position": "cümle sonu 'verdim?'(46.06) → 'Bugün'(46.40)",
+              "next_sentence_lead_s": 0.3
+            },
+            {
+              "cut_frame": 1488,
+              "cut_s": 49.6,
+              "type": "hard_cut",
+              "score_at_cut": 0.669,
+              "max_score_pm5_excl_cut": 0.051,
+              "sentence_position": "cümle sonu 'alıyor.'(49.64) → 'Biri'(49.82)",
+              "next_sentence_lead_s": 0.22
+            },
+            {
+              "cut_frame": 1535,
+              "cut_s": 51.167,
+              "type": "hard_cut",
+              "score_at_cut": 0.687,
+              "max_score_pm5_excl_cut": 0.019,
+              "sentence_position": "cümle sonu 'düşerse?'(51.24) → 'Patron'(51.42)",
+              "next_sentence_lead_s": 0.25
+            }
+          ],
+          "confidence": "measured"
+        },
+        "score_at_cut_range": {
+          "value": [
+            0.26,
+            0.69
+          ],
+          "confidence": "measured"
+        }
+      },
+      "trigger": "EDT-CUTSYNC-001",
+      "dependencies": [
+        "EDT-SEQ-001"
+      ],
+      "constraints": [
+        "dissolve/wipe/whip/match cut yok"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 1535,
+        "start_s": 3.1,
+        "end_s": 51.167
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000150.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000606.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EDT-CUTSYNC-001",
+      "type": "cut_timing_rule",
+      "function": "Kesim noktasını anlatıcı cümle sınırına kilitler; yeni görüntü sonraki cümleden önce gelir (J-lead)",
+      "initial_state": "cümle bitti",
+      "final_state": "yeni çekim, ~7 kare sonra yeni cümle",
+      "parameters": {
+        "sentence_boundary_ratio": {
+          "value": "23/24",
+          "confidence": "measured"
+        },
+        "lead_before_next_sentence": {
+          "value": 0.22,
+          "confidence": "measured",
+          "unit": "s",
+          "range": [
+            0.07,
+            0.34
+          ]
+        },
+        "offset_from_prev_sentence_end": {
+          "value": [
+            -0.08,
+            0.17
+          ],
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "sentences_per_shot": {
+          "value": "1–2 (34 cümle / 25 çekim)",
+          "confidence": "measured"
+        },
+        "exception": {
+          "value": {
+            "frame": 150,
+            "reason": "cümle içi görsel insert"
+          },
+          "confidence": "observed"
+        }
+      },
+      "trigger": "anlatıcı cümle sonu",
+      "dependencies": [
+        "EDT-SEQ-001"
+      ],
+      "constraints": [
+        "Kesim kelime ortasına düşmez (tek istisna 'Taiwan.' son 0.04 sn)"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EDT-RHYTHM-001",
+      "type": "edit_rhythm",
+      "function": "Çekim süresi dağılımı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "mean_shot_s": {
+          "value": 2.22,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "median_shot_s": {
+          "value": 2.0,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "std_s": {
+          "value": 0.72,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "min_s": {
+          "value": 1.33,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "max_s": {
+          "value": 4.33,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "cuts_per_minute": {
+          "value": 25.9,
+          "confidence": "measured"
+        },
+        "pattern": {
+          "value": "süre cümle uzunluğu tarafından belirleniyor; ilk (3.1) ve son (4.33) çekimler uzun",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "EDT-CUTSYNC-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EDT-LOC-001",
+      "type": "location_structure",
+      "function": "Ana mekân (top) + kısa dış insert dönüş yapısı",
+      "initial_state": "top mekânı",
+      "final_state": "top mekânı (gişe)",
+      "parameters": {
+        "main_location": {
+          "value": "damper top çevresi (L1 geçmiş çatı / L2 gözlem katı)",
+          "confidence": "observed"
+        },
+        "excursions": {
+          "value": [
+            {
+              "shots": [
+                "SHOT-006"
+              ],
+              "loc": "X1 dış kule 2004",
+              "dur_s": 1.5,
+              "sentence": "Yıl 2004. Taiwan."
+            },
+            {
+              "shots": [
+                "SHOT-011",
+                "SHOT-012"
+              ],
+              "loc": "X2/X3 tayfun",
+              "dur_s": 3.5,
+              "sentence": "Derken tayfun bastırıyor. Aşağıda ağaçlar kökünden sökülüyor."
+            },
+            {
+              "shots": [
+                "SHOT-016"
+              ],
+              "loc": "X4 sokak sonrası",
+              "dur_s": 2.1,
+              "sentence": "Fırtına diniyor. Kule yerli yerinde."
+            }
+          ],
+          "confidence": "observed"
+        },
+        "returns_to_main": {
+          "value": 3,
+          "confidence": "observed"
+        },
+        "exterior_share": {
+          "value": 0.15,
+          "confidence": "measured"
+        },
+        "main_location_version_switch": {
+          "value": {
+            "frame": 504,
+            "from": "L1",
+            "to": "L2"
+          },
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "EDT-SEQ-001"
+      ],
+      "constraints": [
+        "Dış insert en fazla 2 çekim"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/k_000336.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/k_000605.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/k_000899.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EDT-CAP-001",
+      "type": "caption_layer",
+      "function": "Tek kelimelik altyazı katmanı (en üst katman)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "words_per_card": {
+          "value": 1,
+          "confidence": "observed"
+        },
+        "color": {
+          "value": "beyaz",
+          "confidence": "observed"
+        },
+        "outline": {
+          "value": "siyah kontur + koyu gölge",
+          "confidence": "observed"
+        },
+        "weight": {
+          "value": "kalın sans-serif",
+          "confidence": "observed"
+        },
+        "anchor_x": {
+          "value": "merkez",
+          "confidence": "observed"
+        },
+        "anchor_y_ratio": {
+          "value": 0.69,
+          "confidence": "observed",
+          "range": [
+            0.69,
+            0.745
+          ]
+        },
+        "text_source": {
+          "value": "senaryo metni (rakamlar yazıyla, noktalama korunur)",
+          "confidence": "observed"
+        },
+        "case": {
+          "value": "kaynak metnin büyük/küçük harfi korunur",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Altyazı hiçbir nesne tarafından örtülmez"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1607,
+        "start_s": 0.0,
+        "end_s": 53.57
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000024.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000351.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001470.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EDT-CAPTIME-001",
+      "type": "caption_timing",
+      "function": "Altyazı kelime değişim zamanlaması",
+      "initial_state": "önceki kelime",
+      "final_state": "yeni kelime",
+      "parameters": {
+        "change_vs_word_start": {
+          "value": -2,
+          "confidence": "measured",
+          "unit": "frame",
+          "range": [
+            -3,
+            1
+          ]
+        },
+        "hold_rule": {
+          "value": "sonraki kelimeye kadar tut; duraklama ve kesim boyunca kaybolma yok",
+          "confidence": "observed"
+        },
+        "events_detected": {
+          "value": 138,
+          "confidence": "measured"
+        },
+        "tail_without_caption": {
+          "value": 1.8,
+          "confidence": "observed",
+          "unit": "s"
+        }
+      },
+      "trigger": "kelime start_s",
+      "dependencies": [
+        "EDT-CAP-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1607,
+        "start_s": 0.0,
+        "end_s": 53.57
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/sh/capscan.py"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000336.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EDT-CAPPOP-001",
+      "type": "caption_pop_in",
+      "function": "Her yeni kelimede büyükten nihai boyuta küçülen pop girişi",
+      "initial_state": "ölçek >1, tam opak",
+      "final_state": "ölçek 1.0",
+      "parameters": {
+        "duration": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "frame",
+          "range": [
+            3,
+            5
+          ]
+        },
+        "area_ratio_first_frame": {
+          "value": 1.3,
+          "confidence": "measured",
+          "range": [
+            1.15,
+            1.41
+          ]
+        },
+        "linear_scale_first_frame": {
+          "value": 1.14,
+          "confidence": "inferred_low",
+          "range": [
+            1.07,
+            1.19
+          ]
+        },
+        "curve": {
+          "value": "ease-out (azalan adım: ~1.30→1.20→1.10→1.00 alan)",
+          "confidence": "inferred_low",
+          "curve": "ease-out"
+        },
+        "opacity_fade": {
+          "value": false,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EDT-CAPTIME-001",
+      "dependencies": [
+        "EDT-CAP-001",
+        "EDT-CAPTIME-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/sh/capscan.py"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000102.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EDT-GFX-001",
+      "type": "year_ticker",
+      "function": "11 yıllık zaman atlamasını görselleştiren kayan yıl çipleri",
+      "initial_state": "2004 | 2007 görünür",
+      "final_state": "2013 | 2015 görünür",
+      "parameters": {
+        "years": {
+          "value": [
+            2004,
+            2007,
+            2010,
+            2013,
+            2015
+          ],
+          "confidence": "observed"
+        },
+        "chip_colors": {
+          "value": [
+            "kırmızı",
+            "mor",
+            "yeşil",
+            "kırmızı",
+            "mavi"
+          ],
+          "confidence": "observed"
+        },
+        "direction": {
+          "value": "sağdan sola",
+          "confidence": "observed"
+        },
+        "speed": {
+          "value": "yaklaşık sabit, ~100 karede 3 çip",
+          "confidence": "inferred_low"
+        }
+      },
+      "trigger": "anlatıcı 'Patron 11 yıl boyunca...' (17.02 sn)",
+      "dependencies": [
+        "EDT-CUT-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.167
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000504.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000603.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EDT-GFX-002",
+      "type": "location_title",
+      "function": "Yer/zaman başlığı 'TAYVAN 2004'",
+      "initial_state": "görünür (çekim başından)",
+      "final_state": "görünür (çekim sonuna kadar)",
+      "parameters": {
+        "lines": {
+          "value": [
+            "TAYVAN",
+            "2004"
+          ],
+          "confidence": "observed"
+        },
+        "colors": {
+          "value": [
+            "beyaz",
+            "sarı"
+          ],
+          "confidence": "observed"
+        },
+        "position": {
+          "value": "sol-orta, kule gövdesinin solu",
+          "confidence": "observed"
+        },
+        "animation": {
+          "value": "yok (statik)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "anlatıcı 'Yıl 2004. Taiwan.'",
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 336,
+        "end_frame": 380,
+        "start_s": 11.2,
+        "end_s": 12.7
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000336.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000375.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EDT-GFX-003",
+      "type": "counter_emphasis",
+      "function": "SAPMA sayacı: savrulma miktarını sayısal vurgulama",
+      "initial_state": "34 cm sarı",
+      "final_state": "100 cm kırmızı",
+      "parameters": {
+        "keyframes": {
+          "value": [
+            [
+              710,
+              34
+            ],
+            [
+              716,
+              34
+            ],
+            [
+              722,
+              40
+            ],
+            [
+              728,
+              51
+            ],
+            [
+              734,
+              65
+            ],
+            [
+              740,
+              79
+            ],
+            [
+              746,
+              91
+            ],
+            [
+              752,
+              98
+            ],
+            [
+              758,
+              100
+            ]
+          ],
+          "confidence": "observed",
+          "unit": "[frame,cm]"
+        },
+        "color_switch": {
+          "value": {
+            "frame": 746,
+            "from": "sarı",
+            "to": "kırmızı"
+          },
+          "confidence": "observed"
+        },
+        "curve": {
+          "value": "ease-in-out",
+          "confidence": "inferred_low",
+          "curve": "ease-in-out"
+        }
+      },
+      "trigger": "anlatıcı 'Yukarıda top tam 1 metre savruluyor.'",
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 710,
+        "end_frame": 776,
+        "start_s": 23.667,
+        "end_s": 25.9
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000711.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000747.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000759.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EDT-FX-001",
+      "type": "shake_jolt",
+      "function": "Deprem kelimesine eşlik eden kadraj sarsıntısı (detect_shots'ı yanıltan)",
+      "initial_state": "sabit kadraj",
+      "final_state": "sarsılan kadraj / eğilen maket",
+      "parameters": {
+        "onset_frame": {
+          "value": 409,
+          "confidence": "measured"
+        },
+        "lead_vs_word_deprem": {
+          "value": 0.15,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "score_profile": {
+          "value": [
+            0.14,
+            0.21,
+            0.18,
+            0.11
+          ],
+          "confidence": "measured"
+        }
+      },
+      "trigger": "anlatıcı 'deprem' (13.78 sn)",
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 408,
+        "end_frame": 420,
+        "start_s": 13.6,
+        "end_s": 14.0
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000408.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EDT-LAYER-001",
+      "type": "layer_order",
+      "function": "Kompozit katman sırası",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "order_bottom_to_top": {
+          "value": [
+            "3D sahne (arka plan, karakterler, sahne içi tabelalar/sayaç/pano)",
+            "2D başlık/çip (belirsiz: 3D olabilir)",
+            "tek kelime altyazı"
+          ],
+          "confidence": "inferred_low"
+        },
+        "masking": {
+          "value": "maske/track matte gözlenmedi",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "EDT-CAP-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000024.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000504.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EDT-CONT-001",
+      "type": "screen_direction",
+      "function": "İki-kişilik çekimlerde ekran yönü devamlılığı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "boss_side": {
+          "value": "sol",
+          "confidence": "observed"
+        },
+        "engineer_side": {
+          "value": "sağ",
+          "confidence": "observed"
+        },
+        "axis_violations": {
+          "value": 0,
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "EDT-SEQ-001"
+      ],
+      "constraints": [
+        "180° kuralı korunur"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000282.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001044.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EDT-COVER-001",
+      "type": "coverage_pattern",
+      "function": "Diyalog kapsama kalıbı: iki çekim → tek → kurulum dönüşü",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "instances": {
+          "value": [
+            [
+              "SHOT-019",
+              "SHOT-020",
+              "SHOT-021"
+            ],
+            [
+              "SHOT-017",
+              "SHOT-018"
+            ],
+            [
+              "SHOT-024",
+              "SHOT-025",
+              "SHOT-026"
+            ]
+          ],
+          "confidence": "observed"
+        },
+        "match_cut": {
+          "value": "yok",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "EDT-SEQ-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 962,
+        "end_frame": 1664,
+        "start_s": 32.067,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001107.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001173.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001224.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EDT-END-001",
+      "type": "outro_tail",
+      "function": "Son çekim: en uzun çekim + altyazısız kuyruk",
+      "initial_state": "son kelime 'bana.'",
+      "final_state": "altyazısız geri çekilme, video sonu",
+      "parameters": {
+        "last_shot_s": {
+          "value": 4.33,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "tail_s": {
+          "value": 1.8,
+          "confidence": "observed",
+          "unit": "s"
+        },
+        "end_card": {
+          "value": "yok",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "son kelime sonu (~53.5 sn)",
+      "dependencies": [
+        "EDT-CAPTIME-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1535,
+        "end_frame": 1664,
+        "start_s": 51.167,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001605.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001662.png"
+        }
+      ],
+      "confidence": "observed"
+    }
+  ]
+}

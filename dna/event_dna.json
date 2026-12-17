@@ -1,0 +1,4619 @@
+{
+  "agent": "EVENT",
+  "version": 1,
+  "status": "complete",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "event_count": 21,
+    "key_finding": "Son 1.5 sn sözsüz ironik ters köşe: patron 'Güvenin bana' dedikten 0.5 sn sonra (k1617-1620) korku yüzüne dönüyor; görsel olaylar kelimeden medyan -0.13 sn önce/aynı anda.",
+    "events": [
+      {
+        "id": "EVT-EVENT-001",
+        "shots": [
+          "SHOT-001"
+        ],
+        "initial_state": "Patron (siyah saçlı, mor takım) dev altın kürenin (660 TON) tam altında duruyor; kollar aşağıda.",
+        "trigger": "Kürenin başının üstünde asılı/sallanıyor olması (anlatı 'sallanıyor' 1.76 sn).",
+        "interaction": "Patron kollarını başının üstüne kaldırıyor (k18), ağzı açık şaşkınlık (k57), 'Ya' kelimesinde dehşet yüzü (k75).",
+        "result": "Kanca sorusu 'Ya düşerse?' açılıyor; cevap verilmeden kesim (3.1 sn, cümle sonu).",
+        "actors": [
+          "Patron"
+        ],
+        "affected_objects": [
+          "ENV-PROP-001",
+          "ENV-PROP-003"
+        ],
+        "frames": {
+          "start_frame": 0,
+          "end_frame": 92,
+          "start_s": 0.0,
+          "end_s": 3.1,
+          "key_frames": [
+            0,
+            18,
+            75
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 0.0,
+            "text": "Tepende 660 ton sallanıyor. Ya düşerse?"
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-002",
+        "shots": [
+          "SHOT-002",
+          "SHOT-003"
+        ],
+        "initial_state": "Küre montaj alanı: halatlar ve kule iskelesi; mühendis (beyaz kask, mavi tulum) kürenin önünde.",
+        "trigger": "Anlatı 'Bu mühendis...' (3.38 sn) — mühendis tanıtımı; kesim 5.0 sn 'binasının' kelimesi içinde.",
+        "interaction": "Vinç kancası disk plakaları üst üste indiriyor; küre katman katman tamamlanıyor (k150 ayrık diskler → k207 tam küre, kanca üstte).",
+        "result": "Küre asılı ve tamamlanmış durumda; tehlike kaynağı sahnede kuruldu.",
+        "actors": [
+          "Mühendis"
+        ],
+        "affected_objects": [
+          "ENV-PROP-001",
+          "ENV-PROP-002",
+          "ENV-PROP-004",
+          "ENV-PROP-006"
+        ],
+        "frames": {
+          "start_frame": 93,
+          "end_frame": 209,
+          "start_s": 3.1,
+          "end_s": 7.0,
+          "key_frames": [
+            114,
+            150,
+            207
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 3.38,
+            "text": "Bu mühendis dünyanın en yüksek binasının tepesine dev bir top asıyor."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-003",
+        "shots": [
+          "SHOT-004"
+        ],
+        "initial_state": "Mühendis tek başına kürenin önünde sakin duruyor (k210).",
+        "trigger": "Topun asılması (EVT-EVENT-002) → patron çerçeveye soldan giriyor: rulo kâğıt ucu k219, kafa k222.",
+        "interaction": "Patron kaşları çatık, rulo kâğıdı mühendise doğrultuyor (k228-234), sonra başının üstüne kaldırıp sallıyor (k243-270), ağız açık bağırma.",
+        "result": "İtiraz kuruldu: patron↔mühendis çatışması; mühendis ifadesi değişmiyor.",
+        "actors": [
+          "Patron",
+          "Mühendis"
+        ],
+        "affected_objects": [
+          "ENV-PROP-005",
+          "ENV-PROP-001",
+          "ENV-PROP-006"
+        ],
+        "frames": {
+          "start_frame": 210,
+          "end_frame": 284,
+          "start_s": 7.0,
+          "end_s": 9.5,
+          "key_frames": [
+            219,
+            222,
+            243,
+            270
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 7.2,
+            "text": "Patron deliye dönüyor."
+          },
+          {
+            "start_s": 8.28,
+            "text": "Binayı başımıza mı yıkacaksın?"
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-004",
+        "shots": [
+          "SHOT-005"
+        ],
+        "initial_state": "Mühendis yalnız, kürenin önünde, nötr yüz.",
+        "trigger": "Patronun itirazı (EVT-EVENT-003).",
+        "interaction": "Mühendis eliyle kaskına dokunuyor (k294-303), ardından açık avuçla güven jesti yapıyor (k315-333).",
+        "result": "Mühendisin sakin/kendinden emin karakteri sabitlendi; 'Güvenin bana' ilk kez mühendisin ağzından.",
+        "actors": [
+          "Mühendis"
+        ],
+        "affected_objects": [
+          "ENV-PROP-001"
+        ],
+        "frames": {
+          "start_frame": 285,
+          "end_frame": 335,
+          "start_s": 9.5,
+          "end_s": 11.2,
+          "key_frames": [
+            303,
+            315
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 9.66,
+            "text": "Mühendis sakin."
+          },
+          {
+            "start_s": 10.58,
+            "text": "Güvenin bana."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-005",
+        "shots": [
+          "SHOT-006"
+        ],
+        "initial_state": "Önceki sahne: küre seti.",
+        "trigger": "Anlatı zaman/yer başlığı 'Yıl 2004.'",
+        "interaction": "Dış panorama: yeşil tepe üzerinde 'TAYVAN 2004' yazısı, arkada kule.",
+        "result": "Geri dönüş zaman çerçevesi kuruldu (flashback bağlamı).",
+        "actors": [],
+        "affected_objects": [
+          "ENV-PROP-019",
+          "ENV-LOC-003"
+        ],
+        "frames": {
+          "start_frame": 336,
+          "end_frame": 380,
+          "start_s": 11.2,
+          "end_s": 12.7,
+          "key_frames": [
+            342,
+            369
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 11.54,
+            "text": "Yıl 2004."
+          },
+          {
+            "start_s": 12.52,
+            "text": "Taiwan."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-006",
+        "shots": [
+          "SHOT-007",
+          "SHOT-008"
+        ],
+        "initial_state": "Mühendis masa başında; solda gri (sert) kule maketi, sağda yeşil (esnek) kule maketi dik duruyor (k381).",
+        "trigger": "Anlatı 'sert' kelimesinde mühendis sert makete işaret ediyor (k399); deprem sarsıntısı başlangıcı k407 (kare farkı 1.5→15.4).",
+        "interaction": "Kamera/sahne sarsıntısı (k407-420, kare farkı tepe 25.7 @k408); gri maketin üst bölümü yerinden çıkıyor (k429).",
+        "result": "Sert tasarım reddedildi: 'deprem kırar'. (analysis/shots.json kare 409 kesimi bu sarsıntının yanlış pozitifidir.)",
+        "actors": [
+          "Mühendis"
+        ],
+        "affected_objects": [
+          "ENV-PROP-007",
+          "ENV-SET-001"
+        ],
+        "frames": {
+          "start_frame": 381,
+          "end_frame": 431,
+          "start_s": 12.7,
+          "end_s": 14.4,
+          "key_frames": [
+            399,
+            408,
+            429
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 12.94,
+            "text": "Kuleyi sert yapsan deprem kırar."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-007",
+        "shots": [
+          "SHOT-009"
+        ],
+        "initial_state": "Patron masada yeşil esnek maketin arkasında; sağda masa vantilatörü; patron yüzü normal beyaz (k432).",
+        "trigger": "Vantilatör rüzgârı (ENV-PROP-008) → esnek maket eğilmeye başlıyor (~k450, 'yapsan').",
+        "interaction": "Esnek maket sağa-sola sallanıyor (k450-498); patron yüzü 'gemi' kelimesinde yeşile dönüyor (k474), yanaklar şişmiş mide bulantısı (k486-498).",
+        "result": "Esnek tasarımın yan etkisi gösterildi: sallanma → insanların midesi bulanır (EVT-EVENT-018 ve 019 için kurulum).",
+        "actors": [
+          "Patron"
+        ],
+        "affected_objects": [
+          "ENV-PROP-007",
+          "ENV-PROP-008"
+        ],
+        "frames": {
+          "start_frame": 432,
+          "end_frame": 503,
+          "start_s": 14.4,
+          "end_s": 16.8,
+          "key_frames": [
+            450,
+            468,
+            474,
+            486
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 14.64,
+            "text": "Esnek yapsan rüzgarda gemi gibi sallanır."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-008",
+        "shots": [
+          "SHOT-010"
+        ],
+        "initial_state": "Bitmiş gözlem katı (varyant B); patron kürenin yanında, saç siyah (k506).",
+        "trigger": "Topun kalıcı varlığı + anlatı '11 yıl' (2015-2004).",
+        "interaction": "Patron eli ağzında, parmak ucu yürüyüşle yan yan ilerliyor; üstte yıl tabelaları 2004→2007→2010→2013→2015 kayıyor; saç siyahtan griye dönüyor (k530 siyah, k560 gri).",
+        "result": "Süreğen korku durumu + yaşlanma; patron gri saçlı hâle geçti (sonraki tüm iç sahnelerde gri).",
+        "actors": [
+          "Patron"
+        ],
+        "affected_objects": [
+          "ENV-PROP-009",
+          "ENV-PROP-001",
+          "ENV-PROP-017"
+        ],
+        "frames": {
+          "start_frame": 504,
+          "end_frame": 604,
+          "start_s": 16.8,
+          "end_s": 20.167,
+          "key_frames": [
+            506,
+            530,
+            560,
+            600
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 17.02,
+            "text": "Patron 11 yıl boyunca topun yanından parmak ucunda geçiyor."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-009",
+        "shots": [
+          "SHOT-011"
+        ],
+        "initial_state": "Gece şehir, kule silueti.",
+        "trigger": "Anlatı 'Derken' — dış tetikleyici: tayfun.",
+        "interaction": "Şimşek (k627), yoğun yağmur, kararmış gökyüzü.",
+        "result": "Kriz başlatıldı: kuleye rüzgâr yükü.",
+        "actors": [],
+        "affected_objects": [
+          "ENV-LOC-004"
+        ],
+        "frames": {
+          "start_frame": 605,
+          "end_frame": 652,
+          "start_s": 20.167,
+          "end_s": 21.767,
+          "key_frames": [
+            627,
+            651
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 20.48,
+            "text": "Derken tayfun bastırıyor."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-010",
+        "shots": [
+          "SHOT-012"
+        ],
+        "initial_state": "Yağmurlu sokak, ağaçlar dik.",
+        "trigger": "Tayfun rüzgârı (EVT-EVENT-009).",
+        "interaction": "Ağaç kök kümesiyle birlikte devriliyor (k675→k699).",
+        "result": "Tayfunun şiddeti ölçeklendi ('aşağıda'); 'yukarıda' kontrastı için kurulum.",
+        "actors": [],
+        "affected_objects": [
+          "ENV-PROP-020",
+          "ENV-LOC-005"
+        ],
+        "frames": {
+          "start_frame": 653,
+          "end_frame": 709,
+          "start_s": 21.767,
+          "end_s": 23.667,
+          "key_frames": [
+            675,
+            699
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 21.98,
+            "text": "Aşağıda ağaçlar kökünden sökülüyor."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-011",
+        "shots": [
+          "SHOT-013"
+        ],
+        "initial_state": "Patron (gri saç) SAPMA ekranının yanında; sayaç 34 CM sarı (k711).",
+        "trigger": "Tayfun rüzgârı → küre salınımı.",
+        "interaction": "SAPMA sayacı sayarak artıyor: 34 (k711) → 47 (k726) → 87 sarı (k744) → 91 kırmızı (k746, renk eşiği) → 99 (k753) → 100 (k754) ve 100'de kalıyor; patron dehşet yüzü, ter damlası.",
+        "result": "Salınım genliği 100 CM'de doruk; patronun korkusu tavan yaptı.",
+        "actors": [
+          "Patron"
+        ],
+        "affected_objects": [
+          "ENV-PROP-010",
+          "ENV-PROP-001"
+        ],
+        "frames": {
+          "start_frame": 710,
+          "end_frame": 776,
+          "start_s": 23.667,
+          "end_s": 25.9,
+          "key_frames": [
+            711,
+            744,
+            746,
+            754,
+            759
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 23.92,
+            "text": "Yukarıda top tam 1 metre savruluyor."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-012",
+        "shots": [
+          "SHOT-014"
+        ],
+        "initial_state": "Patron iki işçi (sarı kask, turuncu yelek) arasında; elinde kement halat.",
+        "trigger": "Salınımın 100 CM'ye ulaşması (EVT-EVENT-011).",
+        "interaction": "Patron kementi başının üstünde çeviriyor (k777-825), kaşlar çatık, ağız açık bağırma; işçiler korkmuş yüz.",
+        "result": "Patronun eylem kararı: topu bağlatmak (yanlış müdahale girişimi).",
+        "actors": [
+          "Patron",
+          "İşçi-1",
+          "İşçi-2"
+        ],
+        "affected_objects": [
+          "ENV-PROP-011",
+          "ENV-PROP-001"
+        ],
+        "frames": {
+          "start_frame": 777,
+          "end_frame": 829,
+          "start_s": 25.9,
+          "end_s": 27.667,
+          "key_frames": [
+            777,
+            807,
+            825
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 26.06,
+            "text": "Patron bağırıyor."
+          },
+          {
+            "start_s": 26.96,
+            "text": "Bağlayın şunu!"
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-013",
+        "shots": [
+          "SHOT-015"
+        ],
+        "initial_state": "Patron kementle öfkeli, işçi yanında (k831).",
+        "trigger": "Patronun 'Bağlayın' emri (EVT-EVENT-012) → mühendis sağdan kadraja giriyor (k837 kenarda, k840 yerinde).",
+        "interaction": "Mühendis patron ile küre arasına giriyor; patron ifadesi öfke (k831-840) → şaşkınlık (k843) → irkilme (k849) → korku (k852+); kement patronun kendi gövdesine dolanmış (k897).",
+        "result": "Bağlama girişimi engellendi; top serbest kaldı.",
+        "actors": [
+          "Mühendis",
+          "Patron",
+          "İşçi-2"
+        ],
+        "affected_objects": [
+          "ENV-PROP-011",
+          "ENV-PROP-001"
+        ],
+        "frames": {
+          "start_frame": 830,
+          "end_frame": 898,
+          "start_s": 27.667,
+          "end_s": 29.967,
+          "key_frames": [
+            831,
+            837,
+            843,
+            852,
+            897
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 27.74,
+            "text": "Mühendis önüne atlıyor."
+          },
+          {
+            "start_s": 28.82,
+            "text": "Sakın dokunmayın!"
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-014",
+        "shots": [
+          "SHOT-016"
+        ],
+        "initial_state": "Gündüz sokak; yerde yapraklar, devrik posta kutuları, ters şemsiye; iki sivil karakter.",
+        "trigger": "Tayfunun sona ermesi (anlatı 'diniyor').",
+        "interaction": "Kule arka planda dik; sahnede yeni hasar yok, kamera hafif hareket (kare farkı ~3.0-3.4 sabit, tepe yok).",
+        "result": "Kriz bitiş koşulu: kule ayakta → topun serbest bırakılmasının doğru olduğu kanıtlandı.",
+        "actors": [
+          "Sivil-1",
+          "Sivil-2"
+        ],
+        "affected_objects": [
+          "ENV-PROP-021",
+          "ENV-LOC-006"
+        ],
+        "frames": {
+          "start_frame": 899,
+          "end_frame": 961,
+          "start_s": 29.967,
+          "end_s": 32.067,
+          "key_frames": [
+            909,
+            957
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 30.18,
+            "text": "Fırtına diniyor."
+          },
+          {
+            "start_s": 31.12,
+            "text": "Kule yerli yerinde."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-015",
+        "shots": [
+          "SHOT-017",
+          "SHOT-018"
+        ],
+        "initial_state": "Patron denge tahtasının üstünde, gülümseyen/sakin; mühendis yanında (k972).",
+        "trigger": "Mühendisin itişi: el teması ~k1035-1038 ('itiyor' 34.56 sn = k1036.8).",
+        "interaction": "Patron şok yüzü (k1038-1041), tahta eğiliyor; kesim sonrası patron kollarını açıp gövdesini itme yönünün tersine yatırarak dengeleniyor (k1047-1077).",
+        "result": "İnsan bedeniyle karşı-ağırlık analojisi kuruldu: itme → ters yöne yatma.",
+        "actors": [
+          "Mühendis",
+          "Patron"
+        ],
+        "affected_objects": [
+          "ENV-PROP-012"
+        ],
+        "frames": {
+          "start_frame": 962,
+          "end_frame": 1103,
+          "start_s": 32.067,
+          "end_s": 36.8,
+          "key_frames": [
+            972,
+            1035,
+            1041,
+            1077
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 32.3,
+            "text": "Mühendis patronu denge tahtasına çıkarıp hafifçe itiyor."
+          },
+          {
+            "start_s": 35.12,
+            "text": "Adam düşmemek için öbür yana yatıyor."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-016",
+        "shots": [
+          "SHOT-019"
+        ],
+        "initial_state": "Mühendis kaide üstündeki kule maketinin yanında; maket dik; pano 'KULE →' / 'TOP ←' (k1104-1140).",
+        "trigger": "Anlatı 'Kule sağa' — maket eğilmesi k1141-1143 arası başlıyor.",
+        "interaction": "Maket kulesi sağa eğiliyor, içindeki turuncu top görece sola kalıyor (k1146-1164); mühendis ağzı açık, açıklayıcı jest.",
+        "result": "Analoji mekanizmaya bağlandı: top kuleyi ters yönde dengeler (ayarlı kütle sönümleyici).",
+        "actors": [
+          "Mühendis"
+        ],
+        "affected_objects": [
+          "ENV-PROP-013",
+          "ENV-SET-002"
+        ],
+        "frames": {
+          "start_frame": 1104,
+          "end_frame": 1169,
+          "start_s": 36.8,
+          "end_s": 39.0,
+          "key_frames": [
+            1140,
+            1143,
+            1164
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 37.02,
+            "text": "Top da bunu yapıyor."
+          },
+          {
+            "start_s": 37.98,
+            "text": "Kule sağa, o sola."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-017",
+        "shots": [
+          "SHOT-020",
+          "SHOT-021"
+        ],
+        "initial_state": "Patron (gri saç) küre önünde, gözler büyük (k1170).",
+        "trigger": "Analoji açıklaması (EVT-EVENT-016).",
+        "interaction": "Patron sonucu çıkarıyor (altyazıda 'yıkılacaktık?' soru işaretli; k1200-1215 rahatlamış gülümseme); mühendis maket yanında itiraz/düzeltme ('Yok,' k1227).",
+        "result": "Yanlış çıkarım düzeltildi: top kuleyi ayakta tutmak için değil, konfor için (ters köşe kurulumu).",
+        "actors": [
+          "Patron",
+          "Mühendis"
+        ],
+        "affected_objects": [
+          "ENV-PROP-013",
+          "ENV-PROP-001"
+        ],
+        "frames": {
+          "start_frame": 1170,
+          "end_frame": 1259,
+          "start_s": 39.0,
+          "end_s": 42.0,
+          "key_frames": [
+            1197,
+            1215,
+            1227
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 39.24,
+            "text": "Yani o olmasa yıkılacaktık."
+          },
+          {
+            "start_s": 40.88,
+            "text": "Yok, kule yine dururdu."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-018",
+        "shots": [
+          "SHOT-022"
+        ],
+        "initial_state": "Dört turist (yeşil yüzlü) küre katında.",
+        "trigger": "Mühendisin düzeltmesi (EVT-EVENT-017) — topun gerçek işlevinin açıklanması.",
+        "interaction": "Turistler yeşil yüzlü, ellerinde kese kâğıtları; sallanma (kare farkı k1273-1283 ve k1295-1303 arası 4-6.8 dalgalı) — deniz tutması.",
+        "result": "Topun gerçek işlevi: salınım konforu (EVT-EVENT-007 kurulumunun karşılığı).",
+        "actors": [
+          "Turist-1..4"
+        ],
+        "affected_objects": [
+          "ENV-PROP-014"
+        ],
+        "frames": {
+          "start_frame": 1260,
+          "end_frame": 1304,
+          "start_s": 42.0,
+          "end_s": 43.5,
+          "key_frames": [
+            1260,
+            1290
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 42.26,
+            "text": "Ama hepimizi deniz tutardı."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-019",
+        "shots": [
+          "SHOT-023"
+        ],
+        "initial_state": "Patron küre önünde; yanında FATURA '1 ADET TOP $4.000.000'.",
+        "trigger": "Topun işlevinin 'konfor' olduğunun öğrenilmesi (EVT-EVENT-018).",
+        "interaction": "Patron kaşları çatık, yarı kapalı gözlerle bıkkın/şaşkın şaka tepkisi (k1320-1380).",
+        "result": "Komik çözülme; maliyet bilgisi verildi; patron artık topun sahibi/ödeyicisi olarak konumlandı.",
+        "actors": [
+          "Patron"
+        ],
+        "affected_objects": [
+          "ENV-PROP-015"
+        ],
+        "frames": {
+          "start_frame": 1305,
+          "end_frame": 1382,
+          "start_s": 43.5,
+          "end_s": 46.1,
+          "key_frames": [
+            1320,
+            1380
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 43.8,
+            "text": "4 milyon doları midemiz bulanmasın diye mi verdim?"
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-020",
+        "shots": [
+          "SHOT-024"
+        ],
+        "initial_state": "Günümüz: küre önünde kırmızı 'BİLET' gişesi, 'MERAK ETMEYİN TOP DÜŞMEZ' levhası; gişede gri saçlı patron; önde turist kuyruğu.",
+        "trigger": "Zaman sıçraması 'Bugün'.",
+        "interaction": "Turistler (şapkalı, fotoğraf makineli) gişeye yaklaşıyor (k1383-1485).",
+        "result": "Top tehlike kaynağından turistik cazibeye dönüştü; patron gişede bilet satıyor (sahiplenme).",
+        "actors": [
+          "Turistler",
+          "Patron"
+        ],
+        "affected_objects": [
+          "ENV-PROP-016",
+          "ENV-PROP-018",
+          "ENV-LOC-007"
+        ],
+        "frames": {
+          "start_frame": 1383,
+          "end_frame": 1487,
+          "start_s": 46.1,
+          "end_s": 49.6,
+          "key_frames": [
+            1407,
+            1434,
+            1485
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 46.4,
+            "text": "Bugün insanlar o topu görmek için Taipei 101'e bilet alıyor."
+          }
+        ]
+      },
+      {
+        "id": "EVT-EVENT-021",
+        "shots": [
+          "SHOT-025",
+          "SHOT-026"
+        ],
+        "initial_state": "Turist (sarı tişört, şapka, fotoğraf makinesi) gişe tezgâhında, eli kalkık (k1500).",
+        "trigger": "Turistin 'Ya düşerse?' sorusu (açılış kancasının tekrarı) — turist ter damlalı (k1524).",
+        "interaction": "Patron bileti uzatmış hâlde (k1539'dan itibaren) geniş gülümsemeyle 'Güvenin bana' (k1587-1605); konuşma bitince (53.42 sn) gülümseme k1614'e kadar sürüyor, k1617-1620'de gözler büyüyor, k1626'da ter damlası, k1629-1662 yukarı (küreye) bakan korku yüzü; kamera geri/yukarı çekiliyor.",
+        "result": "Döngü kapanışı: 'Güvenin bana' mühendisten patrona geçti; ancak sözsüz son kareler patronun korkusunun bitmediğini gösteren ironik ters köşe.",
+        "actors": [
+          "Turist",
+          "Patron"
+        ],
+        "affected_objects": [
+          "ENV-PROP-016",
+          "ENV-PROP-001"
+        ],
+        "frames": {
+          "start_frame": 1488,
+          "end_frame": 1664,
+          "start_s": 49.6,
+          "end_s": 55.5,
+          "key_frames": [
+            1500,
+            1524,
+            1539,
+            1593,
+            1614,
+            1620,
+            1626,
+            1662
+          ]
+        },
+        "narration": [
+          {
+            "start_s": 49.82,
+            "text": "Biri soruyor."
+          },
+          {
+            "start_s": 50.56,
+            "text": "Ya düşerse?"
+          },
+          {
+            "start_s": 51.42,
+            "text": "Patron bileti uzatıyor."
+          },
+          {
+            "start_s": 52.96,
+            "text": "Güvenin bana."
+          }
+        ]
+      }
+    ],
+    "causal_chain": [
+      {
+        "source": "EVT-EVENT-002",
+        "target": "EVT-EVENT-003",
+        "link": "Top asılıyor → Patron itiraz ediyor",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-003",
+        "target": "EVT-EVENT-004",
+        "link": "Patron itiraz ediyor → Mühendis güvence veriyor",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-004",
+        "target": "EVT-EVENT-006",
+        "link": "Mühendis güvence veriyor → Sert kule → deprem kırar",
+        "type": "narrative"
+      },
+      {
+        "source": "EVT-EVENT-006",
+        "target": "EVT-EVENT-007",
+        "link": "Sert kule → deprem kırar → Esnek kule → sallanır/mide bulanır",
+        "type": "narrative"
+      },
+      {
+        "source": "EVT-EVENT-007",
+        "target": "EVT-EVENT-008",
+        "link": "Esnek kule → sallanır/mide bulanır → Patron 11 yıl korkuyla yaşıyor",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-008",
+        "target": "EVT-EVENT-009",
+        "link": "Patron 11 yıl korkuyla yaşıyor → Tayfun",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-009",
+        "target": "EVT-EVENT-010",
+        "link": "Tayfun → Ağaçlar sökülüyor",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-010",
+        "target": "EVT-EVENT-011",
+        "link": "Ağaçlar sökülüyor → Top 1 m savruluyor",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-011",
+        "target": "EVT-EVENT-012",
+        "link": "Top 1 m savruluyor → Patron 'Bağlayın'",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-012",
+        "target": "EVT-EVENT-013",
+        "link": "Patron 'Bağlayın' → Mühendis engelliyor",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-013",
+        "target": "EVT-EVENT-014",
+        "link": "Mühendis engelliyor → Fırtına diniyor, kule ayakta",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-014",
+        "target": "EVT-EVENT-015",
+        "link": "Fırtına diniyor, kule ayakta → Denge tahtası gösterimi",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-015",
+        "target": "EVT-EVENT-016",
+        "link": "Denge tahtası gösterimi → Kule sağa, top sola",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-016",
+        "target": "EVT-EVENT-017",
+        "link": "Kule sağa, top sola → Yanlış çıkarım düzeltiliyor",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-017",
+        "target": "EVT-EVENT-018",
+        "link": "Yanlış çıkarım düzeltiliyor → Gerçek işlev: deniz tutmasını önlemek",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-018",
+        "target": "EVT-EVENT-019",
+        "link": "Gerçek işlev: deniz tutmasını önlemek → 4 milyon dolar şakası",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-019",
+        "target": "EVT-EVENT-020",
+        "link": "4 milyon dolar şakası → Bugün bilet satılıyor",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-020",
+        "target": "EVT-EVENT-021",
+        "link": "Bugün bilet satılıyor → 'Ya düşerse?' → 'Güvenin bana' → sözsüz korku",
+        "type": "causal"
+      },
+      {
+        "source": "EVT-EVENT-007",
+        "target": "EVT-EVENT-018",
+        "link": "Esnek kule sallanır kurulumu → deniz tutması ödemesi (setup/payoff)",
+        "type": "narrative"
+      },
+      {
+        "source": "EVT-EVENT-001",
+        "target": "EVT-EVENT-021",
+        "link": "Açılış 'Ya düşerse?' → kapanışta aynı soru (döngü)",
+        "type": "narrative"
+      },
+      {
+        "source": "EVT-EVENT-004",
+        "target": "EVT-EVENT-021",
+        "link": "'Güvenin bana' mühendis → patron (rol devri)",
+        "type": "narrative"
+      },
+      {
+        "source": "EVT-EVENT-005",
+        "target": "EVT-EVENT-006",
+        "link": "2004 Tayvan bağlamı → tasarım ikilemi",
+        "type": "temporal"
+      }
+    ],
+    "trigger_result_gaps": [
+      {
+        "id": "EVT-TRIG-001",
+        "desc": "Topun tamamlanması → patron girişi",
+        "trigger_frame": 207,
+        "result_frame": 219,
+        "delta_frames": 12,
+        "delta_s": 0.4
+      },
+      {
+        "id": "EVT-TRIG-002",
+        "desc": "Deprem sarsıntısı başlangıcı → sert maket üstü kopuk",
+        "trigger_frame": 407,
+        "result_frame": 429,
+        "delta_frames": 22,
+        "delta_s": 0.733
+      },
+      {
+        "id": "EVT-TRIG-003",
+        "desc": "Esnek maket eğilmesi → patron yüzü yeşil",
+        "trigger_frame": 450,
+        "result_frame": 474,
+        "delta_frames": 24,
+        "delta_s": 0.8
+      },
+      {
+        "id": "EVT-TRIG-004",
+        "desc": "SAPMA sayacı 34 CM → 100 CM",
+        "trigger_frame": 711,
+        "result_frame": 754,
+        "delta_frames": 43,
+        "delta_s": 1.433
+      },
+      {
+        "id": "EVT-TRIG-005",
+        "desc": "SAPMA 100 CM → patron 'Bağlayın' (kement)",
+        "trigger_frame": 754,
+        "result_frame": 807,
+        "delta_frames": 53,
+        "delta_s": 1.767
+      },
+      {
+        "id": "EVT-TRIG-006",
+        "desc": "Mühendis kadraja girişi → patron korku yüzü",
+        "trigger_frame": 837,
+        "result_frame": 852,
+        "delta_frames": 15,
+        "delta_s": 0.5
+      },
+      {
+        "id": "EVT-TRIG-007",
+        "desc": "İtme teması → patron şok yüzü",
+        "trigger_frame": 1035,
+        "result_frame": 1041,
+        "delta_frames": 6,
+        "delta_s": 0.2
+      },
+      {
+        "id": "EVT-TRIG-008",
+        "desc": "Turist 'Ya düşerse?' → patron 'Güvenin bana'",
+        "trigger_frame": 1516,
+        "result_frame": 1589,
+        "delta_frames": 73,
+        "delta_s": 2.433
+      },
+      {
+        "id": "EVT-TRIG-009",
+        "desc": "Konuşma bitişi ('bana.' sonu 53.42 sn) → patron korku yüzü",
+        "trigger_frame": 1603,
+        "result_frame": 1620,
+        "delta_frames": 17,
+        "delta_s": 0.567
+      }
+    ],
+    "boss_arc": [
+      {
+        "id": "EVT-STATE-001",
+        "state": "korku (genç, siyah saç)",
+        "start_frame": 0,
+        "end_frame": 92,
+        "mimic": "kollar yukarı, ağız açık, dehşet gözleri (k18,k75)",
+        "event": "EVT-EVENT-001"
+      },
+      {
+        "id": "EVT-STATE-002",
+        "state": "öfke",
+        "start_frame": 219,
+        "end_frame": 284,
+        "mimic": "kaşlar çatık, rulo sallama, bağırma (k228-270)",
+        "event": "EVT-EVENT-003"
+      },
+      {
+        "id": "EVT-STATE-003",
+        "state": "mide bulantısı (öngörü)",
+        "start_frame": 474,
+        "end_frame": 503,
+        "mimic": "yüz yeşil, yanaklar şişkin (k474-498)",
+        "event": "EVT-EVENT-007"
+      },
+      {
+        "id": "EVT-STATE-004",
+        "state": "süreğen korku + yaşlanma",
+        "start_frame": 504,
+        "end_frame": 604,
+        "mimic": "el ağızda, parmak ucu yürüyüş; saç siyah→gri (k530→k560)",
+        "event": "EVT-EVENT-008"
+      },
+      {
+        "id": "EVT-STATE-005",
+        "state": "panik",
+        "start_frame": 710,
+        "end_frame": 776,
+        "mimic": "dehşet yüz, ter damlası, sayaç yükselirken (k711-774)",
+        "event": "EVT-EVENT-011"
+      },
+      {
+        "id": "EVT-STATE-006",
+        "state": "öfke (eylem)",
+        "start_frame": 777,
+        "end_frame": 840,
+        "mimic": "kaşlar çatık, bağırma, kement çevirme (k777-840)",
+        "event": "EVT-EVENT-012"
+      },
+      {
+        "id": "EVT-STATE-007",
+        "state": "şaşkınlık→korku",
+        "start_frame": 843,
+        "end_frame": 898,
+        "mimic": "k843 şaşkın, k849 irkilme, k852+ korku; kement kendine dolanmış",
+        "event": "EVT-EVENT-013"
+      },
+      {
+        "id": "EVT-STATE-008",
+        "state": "rahat/ikna öncesi güven",
+        "start_frame": 962,
+        "end_frame": 1034,
+        "mimic": "tahtada gülümseme (k972-1029)",
+        "event": "EVT-EVENT-015"
+      },
+      {
+        "id": "EVT-STATE-009",
+        "state": "şok → kavrayış (ikna)",
+        "start_frame": 1038,
+        "end_frame": 1219,
+        "mimic": "itmede şok yüzü (k1041), dengelenme (k1047-1077), 'yıkılacaktık?' sonrası rahatlamış gülümseme (k1215)",
+        "event": "EVT-EVENT-017"
+      },
+      {
+        "id": "EVT-STATE-010",
+        "state": "bıkkın şaka / sahip",
+        "start_frame": 1305,
+        "end_frame": 1382,
+        "mimic": "fatura yanında çatık kaş, yarı kapalı göz (k1320-1380)",
+        "event": "EVT-EVENT-019"
+      },
+      {
+        "id": "EVT-STATE-011",
+        "state": "sahiplenme (gişeci, güven veren)",
+        "start_frame": 1434,
+        "end_frame": 1614,
+        "mimic": "gişe arkasında; bilet uzatarak geniş gülümseme 'Güvenin bana' (k1587-1614)",
+        "event": "EVT-EVENT-021"
+      },
+      {
+        "id": "EVT-STATE-012",
+        "state": "gizli korkuya dönüş (ironik son)",
+        "start_frame": 1617,
+        "end_frame": 1664,
+        "mimic": "gözler büyür (k1620), ter damlası (k1626), yukarı küreye bakan korku yüzü (k1629-1662)",
+        "event": "EVT-EVENT-021"
+      }
+    ],
+    "av_sync": {
+      "method": "offset_s = visual_frame/30 - word_start_s (negatif = görsel önde)",
+      "samples": [
+        {
+          "id": "EVT-SYNC-001",
+          "word": "Patron",
+          "visual": "patron kadraja girişi (rulo ucu)",
+          "word_start_s": 7.2,
+          "visual_frame": 219,
+          "offset_s": 0.1
+        },
+        {
+          "id": "EVT-SYNC-002",
+          "word": "Binayı",
+          "visual": "rulo başın üstünde (öfke pozu)",
+          "word_start_s": 8.28,
+          "visual_frame": 243,
+          "offset_s": -0.18
+        },
+        {
+          "id": "EVT-SYNC-003",
+          "word": "deprem",
+          "visual": "sarsıntı başlangıcı (kare farkı 1.5→15.4)",
+          "word_start_s": 13.78,
+          "visual_frame": 407,
+          "offset_s": -0.213
+        },
+        {
+          "id": "EVT-SYNC-004",
+          "word": "yapsan (esnek)",
+          "visual": "esnek maket eğilmesi ilk görünür (±3 kare)",
+          "word_start_s": 14.9,
+          "visual_frame": 450,
+          "offset_s": 0.1
+        },
+        {
+          "id": "EVT-SYNC-005",
+          "word": "gemi",
+          "visual": "patron yüzü yeşile döner (k468 beyaz, k474 yeşil)",
+          "word_start_s": 15.74,
+          "visual_frame": 474,
+          "offset_s": 0.06
+        },
+        {
+          "id": "EVT-SYNC-006",
+          "word": "savruluyor",
+          "visual": "SAPMA sayacı 100 CM'ye ulaşır",
+          "word_start_s": 25.3,
+          "visual_frame": 754,
+          "offset_s": -0.167
+        },
+        {
+          "id": "EVT-SYNC-007",
+          "word": "önüne",
+          "visual": "mühendis kadraja girer",
+          "word_start_s": 28.16,
+          "visual_frame": 837,
+          "offset_s": -0.26
+        },
+        {
+          "id": "EVT-SYNC-008",
+          "word": "itiyor",
+          "visual": "el teması (k1035-1038)",
+          "word_start_s": 34.56,
+          "visual_frame": 1036,
+          "offset_s": -0.027
+        },
+        {
+          "id": "EVT-SYNC-009",
+          "word": "sağa",
+          "visual": "maket eğilme başlangıcı (k1140 dik, k1143 eğik)",
+          "word_start_s": 38.16,
+          "visual_frame": 1142,
+          "offset_s": -0.093
+        },
+        {
+          "id": "EVT-SYNC-010",
+          "word": "uzatıyor",
+          "visual": "bilet shot başında zaten uzatılmış (k1535)",
+          "word_start_s": 52.1,
+          "visual_frame": 1535,
+          "offset_s": -0.933
+        }
+      ],
+      "median_offset_s": -0.13,
+      "min_s": -0.933,
+      "max_s": 0.1,
+      "cut_alignment": "Kesimler cümle sonlarına kilitli (timing_dna: medyan ofset 0.007 sn)"
+    },
+    "unresolved_notes": [
+      "SHOT-007/008 tek olay (EVT-EVENT-006): kare 409 sahte kesim = deprem sarsıntısı"
+    ]
+  },
+  "scope": [
+    "Başlangıç durumu",
+    "Olayı başlatan tetikleyici",
+    "Olayın aktörleri",
+    "Etkilenen nesneler",
+    "Eylemler",
+    "Tepkiler",
+    "Durum değişimleri",
+    "Neden-sonuç ilişkileri",
+    "Olayın bitiş koşulu"
+  ],
+  "observations": [
+    {
+      "id": "EVT-OBS-001",
+      "statement": "Videoda 21 ayrık olay var; her olay 1-2 shot'a ve 1-4 transkript cümlesine karşılık geliyor; olay sınırları shot sınırlarıyla çakışıyor.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-OBS-002",
+      "statement": "SAPMA sayacı k711'de 34 CM → k746'da sarı→kırmızı (91 CM) → k754'te 100 CM; 'savruluyor' kelimesi 25.30 sn (k759).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000711.png",
+          "note": "34 CM"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=746",
+          "note": "91 kırmızı"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=754",
+          "note": "100 CM"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@25.30s",
+          "note": "savruluyor"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-OBS-003",
+      "statement": "Kare 407-408'de kare farkı 1.5'ten 15.4/25.7'ye sıçrıyor; sert maketin üstü k429'da yerinden çıkmış — deprem sarsıntısı (shots.json kare 409 sahte kesimi).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "scratchpad diff (90x160 gri, ortalama mutlak fark)",
+          "note": "k407:15.4, k408:25.7"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000429.png",
+          "note": "maket üstü kopuk"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-OBS-004",
+      "statement": "Patronun saçı 11 yıl montajında siyahtan griye dönüyor (k530 siyah, k560 gri); SHOT-001'de siyah saçlı (2004 dönemi).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000030.png",
+          "note": "siyah saç"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=530",
+          "note": "siyah"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=560",
+          "note": "gri"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-OBS-005",
+      "statement": "Son shot'ta patron 'Güvenin bana' (52.96-53.42 sn) sırasında gülümsüyor; konuşma bittikten sonra k1617-1620'de gözler büyüyor, k1626 ter damlası, k1662'ye kadar yukarı bakan korku yüzü.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001593.png",
+          "note": "gülümseme"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001614.png",
+          "note": "gülümseme son"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001620.png",
+          "note": "gözler büyük"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001626.png",
+          "note": "ter"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001662.png",
+          "note": "korku"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-OBS-006",
+      "statement": "Görsel olay ↔ kelime ofsetleri (10 örnek): medyan -0.130 sn; aralık -0.93..0.10 sn.",
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-001"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-002"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-003"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-004"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-005"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-006"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-007"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-008"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-009"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-SYNC-010"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-OBS-007",
+      "statement": "Mühendis k837'de sağdan kadraja giriyor; patron ifadesi k843 şaşkın, k852 korku; k897'de kement patronun gövdesine dolanmış.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000837.png",
+          "note": "giriş"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000843.png",
+          "note": "şaşkın"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000852.png",
+          "note": "korku"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000897.png",
+          "note": "kement dolanmış"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-OBS-008",
+      "statement": "Altyazı k1197'de 'yıkılacaktık?' (soru işareti) gösteriyor, transkript 'yıkılacaktık.' — cümle patron ekrandayken söyleniyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001197.png",
+          "note": "altyazı ?"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@39.24s",
+          "note": "Yani o olmasa yıkılacaktık."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-OBS-009",
+      "statement": "'Patron bileti uzatıyor' (51.42 sn) anlatılmadan önce bilet zaten uzatılmış: SHOT-026 başından (k1535-1539) itibaren patronun elinde kameraya doğru.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001539.png",
+          "note": "bilet uzatılmış"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@51.42s",
+          "note": "Patron bileti uzatıyor."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-OBS-010",
+      "statement": "Fırtına sonrası sahnesinde (SHOT-016) kare farkı 1.8-4.1 arasında sabit; yeni bir görsel olay yok, yalnız durum gösterimi.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "scratchpad diff k899-961"
+        }
+      ],
+      "confidence": "measured"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "EVT-INF-001",
+      "statement": "Görsel olaylar anlatı kelimesinden genellikle hafifçe ÖNCE ya da aynı anda geliyor (medyan -0.13 sn); animatör kelimeyi 'görselin yakalanması' için kullanıyor, kelime görseli onaylıyor. Kelimeden belirgin sonra gelen görsel yok (maks +0.10 sn).",
+      "based_on": [
+        "EVT-OBS-006"
+      ],
+      "confidence": "inferred_high",
+      "alternatives": [
+        "Ofsetler kelime zaman damgası hatası (Whisper ±0.1 sn) içinde kalıyor olabilir; gerçek kural 'aynı anda'"
+      ]
+    },
+    {
+      "id": "EVT-INF-002",
+      "statement": "Durum anlatan cümlelerde ('bileti uzatıyor') görsel durum shot başında hazır verilir; eylem anlatan cümlelerde ('itiyor','savruluyor') görsel doruk kelimeye ±0.2 sn içinde kilitlenir.",
+      "based_on": [
+        "EVT-OBS-009",
+        "EVT-OBS-002",
+        "EVT-OBS-006"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "EVT-INF-003",
+      "statement": "Patron arkı: korku → öfke → (11 yıl) korku → panik → öfke → korku → şok → ikna → sahiplenme → gizli korku. Ark tamamen kapanmıyor; son sözsüz 1.5-1.6 sn ironik ters köşe (söz 'güvenin bana', yüz 'korkuyorum').",
+      "based_on": [
+        "EVT-OBS-004",
+        "EVT-OBS-005",
+        "EVT-OBS-007"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "EVT-INF-004",
+      "statement": "Sallanma/mide bulantısı EVT-EVENT-007'de (k474 yeşil yüz) kurulup EVT-EVENT-018'de (yeşil yüzlü turistler) ödeniyor; aynı renk kodu (yeşil yüz) setup/payoff taşıyıcısı.",
+      "based_on": [
+        "EVT-OBS-001"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "EVT-INF-005",
+      "statement": "Her eylem olayında tetikleyici→sonuç gecikmesi 6-53 kare (0.2-1.8 sn); kısa reaksiyonlar (şok yüzü) 6-15 kare, sayaç tırmanışı 43 kare.",
+      "based_on": [
+        "EVT-OBS-002",
+        "EVT-OBS-007"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "EVT-INF-006",
+      "statement": "Kanca sahnesindeki (SHOT-001) patron siyah saçlı olduğundan kanca 2004 dönemine ait bir 'in medias res' anıdır; kapanıştaki gri saçlı patronla aynı soru zaman aşırı simetri kurar.",
+      "based_on": [
+        "EVT-OBS-004"
+      ],
+      "confidence": "inferred_low"
+    }
+  ],
+  "unknowns": [
+    {
+      "parameter": "Diyalog cümlelerinin seslendiricisi (anlatıcı mı karakter sesi mi)",
+      "reason": "Ses tek kanal; 'Binayı başımıza mı yıkacaksın?', 'Bağlayın şunu!', 'Güvenin bana' karakter replikleri olabilir ama ses kimliği ayrıştırılmadı.",
+      "how_to_resolve": "audio-agent: konuşmacı ayrıştırma (pitch/timbre kümeleme) ve dudak senkron kontrolü."
+    },
+    {
+      "parameter": "Esnek maket eğilme ve patron yeşil yüz geçişinin tam karesi",
+      "reason": "Kare ızgarası 3-6 kare adımlı incelendi (±3 kare).",
+      "how_to_resolve": "k444-456 ve k468-474 kare kare tam çözünürlükte incele."
+    },
+    {
+      "parameter": "Saç rengi siyah→gri geçişinin tam karesi ve geçiş tipi (ani/kademeli)",
+      "reason": "Yalnız k530 ve k560 tam çözünürlükte karşılaştırıldı.",
+      "how_to_resolve": "k530-560 arası kafa bölgesi kırpılıp ortalama parlaklık ölçülsün."
+    },
+    {
+      "parameter": "İtme anındaki tahtanın açısal değeri ve patronun yatma açısı",
+      "reason": "Olay katmanı dışında; açı ölçümü yapılmadı.",
+      "how_to_resolve": "motion-agent / physics-agent: k1035-1103 poz ölçümü."
+    },
+    {
+      "parameter": "SHOT-016'daki sivil karakterlerin kimliği (yeniden görünen karakter mi)",
+      "reason": "Yalnız bu shot'ta görülüyorlar; isim/anlatı referansı yok.",
+      "how_to_resolve": "character-agent: karakter tasarım eşlemesi."
+    },
+    {
+      "parameter": "'4 milyon dolar' ve '11 yıl' bilgisinin gerçekliği",
+      "reason": "Video dışı doğrulama kapsam dışı; yalnız anlatıdaki değer kaydedildi.",
+      "how_to_resolve": "Gerekmez (yalnız videodan çıkan sonuçlar)."
+    },
+    {
+      "parameter": "Son sahnedeki korku yüzünün nedeni (kürenin sallanması mı, yalnız bakış mı)",
+      "reason": "Son karelerde küre hareketi ayrıca ölçülmedi; kamera da hareket ediyor.",
+      "how_to_resolve": "motion_energy ile kamera hareketi çıkarılıp küre bölgesinde artık hareket ölçülsün (k1605-1664)."
+    }
+  ],
+  "components": [
+    {
+      "id": "EVT-EVENT-001",
+      "type": "event",
+      "function": "Kanca sorusu 'Ya düşerse?' açılıyor; cevap verilmeden kesim (3.1 sn, cümle sonu).",
+      "initial_state": "Patron (siyah saçlı, mor takım) dev altın kürenin (660 TON) tam altında duruyor; kollar aşağıda.",
+      "final_state": "Kanca sorusu 'Ya düşerse?' açılıyor; cevap verilmeden kesim (3.1 sn, cümle sonu).",
+      "parameters": {
+        "duration_frames": {
+          "value": 93,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 1,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "Kürenin başının üstünde asılı/sallanıyor olması (anlatı 'sallanıyor' 1.76 sn).",
+      "dependencies": [
+        "ENV-PROP-001",
+        "ENV-PROP-003"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 92,
+        "start_s": 0.0,
+        "end_s": 3.1
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-001",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000000.png",
+          "note": "patron nötr, kollar aşağı"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000018.png",
+          "note": "kollar yukarı"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000075.png",
+          "note": "dehşet ifadesi, altyazı 'Ya'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@0.00s",
+          "note": "Tepende 660 ton sallanıyor. Ya düşerse?"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-002",
+      "type": "event",
+      "function": "Küre asılı ve tamamlanmış durumda; tehlike kaynağı sahnede kuruldu.",
+      "initial_state": "Küre montaj alanı: halatlar ve kule iskelesi; mühendis (beyaz kask, mavi tulum) kürenin önünde.",
+      "final_state": "Küre asılı ve tamamlanmış durumda; tehlike kaynağı sahnede kuruldu.",
+      "parameters": {
+        "duration_frames": {
+          "value": 117,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 1,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "Anlatı 'Bu mühendis...' (3.38 sn) — mühendis tanıtımı; kesim 5.0 sn 'binasının' kelimesi içinde.",
+      "dependencies": [
+        "ENV-PROP-001",
+        "ENV-PROP-002",
+        "ENV-PROP-004",
+        "ENV-PROP-006"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 209,
+        "start_s": 3.1,
+        "end_s": 7.0
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-002",
+          "note": ""
+        },
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-003",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000114.png",
+          "note": "mühendis küre önünde"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000150.png",
+          "note": "disk plakalar ayrık, kanca"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000207.png",
+          "note": "küre tamamlandı, 'asıyor.'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@3.38s",
+          "note": "Bu mühendis dünyanın en yüksek binasının tepesine dev bir top asıyor."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-003",
+      "type": "event",
+      "function": "İtiraz kuruldu: patron↔mühendis çatışması; mühendis ifadesi değişmiyor.",
+      "initial_state": "Mühendis tek başına kürenin önünde sakin duruyor (k210).",
+      "final_state": "İtiraz kuruldu: patron↔mühendis çatışması; mühendis ifadesi değişmiyor.",
+      "parameters": {
+        "duration_frames": {
+          "value": 75,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 2,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 2,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-002",
+      "dependencies": [
+        "EVT-EVENT-002",
+        "ENV-PROP-005",
+        "ENV-PROP-001",
+        "ENV-PROP-006"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 210,
+        "end_frame": 284,
+        "start_s": 7.0,
+        "end_s": 9.5
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-004",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000219.png",
+          "note": "rulo ucu kadraja giriyor"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000222.png",
+          "note": "patron kafası görünür"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000243.png",
+          "note": "rulo başın üstünde"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000270.png",
+          "note": "'yıkacaksın?'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@7.20s",
+          "note": "Patron deliye dönüyor."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@8.28s",
+          "note": "Binayı başımıza mı yıkacaksın?"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-004",
+      "type": "event",
+      "function": "Mühendisin sakin/kendinden emin karakteri sabitlendi; 'Güvenin bana' ilk kez mühendisin ağzından.",
+      "initial_state": "Mühendis yalnız, kürenin önünde, nötr yüz.",
+      "final_state": "Mühendisin sakin/kendinden emin karakteri sabitlendi; 'Güvenin bana' ilk kez mühendisin ağzından.",
+      "parameters": {
+        "duration_frames": {
+          "value": 51,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 2,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 1,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-003",
+      "dependencies": [
+        "EVT-EVENT-003",
+        "ENV-PROP-001"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 285,
+        "end_frame": 335,
+        "start_s": 9.5,
+        "end_s": 11.2
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-005",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000303.png",
+          "note": "el kaskta, 'sakin.'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000315.png",
+          "note": "açık avuç, 'Güvenin'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@9.66s",
+          "note": "Mühendis sakin."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@10.58s",
+          "note": "Güvenin bana."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-005",
+      "type": "event",
+      "function": "Geri dönüş zaman çerçevesi kuruldu (flashback bağlamı).",
+      "initial_state": "Önceki sahne: küre seti.",
+      "final_state": "Geri dönüş zaman çerçevesi kuruldu (flashback bağlamı).",
+      "parameters": {
+        "duration_frames": {
+          "value": 45,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 2,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 0,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "Anlatı zaman/yer başlığı 'Yıl 2004.'",
+      "dependencies": [
+        "ENV-PROP-019",
+        "ENV-LOC-003"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 336,
+        "end_frame": 380,
+        "start_s": 11.2,
+        "end_s": 12.7
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-006",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000342.png",
+          "note": "TAYVAN 2004, 'Yıl'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000369.png",
+          "note": "'Tayvan.'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@11.54s",
+          "note": "Yıl 2004."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@12.52s",
+          "note": "Taiwan."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-006",
+      "type": "event",
+      "function": "Sert tasarım reddedildi: 'deprem kırar'. (analysis/shots.json kare 409 kesimi bu sarsıntının yanlış pozitifidir.)",
+      "initial_state": "Mühendis masa başında; solda gri (sert) kule maketi, sağda yeşil (esnek) kule maketi dik duruyor (k381).",
+      "final_state": "Sert tasarım reddedildi: 'deprem kırar'. (analysis/shots.json kare 409 kesimi bu sarsıntının yanlış pozitifidir.)",
+      "parameters": {
+        "duration_frames": {
+          "value": 51,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 1,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-005",
+      "dependencies": [
+        "EVT-EVENT-005",
+        "ENV-PROP-007",
+        "ENV-SET-001"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 381,
+        "end_frame": 431,
+        "start_s": 12.7,
+        "end_s": 14.4
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-007",
+          "note": ""
+        },
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-008",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000399.png",
+          "note": "sert makete işaret"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000408.png",
+          "note": "sarsıntı tepe, Δ=25.7"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000429.png",
+          "note": "gri maket üstü kopmuş, 'kırar,'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@12.94s",
+          "note": "Kuleyi sert yapsan deprem kırar."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-007",
+      "type": "event",
+      "function": "Esnek tasarımın yan etkisi gösterildi: sallanma → insanların midesi bulanır (EVT-EVENT-018 ve 019 için kurulum).",
+      "initial_state": "Patron masada yeşil esnek maketin arkasında; sağda masa vantilatörü; patron yüzü normal beyaz (k432).",
+      "final_state": "Esnek tasarımın yan etkisi gösterildi: sallanma → insanların midesi bulanır (EVT-EVENT-018 ve 019 için kurulum).",
+      "parameters": {
+        "duration_frames": {
+          "value": 72,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 1,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-006",
+      "dependencies": [
+        "EVT-EVENT-006",
+        "ENV-PROP-007",
+        "ENV-PROP-008"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 432,
+        "end_frame": 503,
+        "start_s": 14.4,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-009",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000450.png",
+          "note": "esnek maket eğik"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000468.png",
+          "note": "patron yüzü henüz beyaz"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000474.png",
+          "note": "patron yüzü yeşil, 'gemi'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000486.png",
+          "note": "maksimum eğilme, 'sallanır.'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@14.64s",
+          "note": "Esnek yapsan rüzgarda gemi gibi sallanır."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-008",
+      "type": "event",
+      "function": "Süreğen korku durumu + yaşlanma; patron gri saçlı hâle geçti (sonraki tüm iç sahnelerde gri).",
+      "initial_state": "Bitmiş gözlem katı (varyant B); patron kürenin yanında, saç siyah (k506).",
+      "final_state": "Süreğen korku durumu + yaşlanma; patron gri saçlı hâle geçti (sonraki tüm iç sahnelerde gri).",
+      "parameters": {
+        "duration_frames": {
+          "value": 101,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 1,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-002",
+      "dependencies": [
+        "EVT-EVENT-002",
+        "ENV-PROP-009",
+        "ENV-PROP-001",
+        "ENV-PROP-017"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.167
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-010",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=506",
+          "note": "saç siyah, 2004 tabelası"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=530",
+          "note": "saç siyah, 2007/2010"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=560",
+          "note": "saç gri, 2010/2013"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000600.png",
+          "note": "2015, 'geçiyor.'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@17.02s",
+          "note": "Patron 11 yıl boyunca topun yanından parmak ucunda geçiyor."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-009",
+      "type": "event",
+      "function": "Kriz başlatıldı: kuleye rüzgâr yükü.",
+      "initial_state": "Gece şehir, kule silueti.",
+      "final_state": "Kriz başlatıldı: kuleye rüzgâr yükü.",
+      "parameters": {
+        "duration_frames": {
+          "value": 48,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 0,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-008",
+      "dependencies": [
+        "EVT-EVENT-008",
+        "ENV-LOC-004"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 605,
+        "end_frame": 652,
+        "start_s": 20.167,
+        "end_s": 21.767
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-011",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000627.png",
+          "note": "şimşek, 'tayfun'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000651.png",
+          "note": "yağmur, 'bastırıyor.'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@20.48s",
+          "note": "Derken tayfun bastırıyor."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-010",
+      "type": "event",
+      "function": "Tayfunun şiddeti ölçeklendi ('aşağıda'); 'yukarıda' kontrastı için kurulum.",
+      "initial_state": "Yağmurlu sokak, ağaçlar dik.",
+      "final_state": "Tayfunun şiddeti ölçeklendi ('aşağıda'); 'yukarıda' kontrastı için kurulum.",
+      "parameters": {
+        "duration_frames": {
+          "value": 57,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 0,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-009",
+      "dependencies": [
+        "EVT-EVENT-009",
+        "ENV-PROP-020",
+        "ENV-LOC-005"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 653,
+        "end_frame": 709,
+        "start_s": 21.767,
+        "end_s": 23.667
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-012",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000675.png",
+          "note": "ağaçlar, 'ağaçlar'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000699.png",
+          "note": "ağaç devrilmiş, 'sökülüyor,'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@21.98s",
+          "note": "Aşağıda ağaçlar kökünden sökülüyor."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-011",
+      "type": "event",
+      "function": "Salınım genliği 100 CM'de doruk; patronun korkusu tavan yaptı.",
+      "initial_state": "Patron (gri saç) SAPMA ekranının yanında; sayaç 34 CM sarı (k711).",
+      "final_state": "Salınım genliği 100 CM'de doruk; patronun korkusu tavan yaptı.",
+      "parameters": {
+        "duration_frames": {
+          "value": 67,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 1,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-009",
+      "dependencies": [
+        "EVT-EVENT-009",
+        "ENV-PROP-010",
+        "ENV-PROP-001"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 710,
+        "end_frame": 776,
+        "start_s": 23.667,
+        "end_s": 25.9
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-013",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000711.png",
+          "note": "34 CM sarı"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000744.png",
+          "note": "87 CM sarı"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=746",
+          "note": "91 CM kırmızı"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=754",
+          "note": "100 CM"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000759.png",
+          "note": "'savruluyor.' 100 CM"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@23.92s",
+          "note": "Yukarıda top tam 1 metre savruluyor."
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-EVENT-012",
+      "type": "event",
+      "function": "Patronun eylem kararı: topu bağlatmak (yanlış müdahale girişimi).",
+      "initial_state": "Patron iki işçi (sarı kask, turuncu yelek) arasında; elinde kement halat.",
+      "final_state": "Patronun eylem kararı: topu bağlatmak (yanlış müdahale girişimi).",
+      "parameters": {
+        "duration_frames": {
+          "value": 53,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 2,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 3,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-011",
+      "dependencies": [
+        "EVT-EVENT-011",
+        "ENV-PROP-011",
+        "ENV-PROP-001"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 777,
+        "end_frame": 829,
+        "start_s": 25.9,
+        "end_s": 27.667
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-014",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000777.png",
+          "note": "kement havada"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000807.png",
+          "note": "'Bağlayın', ağız açık"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000825.png",
+          "note": "'şunu!'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@26.06s",
+          "note": "Patron bağırıyor."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@26.96s",
+          "note": "Bağlayın şunu!"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-013",
+      "type": "event",
+      "function": "Bağlama girişimi engellendi; top serbest kaldı.",
+      "initial_state": "Patron kementle öfkeli, işçi yanında (k831).",
+      "final_state": "Bağlama girişimi engellendi; top serbest kaldı.",
+      "parameters": {
+        "duration_frames": {
+          "value": 69,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 2,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 3,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-012",
+      "dependencies": [
+        "EVT-EVENT-012",
+        "ENV-PROP-011",
+        "ENV-PROP-001"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 830,
+        "end_frame": 898,
+        "start_s": 27.667,
+        "end_s": 29.967
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-015",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000831.png",
+          "note": "patron öfkeli"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000837.png",
+          "note": "mühendis kadraj kenarında"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000843.png",
+          "note": "patron şaşkın, 'önüne'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000852.png",
+          "note": "patron korkulu"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000897.png",
+          "note": "kement patrona dolanmış"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@27.74s",
+          "note": "Mühendis önüne atlıyor."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@28.82s",
+          "note": "Sakın dokunmayın!"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-014",
+      "type": "event",
+      "function": "Kriz bitiş koşulu: kule ayakta → topun serbest bırakılmasının doğru olduğu kanıtlandı.",
+      "initial_state": "Gündüz sokak; yerde yapraklar, devrik posta kutuları, ters şemsiye; iki sivil karakter.",
+      "final_state": "Kriz bitiş koşulu: kule ayakta → topun serbest bırakılmasının doğru olduğu kanıtlandı.",
+      "parameters": {
+        "duration_frames": {
+          "value": 63,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 2,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 2,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-013",
+      "dependencies": [
+        "EVT-EVENT-013",
+        "ENV-PROP-021",
+        "ENV-LOC-006"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 899,
+        "end_frame": 961,
+        "start_s": 29.967,
+        "end_s": 32.067
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-016",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000909.png",
+          "note": "'Fırtına'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000957.png",
+          "note": "kule ayakta, 'yerinde.'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@30.18s",
+          "note": "Fırtına diniyor."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@31.12s",
+          "note": "Kule yerli yerinde."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-015",
+      "type": "event",
+      "function": "İnsan bedeniyle karşı-ağırlık analojisi kuruldu: itme → ters yöne yatma.",
+      "initial_state": "Patron denge tahtasının üstünde, gülümseyen/sakin; mühendis yanında (k972).",
+      "final_state": "İnsan bedeniyle karşı-ağırlık analojisi kuruldu: itme → ters yöne yatma.",
+      "parameters": {
+        "duration_frames": {
+          "value": 142,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 2,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 2,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-014",
+      "dependencies": [
+        "EVT-EVENT-014",
+        "ENV-PROP-012"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 962,
+        "end_frame": 1103,
+        "start_s": 32.067,
+        "end_s": 36.8
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-017",
+          "note": ""
+        },
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-018",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000972.png",
+          "note": "patron tahtada gülümsüyor"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001035.png",
+          "note": "el teması"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001041.png",
+          "note": "patron şok"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001077.png",
+          "note": "karşı yöne yatma, 'için'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@32.30s",
+          "note": "Mühendis patronu denge tahtasına çıkarıp hafifçe itiyor."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@35.12s",
+          "note": "Adam düşmemek için öbür yana yatıyor."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-016",
+      "type": "event",
+      "function": "Analoji mekanizmaya bağlandı: top kuleyi ters yönde dengeler (ayarlı kütle sönümleyici).",
+      "initial_state": "Mühendis kaide üstündeki kule maketinin yanında; maket dik; pano 'KULE →' / 'TOP ←' (k1104-1140).",
+      "final_state": "Analoji mekanizmaya bağlandı: top kuleyi ters yönde dengeler (ayarlı kütle sönümleyici).",
+      "parameters": {
+        "duration_frames": {
+          "value": 66,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 2,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 1,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-015",
+      "dependencies": [
+        "EVT-EVENT-015",
+        "ENV-PROP-013",
+        "ENV-SET-002"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 1104,
+        "end_frame": 1169,
+        "start_s": 36.8,
+        "end_s": 39.0
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-019",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001140.png",
+          "note": "maket dik, 'Kule'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001143.png",
+          "note": "eğilme başladı, 'sağa,'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001164.png",
+          "note": "eğik, 'sola.'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@37.02s",
+          "note": "Top da bunu yapıyor."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@37.98s",
+          "note": "Kule sağa, o sola."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-017",
+      "type": "event",
+      "function": "Yanlış çıkarım düzeltildi: top kuleyi ayakta tutmak için değil, konfor için (ters köşe kurulumu).",
+      "initial_state": "Patron (gri saç) küre önünde, gözler büyük (k1170).",
+      "final_state": "Yanlış çıkarım düzeltildi: top kuleyi ayakta tutmak için değil, konfor için (ters köşe kurulumu).",
+      "parameters": {
+        "duration_frames": {
+          "value": 90,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 2,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 2,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-016",
+      "dependencies": [
+        "EVT-EVENT-016",
+        "ENV-PROP-013",
+        "ENV-PROP-001"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 1170,
+        "end_frame": 1259,
+        "start_s": 39.0,
+        "end_s": 42.0
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-020",
+          "note": ""
+        },
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-021",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001197.png",
+          "note": "patron, 'yıkılacaktık?'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001215.png",
+          "note": "patron gülümseme"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001227.png",
+          "note": "mühendis 'Yok,'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@39.24s",
+          "note": "Yani o olmasa yıkılacaktık."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@40.88s",
+          "note": "Yok, kule yine dururdu."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-018",
+      "type": "event",
+      "function": "Topun gerçek işlevi: salınım konforu (EVT-EVENT-007 kurulumunun karşılığı).",
+      "initial_state": "Dört turist (yeşil yüzlü) küre katında.",
+      "final_state": "Topun gerçek işlevi: salınım konforu (EVT-EVENT-007 kurulumunun karşılığı).",
+      "parameters": {
+        "duration_frames": {
+          "value": 45,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 1,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-017",
+      "dependencies": [
+        "EVT-EVENT-017",
+        "EVT-EVENT-007",
+        "ENV-PROP-014"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 1260,
+        "end_frame": 1304,
+        "start_s": 42.0,
+        "end_s": 43.5
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-022",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001260.png",
+          "note": "yeşil yüzlü turistler"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001290.png",
+          "note": "'tutardı.'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@42.26s",
+          "note": "Ama hepimizi deniz tutardı."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-019",
+      "type": "event",
+      "function": "Komik çözülme; maliyet bilgisi verildi; patron artık topun sahibi/ödeyicisi olarak konumlandı.",
+      "initial_state": "Patron küre önünde; yanında FATURA '1 ADET TOP $4.000.000'.",
+      "final_state": "Komik çözülme; maliyet bilgisi verildi; patron artık topun sahibi/ödeyicisi olarak konumlandı.",
+      "parameters": {
+        "duration_frames": {
+          "value": 78,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 1,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-018",
+      "dependencies": [
+        "EVT-EVENT-018",
+        "ENV-PROP-015"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 1305,
+        "end_frame": 1382,
+        "start_s": 43.5,
+        "end_s": 46.1
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-023",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001320.png",
+          "note": "fatura, 'milyon'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001380.png",
+          "note": "'verdim?'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@43.80s",
+          "note": "4 milyon doları midemiz bulanmasın diye mi verdim?"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-020",
+      "type": "event",
+      "function": "Top tehlike kaynağından turistik cazibeye dönüştü; patron gişede bilet satıyor (sahiplenme).",
+      "initial_state": "Günümüz: küre önünde kırmızı 'BİLET' gişesi, 'MERAK ETMEYİN TOP DÜŞMEZ' levhası; gişede gri saçlı patron; önde turist kuyruğu.",
+      "final_state": "Top tehlike kaynağından turistik cazibeye dönüştü; patron gişede bilet satıyor (sahiplenme).",
+      "parameters": {
+        "duration_frames": {
+          "value": 105,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 2,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-019",
+      "dependencies": [
+        "EVT-EVENT-019",
+        "ENV-PROP-016",
+        "ENV-PROP-018",
+        "ENV-LOC-007"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 1383,
+        "end_frame": 1487,
+        "start_s": 46.1,
+        "end_s": 49.6
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-024",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001407.png",
+          "note": "kuyruk, 'insanlar'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001434.png",
+          "note": "patron gişe arkasında"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001485.png",
+          "note": "'alıyor.'"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@46.40s",
+          "note": "Bugün insanlar o topu görmek için Taipei 101'e bilet alıyor."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-EVENT-021",
+      "type": "event",
+      "function": "Döngü kapanışı: 'Güvenin bana' mühendisten patrona geçti; ancak sözsüz son kareler patronun korkusunun bitmediğini gösteren ironik ters köşe.",
+      "initial_state": "Turist (sarı tişört, şapka, fotoğraf makinesi) gişe tezgâhında, eli kalkık (k1500).",
+      "final_state": "Döngü kapanışı: 'Güvenin bana' mühendisten patrona geçti; ancak sözsüz son kareler patronun korkusunun bitmediğini gösteren ironik ters köşe.",
+      "parameters": {
+        "duration_frames": {
+          "value": 177,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "sentence_count": {
+          "value": 4,
+          "confidence": "measured"
+        },
+        "actor_count": {
+          "value": 2,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-020",
+      "dependencies": [
+        "EVT-EVENT-020",
+        "EVT-EVENT-001",
+        "ENV-PROP-016",
+        "ENV-PROP-001"
+      ],
+      "constraints": [
+        "Olay sınırları shot sınırlarına, shot sınırları cümle sonlarına kilitli (timing_dna)"
+      ],
+      "time_range": {
+        "start_frame": 1488,
+        "end_frame": 1664,
+        "start_s": 49.6,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-025",
+          "note": ""
+        },
+        {
+          "source": "shot",
+          "ref": "analysis/shots.json#SHOT-026",
+          "note": ""
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001500.png",
+          "note": "turist soruyor"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001524.png",
+          "note": "turist ter, 'düşerse?'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001539.png",
+          "note": "bilet uzatılmış"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001593.png",
+          "note": "gülümseme, 'Güvenin'"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001614.png",
+          "note": "gülümseme son"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001620.png",
+          "note": "gözler büyüdü"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001626.png",
+          "note": "ter damlası"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001662.png",
+          "note": "korku yüzü, son kare"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@49.82s",
+          "note": "Biri soruyor."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@50.56s",
+          "note": "Ya düşerse?"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@51.42s",
+          "note": "Patron bileti uzatıyor."
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@52.96s",
+          "note": "Güvenin bana."
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-TRIG-001",
+      "type": "trigger_result_gap",
+      "function": "Topun tamamlanması → patron girişi",
+      "initial_state": "kare 207",
+      "final_state": "kare 219",
+      "parameters": {
+        "delta_frames": {
+          "value": 12,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "delta_s": {
+          "value": 0.4,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "frame_precision": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "frame"
+        }
+      },
+      "trigger": "EVT-EVENT-002",
+      "dependencies": [
+        "EVT-EVENT-002",
+        "EVT-EVENT-003"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 207,
+        "end_frame": 219,
+        "start_s": 6.9,
+        "end_s": 7.3
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000207.png",
+          "note": "tetikleyici"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000219.png",
+          "note": "sonuç"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-TRIG-002",
+      "type": "trigger_result_gap",
+      "function": "Deprem sarsıntısı başlangıcı → sert maket üstü kopuk",
+      "initial_state": "kare 407",
+      "final_state": "kare 429",
+      "parameters": {
+        "delta_frames": {
+          "value": 22,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "delta_s": {
+          "value": 0.733,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "frame_precision": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "frame"
+        }
+      },
+      "trigger": "EVT-EVENT-006",
+      "dependencies": [
+        "EVT-EVENT-006",
+        "EVT-EVENT-006"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 407,
+        "end_frame": 429,
+        "start_s": 13.567,
+        "end_s": 14.3
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=407",
+          "note": "tetikleyici"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000429.png",
+          "note": "sonuç"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-TRIG-003",
+      "type": "trigger_result_gap",
+      "function": "Esnek maket eğilmesi → patron yüzü yeşil",
+      "initial_state": "kare 450",
+      "final_state": "kare 474",
+      "parameters": {
+        "delta_frames": {
+          "value": 24,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "delta_s": {
+          "value": 0.8,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "frame_precision": {
+          "value": 3,
+          "confidence": "measured",
+          "unit": "frame"
+        }
+      },
+      "trigger": "EVT-EVENT-007",
+      "dependencies": [
+        "EVT-EVENT-007",
+        "EVT-EVENT-007"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 450,
+        "end_frame": 474,
+        "start_s": 15.0,
+        "end_s": 15.8
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000450.png",
+          "note": "tetikleyici"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000474.png",
+          "note": "sonuç"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-TRIG-004",
+      "type": "trigger_result_gap",
+      "function": "SAPMA sayacı 34 CM → 100 CM",
+      "initial_state": "kare 711",
+      "final_state": "kare 754",
+      "parameters": {
+        "delta_frames": {
+          "value": 43,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "delta_s": {
+          "value": 1.433,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "frame_precision": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "frame"
+        }
+      },
+      "trigger": "EVT-EVENT-011",
+      "dependencies": [
+        "EVT-EVENT-011",
+        "EVT-EVENT-011"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 711,
+        "end_frame": 754,
+        "start_s": 23.7,
+        "end_s": 25.133
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000711.png",
+          "note": "tetikleyici"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=754",
+          "note": "sonuç"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-TRIG-005",
+      "type": "trigger_result_gap",
+      "function": "SAPMA 100 CM → patron 'Bağlayın' (kement)",
+      "initial_state": "kare 754",
+      "final_state": "kare 807",
+      "parameters": {
+        "delta_frames": {
+          "value": 53,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "delta_s": {
+          "value": 1.767,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "frame_precision": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "frame"
+        }
+      },
+      "trigger": "EVT-EVENT-011",
+      "dependencies": [
+        "EVT-EVENT-011",
+        "EVT-EVENT-012"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 754,
+        "end_frame": 807,
+        "start_s": 25.133,
+        "end_s": 26.9
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=754",
+          "note": "tetikleyici"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000807.png",
+          "note": "sonuç"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-TRIG-006",
+      "type": "trigger_result_gap",
+      "function": "Mühendis kadraja girişi → patron korku yüzü",
+      "initial_state": "kare 837",
+      "final_state": "kare 852",
+      "parameters": {
+        "delta_frames": {
+          "value": 15,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "delta_s": {
+          "value": 0.5,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "frame_precision": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "frame"
+        }
+      },
+      "trigger": "EVT-EVENT-013",
+      "dependencies": [
+        "EVT-EVENT-013",
+        "EVT-EVENT-013"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 837,
+        "end_frame": 852,
+        "start_s": 27.9,
+        "end_s": 28.4
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000837.png",
+          "note": "tetikleyici"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000852.png",
+          "note": "sonuç"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-TRIG-007",
+      "type": "trigger_result_gap",
+      "function": "İtme teması → patron şok yüzü",
+      "initial_state": "kare 1035",
+      "final_state": "kare 1041",
+      "parameters": {
+        "delta_frames": {
+          "value": 6,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "delta_s": {
+          "value": 0.2,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "frame_precision": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "frame"
+        }
+      },
+      "trigger": "EVT-EVENT-015",
+      "dependencies": [
+        "EVT-EVENT-015",
+        "EVT-EVENT-015"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1035,
+        "end_frame": 1041,
+        "start_s": 34.5,
+        "end_s": 34.7
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001035.png",
+          "note": "tetikleyici"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001041.png",
+          "note": "sonuç"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-TRIG-008",
+      "type": "trigger_result_gap",
+      "function": "Turist 'Ya düşerse?' → patron 'Güvenin bana'",
+      "initial_state": "kare 1516",
+      "final_state": "kare 1589",
+      "parameters": {
+        "delta_frames": {
+          "value": 73,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "delta_s": {
+          "value": 2.433,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "frame_precision": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "frame"
+        }
+      },
+      "trigger": "EVT-EVENT-021",
+      "dependencies": [
+        "EVT-EVENT-021",
+        "EVT-EVENT-021"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1516,
+        "end_frame": 1589,
+        "start_s": 50.533,
+        "end_s": 52.967
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=1516",
+          "note": "tetikleyici"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=1589",
+          "note": "sonuç"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-TRIG-009",
+      "type": "trigger_result_gap",
+      "function": "Konuşma bitişi ('bana.' sonu 53.42 sn) → patron korku yüzü",
+      "initial_state": "kare 1603",
+      "final_state": "kare 1620",
+      "parameters": {
+        "delta_frames": {
+          "value": 17,
+          "confidence": "measured",
+          "unit": "frame"
+        },
+        "delta_s": {
+          "value": 0.567,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "frame_precision": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "frame"
+        }
+      },
+      "trigger": "EVT-EVENT-021",
+      "dependencies": [
+        "EVT-EVENT-021",
+        "EVT-EVENT-021"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1603,
+        "end_frame": 1620,
+        "start_s": 53.433,
+        "end_s": 54.0
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=1603",
+          "note": "tetikleyici"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001620.png",
+          "note": "sonuç"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-SYNC-001",
+      "type": "av_sync_offset",
+      "function": "Görsel olay ile anlatı kelimesi arasındaki ofset: 'Patron' ↔ patron kadraja girişi (rulo ucu)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "word_start_s": {
+          "value": 7.2,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_frame": {
+          "value": 219,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "offset_s": {
+          "value": 0.1,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_relative_to_word": {
+          "value": "sonra",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "offset = visual_frame/30 - word_start_s; negatif = görsel önde"
+      ],
+      "time_range": {
+        "start_frame": 216,
+        "end_frame": 219
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000219.png",
+          "note": "patron kadraja girişi (rulo ucu)"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@7.20s",
+          "note": "Patron"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-SYNC-002",
+      "type": "av_sync_offset",
+      "function": "Görsel olay ile anlatı kelimesi arasındaki ofset: 'Binayı' ↔ rulo başın üstünde (öfke pozu)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "word_start_s": {
+          "value": 8.28,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_frame": {
+          "value": 243,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "offset_s": {
+          "value": -0.18,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_relative_to_word": {
+          "value": "önce",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "offset = visual_frame/30 - word_start_s; negatif = görsel önde"
+      ],
+      "time_range": {
+        "start_frame": 243,
+        "end_frame": 248
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000243.png",
+          "note": "rulo başın üstünde (öfke pozu)"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@8.28s",
+          "note": "Binayı"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-SYNC-003",
+      "type": "av_sync_offset",
+      "function": "Görsel olay ile anlatı kelimesi arasındaki ofset: 'deprem' ↔ sarsıntı başlangıcı (kare farkı 1.5→15.4)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "word_start_s": {
+          "value": 13.78,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_frame": {
+          "value": 407,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "offset_s": {
+          "value": -0.213,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_relative_to_word": {
+          "value": "önce",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "offset = visual_frame/30 - word_start_s; negatif = görsel önde"
+      ],
+      "time_range": {
+        "start_frame": 407,
+        "end_frame": 413
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=407",
+          "note": "sarsıntı başlangıcı (kare farkı 1.5→15.4)"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@13.78s",
+          "note": "deprem"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-SYNC-004",
+      "type": "av_sync_offset",
+      "function": "Görsel olay ile anlatı kelimesi arasındaki ofset: 'yapsan (esnek)' ↔ esnek maket eğilmesi ilk görünür (±3 kare)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "word_start_s": {
+          "value": 14.9,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_frame": {
+          "value": 450,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "offset_s": {
+          "value": 0.1,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_relative_to_word": {
+          "value": "sonra",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "offset = visual_frame/30 - word_start_s; negatif = görsel önde"
+      ],
+      "time_range": {
+        "start_frame": 447,
+        "end_frame": 450
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000450.png",
+          "note": "esnek maket eğilmesi ilk görünür (±3 kare)"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@14.90s",
+          "note": "yapsan (esnek)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-SYNC-005",
+      "type": "av_sync_offset",
+      "function": "Görsel olay ile anlatı kelimesi arasındaki ofset: 'gemi' ↔ patron yüzü yeşile döner (k468 beyaz, k474 yeşil)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "word_start_s": {
+          "value": 15.74,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_frame": {
+          "value": 474,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "offset_s": {
+          "value": 0.06,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_relative_to_word": {
+          "value": "sonra",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "offset = visual_frame/30 - word_start_s; negatif = görsel önde"
+      ],
+      "time_range": {
+        "start_frame": 472,
+        "end_frame": 474
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000474.png",
+          "note": "patron yüzü yeşile döner (k468 beyaz, k474 yeşil)"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@15.74s",
+          "note": "gemi"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-SYNC-006",
+      "type": "av_sync_offset",
+      "function": "Görsel olay ile anlatı kelimesi arasındaki ofset: 'savruluyor' ↔ SAPMA sayacı 100 CM'ye ulaşır",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "word_start_s": {
+          "value": 25.3,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_frame": {
+          "value": 754,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "offset_s": {
+          "value": -0.167,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_relative_to_word": {
+          "value": "önce",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "offset = visual_frame/30 - word_start_s; negatif = görsel önde"
+      ],
+      "time_range": {
+        "start_frame": 754,
+        "end_frame": 759
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=754",
+          "note": "SAPMA sayacı 100 CM'ye ulaşır"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@25.30s",
+          "note": "savruluyor"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-SYNC-007",
+      "type": "av_sync_offset",
+      "function": "Görsel olay ile anlatı kelimesi arasındaki ofset: 'önüne' ↔ mühendis kadraja girer",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "word_start_s": {
+          "value": 28.16,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_frame": {
+          "value": 837,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "offset_s": {
+          "value": -0.26,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_relative_to_word": {
+          "value": "önce",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "offset = visual_frame/30 - word_start_s; negatif = görsel önde"
+      ],
+      "time_range": {
+        "start_frame": 837,
+        "end_frame": 844
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000837.png",
+          "note": "mühendis kadraja girer"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@28.16s",
+          "note": "önüne"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-SYNC-008",
+      "type": "av_sync_offset",
+      "function": "Görsel olay ile anlatı kelimesi arasındaki ofset: 'itiyor' ↔ el teması (k1035-1038)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "word_start_s": {
+          "value": 34.56,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_frame": {
+          "value": 1036,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "offset_s": {
+          "value": -0.027,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_relative_to_word": {
+          "value": "aynı anda",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "offset = visual_frame/30 - word_start_s; negatif = görsel önde"
+      ],
+      "time_range": {
+        "start_frame": 1036,
+        "end_frame": 1036
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=1036",
+          "note": "el teması (k1035-1038)"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@34.56s",
+          "note": "itiyor"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-SYNC-009",
+      "type": "av_sync_offset",
+      "function": "Görsel olay ile anlatı kelimesi arasındaki ofset: 'sağa' ↔ maket eğilme başlangıcı (k1140 dik, k1143 eğik)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "word_start_s": {
+          "value": 38.16,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_frame": {
+          "value": 1142,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "offset_s": {
+          "value": -0.093,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_relative_to_word": {
+          "value": "önce",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "offset = visual_frame/30 - word_start_s; negatif = görsel önde"
+      ],
+      "time_range": {
+        "start_frame": 1142,
+        "end_frame": 1144
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=1142",
+          "note": "maket eğilme başlangıcı (k1140 dik, k1143 eğik)"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@38.16s",
+          "note": "sağa"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-SYNC-010",
+      "type": "av_sync_offset",
+      "function": "Görsel olay ile anlatı kelimesi arasındaki ofset: 'uzatıyor' ↔ bilet shot başında zaten uzatılmış (k1535)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "word_start_s": {
+          "value": 52.1,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_frame": {
+          "value": 1535,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "offset_s": {
+          "value": -0.933,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "visual_relative_to_word": {
+          "value": "önce",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "offset = visual_frame/30 - word_start_s; negatif = görsel önde"
+      ],
+      "time_range": {
+        "start_frame": 1535,
+        "end_frame": 1563
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=1535",
+          "note": "bilet shot başında zaten uzatılmış (k1535)"
+        },
+        {
+          "source": "audio",
+          "ref": "analysis/transcript.json@52.10s",
+          "note": "uzatıyor"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "EVT-STATE-001",
+      "type": "character_state",
+      "function": "Patron duygu durumu: korku (genç, siyah saç)",
+      "initial_state": null,
+      "final_state": "korku (genç, siyah saç)",
+      "parameters": {
+        "duration_frames": {
+          "value": 93,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "kollar yukarı, ağız açık, dehşet gözleri (k18,k75)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-001",
+      "dependencies": [
+        "EVT-EVENT-001"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 92,
+        "start_s": 0.0,
+        "end_s": 3.1
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000075.png",
+          "note": "dehşet"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-002",
+      "type": "character_state",
+      "function": "Patron duygu durumu: öfke",
+      "initial_state": "korku (genç, siyah saç)",
+      "final_state": "öfke",
+      "parameters": {
+        "duration_frames": {
+          "value": 66,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "kaşlar çatık, rulo sallama, bağırma (k228-270)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-003",
+      "dependencies": [
+        "EVT-EVENT-003",
+        "EVT-STATE-001"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 219,
+        "end_frame": 284,
+        "start_s": 7.3,
+        "end_s": 9.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000243.png",
+          "note": "rulo yukarı"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-003",
+      "type": "character_state",
+      "function": "Patron duygu durumu: mide bulantısı (öngörü)",
+      "initial_state": "öfke",
+      "final_state": "mide bulantısı (öngörü)",
+      "parameters": {
+        "duration_frames": {
+          "value": 30,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "yüz yeşil, yanaklar şişkin (k474-498)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-007",
+      "dependencies": [
+        "EVT-EVENT-007",
+        "EVT-STATE-002"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 474,
+        "end_frame": 503,
+        "start_s": 15.8,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000474.png",
+          "note": "yeşil yüz"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-004",
+      "type": "character_state",
+      "function": "Patron duygu durumu: süreğen korku + yaşlanma",
+      "initial_state": "mide bulantısı (öngörü)",
+      "final_state": "süreğen korku + yaşlanma",
+      "parameters": {
+        "duration_frames": {
+          "value": 101,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "el ağızda, parmak ucu yürüyüş; saç siyah→gri (k530→k560)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-008",
+      "dependencies": [
+        "EVT-EVENT-008",
+        "EVT-STATE-003"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.167
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=530",
+          "note": "siyah saç"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#frame=560",
+          "note": "gri saç"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-005",
+      "type": "character_state",
+      "function": "Patron duygu durumu: panik",
+      "initial_state": "süreğen korku + yaşlanma",
+      "final_state": "panik",
+      "parameters": {
+        "duration_frames": {
+          "value": 67,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "dehşet yüz, ter damlası, sayaç yükselirken (k711-774)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-011",
+      "dependencies": [
+        "EVT-EVENT-011",
+        "EVT-STATE-004"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 710,
+        "end_frame": 776,
+        "start_s": 23.667,
+        "end_s": 25.9
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000759.png",
+          "note": "dehşet"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-006",
+      "type": "character_state",
+      "function": "Patron duygu durumu: öfke (eylem)",
+      "initial_state": "panik",
+      "final_state": "öfke (eylem)",
+      "parameters": {
+        "duration_frames": {
+          "value": 64,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "kaşlar çatık, bağırma, kement çevirme (k777-840)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-012",
+      "dependencies": [
+        "EVT-EVENT-012",
+        "EVT-STATE-005"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 777,
+        "end_frame": 840,
+        "start_s": 25.9,
+        "end_s": 28.033
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000807.png",
+          "note": "bağırma"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-007",
+      "type": "character_state",
+      "function": "Patron duygu durumu: şaşkınlık→korku",
+      "initial_state": "öfke (eylem)",
+      "final_state": "şaşkınlık→korku",
+      "parameters": {
+        "duration_frames": {
+          "value": 56,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "k843 şaşkın, k849 irkilme, k852+ korku; kement kendine dolanmış",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-013",
+      "dependencies": [
+        "EVT-EVENT-013",
+        "EVT-STATE-006"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 843,
+        "end_frame": 898,
+        "start_s": 28.1,
+        "end_s": 29.967
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000843.png",
+          "note": "şaşkın"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000852.png",
+          "note": "korku"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-008",
+      "type": "character_state",
+      "function": "Patron duygu durumu: rahat/ikna öncesi güven",
+      "initial_state": "şaşkınlık→korku",
+      "final_state": "rahat/ikna öncesi güven",
+      "parameters": {
+        "duration_frames": {
+          "value": 73,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "tahtada gülümseme (k972-1029)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-015",
+      "dependencies": [
+        "EVT-EVENT-015",
+        "EVT-STATE-007"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 962,
+        "end_frame": 1034,
+        "start_s": 32.067,
+        "end_s": 34.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000972.png",
+          "note": "gülümseme"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-009",
+      "type": "character_state",
+      "function": "Patron duygu durumu: şok → kavrayış (ikna)",
+      "initial_state": "rahat/ikna öncesi güven",
+      "final_state": "şok → kavrayış (ikna)",
+      "parameters": {
+        "duration_frames": {
+          "value": 182,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "itmede şok yüzü (k1041), dengelenme (k1047-1077), 'yıkılacaktık?' sonrası rahatlamış gülümseme (k1215)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-017",
+      "dependencies": [
+        "EVT-EVENT-017",
+        "EVT-STATE-008"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 1038,
+        "end_frame": 1219,
+        "start_s": 34.6,
+        "end_s": 40.667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001041.png",
+          "note": "şok"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001215.png",
+          "note": "rahat gülümseme"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-010",
+      "type": "character_state",
+      "function": "Patron duygu durumu: bıkkın şaka / sahip",
+      "initial_state": "şok → kavrayış (ikna)",
+      "final_state": "bıkkın şaka / sahip",
+      "parameters": {
+        "duration_frames": {
+          "value": 78,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "fatura yanında çatık kaş, yarı kapalı göz (k1320-1380)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-019",
+      "dependencies": [
+        "EVT-EVENT-019",
+        "EVT-STATE-009"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 1305,
+        "end_frame": 1382,
+        "start_s": 43.5,
+        "end_s": 46.1
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001350.png",
+          "note": "bıkkın"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-011",
+      "type": "character_state",
+      "function": "Patron duygu durumu: sahiplenme (gişeci, güven veren)",
+      "initial_state": "bıkkın şaka / sahip",
+      "final_state": "sahiplenme (gişeci, güven veren)",
+      "parameters": {
+        "duration_frames": {
+          "value": 181,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "gişe arkasında; bilet uzatarak geniş gülümseme 'Güvenin bana' (k1587-1614)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-021",
+      "dependencies": [
+        "EVT-EVENT-021",
+        "EVT-STATE-010"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 1434,
+        "end_frame": 1614,
+        "start_s": 47.8,
+        "end_s": 53.833
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001593.png",
+          "note": "gülümseme"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-012",
+      "type": "character_state",
+      "function": "Patron duygu durumu: gizli korkuya dönüş (ironik son)",
+      "initial_state": "sahiplenme (gişeci, güven veren)",
+      "final_state": "gizli korkuya dönüş (ironik son)",
+      "parameters": {
+        "duration_frames": {
+          "value": 48,
+          "confidence": "observed",
+          "unit": "frame"
+        },
+        "mimic": {
+          "value": "gözler büyür (k1620), ter damlası (k1626), yukarı küreye bakan korku yüzü (k1629-1662)",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "EVT-EVENT-021",
+      "dependencies": [
+        "EVT-EVENT-021",
+        "EVT-STATE-011"
+      ],
+      "constraints": [
+        "Karakter: Patron (mor takım, kırmızı yaka rozeti)"
+      ],
+      "time_range": {
+        "start_frame": 1617,
+        "end_frame": 1664,
+        "start_s": 53.9,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001620.png",
+          "note": "gözler büyük"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001662.png",
+          "note": "korku"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-STATE-013",
+      "type": "character_state",
+      "function": "Mühendis duygu durumu: tüm sahnelerde sabit sakin/kendinden emin; tek istisna kararlı-sert yüz (k840-897 'Sakın dokunmayın')",
+      "initial_state": "sakin",
+      "final_state": "sakin (son shot'ta yok)",
+      "parameters": {
+        "state_changes": {
+          "value": 1,
+          "confidence": "observed",
+          "unit": "count"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "EVT-EVENT-004",
+        "EVT-EVENT-013",
+        "EVT-EVENT-016"
+      ],
+      "constraints": [
+        "Karakter: Mühendis (beyaz kask, gözlük, mavi tulum)"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 1259
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000315.png",
+          "note": "açık avuç sakin"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000873.png",
+          "note": "kararlı yüz"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001140.png",
+          "note": "açıklayıcı gülümseme"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "EVT-CAUSE-001",
+      "type": "causal_chain",
+      "function": "Olaylar arası neden-sonuç zinciri; her halka bir EVT-EVENT bileşenine bağlı",
+      "initial_state": "EVT-EVENT-002",
+      "final_state": "EVT-EVENT-021",
+      "parameters": {
+        "link_count": {
+          "value": 22,
+          "confidence": "measured",
+          "unit": "count"
+        }
+      },
+      "trigger": "EVT-EVENT-002",
+      "dependencies": [
+        "EVT-EVENT-002",
+        "EVT-EVENT-003",
+        "EVT-EVENT-004",
+        "EVT-EVENT-006",
+        "EVT-EVENT-007",
+        "EVT-EVENT-008",
+        "EVT-EVENT-009",
+        "EVT-EVENT-010",
+        "EVT-EVENT-011",
+        "EVT-EVENT-012",
+        "EVT-EVENT-013",
+        "EVT-EVENT-014",
+        "EVT-EVENT-015",
+        "EVT-EVENT-016",
+        "EVT-EVENT-017",
+        "EVT-EVENT-018",
+        "EVT-EVENT-019",
+        "EVT-EVENT-020",
+        "EVT-EVENT-021",
+        "EVT-EVENT-001",
+        "EVT-EVENT-005"
+      ],
+      "constraints": [
+        "Fiziksel neden-sonuç (tayfun→savrulma) ile anlatısal (setup/payoff) bağlar 'type' alanında ayrıldı"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-002"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-003"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-004"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-006"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-007"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-008"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-009"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-010"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-011"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-012"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-013"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-014"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-015"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-016"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-017"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-018"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-019"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-020"
+        },
+        {
+          "source": "component",
+          "ref": "EVT-EVENT-021"
+        }
+      ],
+      "confidence": "inferred_high"
+    }
+  ]
+}

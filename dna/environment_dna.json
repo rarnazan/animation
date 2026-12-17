@@ -1,0 +1,2637 @@
+{
+  "agent": "ENVIRONMENT",
+  "version": 1,
+  "status": "in_progress",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "locations": 7,
+    "sub_sets": 2,
+    "props": 21,
+    "component_count": 37,
+    "shot_counts": {
+      "LOC-001 küre varyant A": 8,
+      "LOC-002 küre varyant B": 11,
+      "LOC-007 gişe": 3,
+      "dış (LOC-003..006)": 4
+    },
+    "key_finding": "Küre mekânı iki varyant (A şantiye 2004 / B bitmiş gözlem katı); SAPMA sayacı 100 CM'ye ulaşıyor → OBS-009 tutarsızlığı geçersiz.",
+    "prop_to_narrative": [
+      {
+        "prop": "ENV-PROP-001",
+        "narrative": "0.0s 'Tepende 660 ton sallanıyor' / 3.38s 'dev bir top'"
+      },
+      {
+        "prop": "ENV-PROP-002",
+        "narrative": "3.38s 'tepesine dev bir top asıyor'"
+      },
+      {
+        "prop": "ENV-PROP-004",
+        "narrative": "3.38-7.0s 'tepesine dev bir top asıyor'"
+      },
+      {
+        "prop": "ENV-PROP-005",
+        "narrative": "8.28s 'Binayı başımıza mı yıkacaksın?'"
+      },
+      {
+        "prop": "ENV-PROP-007",
+        "narrative": "12.94s 'Kuleyi sert yapsan deprem kırar' / 14.64s 'Esnek yapsan...sallanır'"
+      },
+      {
+        "prop": "ENV-PROP-008",
+        "narrative": "14.64s 'rüzgarda gemi gibi sallanır'"
+      },
+      {
+        "prop": "ENV-PROP-009",
+        "narrative": "17.02s 'Patron 11 yıl boyunca topun yanından parmak ucunda geçiyor' (2015-2004=11)"
+      },
+      {
+        "prop": "ENV-PROP-010",
+        "narrative": "23.92s 'Yukarıda top tam 1 metre savruluyor' (100 CM)"
+      },
+      {
+        "prop": "ENV-PROP-011",
+        "narrative": "26.96s 'Bağlayın şunu!'"
+      },
+      {
+        "prop": "ENV-PROP-012",
+        "narrative": "32.3s 'denge tahtasına çıkarıp hafifçe itiyor' / 35.12s 'öbür yana yatıyor'"
+      },
+      {
+        "prop": "ENV-PROP-013",
+        "narrative": "37.02s 'Top da bunu yapıyor' / 37.98s 'Kule sağa, o sola'"
+      },
+      {
+        "prop": "ENV-PROP-014",
+        "narrative": "42.26s 'Ama hepimizi deniz tutardı'"
+      },
+      {
+        "prop": "ENV-PROP-015",
+        "narrative": "43.8s '4 milyon doları midemiz bulanmasın diye mi verdim?'"
+      },
+      {
+        "prop": "ENV-PROP-016",
+        "narrative": "46.4s 'Taipei 101'e bilet alıyor' / 50.56s 'Ya düşerse?' (levha cevabı: TOP DÜŞMEZ) / 51.42s 'Patron bileti uzatıyor'"
+      },
+      {
+        "prop": "ENV-PROP-017",
+        "narrative": "Transkriptte '5,5 metre' yok; yalnız görsel bilgi"
+      },
+      {
+        "prop": "ENV-PROP-018",
+        "narrative": "46.4s 'Taipei 101'"
+      },
+      {
+        "prop": "ENV-PROP-019",
+        "narrative": "11.54s 'Yıl 2004.' / 12.52s 'Taiwan.' (ekranda 'TAYVAN')"
+      },
+      {
+        "prop": "ENV-PROP-020",
+        "narrative": "21.98s 'Aşağıda ağaçlar kökünden sökülüyor'"
+      },
+      {
+        "prop": "ENV-PROP-021",
+        "narrative": "30.18s 'Fırtına diniyor' / 31.12s 'Kule yerli yerinde'"
+      }
+    ],
+    "keyframe_resolution_note": "Keyframe'ler 360x640; bbox'lar normalize"
+  },
+  "scope": [
+    "Mekân geometrisi",
+    "Zemin",
+    "Duvarlar",
+    "Kapılar",
+    "Pencereler",
+    "Nesne konumları",
+    "Ölçek ilişkileri",
+    "Derinlik katmanları",
+    "Ön plan",
+    "Orta plan",
+    "Arka plan",
+    "Çarpışma sınırları",
+    "Karakter-ortam ilişkileri"
+  ],
+  "observations": [
+    {
+      "id": "ENV-OBS-001",
+      "statement": "Küre mekânının iki görsel varyantı var. Varyant A (açık hava/şantiye): gri beton zemin, kırmızı çelik kafes, gökyüzü ve şehir arka planı, mavi dairesel çukur + sarı korkuluk, zeminde sarı 'DİKKAT ASKIDA YÜK' yazısı (SHOT-002..005, 007..009). Varyant B (bitmiş iç mekân): koyu mavi karo zemin + altın derz çizgileri, zeminde altın 'TAIPEI 101' yazısı, duvarda '660 TON / 5,5 METRE' bilgi ekranları, cam korkuluk, mavi tavan halkası (SHOT-010, 013-015, 017-024, 026).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png",
+          "note": "varyant A, DİKKAT ASKIDA YÜK zemin yazısı"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-003_000179.png",
+          "note": "varyant A, kafes+şehir"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-014_000803.png",
+          "note": "varyant B, TAIPEI 101 zemin yazısı"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png",
+          "note": "varyant B, duvar ekranları 660 TON 5,5 METRE"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-002",
+      "statement": "SHOT-001 (f0-92): küre alttan görülüyor (alt yüzeyde '660 TON'), gri zemin, sarı-siyah şeritli bant, beyaz amortisör direkleri (kırmızı bantlı), mavi panelli cam korkuluk; ne kırmızı kafes ne TAIPEI 101 zemin yazısı görünüyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-001_000046.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000003.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000090.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-003",
+      "statement": "Altın küre (yatay altın plaka katmanlarından oluşan, '660 TON' yazılı) içeren keyframe'lerde altın-renk maskesi kare alanının 0.167-0.393'ünü kaplıyor; küresiz dış mekân karelerinde 0.000-0.007.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "scratchpad HSV maske (h18-40,s>150,v>150) mid_SHOT-*.png",
+          "note": "SHOT-009 0.393 max; SHOT-013 0.167 min; SHOT-006 0.004, SHOT-011 0.000, SHOT-012 0.007, SHOT-016 0.002; maske halat/braket/sarı nesneleri de içerir"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-OBS-004",
+      "statement": "Montaj (SHOT-002..003): vinç kancası altın disk plakayı indiriyor, plakalar üst üste diziliyor; f156'da ayrık plakalar havada, f201'de kubbe tamamlanmak üzere. Arka planda şehir dokusu ve kırmızı kafes direkleri.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-002_000121.png",
+          "note": "kanca + sarı vinç makarası + disk"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000156.png",
+          "note": "ayrık diskler"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000201.png",
+          "note": "kubbe oluşmuş, kanca üstte"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-005",
+      "statement": "Masa-üstü maket seti (SHOT-007..009, varyant A önünde): ahşap sehpa-masa, üzerinde mavi plan kağıdı ('660 TON' yazılı, kule çizimi), solda gri sert kule maketi, sağda yeşil esnek kule maketi; SHOT-009'da yeşil maket eğilmiş, sağda beyaz masa vantilatörü, solda büzülmüş gri nesne.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-007_000394.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-008_000420.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-009_000467.png",
+          "note": "vantilatör + eğilmiş yeşil maket"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-006",
+      "statement": "Yıl tabelaları (SHOT-010, f504-604): altın direkli renkli panolar 2004 (kırmızı), 2007 (mor), 2010 (yeşil), 2013 (kırmızı-turuncu), 2015 (mavi) kare boyunca sağdan sola kayarak geçiyor; karakter (patron) sabit kadrajda yürüyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000510.png",
+          "note": "2004,2007"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000561.png",
+          "note": "2010,2013"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000600.png",
+          "note": "2013,2015"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-010_000554.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-007",
+      "statement": "SAPMA ekranı (SHOT-013, f710-776): siyah direkli dijital pano 'SAPMA xx CM'; değer artıyor: f711=34, f723=42, f741=81, f743=85, f759=100, f774=100. 100'de rakamlar sarıdan kırmızıya dönüyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000711.png",
+          "note": "34 CM"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000723.png",
+          "note": "42 CM"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000741.png",
+          "note": "81 CM"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-013_000743.png",
+          "note": "85 CM"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000759.png",
+          "note": "100 CM kırmızı"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000774.png",
+          "note": "100 CM kırmızı"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-008",
+      "statement": "KULE/TOP panosu (SHOT-019, 021): mavi ızgaralı pano, üstte 'KULE →' (beyaz ok sağa), altta 'TOP ←' (sarı ok sola); önünde mavi-altın kaide üzerinde yeşil Taipei 101 maketi, maketin üst kısmında altın top görünür.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-019_001136.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-021_001239.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-009",
+      "statement": "FATURA (SHOT-023): beyaz kâğıt, kırmızı başlık 'FATURA', '1 ADET TOP', kırmızı kutuda '$4.000.000'; patronun sağında, küre önünde.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-023_001343.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-010",
+      "statement": "Bilet gişesi (SHOT-024..026): kırmızı dikey çıtalı tezgâh, önünde 'MERAK ETMEYİN / TOP DÜŞMEZ' levhası, üstte ampullü kırmızı 'BİLET' tabelası, tezgâhta '101' yazılı monitör, zil, bilet destesi, mavi tabakta bozuk para, rulo bant/makara; patron tezgâh arkasında, küre gişenin arkasında. Gişe gökdelen iç mekânında (zeminde TAIPEI 101).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-024_001435.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-025_001511.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-026_001599.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001581.png",
+          "note": "patron 'BİLET TAIPEI 101' bileti uzatıyor"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-011",
+      "statement": "SHOT-025 ters açı: turistlerin arkasında büyük pencereler, gökyüzü + uzak dağ silueti; tezgâhta bilet destesi ('BİLET TAIPEI 101'), para tabağı, zil, makara.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-025_001511.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001488.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-012",
+      "statement": "SHOT-006: Taipei 101 inşa hâlinde (tepede kırmızı iskele + vinç), arkada yeşil dağlar ve gökyüzü, sol-orta 'TAYVAN' (beyaz harf) + '2004' (sarı) tepe yazısı, alt yarıda kamerayı kapatan yeşil ağaç kümesi.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-013",
+      "statement": "SHOT-011: gece/fırtına şehir görünümü — ışıklı pencereli gökdelenler, ortada kule, şimşek, yoğun çizgi yağmur, gri bulut/sis.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-011_000628.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-014",
+      "statement": "SHOT-012: yağmurlu sokak — apartmanlar, Çince neon tabelalar (美髮, 牛肉麵, 咖啡), park hâlinde araçlar, ağaçlar; f705'te ağaç kök kümesiyle birlikte kameraya doğru devriliyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000657.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000684.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000705.png",
+          "note": "ağaç kök kümesiyle devriliyor"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-015",
+      "statement": "SHOT-016: gündüz, fırtına sonrası sokak — arka planda ayakta Taipei 101, devrik yeşil/kırmızı posta kutuları, ters dönmüş renkli şemsiye, yerde yapraklar, '眼鏡' tabelası, iki vatandaş karakter.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-016_000930.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000906.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000957.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-016",
+      "statement": "İç mekânda (varyant B) karakterler küre ile kamera arasında duruyor ve küreyi örtüyor (occlusion); zemin yazısı 'TAIPEI 101' karakterlerin önünde kadrajın alt %10-20'sinde kalıyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-014_000803.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-023_001343.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-017",
+      "statement": "Küre 8 civarı sarı örgülü halatla yukarıdan asılı; ekvator hizasında sarı braketler; altında beyaz gövdeli/siyah başlıklı amortisör pistonları; küre ile karakterler arasında cam/ince metal korkuluk.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-020_001194.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-018",
+      "statement": "Sahne-içi prop: kement halat (SHOT-014 patron elinde, SHOT-015 halat elde, mühendis önde), denge tahtası (ahşap tahta + silindir, SHOT-017..018), mide bulantısı kese kâğıtları (SHOT-022 turistler), rulo kâğıt (SHOT-004 patron elinde).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-014_000803.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-015_000864.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-018_001075.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-019",
+      "statement": "Keyframe ölçümü (360x640): SHOT-017'de patron figürü yaklaşık y 0.34-0.77 (≈0.43 H, ≈275 px dikey ölçek 640) iken küre yatayda x 0.0-0.93 (sol kenarda kırpık) kaplıyor; SHOT-004'te patron ≈ y 0.37-0.78, küre ≈ x 0.07-0.92.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "tool",
+          "ref": "scratchpad HSV maske widest-row",
+          "note": "SHOT-017 x0-333/360, SHOT-004 x0-357/360 (halat/braket dahil)"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-020",
+      "statement": "Kapı görünmüyor; pencere yalnızca SHOT-025 (gişe ters açısı) ve iç mekân arka duvarındaki (SHOT-022) cam yüzeylerde görülüyor; dış mekânda bina cepheleri pencereli (SHOT-011, 012, 016).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-025_001511.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-012_000681.png"
+        }
+      ],
+      "confidence": "observed"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "ENV-INF-001",
+      "statement": "Küre mekânının iki varyantı anlatı zamanını kodluyor: varyant A = 2004 inşaat/kurulum dönemi (asılma, patron itirazı, sert/esnek maket açıklaması), varyant B = bitmiş gözlem katı (11 yıl, tayfun, denge, fatura, bilet). Geçiş SHOT-010 'yıl tabelaları' ile yapılıyor.",
+      "based_on": [
+        "ENV-OBS-001",
+        "ENV-OBS-004",
+        "ENV-OBS-006",
+        "ENV-OBS-012"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "ENV-INF-002",
+      "statement": "SHOT-001 açılış kancası büyük olasılıkla varyant A'nın alt-açı görüntüsü (gri zemin, sarı-siyah şerit) — anlatı zamanı dışı bir 'tehdit' çerçevesi.",
+      "based_on": [
+        "ENV-OBS-002",
+        "ENV-OBS-001"
+      ],
+      "confidence": "inferred_low",
+      "alternatives": [
+        "Ayrı bir üçüncü varyant (alt kat amortisör odası) olabilir"
+      ]
+    },
+    {
+      "id": "ENV-INF-003",
+      "statement": "OBS-009'daki '69 CM ↔ 1 metre' tutarsızlığı geçersiz: SAPMA sayacı animasyonlu sayıyor ve 'savruluyor' (f759) anında 100 CM'ye ulaşıp kırmızıya dönüyor; '1 metre' ile uyumlu. 69 CM ara değer.",
+      "based_on": [
+        "ENV-OBS-007"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "ENV-INF-004",
+      "statement": "Yıl tabelaları 2004→2015 (11 yıl) anlatıdaki 'Patron 11 yıl boyunca' ifadesini görselleştiriyor; tabelaların sağdan sola akışı zaman geçişi metaforu.",
+      "based_on": [
+        "ENV-OBS-006"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "ENV-INF-005",
+      "statement": "Ekran-uzayı karakter yüksekliği / küre çapı oranı ≈0.75-0.9. Duvar ekranı küreyi '5,5 METRE' olarak etiketliyor; karakter gerçek ölçekte olsaydı (~1.7 m) oran ≈0.3 olurdu. Karakterler küreden kameraya yakın durduğu için perspektif büyütmesi var, ama fark muhtemelen bilinçli ölçek hilesi (küre okunabilir kalsın, karakter kadrajı doldursun).",
+      "based_on": [
+        "ENV-OBS-019",
+        "ENV-OBS-001",
+        "ENV-OBS-016"
+      ],
+      "confidence": "inferred_low",
+      "alternatives": [
+        "Kamera-karakter mesafesi çok kısa ve geniş açılı lens ise oran gerçek ölçekle de elde edilebilir"
+      ]
+    },
+    {
+      "id": "ENV-INF-006",
+      "statement": "Katman düzeni sabit bir şablon: FG = zemin yazısı / masa / tezgâh, MG = karakterler + bilgi prop'u, BG-mid = altın küre (kadrajın %17-39'u), BG = halatlar, duvar ekranları/kafes, gökyüzü. Kanıt örtüşme (karakter küreyi örtüyor) ve kamera hareketinde küre-zemin yazısı göreli kayması.",
+      "based_on": [
+        "ENV-OBS-016",
+        "ENV-OBS-003",
+        "ENV-OBS-001"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "ENV-INF-007",
+      "statement": "Bilgi grafikleri ekran üstü 2D overlay değil, 3D sahneye yerleştirilmiş fiziksel prop'lar (tabela, pano, kâğıt) — perspektifle birlikte kayıyor, karakterlerle örtüşüyor, direkle zemine basıyor.",
+      "based_on": [
+        "ENV-OBS-006",
+        "ENV-OBS-007",
+        "ENV-OBS-008",
+        "ENV-OBS-009",
+        "ENV-OBS-010"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "ENV-INF-008",
+      "statement": "Dış mekân ara çekimleri (SHOT-006, 011, 012, 016) karaktersiz ya da figüran karakterli kurulum çekimleri; her biri anlatıdaki tek bir cümleye 1:1 eşleniyor (yıl/yer, tayfun, ağaç sökülmesi, fırtına dinmesi).",
+      "based_on": [
+        "ENV-OBS-012",
+        "ENV-OBS-013",
+        "ENV-OBS-014",
+        "ENV-OBS-015"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "ENV-INF-009",
+      "statement": "Bilet gişesi varyant B içinde, kürenin önüne kurulmuş bir set; SHOT-024 geniş, SHOT-025 ters açı (pencere tarafı), SHOT-026 tezgâh arkası patron yakın planı.",
+      "based_on": [
+        "ENV-OBS-010",
+        "ENV-OBS-011"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "ENV-INF-010",
+      "statement": "Çarpışma sınırı: korkuluk halkası karakterlerle küre arasında yürünebilir alanı sınırlıyor; hiçbir karede karakter korkuluğu geçip küreye temas etmiyor (SHOT-015 'Sakın dokunmayın' anlatısı ile uyumlu).",
+      "based_on": [
+        "ENV-OBS-017",
+        "ENV-OBS-016"
+      ],
+      "confidence": "inferred_low"
+    }
+  ],
+  "unknowns": [
+    {
+      "parameter": "Mekân mutlak ölçüleri (oda çapı, tavan yüksekliği, küre-korkuluk mesafesi)",
+      "reason": "Kamera parametreleri ve referans uzunluk yok; tek ölçek ipucu duvar ekranındaki '5,5 METRE' ve tutarsız karakter ölçeği.",
+      "how_to_resolve": "CAMERA DNA'dan FOV elde edip küre 5.5 m varsayımıyla tek-görüntü metrolojisi (zemin derz ızgarası kaçış noktası)."
+    },
+    {
+      "parameter": "Nesnelerin 3D konumları (x,y,z)",
+      "reason": "Sadece ekran-uzayı bbox gözle okundu; derinlik haritası yok.",
+      "how_to_resolve": "Monoküler derinlik tahmini (ör. MiDaS/DepthAnything) veya zemin-düzlemi homografisi; araç mevcut değil (O-6)."
+    },
+    {
+      "parameter": "Bbox'ların piksel kesinliği",
+      "reason": "Nesne algılama aracı yok; değerler 360x640 keyframe üzerinde gözle ±0.03 okunmuş.",
+      "how_to_resolve": "tools/ altına segmentasyon/bbox aracı eklemek veya renk maskesiyle prop bazlı ölçüm."
+    },
+    {
+      "parameter": "Küre halat sayısı (tam)",
+      "reason": "Halatlar birbirini örtüyor; her açıdan 6-8 arası görünüyor.",
+      "how_to_resolve": "Kamera orbit içeren karelerde sayım."
+    },
+    {
+      "parameter": "Varyant A ve B'nin aynı 3D sahnenin farklı durumu mu yoksa ayrı sahneler mi olduğu",
+      "reason": "Küre geometrisi benzer ama zemin/duvar/ışık tamamen farklı; üretim dosyası yok.",
+      "how_to_resolve": "Küre plaka sayısı ve braket geometrisi karşılaştırması (kare çakıştırma)."
+    },
+    {
+      "parameter": "SAPMA sayacının ara değerleri ve eğrisi",
+      "reason": "frames/all her 3 karede bir; 34→100 arası tam seri yok.",
+      "how_to_resolve": "f710-760 arası her kareyi çıkarıp OCR ile değer-zaman eğrisi (TIMING/MOTION ile)."
+    },
+    {
+      "parameter": "SHOT-001 mekân kimliği",
+      "reason": "Varyant A ile ortak öğeler var ama kafes görünmüyor.",
+      "how_to_resolve": "SHOT-001'in tüm karelerinde arka plan öğelerini varyant A kareleriyle karşılaştırmak."
+    },
+    {
+      "parameter": "Kapılar",
+      "reason": "Hiçbir karede kapı görünmüyor.",
+      "how_to_resolve": "Çözülemez; reconstruction'da gerekmez."
+    },
+    {
+      "parameter": "Gerçek karakter-küre ölçek oranı (dünya uzayı)",
+      "reason": "Ekran-uzayı oran perspektif içeriyor; kamera mesafesi bilinmiyor.",
+      "how_to_resolve": "CAMERA DNA FOV + zemin temas noktaları ile ters projeksiyon."
+    }
+  ],
+  "components": [
+    {
+      "id": "ENV-LOC-001",
+      "type": "location",
+      "function": "Küre mekânı varyant A: açık hava/şantiye kurulum alanı (2004 dönemi)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shots": {
+          "value": [
+            "SHOT-001",
+            "SHOT-002",
+            "SHOT-003",
+            "SHOT-004",
+            "SHOT-005",
+            "SHOT-007",
+            "SHOT-008",
+            "SHOT-009"
+          ],
+          "confidence": "observed"
+        },
+        "floor": {
+          "value": "gri beton, sarı 'DİKKAT ASKIDA YÜK' yazısı, turuncu hortum/kablo",
+          "confidence": "observed"
+        },
+        "walls": {
+          "value": "duvar yok; kırmızı çelik kafes direkleri + çatı makasları",
+          "confidence": "observed"
+        },
+        "background": {
+          "value": "gökyüzü + bulut; SHOT-003'te yüksek açıdan şehir dokusu",
+          "confidence": "observed"
+        },
+        "center_object": {
+          "value": "ENV-PROP-001 mavi dairesel çukurda, sarı korkuluk halkası",
+          "confidence": "observed"
+        },
+        "windows_doors": {
+          "value": "yok",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "SHOT-001 ataması inferred_low (ENV-INF-002)",
+        "SHOT-006 aradaki dış mekân"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 503,
+        "start_s": 0.0,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-002_000121.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-003_000179.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-LOC-002",
+      "type": "location",
+      "function": "Küre mekânı varyant B: Taipei 101 bitmiş gözlem katı (2004 sonrası, ana mekân)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shots": {
+          "value": [
+            "SHOT-010",
+            "SHOT-013",
+            "SHOT-014",
+            "SHOT-015",
+            "SHOT-017",
+            "SHOT-018",
+            "SHOT-019",
+            "SHOT-020",
+            "SHOT-021",
+            "SHOT-022",
+            "SHOT-023"
+          ],
+          "confidence": "observed"
+        },
+        "floor": {
+          "value": "koyu mavi karo + altın derz ızgarası, altın 'TAIPEI 101' yazısı (kadraj altı)",
+          "confidence": "observed"
+        },
+        "walls": {
+          "value": "koyu mavi, üstte '660 TON / 5,5 METRE' bilgi ekranları (≥2), mavi tavan halkası, gömme spot ışıklar",
+          "confidence": "observed"
+        },
+        "railing": {
+          "value": "cam paneller + ince metal korkuluk, küre etrafında halka",
+          "confidence": "observed"
+        },
+        "windows": {
+          "value": "arka duvarda cam yüzeyler (SHOT-022)",
+          "confidence": "observed"
+        },
+        "center_object": {
+          "value": "ENV-PROP-001",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "SHOT-011, 012, 016 araya giren dış mekânlar"
+      ],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 1382,
+        "start_s": 16.8,
+        "end_s": 46.1
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-014_000803.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-023_001343.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-LOC-003",
+      "type": "location",
+      "function": "Dış kurulum: Tayvan 2004 şehir/dağ panoraması, inşa hâlindeki kule",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shots": {
+          "value": [
+            "SHOT-006"
+          ],
+          "confidence": "observed"
+        },
+        "fg": {
+          "value": "yeşil ağaç kümesi, bbox≈[0,0.66,1,1]",
+          "confidence": "observed"
+        },
+        "mg": {
+          "value": "Taipei 101 inşaatta (tepe iskele+vinç), bbox≈[0.40,0.22,0.62,0.66]; 'TAYVAN 2004' tepe yazısı bbox≈[0.08,0.57,0.40,0.68]",
+          "confidence": "observed"
+        },
+        "bg": {
+          "value": "yeşil dağlar + mavi gökyüzü/bulutlar",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 336,
+        "end_frame": 380,
+        "start_s": 11.2,
+        "end_s": 12.7
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-LOC-004",
+      "type": "location",
+      "function": "Dış: tayfun altında gece şehir",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shots": {
+          "value": [
+            "SHOT-011"
+          ],
+          "confidence": "observed"
+        },
+        "elements": {
+          "value": [
+            "ışıklı gökdelenler",
+            "kule (merkez)",
+            "şimşek (sol)",
+            "çizgi yağmur",
+            "gri bulut/sis"
+          ],
+          "confidence": "observed"
+        },
+        "tower_bbox": {
+          "value": "≈[0.42,0.25,0.62,0.68]",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 605,
+        "end_frame": 652,
+        "start_s": 20.1667,
+        "end_s": 21.7667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-011_000628.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-LOC-005",
+      "type": "location",
+      "function": "Dış: yağmurlu sokak (ağaç sökülmesi)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shots": {
+          "value": [
+            "SHOT-012"
+          ],
+          "confidence": "observed"
+        },
+        "elements": {
+          "value": [
+            "apartman cepheleri",
+            "Çince neon tabelalar",
+            "park araçlar",
+            "sokak ağaçları",
+            "yağmur"
+          ],
+          "confidence": "observed"
+        },
+        "event_prop": {
+          "value": "f705'te ağaç kök kümesiyle devriliyor",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 653,
+        "end_frame": 709,
+        "start_s": 21.7667,
+        "end_s": 23.6667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000657.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000705.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-LOC-006",
+      "type": "location",
+      "function": "Dış: fırtına sonrası gündüz sokak, kule ayakta",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shots": {
+          "value": [
+            "SHOT-016"
+          ],
+          "confidence": "observed"
+        },
+        "bg": {
+          "value": "Taipei 101 ayakta bbox≈[0.58,0.05,0.75,0.55] + gökdelenler",
+          "confidence": "observed"
+        },
+        "mg": {
+          "value": "iki vatandaş karakter, kaldırım",
+          "confidence": "observed"
+        },
+        "fg_debris": {
+          "value": [
+            "devrik posta kutuları (yeşil/kırmızı) bbox≈[0,0.5,0.35,0.75]",
+            "ters şemsiye bbox≈[0.75,0.68,1,0.82]",
+            "dağılmış yapraklar"
+          ],
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 899,
+        "end_frame": 961,
+        "start_s": 29.9667,
+        "end_s": 32.0667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-016_000930.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-LOC-007",
+      "type": "location",
+      "function": "Bilet gişesi seti (varyant B içinde, küre önünde)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shots": {
+          "value": [
+            "SHOT-024",
+            "SHOT-025",
+            "SHOT-026"
+          ],
+          "confidence": "observed"
+        },
+        "booth": {
+          "value": "kırmızı çıtalı tezgâh; SHOT-026'da kadraj alt yarısı (y≈0.66-1.0)",
+          "confidence": "observed"
+        },
+        "reverse_bg": {
+          "value": "SHOT-025: büyük pencereler, gökyüzü + dağ silueti",
+          "confidence": "observed"
+        },
+        "parent": {
+          "value": "ENV-LOC-002",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-002"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1383,
+        "end_frame": 1664,
+        "start_s": 46.1,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-024_001435.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-025_001511.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-026_001599.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-SET-001",
+      "type": "sub_set",
+      "function": "Masa-üstü maket seti: sert/esnek kule karşılaştırması",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shots": {
+          "value": [
+            "SHOT-007",
+            "SHOT-008",
+            "SHOT-009"
+          ],
+          "confidence": "observed"
+        },
+        "table": {
+          "value": "ahşap sehpa ayaklı masa, kadraj alt %35'i (FG)",
+          "confidence": "observed"
+        },
+        "parent": {
+          "value": "ENV-LOC-001",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 381,
+        "end_frame": 503,
+        "start_s": 12.7,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-007_000394.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-009_000467.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-SET-002",
+      "type": "sub_set",
+      "function": "Kaide maket + KULE/TOP panosu: karşı-salınım açıklaması",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shots": {
+          "value": [
+            "SHOT-019",
+            "SHOT-021"
+          ],
+          "confidence": "observed"
+        },
+        "parent": {
+          "value": "ENV-LOC-002",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-002"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1104,
+        "end_frame": 1259,
+        "start_s": 36.8,
+        "end_s": 42.0
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-019_001136.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-021_001239.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-MAP-001",
+      "type": "shot_location_map",
+      "function": "Her shot'ı bir mekâna atar",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "SHOT-001": {
+          "value": {
+            "location": "ENV-LOC-001"
+          },
+          "confidence": "inferred_low"
+        },
+        "SHOT-002": {
+          "value": {
+            "location": "ENV-LOC-001"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-003": {
+          "value": {
+            "location": "ENV-LOC-001"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-004": {
+          "value": {
+            "location": "ENV-LOC-001"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-005": {
+          "value": {
+            "location": "ENV-LOC-001"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-006": {
+          "value": {
+            "location": "ENV-LOC-003"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-007": {
+          "value": {
+            "location": "ENV-LOC-001",
+            "sub_set": "masa-ustu maket seti (ENV-SET-001)"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-008": {
+          "value": {
+            "location": "ENV-LOC-001",
+            "sub_set": "masa-ustu maket seti (ENV-SET-001)"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-009": {
+          "value": {
+            "location": "ENV-LOC-001",
+            "sub_set": "masa-ustu maket seti (ENV-SET-001)"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-010": {
+          "value": {
+            "location": "ENV-LOC-002"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-011": {
+          "value": {
+            "location": "ENV-LOC-004"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-012": {
+          "value": {
+            "location": "ENV-LOC-005"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-013": {
+          "value": {
+            "location": "ENV-LOC-002"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-014": {
+          "value": {
+            "location": "ENV-LOC-002"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-015": {
+          "value": {
+            "location": "ENV-LOC-002"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-016": {
+          "value": {
+            "location": "ENV-LOC-006"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-017": {
+          "value": {
+            "location": "ENV-LOC-002"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-018": {
+          "value": {
+            "location": "ENV-LOC-002"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-019": {
+          "value": {
+            "location": "ENV-LOC-002",
+            "sub_set": "kaide maket + KULE/TOP panosu (ENV-SET-002)"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-020": {
+          "value": {
+            "location": "ENV-LOC-002"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-021": {
+          "value": {
+            "location": "ENV-LOC-002",
+            "sub_set": "kaide maket + KULE/TOP panosu (ENV-SET-002)"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-022": {
+          "value": {
+            "location": "ENV-LOC-002"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-023": {
+          "value": {
+            "location": "ENV-LOC-002"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-024": {
+          "value": {
+            "location": "ENV-LOC-007"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-025": {
+          "value": {
+            "location": "ENV-LOC-007"
+          },
+          "confidence": "observed"
+        },
+        "SHOT-026": {
+          "value": {
+            "location": "ENV-LOC-007"
+          },
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-001",
+        "ENV-LOC-002",
+        "ENV-LOC-003",
+        "ENV-LOC-004",
+        "ENV-LOC-005",
+        "ENV-LOC-006",
+        "ENV-LOC-007"
+      ],
+      "constraints": [
+        "Sayım: LOC-001=8 (SHOT-001 dahil), LOC-002=11, LOC-007=3, dış mekân=4 (LOC-003..006); SHOT-024 LOC-007'ye atandı"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-001_000046.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-002_000121.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-003_000179.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-007_000394.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-008_000420.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-009_000467.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-010_000554.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-011_000628.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-012_000681.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-013_000743.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-014_000803.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-015_000864.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-016_000930.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-018_001075.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-019_001136.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-020_001194.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-021_001239.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-023_001343.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-024_001435.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-025_001511.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-026_001599.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-001",
+      "type": "prop",
+      "function": "Altın küre (ayarlı kütle sönümleyici) — ana kahraman nesne / ölçek referansı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "label": {
+          "value": "'660 TON' koyu harf, küre önü; SHOT-001'de alt yüz",
+          "confidence": "observed"
+        },
+        "geometry": {
+          "value": "yatay altın plaka katmanları, küre/kubbe; SHOT-002-003'te disk yığını",
+          "confidence": "observed"
+        },
+        "screen_coverage": {
+          "value": [
+            0.167,
+            0.393
+          ],
+          "confidence": "measured",
+          "unit": "frame_area_fraction"
+        },
+        "world_diameter_label": {
+          "value": 5.5,
+          "confidence": "observed",
+          "unit": "m (duvar ekranı)"
+        },
+        "narrative_link": {
+          "value": "0.0s 'Tepende 660 ton sallanıyor' / 3.38s 'dev bir top'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-020_001194.png"
+        },
+        {
+          "source": "tool",
+          "ref": "scratchpad HSV maske"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-002",
+      "type": "prop",
+      "function": "Askı halatları + braketler — kürenin asılı olduğunu gösterir",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "count_visible": {
+          "value": "6-8",
+          "confidence": "observed"
+        },
+        "color": {
+          "value": "sarı örgü halat, sarı braket",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "3.38s 'tepesine dev bir top asıyor'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 1664,
+        "start_s": 3.1,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-003",
+      "type": "prop",
+      "function": "Amortisör pistonları — küre altı hidrolik sönümleyiciler",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "look": {
+          "value": "beyaz gövde, siyah başlık, kırmızı bant",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-001_000046.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-004",
+      "type": "prop",
+      "function": "Vinç kancası + disk plakalar — kürenin montajı",
+      "initial_state": "ayrık diskler havada",
+      "final_state": "kubbe tamam",
+      "parameters": {
+        "bbox_hook": {
+          "value": "SHOT-002 ≈[0.60,0.05,0.70,0.15]",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "3.38-7.0s 'tepesine dev bir top asıyor'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 209,
+        "start_s": 3.1,
+        "end_s": 7.0
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-002_000121.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000156.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000201.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-005",
+      "type": "prop",
+      "function": "Rulo kâğıt/plan — patron öfke jesti",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "bbox": {
+          "value": "SHOT-004 ≈[0.0,0.27,0.28,0.42]",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "8.28s 'Binayı başımıza mı yıkacaksın?'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 210,
+        "end_frame": 284,
+        "start_s": 7.0,
+        "end_s": 9.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-006",
+      "type": "prop",
+      "function": "Zemin uyarı yazısı 'DİKKAT ASKIDA YÜK' — varyant A zemin etiketi / tehlike vurgusu",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "bbox": {
+          "value": "SHOT-004 ≈[0.05,0.82,1,1]",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 150,
+        "end_frame": 503,
+        "start_s": 5.0,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-003_000179.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-007",
+      "type": "prop",
+      "function": "Kule maketleri (gri sert / yeşil esnek) + plan kâğıdı — sert vs esnek tasarım karşılaştırması",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "grey_bbox": {
+          "value": "SHOT-007 ≈[0.14,0.47,0.28,0.75]",
+          "confidence": "observed"
+        },
+        "green_bbox": {
+          "value": "SHOT-007 ≈[0.68,0.47,0.80,0.75]",
+          "confidence": "observed"
+        },
+        "blueprint": {
+          "value": "mavi, '660 TON' yazılı",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "12.94s 'Kuleyi sert yapsan deprem kırar' / 14.64s 'Esnek yapsan...sallanır'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-SET-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 381,
+        "end_frame": 503,
+        "start_s": 12.7,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-007_000394.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-008_000420.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-008",
+      "type": "prop",
+      "function": "Masa vantilatörü — rüzgâr kaynağı; esnek maketi eğer",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "bbox": {
+          "value": "SHOT-009 ≈[0.72,0.55,0.90,0.75]",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "14.64s 'rüzgarda gemi gibi sallanır'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-SET-001",
+        "ENV-PROP-007"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 432,
+        "end_frame": 503,
+        "start_s": 14.4,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-009_000467.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-009",
+      "type": "prop",
+      "function": "Yıl tabelaları 2004/2007/2010/2013/2015 — zaman geçişi göstergesi",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "values": {
+          "value": [
+            2004,
+            2007,
+            2010,
+            2013,
+            2015
+          ],
+          "confidence": "observed"
+        },
+        "colors": {
+          "value": [
+            "kırmızı",
+            "mor",
+            "yeşil",
+            "kırmızı-turuncu",
+            "mavi"
+          ],
+          "confidence": "observed"
+        },
+        "y_band": {
+          "value": "≈0.12-0.25 H (ekran üst bandı), altın direk zemine",
+          "confidence": "observed"
+        },
+        "motion": {
+          "value": "sağdan sola ekran akışı (kamera truck veya nesne kayması — CAMERA DNA'ya bağlı)",
+          "confidence": "inferred_low"
+        },
+        "narrative_link": {
+          "value": "17.02s 'Patron 11 yıl boyunca topun yanından parmak ucunda geçiyor' (2015-2004=11)",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.1667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000510.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000561.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000600.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-010",
+      "type": "prop",
+      "function": "SAPMA dijital ekranı — salınım genliği göstergesi",
+      "initial_state": "34 CM sarı",
+      "final_state": "100 CM kırmızı",
+      "parameters": {
+        "readings": {
+          "value": {
+            "711": 34,
+            "723": 42,
+            "741": 81,
+            "743": 85,
+            "759": 100,
+            "774": 100
+          },
+          "confidence": "observed",
+          "unit": "cm (frame:değer)"
+        },
+        "color_change": {
+          "value": "sarı → kırmızı @100",
+          "confidence": "observed"
+        },
+        "bbox": {
+          "value": "SHOT-013 ≈[0.37,0.25,0.85,0.39] + direk zemine",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "23.92s 'Yukarıda top tam 1 metre savruluyor' (100 CM)",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 710,
+        "end_frame": 776,
+        "start_s": 23.6667,
+        "end_s": 25.9
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000711.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000741.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000759.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-013_000743.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-011",
+      "type": "prop",
+      "function": "Kement halat — patronun 'bağlama' girişimi",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "bbox": {
+          "value": "SHOT-014 ≈[0.20,0.20,0.65,0.80]",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "26.96s 'Bağlayın şunu!'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 777,
+        "end_frame": 898,
+        "start_s": 25.9,
+        "end_s": 29.9667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-014_000803.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-015_000864.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-012",
+      "type": "prop",
+      "function": "Denge tahtası — insan bedeniyle karşı-ağırlık analojisi",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "bbox": {
+          "value": "SHOT-017 ≈[0.08,0.74,0.55,0.84]",
+          "confidence": "observed"
+        },
+        "geometry": {
+          "value": "ahşap tahta + silindir merdane",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "32.3s 'denge tahtasına çıkarıp hafifçe itiyor' / 35.12s 'öbür yana yatıyor'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 962,
+        "end_frame": 1103,
+        "start_s": 32.0667,
+        "end_s": 36.8
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-018_001075.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-013",
+      "type": "prop",
+      "function": "KULE/TOP oklu pano + kaide maket — kule ve topun ters yönlü hareketi",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "board_bbox": {
+          "value": "SHOT-019 ≈[0.62,0.31,0.95,0.70]",
+          "confidence": "observed"
+        },
+        "pedestal_bbox": {
+          "value": "SHOT-019 ≈[0.62,0.62,0.80,0.92]",
+          "confidence": "observed"
+        },
+        "arrows": {
+          "value": {
+            "KULE": "→ beyaz",
+            "TOP": "← sarı"
+          },
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "37.02s 'Top da bunu yapıyor' / 37.98s 'Kule sağa, o sola'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-SET-002"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1104,
+        "end_frame": 1259,
+        "start_s": 36.8,
+        "end_s": 42.0
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-019_001136.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-021_001239.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-014",
+      "type": "prop",
+      "function": "Kese kâğıtları (turistler) — deniz tutması",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "note": {
+          "value": "SHOT-022 dört turistte kahverengi kese",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "42.26s 'Ama hepimizi deniz tutardı'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1260,
+        "end_frame": 1304,
+        "start_s": 42.0,
+        "end_s": 43.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-015",
+      "type": "prop",
+      "function": "FATURA '1 ADET TOP $4.000.000' — maliyet bilgisi",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "bbox": {
+          "value": "SHOT-023 ≈[0.70,0.47,0.92,0.65]",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "43.8s '4 milyon doları midemiz bulanmasın diye mi verdim?'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1305,
+        "end_frame": 1382,
+        "start_s": 43.5,
+        "end_s": 46.1
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-023_001343.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-016",
+      "type": "prop",
+      "function": "Bilet gişesi öğeleri — günümüz turizm bilgisi + kapanış cevabı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "items": {
+          "value": [
+            "ampullü 'BİLET' tabelası",
+            "'MERAK ETMEYİN TOP DÜŞMEZ' levhası",
+            "'101' monitör",
+            "zil",
+            "bilet destesi",
+            "bozuk para tabağı",
+            "rulo makara",
+            "el bileti 'BİLET TAIPEI 101'"
+          ],
+          "confidence": "observed"
+        },
+        "sign_bbox_026": {
+          "value": "BİLET ≈[0,0.17,0.32,0.32]; TOP DÜŞMEZ ≈[0.20,0.82,0.62,0.97] (SHOT-026)",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "46.4s 'Taipei 101'e bilet alıyor' / 50.56s 'Ya düşerse?' (levha cevabı: TOP DÜŞMEZ) / 51.42s 'Patron bileti uzatıyor'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-007"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1383,
+        "end_frame": 1664,
+        "start_s": 46.1,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-024_001435.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-026_001599.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001581.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-017",
+      "type": "prop",
+      "function": "Duvar bilgi ekranları '660 TON / 5,5 METRE' — kalıcı bilgi tekrarı (çap 5.5 m)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "count_visible": {
+          "value": ">=2",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "Transkriptte '5,5 metre' yok; yalnız görsel bilgi",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-002"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 1664,
+        "start_s": 16.8,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-024_001435.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-018",
+      "type": "prop",
+      "function": "Zemin yazısı 'TAIPEI 101' — yer kimliği; FG ankraj",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "y_band": {
+          "value": "≈0.85-1.0 H",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "46.4s 'Taipei 101'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-002"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 710,
+        "end_frame": 1487,
+        "start_s": 23.6667,
+        "end_s": 49.6
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-014_000803.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-019",
+      "type": "prop",
+      "function": "'TAYVAN 2004' tepe yazısı — yer/zaman başlığı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "bbox": {
+          "value": "≈[0.08,0.57,0.40,0.68]",
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "11.54s 'Yıl 2004.' / 12.52s 'Taiwan.' (ekranda 'TAYVAN')",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-003"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 336,
+        "end_frame": 380,
+        "start_s": 11.2,
+        "end_s": 12.7
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-020",
+      "type": "prop",
+      "function": "Devrilen ağaç (kök kümesiyle) — tayfun şiddeti",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "frame": {
+          "value": 705,
+          "confidence": "observed"
+        },
+        "narrative_link": {
+          "value": "21.98s 'Aşağıda ağaçlar kökünden sökülüyor'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-005"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 653,
+        "end_frame": 709,
+        "start_s": 21.7667,
+        "end_s": 23.6667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000705.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-PROP-021",
+      "type": "prop",
+      "function": "Fırtına enkazı (posta kutuları, şemsiye, yapraklar) + ayakta kule — fırtınanın bittiğini ve kulenin sağlam olduğunu gösterir",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "narrative_link": {
+          "value": "30.18s 'Fırtına diniyor' / 31.12s 'Kule yerli yerinde'",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-006"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 899,
+        "end_frame": 961,
+        "start_s": 29.9667,
+        "end_s": 32.0667
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-016_000930.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-LAYER-001",
+      "type": "depth_layers",
+      "function": "Varyant B (iç mekân) katman şablonu",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "foreground": {
+          "value": "zemin yazısı TAIPEI 101 (y≈0.85-1.0) / gişe tezgâhı / kaide",
+          "confidence": "observed"
+        },
+        "midground": {
+          "value": "karakterler (y≈0.30-0.90) + bilgi prop'ları",
+          "confidence": "observed"
+        },
+        "background_mid": {
+          "value": "ENV-PROP-001 küre, kadrajın %17-39'u, karakterlerin arkasında",
+          "confidence": "measured"
+        },
+        "background": {
+          "value": "halatlar, duvar ekranları, tavan halkası, cam korkuluk",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-002",
+        "ENV-PROP-001"
+      ],
+      "constraints": [
+        "Kanıt: örtüşme (karakter küreyi örtüyor); paralaks ölçümü yapılmadı"
+      ],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 1664,
+        "start_s": 16.8,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-014_000803.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-023_001343.png"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "ENV-LAYER-002",
+      "type": "depth_layers",
+      "function": "Varyant A katman şablonu",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "foreground": {
+          "value": "ahşap masa + maketler (SHOT-007..009) / zemin yazısı DİKKAT",
+          "confidence": "observed"
+        },
+        "midground": {
+          "value": "karakterler",
+          "confidence": "observed"
+        },
+        "background_mid": {
+          "value": "küre + sarı korkuluk",
+          "confidence": "observed"
+        },
+        "background": {
+          "value": "kırmızı kafes, gökyüzü, şehir",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 503,
+        "start_s": 0.0,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-007_000394.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-009_000467.png"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "ENV-LAYER-003",
+      "type": "depth_layers",
+      "function": "Dış mekân katmanları",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "SHOT-006": {
+          "value": "FG ağaç kümesi / MG kule + yazı / BG dağ-gök",
+          "confidence": "observed"
+        },
+        "SHOT-011": {
+          "value": "FG sağ-sol gökdelenler / MG kule / BG bulut, şimşek; yağmur tam-kare overlay",
+          "confidence": "observed"
+        },
+        "SHOT-012": {
+          "value": "FG yağmur + devrilen ağaç / MG sokak, araçlar / BG cepheler",
+          "confidence": "observed"
+        },
+        "SHOT-016": {
+          "value": "FG yapraklar, şemsiye / MG karakterler, posta kutuları / BG kule, gökdelenler",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-003",
+        "ENV-LOC-004",
+        "ENV-LOC-005",
+        "ENV-LOC-006"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-011_000628.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-012_000681.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-016_000930.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "ENV-SCALE-001",
+      "type": "scale_relation",
+      "function": "Karakter-küre ekran ölçek oranı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "char_height_over_sphere_width_screen": {
+          "value": [
+            0.75,
+            0.9
+          ],
+          "confidence": "inferred_low",
+          "unit": "ratio",
+          "range": [
+            0.75,
+            0.9
+          ]
+        },
+        "char_height_frac_of_frame": {
+          "value": 0.42,
+          "confidence": "observed",
+          "unit": "H",
+          "range": [
+            0.4,
+            0.45
+          ]
+        },
+        "sphere_world_diameter_label": {
+          "value": 5.5,
+          "confidence": "observed",
+          "unit": "m"
+        },
+        "implied_char_height_if_realistic": {
+          "value": "~1.7 m → oran ~0.3; gözlenen oran ~0.8 → stilize ölçek",
+          "confidence": "inferred_low"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "ENV-PROP-017"
+      ],
+      "constraints": [
+        "Perspektif ayrıştırılmadı; CAMERA DNA FOV gerekli"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png",
+          "note": "bbox=[x0,y0,x1,y1] normalize (0-1), 360x640 keyframe üzerinde gözle okundu, ±0.03"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png",
+          "note": "5,5 METRE"
+        }
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "ENV-COLL-001",
+      "type": "collision_boundary",
+      "function": "Küre çevresi korkuluk halkası: karakter yürüme alanını küreden ayırır",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "type": {
+          "value": "dairesel korkuluk (A: sarı metal; B: cam+metal)",
+          "confidence": "observed"
+        },
+        "character_contact": {
+          "value": "hiçbir karede küreye temas yok",
+          "confidence": "inferred_low"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-001",
+        "ENV-LOC-002"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-015_000864.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        }
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "ENV-REL-001",
+      "type": "character_environment",
+      "function": "Karakterler zemin düzleminde, kürenin önünde; bilgi prop'u karakterin yanında (sağ/sol) ve aynı derinlikte",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "placement_rule": {
+          "value": "karakter MG merkez/sol, prop MG sağ (SHOT-013,019,021,023)",
+          "confidence": "inferred_high"
+        },
+        "contact": {
+          "value": "prop'lar direk/kaide/masa ile zemine basar",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LAYER-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-013_000743.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-019_001136.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-023_001343.png"
+        }
+      ],
+      "confidence": "inferred_high"
+    }
+  ]
+}

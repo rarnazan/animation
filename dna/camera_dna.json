@@ -1,0 +1,4467 @@
+{
+  "agent": "CAMERA",
+  "version": 1,
+  "status": "in_progress",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "shots": 26,
+    "dominant_move": "merkezî doğrusal dolly-in, medyan 4.35 %/s ölçek",
+    "push_in_shots": 21,
+    "fast_dolly_shots": [
+      "SHOT-001",
+      "SHOT-024"
+    ],
+    "tilt_shots": [
+      "SHOT-016",
+      "SHOT-026"
+    ],
+    "unreliable_motion_shots": [
+      "SHOT-003",
+      "SHOT-009",
+      "SHOT-010",
+      "SHOT-015",
+      "SHOT-018",
+      "SHOT-022"
+    ],
+    "composition": "özne x≈%45, kafa üstü y≈%36, altyazı y≈%69",
+    "measurement_note": "Ölçüm betikleri analysis/scripts/camagent/ altında (cam_motion.py, parallax.py, cam_motion.json)."
+  },
+  "scope": [
+    "Kamera konumu",
+    "Kamera yüksekliği",
+    "Kamera açısı",
+    "Perspektif",
+    "Görüş alanı",
+    "Odak uzaklığı tahmini",
+    "Kadraj (çekim ölçeği)",
+    "Kompozisyon (üçler kuralı, simetri)",
+    "Pan",
+    "Tilt",
+    "Orbit",
+    "Dolly",
+    "Zoom",
+    "Kamera hız eğrisi",
+    "Kamera geçişleri",
+    "Takip edilen nesne",
+    "Derinlik algısı"
+  ],
+  "observations": [
+    {
+      "id": "CAM-OBS-001",
+      "statement": "motion_energy global_shift_px (tamsayı, 192 px genişlik) shot toplamları: 17/26 shot'ta toplam kayma 0 veya |≤2| px; belirgin yönlü kayma yalnız SHOT-009 (+11 x, 40 sıfırdışı kare), SHOT-010 (+9 x, 57), SHOT-015 (-7 x,+11 y), SHOT-018 (-9 x,-4 y), SHOT-026 (+62 y, 62 kare). Tamsayı çözünürlük yavaş push-in'i göremez.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "global_shift_px shot bazında toplandı"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-002",
+      "statement": "Alt-piksel ölçek+öteleme ölçümünde (ilk→son kare, çeyrek noktalar) 13 shot'ta ≥3 güvenilir nokta ile monoton ölçek artışı: SHOT-002 1.117, 004 1.114, 005 1.072, 006 1.053, 008 1.026, 011 1.092, 013 1.124, 014 1.065@0.75, 017 1.091@0.75, 020 1.069, 021 1.061, 023 1.101, 025 1.055. Hiçbir shot'ta güvenilir ölçek azalması (zoom-out/dolly-out) yok.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-003",
+      "statement": "Bu 13 shot'ta ölçek hızı medyan 4.35 %/s, ort. 4.60, std 0.79 (aralık 3.65–6.15 %/s); shot başına toplam büyüme %5–12.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-004",
+      "statement": "Push-in sırasında yatay/dikey öteleme çok küçük: SHOT-002/004/005/011/020/021/023/025 için |dx|≤0.5% genişlik, |dy|≤0.3% yükseklik → hareket kare merkezine doğru.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-005",
+      "statement": "Çeyrek-nokta ln(ölçek) kesirleri doğrusal: SHOT-002 [0.23,0.43,0.67,1], SHOT-011 [0.24,0.46,0.74,1], SHOT-020 [0.16,0.38,0.75,1], SHOT-023 [0.22,0.60,0.74,1]; istisna SHOT-004 ease-in [0.12,0.35,0.59,1], SHOT-005 ease-out [0.30,0.61,0.88,1].",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-006",
+      "statement": "Derinlik bantlarına göre ölçek (üst 0-30% / orta 35-70% / alt 75-100%): SHOT-002 1.024/1.116/1.048, 004 1.000/1.080/1.142, 005 1.014/1.066/1.086, 020 1.010/1.068/1.076, 021 1.000/1.060/1.074, 023 1.022/1.110/1.114 → uzak üst bant neredeyse sabit, yakın bantlar büyüyor (paralaks). SHOT-013 1.156/1.126/1.132 ve SHOT-011 bantları eşit/gürültülü.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/parallax.py",
+          "note": "bant bazlı ölçek araması ilk→son kare"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-007",
+      "statement": "SHOT-024'te ön plan karakterleri ve BİLET tabelası arka plandaki toptan çok daha hızlı büyüyor, tabela topun \"660\" yazısını örtmeye başlıyor; ilk çeyrekte ölçek 1.206 (≈22 %/s).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001386.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001485.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-OBS-008",
+      "statement": "SHOT-001: karakter kadraj yüksekliğinin ≈%45'inden ≈%60+'ına büyüyor, top alt yüzü kadrajın üst %40'ında; kamera aşağıdan yukarı bakıyor; yarı-shot ölçek 1.255.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000003.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000090.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-OBS-009",
+      "statement": "SHOT-026: ilk yarıda yavaş push-in (1.05@0.5), son yarıda içerik 70 px/427 (≈%16 yükseklik) aşağı kayıyor ve tavan kadraja giriyor; top BİLET tabelasına göre sağa kayıyor (paralaks).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001599.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001662.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "global_shift y toplam +62 px@192w"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-010",
+      "statement": "SHOT-016: ölçek ≈1.0, içerik doğrusal olarak aşağı kayıyor (dy +4.9/+10.1/+14.2/+18.7 px@427h çeyreklerde ≈%4.4 toplam).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-016_000930.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-011",
+      "statement": "SHOT-009: içerik sağa kayıyor (son kare dx +18 px@240w ≈%7.5; global_shift toplam +11 px@192w, 40 sıfırdışı kare); \"660 TON\" yazısı kadrajda sağa ilerliyor.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000435.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000498.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-012",
+      "statement": "Karakterli 22 shot'ta ana karakter kafa üstü y medyan %36 (aralık 25–50), tek-özneli shot'larda yatay merkez medyan x %45 (aralık 30–63); karakterler genelde ayaktan/dizden kadrajlı (FS/MFS 15 shot, MS/MCU 5, WS 2). Altyazı bandı y≈%69.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/",
+          "note": "mid_SHOT-XXX ızgara ölçümü, ±%5"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-OBS-013",
+      "statement": "Karaktersiz shot'lar: SHOT-003 (top montajı, yüksek açı), SHOT-006 ve SHOT-011 (Taipei 101 kulesi, EWS), SHOT-012 (yağmurlu sokak, WS).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-003_000179.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-011_000628.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-012_000681.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-OBS-014",
+      "statement": "Top odası shot'larında (19/26) zemin üst yüzü ve korkuluk görünüyor, korkuluk/ufuk y≈%55–62; top \"660 TON\" yazısı y %20–35 bandında, karakterin arkasında.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-020_001194.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-023_001343.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-OBS-015",
+      "statement": "Hareket enerjisi tepeleri shot kesim karelerinde (93,150,210,285,336,...); global_shift'te kesim dışında ani sıçrama yok → whip-pan/kamera hareketiyle geçiş yok, geçişler düz kesme.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "peaks"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-016",
+      "statement": "Perspektif projeksiyon: zemin çizgileri, dairesel korkuluk ve platform halkası derinlikte daralıyor (SHOT-003, SHOT-022, SHOT-024).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-003_000179.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-024_001435.png"
+        }
+      ],
+      "confidence": "observed"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "CAM-INF-001",
+      "statement": "Baskın kamera kuralı: her diyalog/anlatım shot'ında kesintisiz, sabit hızlı (≈4.35 %/s ölçek, doğrusal) merkezî push-in uygulanıyor; statik kamera yok.",
+      "based_on": [
+        "CAM-OBS-002",
+        "CAM-OBS-003",
+        "CAM-OBS-004",
+        "CAM-OBS-005"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CAM-INF-002",
+      "statement": "Yavaş push-in'ler optik zoom değil dolly-in (kamera ileri öteleme): uzak arka plan bandı ~1.00–1.02, yakın bantlar 1.06–1.14 ölçekleniyor.",
+      "based_on": [
+        "CAM-OBS-006"
+      ],
+      "alternatives": [
+        "Zoom + karakterin kameraya yaklaşması (karakter animasyonu orta bandı büyütebilir; ancak alt zemin bandı da büyüyor)",
+        "SHOT-013/011 için zoom ya da dolly ayırt edilemedi (bantlar eşit)"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CAM-INF-003",
+      "statement": "Hareketler doğrusal ve shot boyunca başlangıç/bitiş yumuşatması görünmüyor → kamera hareketi kesimden önce başlayıp sonra bitiyor olabilir (kesim hareket ortasında).",
+      "based_on": [
+        "CAM-OBS-005"
+      ],
+      "alternatives": [
+        "Her shot için ayrı lineer keyframe (ease yok)"
+      ],
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "CAM-INF-004",
+      "statement": "Vurgu anlarında hızlı dolly-in (15–22 %/s, normalin 3.5–5 katı): açılış (SHOT-001, \"660 ton düşerse?\") ve SHOT-024 (bilet gişesi ifşası).",
+      "based_on": [
+        "CAM-OBS-007",
+        "CAM-OBS-008"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CAM-INF-005",
+      "statement": "Kompozisyon kuralı: tek özne yatayda merkeze yakın (x≈%45), yüz kadrajın üst yarısında (kafa üstü y≈%36) ve altyazı bandının (y≈%69) üstünde; arka planda top \"660 TON\" yazısı yüz üstünde görünür tutuluyor. Üçler kuralı yalnız iki-özneli/prop'lu shot'larda (x≈30/70).",
+      "based_on": [
+        "CAM-OBS-012",
+        "CAM-OBS-014"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CAM-INF-006",
+      "statement": "Kamera yüksekliği top odasında yaklaşık karakter gövde/korkuluk hizasında (göz hizası-hafif alt açı): ufuk/korkuluk y≈%55–62 ve zemin üstten görülebiliyor.",
+      "based_on": [
+        "CAM-OBS-014"
+      ],
+      "alternatives": [
+        "Kamera hafif yüksekte ve aşağı eğik; kaybolma noktası ölçümü yapılmadı"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "CAM-INF-007",
+      "statement": "SHOT-026 sonunda kamera yukarı tilt (+ paralaks nedeniyle eşzamanlı crane/orbit) ile topu Patron'un üstünde tehdit edici şekilde gösteriyor; kapanış vurgusu.",
+      "based_on": [
+        "CAM-OBS-009"
+      ],
+      "alternatives": [
+        "Crane-down + tilt-up",
+        "Saf tilt-up (paralaks ölçüm hatası)"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "CAM-INF-008",
+      "statement": "SHOT-009 yatay kamera hareketi: içerik sağa → kamera sola pan veya truck.",
+      "based_on": [
+        "CAM-OBS-011"
+      ],
+      "alternatives": [
+        "Sola pan",
+        "Sola truck (paralaks testi yapılmadı)"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "CAM-INF-009",
+      "statement": "SHOT-016: yavaş tilt-up veya crane-down (içerik aşağı, ölçek sabit).",
+      "based_on": [
+        "CAM-OBS-010"
+      ],
+      "alternatives": [
+        "Tilt-up",
+        "Pedestal/crane-down"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "CAM-INF-010",
+      "statement": "Kamera geçişleri yalnız düz kesme; takip edilen nesne çoğunlukla konuşan karakter, kamera özneyi pan ile izlemiyor, push-in merkezine yerleştiriyor.",
+      "based_on": [
+        "CAM-OBS-015",
+        "CAM-OBS-004",
+        "CAM-OBS-012"
+      ],
+      "confidence": "inferred_high"
+    }
+  ],
+  "unknowns": [
+    {
+      "parameter": "FOV / odak uzaklığı",
+      "reason": "Bilinen ölçekli nesne ve güvenilir kaybolma noktası ölçümü yok; stilize karakter ölçeği gerçekçi değil.",
+      "how_to_resolve": "SHOT-022/024 zemin çizgilerinden ve dairesel korkuluktan kaybolma noktası/elips analizi; Blender'da sahne eşleştirme."
+    },
+    {
+      "parameter": "Mutlak kamera yüksekliği ve özneye mesafe (m)",
+      "reason": "Sahne ölçeği bilinmiyor.",
+      "how_to_resolve": "Top çapı (gerçek 5.5 m, SHOT-022 ekranında \"5,5 METRE\") referans alınarak perspektif çözümü."
+    },
+    {
+      "parameter": "SHOT-009/010/015/018/022 kamera hareketi",
+      "reason": "Karakter/grafik hareketi global ölçümü baskılıyor (faz-tepe <0.1).",
+      "how_to_resolve": "Karakter maskeleyip yalnız arka plan üzerinde öznitelik takibi (optik akış) yapmak."
+    },
+    {
+      "parameter": "SHOT-003 kamera hareketi",
+      "reason": "Top montaj animasyonu sahne içeriğini değiştiriyor.",
+      "how_to_resolve": "Sabit zemin/kent arka planında maskeli takip."
+    },
+    {
+      "parameter": "Zoom vs dolly (SHOT-011, SHOT-013)",
+      "reason": "Derinlik bantları eşit ölçeklendi; paralaks belirsiz.",
+      "how_to_resolve": "Arka plan maskeli bant analizi veya yakın/uzak nesne nokta takibi."
+    },
+    {
+      "parameter": "Alan derinliği / bulanıklık",
+      "reason": "Arka plan yumuşaklığı render DOF mu sıkıştırma mı ayırt edilmedi.",
+      "how_to_resolve": "Ön/arka plan Laplacian varyans karşılaştırması."
+    },
+    {
+      "parameter": "Kamera roll",
+      "reason": "Ölçüm modeli döndürmeyi içermiyor.",
+      "how_to_resolve": "Benzerlik dönüşümüne açı parametresi ekleyip tekrar ölçmek."
+    },
+    {
+      "parameter": "Kesim öncesi/sonrası hareket devamı",
+      "reason": "Shot dışı görüntü yok.",
+      "how_to_resolve": "Doğrulanamaz; reconstruction'da varsayılan lineer hareket olarak işaretle."
+    }
+  ],
+  "components": [
+    {
+      "id": "CAM-SHOT-001",
+      "type": "camera_setup",
+      "function": "SHOT-001 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "MFS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "low_angle_strong",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 45,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            40,
+            50
+          ]
+        },
+        "move_type": {
+          "value": "dolly_in_fast",
+          "confidence": "inferred_high"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.173,
+              0.369
+            ],
+            [
+              0.5,
+              1.255,
+              0.137
+            ],
+            [
+              0.75,
+              1.174,
+              0.067
+            ],
+            [
+              1.0,
+              1.056,
+              0.057
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 2,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 47,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            42,
+            52
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 97,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.5,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.42,
+            0.58
+          ]
+        },
+        "scale_rate": {
+          "value": 15.14,
+          "confidence": "inferred_low",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 0.5,
+            "dx_pct_w": 2.1,
+            "dy_pct_h": -1.4
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-001",
+      "dependencies": [
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 92,
+        "start_s": 0.0,
+        "end_s": 3.1
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-001"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-001_000046.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Top alt yüzü üstte; karakter hızla büyüyor, paralaks var"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-001"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-SHOT-002",
+      "type": "camera_setup",
+      "function": "SHOT-002 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.117
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Mühendis",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 63,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            58,
+            68
+          ]
+        },
+        "move_type": {
+          "value": "dolly_in_slow",
+          "confidence": "inferred_high"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.026,
+              0.348
+            ],
+            [
+              0.5,
+              1.049,
+              0.207
+            ],
+            [
+              0.75,
+              1.077,
+              0.127
+            ],
+            [
+              1.0,
+              1.117,
+              0.166
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 45,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            40,
+            50
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 97,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.52,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.44,
+            0.6
+          ]
+        },
+        "scale_rate": {
+          "value": 6.15,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": 0.4,
+            "dy_pct_h": 0.3
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "band_scale_top_mid_low": {
+          "value": [
+            1.024,
+            1.116,
+            1.048
+          ],
+          "confidence": "measured",
+          "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        }
+      },
+      "trigger": "cut:SHOT-002",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 149,
+        "start_s": 3.1,
+        "end_s": 5.0
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-002"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-002_000121.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5)"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-002"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-003",
+      "type": "camera_setup",
+      "function": "SHOT-003 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "WS_object",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": null,
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "high_angle",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 50,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            45,
+            55
+          ]
+        },
+        "move_type": {
+          "value": "push_in_with_vertical",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.06,
+              0.138
+            ],
+            [
+              0.5,
+              1.144,
+              0.08
+            ],
+            [
+              0.75,
+              1.245,
+              0.047
+            ],
+            [
+              1.0,
+              0.941,
+              0.063
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "scale_rate": {
+          "value": 12.27,
+          "confidence": "inferred_low",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 0.25,
+            "dx_pct_w": 0.1,
+            "dy_pct_h": -0.7
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-003",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 150,
+        "end_frame": 209,
+        "start_s": 5.0,
+        "end_s": 7.0
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-003"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-003_000179.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Top katmanları montaj animasyonu; içerik hareketi ölçümü bozuyor"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-003"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-SHOT-004",
+      "type": "camera_setup",
+      "function": "SHOT-004 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.114
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS_two_shot",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron+Mühendis",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 30,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            25,
+            35
+          ]
+        },
+        "move_type": {
+          "value": "dolly_in_slow",
+          "confidence": "inferred_high"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.013,
+              0.229
+            ],
+            [
+              0.5,
+              1.038,
+              0.159
+            ],
+            [
+              0.75,
+              1.066,
+              0.161
+            ],
+            [
+              1.0,
+              1.114,
+              0.134
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 37,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            32,
+            42
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 95,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.58,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.5,
+            0.66
+          ]
+        },
+        "scale_rate": {
+          "value": 4.5,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": -0.1,
+            "dy_pct_h": 0.2
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "band_scale_top_mid_low": {
+          "value": [
+            1.0,
+            1.08,
+            1.142
+          ],
+          "confidence": "measured",
+          "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        }
+      },
+      "trigger": "cut:SHOT-004",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 210,
+        "end_frame": 284,
+        "start_s": 7.0,
+        "end_s": 9.5
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-004"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Mühendis x≈75, kafa üstü≈30"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-004"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-005",
+      "type": "camera_setup",
+      "function": "SHOT-005 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.072
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Mühendis",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 50,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            45,
+            55
+          ]
+        },
+        "move_type": {
+          "value": "dolly_in_slow",
+          "confidence": "inferred_high"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.021,
+              0.397
+            ],
+            [
+              0.5,
+              1.043,
+              0.372
+            ],
+            [
+              0.75,
+              1.063,
+              0.333
+            ],
+            [
+              1.0,
+              1.072,
+              0.311
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 30,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            25,
+            35
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 92,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.62,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.54,
+            0.7
+          ]
+        },
+        "scale_rate": {
+          "value": 4.35,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": 0.0,
+            "dy_pct_h": -0.2
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "band_scale_top_mid_low": {
+          "value": [
+            1.014,
+            1.066,
+            1.086
+          ],
+          "confidence": "measured",
+          "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        }
+      },
+      "trigger": "cut:SHOT-005",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 285,
+        "end_frame": 335,
+        "start_s": 9.5,
+        "end_s": 11.2
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-005"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-005_000310.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5)"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-005"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-006",
+      "type": "camera_setup",
+      "function": "SHOT-006 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.053
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "EWS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": null,
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 55,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            50,
+            60
+          ]
+        },
+        "move_type": {
+          "value": "push_in_slow",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.04,
+              0.189
+            ],
+            [
+              0.5,
+              1.086,
+              0.118
+            ],
+            [
+              0.75,
+              1.047,
+              0.112
+            ],
+            [
+              1.0,
+              1.053,
+              0.122
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "scale_rate": {
+          "value": 3.69,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": 0.0,
+            "dy_pct_h": 0.7
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-006",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 336,
+        "end_frame": 380,
+        "start_s": 11.2,
+        "end_s": 12.7
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-006"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Taipei 101 kulesi y 20-55"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-006"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-007",
+      "type": "camera_setup",
+      "function": "SHOT-007 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.014
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "MS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Mühendis",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 40,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            35,
+            45
+          ]
+        },
+        "move_type": {
+          "value": "push_in_very_slow",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.0,
+              0.393
+            ],
+            [
+              0.5,
+              1.007,
+              0.261
+            ],
+            [
+              0.75,
+              1.025,
+              0.232
+            ],
+            [
+              1.0,
+              1.014,
+              0.254
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 25,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            20,
+            30
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 62,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.37,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.29,
+            0.45
+          ]
+        },
+        "scale_rate": {
+          "value": 1.67,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": 0.2,
+            "dy_pct_h": -0.0
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-007",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 381,
+        "end_frame": 408,
+        "start_s": 12.7,
+        "end_s": 13.6333
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-007"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-007_000394.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Masa alt gövdeyi kesiyor"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-007"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-008",
+      "type": "camera_setup",
+      "function": "SHOT-008 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.026
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "MS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Mühendis",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 50,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            45,
+            55
+          ]
+        },
+        "move_type": {
+          "value": "push_in_slow",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.001,
+              0.258
+            ],
+            [
+              0.5,
+              1.011,
+              0.304
+            ],
+            [
+              0.75,
+              1.014,
+              0.29
+            ],
+            [
+              1.0,
+              1.026,
+              0.303
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 25,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            20,
+            30
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 62,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.37,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.29,
+            0.45
+          ]
+        },
+        "scale_rate": {
+          "value": 3.85,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": 0.5,
+            "dy_pct_h": -0.5
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-008",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 409,
+        "end_frame": 431,
+        "start_s": 13.6333,
+        "end_s": 14.4
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-008"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-008_000420.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5)"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-008"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-009",
+      "type": "camera_setup",
+      "function": "SHOT-009 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "MS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 40,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            35,
+            45
+          ]
+        },
+        "move_type": {
+          "value": "lateral_content_right",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.0,
+              0.089
+            ],
+            [
+              0.5,
+              0.986,
+              0.064
+            ],
+            [
+              0.75,
+              1.073,
+              0.084
+            ],
+            [
+              1.0,
+              1.06,
+              0.062
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 0,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 33,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            28,
+            38
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 70,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.37,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.29,
+            0.45
+          ]
+        }
+      },
+      "trigger": "cut:SHOT-009",
+      "dependencies": [
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 432,
+        "end_frame": 503,
+        "start_s": 14.4,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-009"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-009_000467.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Karakter/fan hareketi ölçümü baskılıyor"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-009"
+        }
+      ],
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "CAM-SHOT-010",
+      "type": "camera_setup",
+      "function": "SHOT-010 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 45,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            40,
+            50
+          ]
+        },
+        "move_type": {
+          "value": "static_or_slight_lateral",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.036,
+              0.096
+            ],
+            [
+              0.5,
+              0.986,
+              0.195
+            ],
+            [
+              0.75,
+              0.986,
+              0.161
+            ],
+            [
+              1.0,
+              1.0,
+              0.085
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 2,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 37,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            32,
+            42
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 80,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.43,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.35,
+            0.51
+          ]
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 0.75,
+            "dx_pct_w": 2.9,
+            "dy_pct_h": -0.7
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-010",
+      "dependencies": [
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.1667
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-010"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-010_000554.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Yıl kartları (grafik) sola kayıyor; ölçümü bozuyor"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-010"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-SHOT-011",
+      "type": "camera_setup",
+      "function": "SHOT-011 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.092
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "EWS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": null,
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "low_angle_mild",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 47,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            42,
+            52
+          ]
+        },
+        "move_type": {
+          "value": "push_in_slow",
+          "confidence": "inferred_high"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.021,
+              0.23
+            ],
+            [
+              0.5,
+              1.041,
+              0.227
+            ],
+            [
+              0.75,
+              1.067,
+              0.289
+            ],
+            [
+              1.0,
+              1.092,
+              0.264
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "scale_rate": {
+          "value": 5.87,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": -0.0,
+            "dy_pct_h": 0.0
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "band_scale_top_mid_low": {
+          "value": [
+            1.17,
+            1.094,
+            1.188
+          ],
+          "confidence": "measured",
+          "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        }
+      },
+      "trigger": "cut:SHOT-011",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 605,
+        "end_frame": 652,
+        "start_s": 20.1667,
+        "end_s": 21.7667
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-011"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-011_000628.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Fırtınada kule y 30-65"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-011"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-012",
+      "type": "camera_setup",
+      "function": "SHOT-012 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "WS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": null,
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 50,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            45,
+            55
+          ]
+        },
+        "move_type": {
+          "value": "push_in_very_slow",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.009,
+              0.298
+            ],
+            [
+              0.5,
+              1.015,
+              0.174
+            ],
+            [
+              0.75,
+              1.023,
+              0.087
+            ],
+            [
+              1.0,
+              1.041,
+              0.08
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 2,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "scale_rate": {
+          "value": 1.65,
+          "confidence": "inferred_low",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 0.5,
+            "dx_pct_w": 0.0,
+            "dy_pct_h": -0.0
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-012",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 653,
+        "end_frame": 709,
+        "start_s": 21.7667,
+        "end_s": 23.6667
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-012"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-012_000681.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Sokak, ağaç devriliyor"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-012"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-SHOT-013",
+      "type": "camera_setup",
+      "function": "SHOT-013 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.124
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 40,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            35,
+            45
+          ]
+        },
+        "move_type": {
+          "value": "push_in",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.037,
+              0.191
+            ],
+            [
+              0.5,
+              1.097,
+              0.084
+            ],
+            [
+              0.75,
+              1.133,
+              0.066
+            ],
+            [
+              1.0,
+              1.124,
+              0.105
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 2,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 48,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            43,
+            53
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 85,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.37,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.29,
+            0.45
+          ]
+        },
+        "scale_rate": {
+          "value": 5.48,
+          "confidence": "inferred_low",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": -2.0,
+            "dy_pct_h": -0.2
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "band_scale_top_mid_low": {
+          "value": [
+            1.156,
+            1.126,
+            1.132
+          ],
+          "confidence": "measured",
+          "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        }
+      },
+      "trigger": "cut:SHOT-013",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 710,
+        "end_frame": 776,
+        "start_s": 23.6667,
+        "end_s": 25.9
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-013"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-013_000743.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); SAPMA tabelası; bantlar arası ölçek eşit -> zoom/dolly ayırt edilemedi"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-013"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-SHOT-014",
+      "type": "camera_setup",
+      "function": "SHOT-014 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS_group",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron+2 işçi",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 45,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            40,
+            50
+          ]
+        },
+        "move_type": {
+          "value": "push_in_slow",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.036,
+              0.177
+            ],
+            [
+              0.5,
+              1.038,
+              0.129
+            ],
+            [
+              0.75,
+              1.065,
+              0.145
+            ],
+            [
+              1.0,
+              1.083,
+              0.087
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 3,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 37,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            32,
+            42
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 78,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.41,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.33,
+            0.49
+          ]
+        },
+        "scale_rate": {
+          "value": 5.04,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 0.75,
+            "dx_pct_w": 0.8,
+            "dy_pct_h": -0.2
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-014",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 777,
+        "end_frame": 829,
+        "start_s": 25.9,
+        "end_s": 27.6667
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-014"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-014_000803.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5)"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-014"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-015",
+      "type": "camera_setup",
+      "function": "SHOT-015 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS_group",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron+Mühendis+işçi",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 50,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            45,
+            55
+          ]
+        },
+        "move_type": {
+          "value": "unknown",
+          "confidence": "hypothesis"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              0.999,
+              0.065
+            ],
+            [
+              0.5,
+              1.038,
+              0.05
+            ],
+            [
+              0.75,
+              1.025,
+              0.046
+            ],
+            [
+              1.0,
+              0.942,
+              0.034
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 0,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 30,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            25,
+            35
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 80,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.5,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.42,
+            0.58
+          ]
+        }
+      },
+      "trigger": "cut:SHOT-015",
+      "dependencies": [
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 830,
+        "end_frame": 898,
+        "start_s": 27.6667,
+        "end_s": 29.9667
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-015"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-015_000864.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Kare içi karakter girişi; global ölçüm güvenilmez"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-015"
+        }
+      ],
+      "confidence": "hypothesis"
+    },
+    {
+      "id": "CAM-SHOT-016",
+      "type": "camera_setup",
+      "function": "SHOT-016 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.01
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "WS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "2 küçük karakter",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 65,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            60,
+            70
+          ]
+        },
+        "move_type": {
+          "value": "tilt_up_or_crane",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.0,
+              0.24
+            ],
+            [
+              0.5,
+              1.01,
+              0.169
+            ],
+            [
+              0.75,
+              1.0,
+              0.131
+            ],
+            [
+              1.0,
+              1.01,
+              0.109
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 50,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            45,
+            55
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 72,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.22,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.14,
+            0.3
+          ]
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": -2.2,
+            "dy_pct_h": 4.4
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-016",
+      "dependencies": [
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 899,
+        "end_frame": 961,
+        "start_s": 29.9667,
+        "end_s": 32.0667
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-016"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-016_000930.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Kule arka plan merkezde"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-016"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-017",
+      "type": "camera_setup",
+      "function": "SHOT-017 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS_two_shot",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron+Mühendis",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 50,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            45,
+            55
+          ]
+        },
+        "move_type": {
+          "value": "push_in_slow",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.038,
+              0.182
+            ],
+            [
+              0.5,
+              1.064,
+              0.191
+            ],
+            [
+              0.75,
+              1.091,
+              0.176
+            ],
+            [
+              1.0,
+              1.0,
+              0.062
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 3,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 30,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            25,
+            35
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 75,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.45,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.37,
+            0.53
+          ]
+        },
+        "scale_rate": {
+          "value": 4.25,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 0.75,
+            "dx_pct_w": 0.0,
+            "dy_pct_h": 0.2
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-017",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 962,
+        "end_frame": 1046,
+        "start_s": 32.0667,
+        "end_s": 34.9
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-017"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Patron x≈32, Mühendis x≈70"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-017"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-018",
+      "type": "camera_setup",
+      "function": "SHOT-018 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 55,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            50,
+            60
+          ]
+        },
+        "move_type": {
+          "value": "unknown",
+          "confidence": "hypothesis"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              0.999,
+              0.101
+            ],
+            [
+              0.5,
+              1.029,
+              0.067
+            ],
+            [
+              0.75,
+              1.059,
+              0.061
+            ],
+            [
+              1.0,
+              1.0,
+              0.07
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 33,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            28,
+            38
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 80,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.47,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.39,
+            0.55
+          ]
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 0.25,
+            "dx_pct_w": -5.4,
+            "dy_pct_h": 1.2
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-018",
+      "dependencies": [
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 1047,
+        "end_frame": 1103,
+        "start_s": 34.9,
+        "end_s": 36.8
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-018"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-018_001075.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Denge tahtasında sallanma ölçümü baskılıyor"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-018"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-SHOT-019",
+      "type": "camera_setup",
+      "function": "SHOT-019 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Mühendis",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 30,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            25,
+            35
+          ]
+        },
+        "move_type": {
+          "value": "push_in_very_slow",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.014,
+              0.415
+            ],
+            [
+              0.5,
+              1.027,
+              0.122
+            ],
+            [
+              0.75,
+              1.021,
+              0.099
+            ],
+            [
+              1.0,
+              1.053,
+              0.085
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 2,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 30,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            25,
+            35
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 95,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.65,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.57,
+            0.73
+          ]
+        },
+        "scale_rate": {
+          "value": 2.54,
+          "confidence": "inferred_low",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 0.5,
+            "dx_pct_w": 0.0,
+            "dy_pct_h": 0.0
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-019",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 1104,
+        "end_frame": 1169,
+        "start_s": 36.8,
+        "end_s": 39.0
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-019"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-019_001136.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Kule maketi x≈65"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-019"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-SHOT-020",
+      "type": "camera_setup",
+      "function": "SHOT-020 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.069
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 50,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            45,
+            55
+          ]
+        },
+        "move_type": {
+          "value": "dolly_in_slow",
+          "confidence": "inferred_high"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.011,
+              0.416
+            ],
+            [
+              0.5,
+              1.026,
+              0.316
+            ],
+            [
+              0.75,
+              1.051,
+              0.319
+            ],
+            [
+              1.0,
+              1.069,
+              0.404
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 38,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            33,
+            43
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 97,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.59,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.51,
+            0.67
+          ]
+        },
+        "scale_rate": {
+          "value": 4.26,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": -0.0,
+            "dy_pct_h": -0.0
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "band_scale_top_mid_low": {
+          "value": [
+            1.01,
+            1.068,
+            1.076
+          ],
+          "confidence": "measured",
+          "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        }
+      },
+      "trigger": "cut:SHOT-020",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 1170,
+        "end_frame": 1219,
+        "start_s": 39.0,
+        "end_s": 40.6667
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-020"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-020_001194.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5)"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-020"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-021",
+      "type": "camera_setup",
+      "function": "SHOT-021 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.061
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Mühendis",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 40,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            35,
+            45
+          ]
+        },
+        "move_type": {
+          "value": "dolly_in_slow",
+          "confidence": "inferred_high"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.008,
+              0.391
+            ],
+            [
+              0.5,
+              1.058,
+              0.185
+            ],
+            [
+              0.75,
+              1.05,
+              0.228
+            ],
+            [
+              1.0,
+              1.061,
+              0.236
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 30,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            25,
+            35
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 95,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.65,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.57,
+            0.73
+          ]
+        },
+        "scale_rate": {
+          "value": 4.8,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": -0.4,
+            "dy_pct_h": 0.2
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "band_scale_top_mid_low": {
+          "value": [
+            1.0,
+            1.06,
+            1.074
+          ],
+          "confidence": "measured",
+          "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        }
+      },
+      "trigger": "cut:SHOT-021",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 1220,
+        "end_frame": 1259,
+        "start_s": 40.6667,
+        "end_s": 42.0
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-021"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-021_001239.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Kule maketi sağda"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-021"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-022",
+      "type": "camera_setup",
+      "function": "SHOT-022 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.036
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "FS_group",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "4 turist",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_high",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 50,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            45,
+            55
+          ]
+        },
+        "move_type": {
+          "value": "push_in_very_slow",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.016,
+              0.097
+            ],
+            [
+              0.5,
+              1.011,
+              0.123
+            ],
+            [
+              0.75,
+              0.974,
+              0.059
+            ],
+            [
+              1.0,
+              1.036,
+              0.139
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 2,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 35,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            30,
+            40
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 75,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.4,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.32,
+            0.48
+          ]
+        },
+        "scale_rate": {
+          "value": 2.53,
+          "confidence": "inferred_low",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": -1.7,
+            "dy_pct_h": -0.5
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-022",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 1260,
+        "end_frame": 1304,
+        "start_s": 42.0,
+        "end_s": 43.5
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-022"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5)"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-022"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-SHOT-023",
+      "type": "camera_setup",
+      "function": "SHOT-023 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.101
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "MFS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 45,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            40,
+            50
+          ]
+        },
+        "move_type": {
+          "value": "dolly_in_slow",
+          "confidence": "inferred_high"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.021,
+              0.257
+            ],
+            [
+              0.5,
+              1.059,
+              0.23
+            ],
+            [
+              0.75,
+              1.074,
+              0.184
+            ],
+            [
+              1.0,
+              1.101,
+              0.188
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 38,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            33,
+            43
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 90,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.52,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.44,
+            0.6
+          ]
+        },
+        "scale_rate": {
+          "value": 3.85,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": -0.0,
+            "dy_pct_h": 0.3
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "band_scale_top_mid_low": {
+          "value": [
+            1.022,
+            1.11,
+            1.114
+          ],
+          "confidence": "measured",
+          "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        }
+      },
+      "trigger": "cut:SHOT-023",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 1305,
+        "end_frame": 1382,
+        "start_s": 43.5,
+        "end_s": 46.1
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-023"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-023_001343.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Fatura x≈75"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-023"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-024",
+      "type": "camera_setup",
+      "function": "SHOT-024 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "WS_group",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Bilet gişesi+turistler",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level_slight_high",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 50,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            45,
+            55
+          ]
+        },
+        "move_type": {
+          "value": "dolly_in_fast",
+          "confidence": "inferred_high"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.206,
+              0.113
+            ],
+            [
+              0.5,
+              1.212,
+              0.041
+            ],
+            [
+              0.75,
+              1.111,
+              0.039
+            ],
+            [
+              1.0,
+              0.982,
+              0.039
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 1,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 45,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            40,
+            50
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 90,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.45,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.37,
+            0.53
+          ]
+        },
+        "scale_rate": {
+          "value": 22.04,
+          "confidence": "inferred_low",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 0.25,
+            "dx_pct_w": 7.5,
+            "dy_pct_h": -0.9
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-024",
+      "dependencies": [
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 1383,
+        "end_frame": 1487,
+        "start_s": 46.1,
+        "end_s": 49.6
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-024"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-024_001435.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Güçlü paralaks: ön plan karakterleri toptan çok daha hızlı büyüyor"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-024"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-SHOT-025",
+      "type": "camera_setup",
+      "function": "SHOT-025 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": 1.055
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "MCU_group",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Turistler",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 55,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            50,
+            60
+          ]
+        },
+        "move_type": {
+          "value": "push_in_slow",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.012,
+              0.215
+            ],
+            [
+              0.5,
+              1.0,
+              0.175
+            ],
+            [
+              0.75,
+              1.048,
+              0.126
+            ],
+            [
+              1.0,
+              1.055,
+              0.149
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 35,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            30,
+            40
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 70,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.35,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.27,
+            0.43
+          ]
+        },
+        "scale_rate": {
+          "value": 3.65,
+          "confidence": "measured",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 1.0,
+            "dx_pct_w": 0.1,
+            "dy_pct_h": 0.0
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-025",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 1488,
+        "end_frame": 1534,
+        "start_s": 49.6,
+        "end_s": 51.1667
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-025"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-025_001511.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5)"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-025"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHOT-026",
+      "type": "camera_setup",
+      "function": "SHOT-026 kamera kurulumu ve hareketi",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": null
+      },
+      "parameters": {
+        "shot_scale": {
+          "value": "MS",
+          "confidence": "observed"
+        },
+        "subject": {
+          "value": "Patron (gişe arkası)",
+          "confidence": "observed"
+        },
+        "camera_angle": {
+          "value": "eye_level",
+          "confidence": "observed"
+        },
+        "subject_x_center": {
+          "value": 45,
+          "confidence": "observed",
+          "unit": "% kare genişliği",
+          "range": [
+            40,
+            50
+          ]
+        },
+        "move_type": {
+          "value": "push_in_then_tilt_up",
+          "confidence": "inferred_low"
+        },
+        "scale_curve_quarters": {
+          "value": [
+            [
+              0.25,
+              1.024,
+              0.331
+            ],
+            [
+              0.5,
+              1.05,
+              0.204
+            ],
+            [
+              0.75,
+              1.038,
+              0.087
+            ],
+            [
+              1.0,
+              1.046,
+              0.066
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kesir, ölçek, faz-tepe]"
+        },
+        "reliable_points": {
+          "value": 2,
+          "confidence": "measured",
+          "unit": "adet (tepe>=0.1)"
+        },
+        "subject_head_top_y": {
+          "value": 44,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği",
+          "range": [
+            39,
+            49
+          ]
+        },
+        "subject_bottom_y": {
+          "value": 60,
+          "confidence": "observed",
+          "unit": "% kare yüksekliği (ayak ya da kesen nesne)"
+        },
+        "subject_height_ratio": {
+          "value": 0.16,
+          "confidence": "observed",
+          "unit": "kare yüksekliği oranı",
+          "range": [
+            0.08,
+            0.24
+          ]
+        },
+        "scale_rate": {
+          "value": 2.31,
+          "confidence": "inferred_low",
+          "unit": "%/s (ln ölçek)",
+          "curve": "linear"
+        },
+        "translation_at_last_reliable": {
+          "value": {
+            "frac": 0.5,
+            "dx_pct_w": 0.9,
+            "dy_pct_h": 0.6
+          },
+          "confidence": "measured",
+          "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        }
+      },
+      "trigger": "cut:SHOT-026",
+      "dependencies": [
+        "CAM-RULE-001",
+        "CAM-RULE-002"
+      ],
+      "constraints": [
+        "Kesimde kamera kurulumu tamamen değişir"
+      ],
+      "time_range": {
+        "start_frame": 1535,
+        "end_frame": 1664,
+        "start_s": 51.1667,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "shot",
+          "ref": "SHOT-026"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-026_001599.png",
+          "note": "kadraj ölçüsü (ızgara ile, ±%5); Son ~2 sn içerik 70px@240w aşağı kayıyor, tavan görünüyor"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-026"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-RULE-001",
+      "type": "dolly_in_rule",
+      "function": "Varsayılan kamera hareketi: her shot'ta merkeze doğru yavaş doğrusal dolly-in",
+      "initial_state": {
+        "scale": 1.0
+      },
+      "final_state": {
+        "scale": "1+0.0435*duration_s (yaklaşık)"
+      },
+      "parameters": {
+        "rate": {
+          "value": 4.35,
+          "confidence": "measured",
+          "unit": "%/s ölçek (medyan, n=13)",
+          "range": [
+            3.65,
+            6.15
+          ],
+          "curve": "linear"
+        },
+        "rate_mean": {
+          "value": 4.6,
+          "confidence": "measured",
+          "unit": "%/s"
+        },
+        "rate_std": {
+          "value": 0.79,
+          "confidence": "measured",
+          "unit": "%/s"
+        },
+        "total_growth_per_shot": {
+          "value": [
+            5,
+            12
+          ],
+          "confidence": "measured",
+          "unit": "%"
+        },
+        "drift": {
+          "value": 0,
+          "confidence": "measured",
+          "unit": "% kare, |dx|<=0.5, |dy|<=0.3"
+        },
+        "coverage": {
+          "value": "21/26 shot ölçek artışı ≥1.014; 0 shot zoom-out",
+          "confidence": "measured"
+        },
+        "mechanism": {
+          "value": "dolly (paralaks)",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": "her kesim",
+      "dependencies": [],
+      "constraints": [
+        "Hız kesim boyunca sabit",
+        "Merkez: kare merkezi"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-RULE-002",
+      "type": "composition_rule",
+      "function": "Özne yerleşimi: yatay merkez, yüz üst yarıda, altyazı bandı üstünde",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "subject_x": {
+          "value": 45,
+          "confidence": "observed",
+          "unit": "% genişlik (medyan)",
+          "range": [
+            30,
+            63
+          ]
+        },
+        "head_top_y": {
+          "value": 36,
+          "confidence": "observed",
+          "unit": "% yükseklik (medyan)",
+          "range": [
+            25,
+            50
+          ]
+        },
+        "subtitle_y": {
+          "value": 69,
+          "confidence": "observed",
+          "unit": "% yükseklik"
+        },
+        "dominant_scale": {
+          "value": "FS/MFS (15/22 karakterli shot)",
+          "confidence": "observed"
+        },
+        "two_subject_x": {
+          "value": [
+            30,
+            70
+          ],
+          "confidence": "observed",
+          "unit": "% genişlik"
+        },
+        "background_anchor": {
+          "value": "Top \"660 TON\" yazısı y %20-35, 19/26 shot",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Yüz altyazıyla çakışmaz"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-RULE-003",
+      "type": "camera_height_rule",
+      "function": "Top odası kamera yüksekliği/açısı: göz hizası-hafif alt açı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "horizon_y": {
+          "value": [
+            55,
+            62
+          ],
+          "confidence": "observed",
+          "unit": "% yükseklik"
+        },
+        "angle": {
+          "value": "eye_level_slight_low",
+          "confidence": "inferred_low"
+        },
+        "exceptions": {
+          "value": {
+            "SHOT-001": "güçlü alt açı",
+            "SHOT-003": "yüksek açı",
+            "SHOT-022/024": "hafif üst açı"
+          },
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-020_001194.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-001_000046.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-003_000179.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-DOLLY-001",
+      "type": "dolly_in_fast",
+      "function": "Vurgu dolly-in: açılış kancası",
+      "initial_state": {
+        "subject_height_ratio": 0.45
+      },
+      "final_state": {
+        "subject_height_ratio": ">0.6"
+      },
+      "parameters": {
+        "rate": {
+          "value": 15.14,
+          "confidence": "inferred_low",
+          "unit": "%/s (yarı-shot)"
+        },
+        "scale_at_half": {
+          "value": 1.255,
+          "confidence": "measured"
+        },
+        "angle": {
+          "value": "low_angle_strong",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "video başlangıcı",
+      "dependencies": [
+        "CAM-SHOT-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 92,
+        "start_s": 0.0,
+        "end_s": 3.1
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000003.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000090.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-DOLLY-002",
+      "type": "dolly_in_fast",
+      "function": "Vurgu dolly-in: bilet gişesi ifşası, belirgin paralaks",
+      "initial_state": "WS grup + gişe + top",
+      "final_state": "MFS turist + gişe, tabela topu örtüyor",
+      "parameters": {
+        "scale_q1": {
+          "value": 1.206,
+          "confidence": "measured"
+        },
+        "rate": {
+          "value": 22.04,
+          "confidence": "inferred_low",
+          "unit": "%/s (ilk çeyrek)"
+        },
+        "lateral": {
+          "value": 7.5,
+          "confidence": "inferred_low",
+          "unit": "% genişlik içerik sağa"
+        }
+      },
+      "trigger": "cut:SHOT-024",
+      "dependencies": [
+        "CAM-SHOT-024"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1383,
+        "end_frame": 1487,
+        "start_s": 46.1,
+        "end_s": 49.6
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001386.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001485.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "CAM-TILT-001",
+      "type": "tilt_up",
+      "function": "Kapanışta topu karakterin üstünde gösteren yukarı tilt",
+      "initial_state": "MS Patron gişe arkası",
+      "final_state": "top + tavan, Patron alt kadrajda",
+      "parameters": {
+        "content_shift_y": {
+          "value": 16.4,
+          "confidence": "measured",
+          "unit": "% yükseklik (70.3/427)"
+        },
+        "start_frac": {
+          "value": 0.5,
+          "confidence": "measured",
+          "unit": "shot kesri"
+        },
+        "parallax": {
+          "value": true,
+          "confidence": "observed"
+        }
+      },
+      "trigger": "SHOT-026 orta",
+      "dependencies": [
+        "CAM-SHOT-026"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1600,
+        "end_frame": 1664,
+        "start_s": 53.33,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001662.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-TILT-002",
+      "type": "tilt_up_or_crane",
+      "function": "Sokak shot'ında yavaş dikey hareket",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "content_shift_y": {
+          "value": 4.4,
+          "confidence": "measured",
+          "unit": "% yükseklik"
+        },
+        "scale": {
+          "value": 1.01,
+          "confidence": "measured"
+        },
+        "curve": {
+          "value": "linear",
+          "confidence": "measured"
+        }
+      },
+      "trigger": "cut:SHOT-016",
+      "dependencies": [
+        "CAM-SHOT-016"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 899,
+        "end_frame": 961,
+        "start_s": 29.97,
+        "end_s": 32.07
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
+          "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-PAN-001",
+      "type": "pan_or_truck_left",
+      "function": "SHOT-009 yatay hareket",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "content_shift_x": {
+          "value": 7.5,
+          "confidence": "inferred_low",
+          "unit": "% genişlik sağa"
+        },
+        "global_shift_sum": {
+          "value": 11,
+          "confidence": "measured",
+          "unit": "px@192w"
+        }
+      },
+      "trigger": "cut:SHOT-009",
+      "dependencies": [
+        "CAM-SHOT-009"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 432,
+        "end_frame": 503,
+        "start_s": 14.4,
+        "end_s": 16.8
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000435.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000498.png"
+        }
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "CAM-TRANS-001",
+      "type": "transition",
+      "function": "Kamera geçişleri: düz kesme, her kesimde yeni kurulum",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "type": {
+          "value": "hard_cut",
+          "confidence": "measured"
+        },
+        "count": {
+          "value": 25,
+          "confidence": "measured",
+          "unit": "kesim"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Hareketli geçiş/whip pan yok"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-PERSP-001",
+      "type": "projection",
+      "function": "3D perspektif kamera; FOV bilinmiyor",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "projection": {
+          "value": "perspective",
+          "confidence": "observed"
+        },
+        "fov_deg": {
+          "value": null,
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-022_001282.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-003_000179.png"
+        }
+      ],
+      "confidence": "observed"
+    }
+  ]
+}

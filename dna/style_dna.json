@@ -1,0 +1,1033 @@
+{
+  "agent": "STYLE",
+  "version": 1,
+  "status": "complete",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "structure": "hibrit: 3D ortam + 2D flat toon karakter + 2D altyazı overlay",
+    "palette": "mavi–turuncu tamamlayıcı; lacivert %53 / altın %34 / nötr %12",
+    "outline": "karakterde siyah değişken kontur 6-11 px @1280 (0.0047-0.0082·H)",
+    "subtitle": "tek kelime, beyaz+siyah kontur, y %69.5, x-yükseklik %2.0·H",
+    "shading": "ortam PBR benzeri, karakter flat+tek kademe cel",
+    "realism": "ortam stilize-yarı gerçekçi, karakter yüksek soyutlama",
+    "consistency": "karakter stili sabit; sapma ortam aydınlığında (luma std 29.45)",
+    "measurement_note": "frames/ kareleri 360x640; piksel ölçümleri tam çözünürlük ffmpeg karelerinden",
+    "rules": [
+      "R1: Ortamı stilize 3D (PBR benzeri, cast shadow + AO + atmosfer perspektifi) render et; ortam nesnelerine kontur ekleme.",
+      "R2: Karakterleri ayrı 2D/unlit katmanda çiz; sahne ışığı karakter dolgusunu değiştirmesin (yüz #FEFAEA civarı sabit), karakter zemine gölge düşürmesin.",
+      "R3: Karakter konturu saf siyah, değişken kalınlık: ince taraf ≈0.0047·H (6 px@1280), kalın taraf (sol/sol-alt) ≈0.008·H (10-11 px@1280).",
+      "R4: Karakter kafası tam daire, beyaz/krem; alt-sol kenarda tek tonlu açık gri cel bandı; yanaklara pembe yumuşak allık; gözler beyaz daire + siyah nokta.",
+      "R5: Gövde hap/fasulye şekli, tek düz renk kıyafet; kollar/bacaklar siyah çubuk; kimliği aksesuar (şapka, bıyık, gözlük) ve gövde rengiyle ver.",
+      "R6: Palet: lacivert/mavi-gri ortam ~%53, altın/turuncu ~%34, açık nötr ~%12 alan; ana odak nesne (küre) doygun altın #e0a522/#bb6e1c, gölgede #7d4f29.",
+      "R7: Bilgi metinlerini sahne içi 3D nesne (tabela, kabartma, pano) olarak yerleştir; altyazıdan ayrı condensed tipografi kullan.",
+      "R8: Altyazı: tek kelime, kalın geometrik sans, beyaz dolgu, siyah ~0.0043·H (5-6 px@1280) kontur; dikey merkez %69.5 (taban %70.5), yatay merkez; x-yüksekliği %2.0·H, ascender dahil %2.7·H.",
+      "R9: Sahne aydınlığını iki kümede tut: aydınlık gündüz (luma ~130-160) ve karanlık akşam (luma ~65-105); doygunluk ~0.34 civarı, ara dış mekân kurulumlarında 0.15'e kadar düşebilir."
+    ]
+  },
+  "scope": [
+    "2D, 2.5D, 3D veya hibrit yapı",
+    "Görsel estetik",
+    "Geometrik sadeleştirme",
+    "Çizgi kalınlığı (çözünürlüğe oranla px)",
+    "Kontur yapısı (renkli/siyah, sabit/değişken kalınlık)",
+    "Renk paleti",
+    "Renkler arası oranlar (alan yüzdeleri)",
+    "Doku yoğunluğu",
+    "Gölgelendirme (flat, cel, gradient, PBR)",
+    "Materyal özellikleri",
+    "Gerçekçilik seviyesi",
+    "Karakter tasarım dili",
+    "Görsel soyutlama seviyesi",
+    "Stil tutarlılığı (sahneler arası sapma)"
+  ],
+  "rules": [
+    "R1: Ortamı stilize 3D (PBR benzeri, cast shadow + AO + atmosfer perspektifi) render et; ortam nesnelerine kontur ekleme.",
+    "R2: Karakterleri ayrı 2D/unlit katmanda çiz; sahne ışığı karakter dolgusunu değiştirmesin (yüz #FEFAEA civarı sabit), karakter zemine gölge düşürmesin.",
+    "R3: Karakter konturu saf siyah, değişken kalınlık: ince taraf ≈0.0047·H (6 px@1280), kalın taraf (sol/sol-alt) ≈0.008·H (10-11 px@1280).",
+    "R4: Karakter kafası tam daire, beyaz/krem; alt-sol kenarda tek tonlu açık gri cel bandı; yanaklara pembe yumuşak allık; gözler beyaz daire + siyah nokta.",
+    "R5: Gövde hap/fasulye şekli, tek düz renk kıyafet; kollar/bacaklar siyah çubuk; kimliği aksesuar (şapka, bıyık, gözlük) ve gövde rengiyle ver.",
+    "R6: Palet: lacivert/mavi-gri ortam ~%53, altın/turuncu ~%34, açık nötr ~%12 alan; ana odak nesne (küre) doygun altın #e0a522/#bb6e1c, gölgede #7d4f29.",
+    "R7: Bilgi metinlerini sahne içi 3D nesne (tabela, kabartma, pano) olarak yerleştir; altyazıdan ayrı condensed tipografi kullan.",
+    "R8: Altyazı: tek kelime, kalın geometrik sans, beyaz dolgu, siyah ~0.0043·H (5-6 px@1280) kontur; dikey merkez %69.5 (taban %70.5), yatay merkez; x-yüksekliği %2.0·H, ascender dahil %2.7·H.",
+    "R9: Sahne aydınlığını iki kümede tut: aydınlık gündüz (luma ~130-160) ve karanlık akşam (luma ~65-105); doygunluk ~0.34 civarı, ara dış mekân kurulumlarında 0.15'e kadar düşebilir."
+  ],
+  "observations": [
+    {
+      "id": "STY-OBS-001",
+      "statement": "Global palet (48 keyframe, k-means 8): #24283e 18.12%, #3d4866 17.74%, #bb6e1c 12.87%, #e0a522 12.74%, #c9c3c1 12.45%, #82899e 11.49%, #7d4f29 8.76%, #3560b9 5.83%. Grup toplamları: lacivert/mavi-gri (4 renk) 53.18%, altın/turuncu/kahve (3 renk) 34.37%, açık nötr 12.45%.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json",
+          "note": "global_palette"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-OBS-002",
+      "statement": "Kare başı luma ortalaması 110.3 (std 29.45, min 64.41 @ k_001260, max 158.55 @ mid_SHOT-004); doygunluk ortalaması 0.340 (std 0.086, min 0.144 @ mid_SHOT-011, max 0.517 @ k_001535).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json",
+          "note": "per_frame luma_mean/saturation_mean, 48 kare"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-OBS-003",
+      "statement": "İki aydınlık kümesi: SHOT-002..009 (3.1-16.8 sn) gündüz/aydınlık iç mekân luma 131-159; SHOT-010..024 (16.8-50.4 sn) karanlık/akşam iç mekân luma 64-104. SHOT-011/012 (tayfun/yağmur dış) doygunluk 0.14-0.15 ile en soluk sahneler.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json",
+          "note": "per_frame mid_SHOT-XXX"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-012_000681.png",
+          "note": "yağmurlu gece sokak, soluk mavi-gri"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-OBS-004",
+      "statement": "Ortam geometrisi tam 3D: SHOT-017'de zemin karo çizgileri ve korkuluklar perspektifle kaybolma noktasına yakınsıyor; SHOT-004'te zemine düşen çapraz yapı gölgeleri ve zeminde perspektif kısalmalı 'DİKKAT ASKIDA YÜK' boyası; SHOT-006'da hacimli 3D ağaç kümeleri, sis/atmosfer perspektifiyle soluklaşan dağlar.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png",
+          "note": "zemin karo perspektifi, TAIPEI 101 yazısı kısalmalı"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png",
+          "note": "çapraz gölgeler, zemin yazısı"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png",
+          "note": "3D ağaçlar, atmosfer perspektifi"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "STY-OBS-005",
+      "statement": "Altın küre (660 TON) yatay tabakalı halka geometrisi; speküler parlama ve tabaka aralarında koyu oklüzyon var (metalik/parlak materyal görünümü). Halatlar örgülü dokulu, kalın.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-001_000046.png",
+          "note": "alttan bakış, kademeli disk, speküler vurgu"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-026_001599.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "STY-OBS-006",
+      "statement": "Karakterler düz 2D toon: beyaz dairesel kafa, fasulye/hap şekilli renkli gövde (mor takım, mavi tulum, sarı, turkuaz, pembe), siyah çubuk kol-bacak, nokta göz + daire göz akı, pembe yanak allığı, siyah kontur. Kafa yüzeyinde alt-sol tarafta tek kademeli açık gri gölge bandı (cel), şapkada tek ton vurgu.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-025_001511.png",
+          "note": "4 farklı karakter aynı tasarım dili"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1004",
+          "note": "f_001004 kafa 3x yakın: alt-sol gri cel bandı"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "STY-OBS-007",
+      "statement": "Karakter kafa konturu (tam çözünürlük, kafa merkezinden radyal örnekleme, luma<80): sağ/sağ-alt taraf 5.5-6.5 px, sol/sol-alt taraf 9.25-13.25 px. f_000247: sağ 5.5-6.75, sol 7.5-10.0; f_001004: sağ 5.75-6.25, sol 8.25-10.25; f_001599: sağ/alt 6.0-7.0, sol 11.25-13.25. Kontur rengi saf siyaha yakın (min luma 0-10).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg+PIL radyal ölçüm",
+          "note": "f_000247 merkez (553,503); f_001004 (530,510); f_001599 (320,655); 15° adım, 0.25 px örnek, ffmpeg select=eq(n,N) tam çözünürlük 720x1280 kare (input/reference.mp4)"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame247",
+          "note": "f_000247 kafa 3x yakın"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-OBS-008",
+      "statement": "Karakter yüz dolgusu sahne aydınlığından bağımsız sabit: medyan RGB f_000247 (253,252,250), f_001004 (254,249,234), f_001511 (254,250,234), f_001599 (254,250,234), f_000046 (255,250,238); bu kareler arasında sahne luma ortalaması 76-159 arasında değişiyor.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "PIL kafa dairesi içi luma>170 piksel medyanı",
+          "note": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 kare (input/reference.mp4)"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json",
+          "note": "sahne luma_mean"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-OBS-009",
+      "statement": "f_000247'de karakter ayakları altında temas/yer gölgesi görülmüyor; çevredeki 3D nesneler zemine gölge düşürüyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame247",
+          "note": "f_000247 y=820-1100 kırpımı"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "STY-OBS-010",
+      "statement": "Altyazı (555 kare, analysis/frames/all, x2 ölçek): metin içeren kare 549/555; metin bandı dikey merkezi medyan y=889 px (%69.5; p10-p90 884-891), taban çizgisi ~902 px (%70.5); x-yüksekliği ağırlıklı çekirdek yükseklik medyan 26 px (%2.0; p90 36 px), ascender dahil tam kare çözünürlükte 35 px (%2.7, f_001004/f_001194: y 868-903); yatay merkez medyan x=359 (%49.9); genişlik medyan 210 px (%29; p10-p90 112-348).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "PIL: beyaz(min>225) ∧ 3px içinde siyah(max<45) maskesi, y 760-1000",
+          "note": "analysis/frames/all/*.png"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1004",
+          "note": "f_001004 'tahtasına'"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-OBS-011",
+      "statement": "Altyazı dolgu rengi saf beyaz (ölçülen ort. RGB 252-253); dış kontur siyah (max kanal<50) kalınlığı tam çözünürlükte yön bazlı medyan 4.5-7 px (f_001004 sol7/sağ5/üst5/alt5; f_001194 6/7/4.5/6; f_001511 5.5/5/5/5) ≈ 0.004-0.0055 x yükseklik. Yazı tipi kalın/ekstra kalın geometrik sans-serif, küçük harf, Türkçe karakterli (ı, ü, â), tek kelime gösterim.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "PIL yön bazlı siyah koşu ölçümü",
+          "note": "ffmpeg select=eq(n,N) tam çözünürlük 720x1280 kare (input/reference.mp4)"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-009_000467.png",
+          "note": "'rüzgârda' â şapkalı"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-026_001599.png",
+          "note": "'bana.' noktalama korunuyor"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-OBS-012",
+      "statement": "Bilgi metinleri sahne içi 3D/doku nesnesi olarak işleniyor (BİLET ışıklı tabela, 'MERAK ETMEYİN TOP DÜŞMEZ' pano, 'TAYVAN 2004' 3D harfler, küre üstü '660 TON' kabartma yazı), altyazıdan ayrı tipografi (kalın condensed sans, renkli).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-026_001599.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/observations.json",
+          "note": "OBS-012"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "STY-OBS-013",
+      "statement": "analysis/frames/keyframes ve frames/all kareleri 360x640 (yarım çözünürlük); kontur/altyazı piksel ölçümleri için kaynak videodan tam çözünürlük kare çekildi.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "PIL Image.size",
+          "note": "mid_SHOT-017_001004.png=(360,640); probe 720x1280"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-OBS-014",
+      "statement": "Ortam yüzeylerinde doku var: zemin boyasında aşınma/grunge (DİKKAT yazısı), halatlarda örgü, ağaçlarda yaprak kümeleri, yağmurlu sahnede ıslak zemin yansıması ve yağmur çizgileri; karakter yüzeyleri dokusuz düz dolgu.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame247",
+          "note": "zemin yazısı aşınmış"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-012_000681.png",
+          "note": "yağmur, ıslak asfalt"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png"
+        }
+      ],
+      "confidence": "observed"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "STY-INF-001",
+      "statement": "Yapı hibrit: 3D render edilmiş ortam/prop katmanı + ışıktan etkilenmeyen 2D toon karakter katmanı (veya unlit/toon shader ile sabit renkli karakter). Karakterler sahne ışığını almıyor ve yer gölgesi düşürmüyor.",
+      "based_on": [
+        "STY-OBS-004",
+        "STY-OBS-006",
+        "STY-OBS-008",
+        "STY-OBS-009",
+        "OBS-007"
+      ],
+      "alternatives": [
+        "Karakterler 3D sahnede unlit toon shader + outline (inverted hull) ile render edilmiş olabilir; 2D sprite kompozit ile ayrım için kamera hareketi sırasında karakter perspektif bozulması incelenmeli"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "STY-INF-002",
+      "statement": "Karakter konturu değişken kalınlıklı siyah fırça çizgisi: ince taraf ≈ 6 px (0.0047·H), kalın taraf ≈ 10-12 px (0.008-0.009·H), H=1280. Kalınlık tutarlı biçimde sol/sol-alt tarafta artıyor → el çizimi/vektör fırça (taper) veya sola kaydırılmış gölge-kontur tekniği.",
+      "based_on": [
+        "STY-OBS-007"
+      ],
+      "alternatives": [
+        "Kontur iki katmandan oluşuyor olabilir (sabit 6 px kontur + sol-alt yönlü ofset gölge)"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "STY-INF-003",
+      "statement": "Renk şeması tamamlayıcı mavi–turuncu: soğuk lacivert ortam (~%53 alan) ile sıcak altın küre/vurgular (~%34) kontrastı; karakter beyaz kafaları ve mor/mavi gövdeler bu zemin üzerinde yüksek luma kontrastıyla öne çıkıyor.",
+      "based_on": [
+        "STY-OBS-001",
+        "STY-OBS-008"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "STY-INF-004",
+      "statement": "Gölgelendirme ikili: ortam = PBR benzeri (metalik speküler küre, yumuşak gölgeler, AO, atmosfer perspektifi); karakter = flat dolgu + tek kademeli cel gölge bandı. Gerçekçilik seviyesi: ortam stilize-yarı gerçekçi (oyun motoru/stilize 3D), karakter yüksek soyutlamalı (simge düzeyi).",
+      "based_on": [
+        "STY-OBS-004",
+        "STY-OBS-005",
+        "STY-OBS-006",
+        "STY-OBS-014"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "STY-INF-005",
+      "statement": "Stil tutarlılığı yüksek: karakter tasarım dili (kafa rengi, kontur, allık) tüm karakter sahnelerinde aynı; sahneler arası sapma esas olarak ortam aydınlığı/renk sıcaklığında (gündüz kümesi vs. akşam kümesi), karakter stilinde değil.",
+      "based_on": [
+        "STY-OBS-002",
+        "STY-OBS-003",
+        "STY-OBS-008",
+        "STY-OBS-006"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "STY-INF-006",
+      "statement": "Altyazı kelime-kelime (tek kelime) karaoke tarzı sabit konumlu yerleşim: dikey %69.5 merkez, yatay merkezli; kalın beyaz + ~6 px siyah kontur; altyazı metni ham ASR değil, düzeltilmiş (â, noktalama).",
+      "based_on": [
+        "STY-OBS-010",
+        "STY-OBS-011",
+        "OBS-006"
+      ],
+      "confidence": "inferred_high"
+    }
+  ],
+  "unknowns": [
+    {
+      "parameter": "Karakter render tekniği (2D sprite kompozit vs. 3D unlit toon shader)",
+      "reason": "Tek karelerde ikisi de aynı görünür.",
+      "how_to_resolve": "Kamera orbit/dolly yapan sahnelerde (analysis/frames/all ardışık kareler) karakter silüetinin perspektifle bozulup bozulmadığını ve kafanın 3D dönüp dönmediğini ölç."
+    },
+    {
+      "parameter": "Kontur kalınlığının karakter ekran boyutuyla ölçeklenmesi",
+      "reason": "Ölçülen kafa yarıçapları dar aralıkta (~75-100 px); ölçek-kontur ilişkisi belirlenemedi.",
+      "how_to_resolve": "Çok yakın (SHOT-001 alttan) ve çok uzak karakter çekimlerinde kontur/kafa çapı oranını ölçüp karşılaştır."
+    },
+    {
+      "parameter": "Altyazı yazı tipi adı",
+      "reason": "Glif şekli kalın geometrik sans; kesin font belirlenemez.",
+      "how_to_resolve": "Aday fontlarla (Montserrat ExtraBold, Poppins Bold, Nunito Black vb.) 'tahtasına' render edip glif genişliği/yükseklik oranlarını karşılaştır."
+    },
+    {
+      "parameter": "Altyazı drop-shadow/arka gölge varlığı",
+      "reason": "Siyah kontur yönlere göre 4.5-7 px; ayrı bir ofset gölge ayrıştırılamadı.",
+      "how_to_resolve": "Açık zeminli karede (SHOT-004) kontur dışında yarı saydam koyu piksel halkası olup olmadığını ölç."
+    },
+    {
+      "parameter": "Ortam render motoru/materyal parametreleri (roughness, metalness)",
+      "reason": "Görüntüden doğrudan çıkarılamaz.",
+      "how_to_resolve": "Yeniden üretimde küre için metalness 1 / roughness aralığı taraması yapıp compare.py ile palet/SSIM karşılaştır."
+    },
+    {
+      "parameter": "Doku yoğunluğu sayısal ölçüsü",
+      "reason": "palette.json yerel varyans/kenar yoğunluğu içermiyor.",
+      "how_to_resolve": "Ortam ve karakter maskeleri için Laplacian varyansı/kenar yoğunluğu ölçen bir araç ekle."
+    },
+    {
+      "parameter": "Altyazı görünme/kaybolma animasyonu (pop/scale)",
+      "reason": "3 karede bir örneklenmiş karelerde geçiş ayrıştırılmadı; EDITING/TIMING kapsamıyla örtüşür.",
+      "how_to_resolve": "Kelime sınırlarında (transcript.json) her kareyi çıkarıp metin bbox ölçeğini izle."
+    }
+  ],
+  "components": [
+    {
+      "id": "STY-STRUCT-001",
+      "type": "render_structure",
+      "function": "Görüntünün katman yapısı: 3D ortam + 2D/toon karakter + 2D altyazı overlay",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "environment_mode": {
+          "value": "3D perspektif render",
+          "confidence": "observed"
+        },
+        "character_mode": {
+          "value": "2D flat toon (sahne ışığından bağımsız)",
+          "confidence": "inferred_high"
+        },
+        "character_cast_shadow": {
+          "value": false,
+          "confidence": "observed"
+        },
+        "subtitle_layer": {
+          "value": "2D ekran-uzayı overlay, en üstte",
+          "confidence": "observed"
+        },
+        "layer_order": {
+          "value": [
+            "3D ortam",
+            "2D karakter",
+            "sahne içi 3D bilgi nesneleri (ortamın parçası)",
+            "altyazı"
+          ],
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Karakter yüz dolgusu sahne aydınlığına göre değişmemeli"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        },
+        {
+          "source": "tool",
+          "ref": "PIL yüz dolgusu ölçümü"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "STY-PAL-001",
+      "type": "palette",
+      "function": "Global renk paleti ve alan oranları",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "colors": {
+          "value": [
+            {
+              "hex": "#24283e",
+              "ratio": 0.1812
+            },
+            {
+              "hex": "#3d4866",
+              "ratio": 0.1774
+            },
+            {
+              "hex": "#bb6e1c",
+              "ratio": 0.1287
+            },
+            {
+              "hex": "#e0a522",
+              "ratio": 0.1274
+            },
+            {
+              "hex": "#c9c3c1",
+              "ratio": 0.1245
+            },
+            {
+              "hex": "#82899e",
+              "ratio": 0.1149
+            },
+            {
+              "hex": "#7d4f29",
+              "ratio": 0.0876
+            },
+            {
+              "hex": "#3560b9",
+              "ratio": 0.0583
+            }
+          ],
+          "confidence": "measured"
+        },
+        "group_cool_navy_ratio": {
+          "value": 0.5318,
+          "confidence": "measured"
+        },
+        "group_warm_gold_ratio": {
+          "value": 0.3437,
+          "confidence": "measured"
+        },
+        "group_light_neutral_ratio": {
+          "value": 0.1245,
+          "confidence": "measured"
+        },
+        "luma_mean": {
+          "value": 110.3,
+          "confidence": "measured",
+          "unit": "0-255",
+          "range": [
+            64.41,
+            158.55
+          ]
+        },
+        "saturation_mean": {
+          "value": 0.34,
+          "confidence": "measured",
+          "unit": "0-1",
+          "range": [
+            0.144,
+            0.517
+          ]
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Palet mesafesi compare.py ile doğrulanmalı"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-LINE-001",
+      "type": "outline",
+      "function": "Karakter dış konturu",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "color": {
+          "value": "#000000 (min luma 0-10)",
+          "confidence": "measured"
+        },
+        "width_thin_px": {
+          "value": 6,
+          "confidence": "measured",
+          "unit": "px@1280",
+          "range": [
+            5.5,
+            7.0
+          ]
+        },
+        "width_thick_px": {
+          "value": 10.5,
+          "confidence": "measured",
+          "unit": "px@1280",
+          "range": [
+            7.5,
+            13.25
+          ]
+        },
+        "width_thin_ratio_h": {
+          "value": 0.0047,
+          "confidence": "measured",
+          "unit": "px/height"
+        },
+        "width_thick_ratio_h": {
+          "value": 0.0082,
+          "confidence": "measured",
+          "unit": "px/height",
+          "range": [
+            0.0059,
+            0.0104
+          ]
+        },
+        "variation": {
+          "value": "değişken: sol/sol-alt kalın, sağ/üst-sağ ince",
+          "confidence": "measured"
+        },
+        "thickness_scales_with_size": {
+          "value": null,
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Sadece karakterler konturlu; 3D ortamda kontur yok"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg+PIL radyal ölçüm",
+          "note": "f_000247, f_001004, f_001599"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1004"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-SHADE-001",
+      "type": "shading_character",
+      "function": "Karakter gölgelendirmesi",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "model": {
+          "value": "flat + tek kademeli cel",
+          "confidence": "observed"
+        },
+        "face_fill_rgb": {
+          "value": [
+            254,
+            250,
+            234
+          ],
+          "confidence": "measured",
+          "range": [
+            [
+              253,
+              252,
+              250
+            ],
+            [
+              255,
+              250,
+              238
+            ]
+          ]
+        },
+        "cel_band": {
+          "value": "kafanın alt-sol kenarında açık gri tek ton bant",
+          "confidence": "observed"
+        },
+        "blush": {
+          "value": "pembe yumuşak yanak lekesi",
+          "confidence": "observed"
+        },
+        "texture": {
+          "value": "yok",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "STY-STRUCT-001"
+      ],
+      "constraints": [
+        "Sahne ışığı karakter dolgusunu değiştirmez"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame1004"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4@frame247"
+        },
+        {
+          "source": "tool",
+          "ref": "PIL yüz dolgusu medyanı"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "STY-SHADE-002",
+      "type": "shading_environment",
+      "function": "Ortam gölgelendirmesi ve materyal",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "model": {
+          "value": "PBR benzeri stilize 3D",
+          "confidence": "inferred_high"
+        },
+        "gold_sphere": {
+          "value": "metalik altın, speküler parlama, tabaka arası oklüzyon",
+          "confidence": "observed"
+        },
+        "cast_shadows": {
+          "value": true,
+          "confidence": "observed"
+        },
+        "atmospheric_perspective": {
+          "value": true,
+          "confidence": "observed"
+        },
+        "texture_density": {
+          "value": "orta: zemin grunge, halat örgüsü, yaprak kümeleri",
+          "confidence": "observed"
+        },
+        "roughness_metalness": {
+          "value": null,
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "STY-STRUCT-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-001_000046.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "STY-CHAR-001",
+      "type": "character_design_language",
+      "function": "Karakter tasarım dili ve soyutlama seviyesi",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "head": {
+          "value": "beyaz/krem tam daire, gövdeden geniş",
+          "confidence": "observed"
+        },
+        "body": {
+          "value": "hap/fasulye şekli, düz renkli kıyafet (mor, mavi, sarı, turkuaz, pembe)",
+          "confidence": "observed"
+        },
+        "limbs": {
+          "value": "siyah çubuk kol/bacak, eklem yok görünümü",
+          "confidence": "observed"
+        },
+        "eyes": {
+          "value": "beyaz daire içinde siyah nokta, bazen gözlük",
+          "confidence": "observed"
+        },
+        "accessories": {
+          "value": "şapka, bıyık, gözlük, kamera, rozet ile kimlik",
+          "confidence": "observed"
+        },
+        "abstraction": {
+          "value": "yüksek (simge düzeyi)",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "STY-LINE-001",
+        "STY-SHADE-001"
+      ],
+      "constraints": [
+        "Kimlik ayrımı aksesuar + gövde rengi ile; kafa geometrisi tüm karakterlerde aynı"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-025_001511.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-017_001004.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-001_000046.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "STY-TYPO-001",
+      "type": "subtitle",
+      "function": "Kelime kelime altyazı tipografisi",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "center_y_ratio": {
+          "value": 0.695,
+          "confidence": "measured",
+          "unit": "y/height",
+          "range": [
+            0.69,
+            0.696
+          ]
+        },
+        "baseline_y_ratio": {
+          "value": 0.705,
+          "confidence": "measured",
+          "unit": "y/height"
+        },
+        "center_x_ratio": {
+          "value": 0.499,
+          "confidence": "measured",
+          "unit": "x/width"
+        },
+        "xheight_ratio_h": {
+          "value": 0.02,
+          "confidence": "measured",
+          "unit": "px/height",
+          "range": [
+            0.017,
+            0.028
+          ]
+        },
+        "full_height_ratio_h": {
+          "value": 0.027,
+          "confidence": "measured",
+          "unit": "px/height"
+        },
+        "width_ratio_w": {
+          "value": 0.29,
+          "confidence": "measured",
+          "unit": "px/width",
+          "range": [
+            0.156,
+            0.483
+          ]
+        },
+        "fill": {
+          "value": "#FFFFFF",
+          "confidence": "measured"
+        },
+        "stroke_color": {
+          "value": "#000000",
+          "confidence": "measured"
+        },
+        "stroke_px": {
+          "value": 5.5,
+          "confidence": "measured",
+          "unit": "px@1280",
+          "range": [
+            4.5,
+            7
+          ]
+        },
+        "stroke_ratio_h": {
+          "value": 0.0043,
+          "confidence": "measured",
+          "unit": "px/height"
+        },
+        "font": {
+          "value": "kalın geometrik sans-serif, küçük harf (ad bilinmiyor)",
+          "confidence": "observed"
+        },
+        "words_per_card": {
+          "value": 1,
+          "confidence": "observed"
+        },
+        "coverage": {
+          "value": 0.989,
+          "confidence": "measured",
+          "unit": "kare oranı (549/555)"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Altyazı her zaman en üst katman, konumu sahneden bağımsız sabit"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "PIL altyazı maskesi",
+          "note": "analysis/frames/all 555 kare"
+        },
+        {
+          "source": "tool",
+          "ref": "PIL yön bazlı kontur",
+          "note": "f_001004,f_001194,f_001511 tam çözünürlük"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "STY-TYPO-002",
+      "type": "diegetic_text",
+      "function": "Sahne içi bilgi metinleri",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "style": {
+          "value": "kalın condensed sans, sahneye gömülü 3D/doku (tabela, kabartma, pano)",
+          "confidence": "observed"
+        },
+        "colors": {
+          "value": "koyu kahve küre yazısı, kırmızı/beyaz tabela, sarı zemin boyası",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "STY-SHADE-002"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-026_001599.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-004_000247.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/keyframes/mid_SHOT-006_000358.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "STY-CONS-001",
+      "type": "style_consistency",
+      "function": "Sahneler arası stil sapması",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "luma_std_across_frames": {
+          "value": 29.45,
+          "confidence": "measured",
+          "unit": "0-255"
+        },
+        "saturation_std_across_frames": {
+          "value": 0.086,
+          "confidence": "measured"
+        },
+        "bright_cluster": {
+          "value": "SHOT-002..009, luma 131-159",
+          "confidence": "measured"
+        },
+        "dark_cluster": {
+          "value": "SHOT-010..024, luma 64-104",
+          "confidence": "measured"
+        },
+        "character_style_drift": {
+          "value": "gözlenmedi",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/palette.json"
+        },
+        {
+          "source": "tool",
+          "ref": "PIL yüz dolgusu medyanı"
+        }
+      ],
+      "confidence": "measured"
+    }
+  ]
+}

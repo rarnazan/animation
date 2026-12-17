@@ -1,0 +1,2115 @@
+{
+  "agent": "TIMING",
+  "version": 1,
+  "status": "complete",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "fps": 30.0,
+    "frame_count": 1665,
+    "duration_s": 55.5,
+    "animation_on": "ones",
+    "shot_duration_tool": {
+      "n": 26,
+      "mean_s": 2.135,
+      "median_s": 1.95,
+      "std_s": 0.789,
+      "min_s": 0.767,
+      "max_s": 4.333,
+      "p25_s": 1.617,
+      "p75_s": 2.475,
+      "cv": 0.37
+    },
+    "shot_duration_corrected": {
+      "note": "SHOT-007/008 sınırı (kare 409) sahte kesim olarak birleştirildi",
+      "n": 25,
+      "mean_s": 2.22,
+      "median_s": 2.0,
+      "std_s": 0.718,
+      "min_s": 1.333,
+      "max_s": 4.333,
+      "cv": 0.323,
+      "cuts_per_min": 25.95
+    },
+    "cut_sentence_alignment": {
+      "cuts_total_tool": 25,
+      "cuts_real": 24,
+      "within_0_1s_of_sentence_end": 22,
+      "within_0_2s_of_sentence_end": 23,
+      "median_offset_from_end_s": 0.007,
+      "mean_abs_offset_s_excl_outliers": 0.047,
+      "median_offset_from_next_sentence_start_s": -0.22,
+      "mid_sentence_cuts": [
+        {
+          "cut_s": 5.0,
+          "sentence": "S02",
+          "note": "gerçek kesim, 'yüksek' kelimesi içinde; görsel vuruş 'dev bir top'"
+        },
+        {
+          "cut_s": 13.633,
+          "sentence": "S09",
+          "note": "sahte kesim (kamera sürekli, maket sallanması)"
+        }
+      ],
+      "sentence_boundaries_without_cut": 8,
+      "sentence_boundaries_total": 32
+    },
+    "sentence_gap_s": {
+      "n": 32,
+      "mean": 0.225,
+      "median": 0.2,
+      "std": 0.079,
+      "min": 0.0,
+      "max": 0.38,
+      "list": [
+        0.28,
+        0.2,
+        0.16,
+        0.22,
+        0.14,
+        0.34,
+        0.28,
+        0.2,
+        0.18,
+        0.3,
+        0.32,
+        0.24,
+        0.2,
+        0.18,
+        0.16,
+        0.16,
+        0.0,
+        0.38,
+        0.16,
+        0.28,
+        0.2,
+        0.18,
+        0.22,
+        0.28,
+        0.22,
+        0.18,
+        0.34,
+        0.34,
+        0.18,
+        0.16,
+        0.18,
+        0.34
+      ]
+    },
+    "sentence_duration_s": {
+      "mean": 1.401,
+      "median": 1.16,
+      "std": 0.878,
+      "min": 0.22,
+      "max": 3.62
+    },
+    "word_duration_s": {
+      "n": 139.0,
+      "mean": 0.329,
+      "median": 0.32,
+      "std": 0.14,
+      "min": 0.06,
+      "max": 0.8,
+      "p10": 0.14,
+      "p90": 0.504
+    },
+    "word_gap_s": {
+      "mean": 0.056,
+      "median": 0.0,
+      "zero_frac": 0.754,
+      "max": 0.38
+    },
+    "speech": {
+      "first_word_s": 0.0,
+      "last_word_end_s": 53.42,
+      "speech_time_s": 46.22,
+      "speech_ratio": 0.833,
+      "tail_without_speech_s": 2.08
+    },
+    "first_3s": {
+      "shots": 1,
+      "cuts": 0,
+      "words": 6,
+      "words_per_s": 2.0,
+      "first_cut_s": 3.1,
+      "note": "kanca cümlesi S01 tam 0.0-3.1 sn; kesim cümle sonuna ofset 0.000 sn"
+    },
+    "last_5s": {
+      "window_s": [
+        50.5,
+        55.5
+      ],
+      "cuts": 1,
+      "cut_s": 51.167,
+      "words": 7,
+      "words_per_s": 1.4,
+      "final_shot_s": 4.333,
+      "speechless_tail_s": 2.08,
+      "final_shot_energy_thirds": [
+        0.0102,
+        0.0364,
+        0.0734
+      ]
+    },
+    "cut_density_by_decile": [
+      {
+        "pct": "0-10",
+        "t_s": [
+          0.0,
+          5.55
+        ],
+        "cuts": 2,
+        "cuts_per_min": 21.6,
+        "words": 13,
+        "wpm": 140.5
+      },
+      {
+        "pct": "10-20",
+        "t_s": [
+          5.55,
+          11.1
+        ],
+        "cuts": 2,
+        "cuts_per_min": 21.6,
+        "words": 15,
+        "wpm": 162.2
+      },
+      {
+        "pct": "20-30",
+        "t_s": [
+          11.1,
+          16.65
+        ],
+        "cuts": 4,
+        "cuts_per_min": 43.2,
+        "words": 14,
+        "wpm": 151.4
+      },
+      {
+        "pct": "30-40",
+        "t_s": [
+          16.65,
+          22.2
+        ],
+        "cuts": 3,
+        "cuts_per_min": 32.4,
+        "words": 13,
+        "wpm": 140.5
+      },
+      {
+        "pct": "40-50",
+        "t_s": [
+          22.2,
+          27.75
+        ],
+        "cuts": 3,
+        "cuts_per_min": 32.4,
+        "words": 14,
+        "wpm": 151.4
+      },
+      {
+        "pct": "50-60",
+        "t_s": [
+          27.75,
+          33.3
+        ],
+        "cuts": 2,
+        "cuts_per_min": 21.6,
+        "words": 12,
+        "wpm": 129.7
+      },
+      {
+        "pct": "60-70",
+        "t_s": [
+          33.3,
+          38.85
+        ],
+        "cuts": 2,
+        "cuts_per_min": 21.6,
+        "words": 18,
+        "wpm": 194.6
+      },
+      {
+        "pct": "70-80",
+        "t_s": [
+          38.85,
+          44.4
+        ],
+        "cuts": 4,
+        "cuts_per_min": 43.2,
+        "words": 15,
+        "wpm": 162.2
+      },
+      {
+        "pct": "80-90",
+        "t_s": [
+          44.4,
+          49.95
+        ],
+        "cuts": 2,
+        "cuts_per_min": 21.6,
+        "words": 17,
+        "wpm": 183.8
+      },
+      {
+        "pct": "90-100",
+        "t_s": [
+          49.95,
+          55.5
+        ],
+        "cuts": 1,
+        "cuts_per_min": 10.8,
+        "words": 8,
+        "wpm": 86.5
+      }
+    ],
+    "cut_density_by_quartile": [
+      {
+        "q": 1,
+        "cuts": 7,
+        "cuts_per_min": 30.3,
+        "mean_shot_s": 1.8
+      },
+      {
+        "q": 2,
+        "cuts": 7,
+        "cuts_per_min": 30.3,
+        "mean_shot_s": 2.22
+      },
+      {
+        "q": 3,
+        "cuts": 6,
+        "cuts_per_min": 25.9,
+        "mean_shot_s": 2.01
+      },
+      {
+        "q": 4,
+        "cuts": 5,
+        "cuts_per_min": 21.6,
+        "mean_shot_s": 2.7
+      }
+    ],
+    "cut_table": [
+      {
+        "cut_s": 3.1,
+        "frame": 93,
+        "nearest_sentence_end_s": 3.1,
+        "offset_from_end_s": 0.0,
+        "next_sentence_start_s": 3.38,
+        "offset_from_next_start_s": -0.28
+      },
+      {
+        "cut_s": 5.0,
+        "frame": 150,
+        "nearest_sentence_end_s": 3.1,
+        "offset_from_end_s": 1.9,
+        "next_sentence_start_s": 3.38,
+        "offset_from_next_start_s": 1.62
+      },
+      {
+        "cut_s": 7.0,
+        "frame": 210,
+        "nearest_sentence_end_s": 7.0,
+        "offset_from_end_s": 0.0,
+        "next_sentence_start_s": 7.2,
+        "offset_from_next_start_s": -0.2
+      },
+      {
+        "cut_s": 9.5,
+        "frame": 285,
+        "nearest_sentence_end_s": 9.44,
+        "offset_from_end_s": 0.06,
+        "next_sentence_start_s": 9.66,
+        "offset_from_next_start_s": -0.16
+      },
+      {
+        "cut_s": 11.2,
+        "frame": 336,
+        "nearest_sentence_end_s": 11.2,
+        "offset_from_end_s": 0.0,
+        "next_sentence_start_s": 11.54,
+        "offset_from_next_start_s": -0.34
+      },
+      {
+        "cut_s": 12.7,
+        "frame": 381,
+        "nearest_sentence_end_s": 12.74,
+        "offset_from_end_s": -0.04,
+        "next_sentence_start_s": 12.52,
+        "offset_from_next_start_s": 0.18
+      },
+      {
+        "cut_s": 13.6333,
+        "frame": 409,
+        "nearest_sentence_end_s": 14.46,
+        "offset_from_end_s": -0.827,
+        "next_sentence_start_s": 12.94,
+        "offset_from_next_start_s": 0.693
+      },
+      {
+        "cut_s": 14.4,
+        "frame": 432,
+        "nearest_sentence_end_s": 14.46,
+        "offset_from_end_s": -0.06,
+        "next_sentence_start_s": 14.64,
+        "offset_from_next_start_s": -0.24
+      },
+      {
+        "cut_s": 16.8,
+        "frame": 504,
+        "nearest_sentence_end_s": 16.72,
+        "offset_from_end_s": 0.08,
+        "next_sentence_start_s": 17.02,
+        "offset_from_next_start_s": -0.22
+      },
+      {
+        "cut_s": 20.1667,
+        "frame": 605,
+        "nearest_sentence_end_s": 20.16,
+        "offset_from_end_s": 0.007,
+        "next_sentence_start_s": 20.48,
+        "offset_from_next_start_s": -0.313
+      },
+      {
+        "cut_s": 21.7667,
+        "frame": 653,
+        "nearest_sentence_end_s": 21.74,
+        "offset_from_end_s": 0.027,
+        "next_sentence_start_s": 21.98,
+        "offset_from_next_start_s": -0.213
+      },
+      {
+        "cut_s": 23.6667,
+        "frame": 710,
+        "nearest_sentence_end_s": 23.72,
+        "offset_from_end_s": -0.053,
+        "next_sentence_start_s": 23.92,
+        "offset_from_next_start_s": -0.253
+      },
+      {
+        "cut_s": 25.9,
+        "frame": 777,
+        "nearest_sentence_end_s": 25.88,
+        "offset_from_end_s": 0.02,
+        "next_sentence_start_s": 26.06,
+        "offset_from_next_start_s": -0.16
+      },
+      {
+        "cut_s": 27.6667,
+        "frame": 830,
+        "nearest_sentence_end_s": 27.58,
+        "offset_from_end_s": 0.087,
+        "next_sentence_start_s": 27.74,
+        "offset_from_next_start_s": -0.073
+      },
+      {
+        "cut_s": 29.9667,
+        "frame": 899,
+        "nearest_sentence_end_s": 29.8,
+        "offset_from_end_s": 0.167,
+        "next_sentence_start_s": 30.18,
+        "offset_from_next_start_s": -0.213
+      },
+      {
+        "cut_s": 32.0667,
+        "frame": 962,
+        "nearest_sentence_end_s": 32.02,
+        "offset_from_end_s": 0.047,
+        "next_sentence_start_s": 32.3,
+        "offset_from_next_start_s": -0.233
+      },
+      {
+        "cut_s": 34.9,
+        "frame": 1047,
+        "nearest_sentence_end_s": 34.92,
+        "offset_from_end_s": -0.02,
+        "next_sentence_start_s": 35.12,
+        "offset_from_next_start_s": -0.22
+      },
+      {
+        "cut_s": 36.8,
+        "frame": 1104,
+        "nearest_sentence_end_s": 36.84,
+        "offset_from_end_s": -0.04,
+        "next_sentence_start_s": 37.02,
+        "offset_from_next_start_s": -0.22
+      },
+      {
+        "cut_s": 39.0,
+        "frame": 1170,
+        "nearest_sentence_end_s": 38.96,
+        "offset_from_end_s": 0.04,
+        "next_sentence_start_s": 39.24,
+        "offset_from_next_start_s": -0.24
+      },
+      {
+        "cut_s": 40.6667,
+        "frame": 1220,
+        "nearest_sentence_end_s": 40.66,
+        "offset_from_end_s": 0.007,
+        "next_sentence_start_s": 40.88,
+        "offset_from_next_start_s": -0.213
+      },
+      {
+        "cut_s": 42.0,
+        "frame": 1260,
+        "nearest_sentence_end_s": 42.08,
+        "offset_from_end_s": -0.08,
+        "next_sentence_start_s": 42.26,
+        "offset_from_next_start_s": -0.26
+      },
+      {
+        "cut_s": 43.5,
+        "frame": 1305,
+        "nearest_sentence_end_s": 43.46,
+        "offset_from_end_s": 0.04,
+        "next_sentence_start_s": 43.8,
+        "offset_from_next_start_s": -0.3
+      },
+      {
+        "cut_s": 46.1,
+        "frame": 1383,
+        "nearest_sentence_end_s": 46.06,
+        "offset_from_end_s": 0.04,
+        "next_sentence_start_s": 46.4,
+        "offset_from_next_start_s": -0.3
+      },
+      {
+        "cut_s": 49.6,
+        "frame": 1488,
+        "nearest_sentence_end_s": 49.64,
+        "offset_from_end_s": -0.04,
+        "next_sentence_start_s": 49.82,
+        "offset_from_next_start_s": -0.22
+      },
+      {
+        "cut_s": 51.1667,
+        "frame": 1535,
+        "nearest_sentence_end_s": 51.24,
+        "offset_from_end_s": -0.073,
+        "next_sentence_start_s": 51.42,
+        "offset_from_next_start_s": -0.253
+      }
+    ],
+    "shot_sentence_map": [
+      {
+        "shot": "SHOT-001",
+        "start_s": 0.0,
+        "end_s": 3.1,
+        "sentences_overlap_s": {
+          "S01": 3.1
+        }
+      },
+      {
+        "shot": "SHOT-002",
+        "start_s": 3.1,
+        "end_s": 5.0,
+        "sentences_overlap_s": {
+          "S02": 1.62
+        }
+      },
+      {
+        "shot": "SHOT-003",
+        "start_s": 5.0,
+        "end_s": 7.0,
+        "sentences_overlap_s": {
+          "S02": 2.0
+        }
+      },
+      {
+        "shot": "SHOT-004",
+        "start_s": 7.0,
+        "end_s": 9.5,
+        "sentences_overlap_s": {
+          "S03": 0.92,
+          "S04": 1.16
+        }
+      },
+      {
+        "shot": "SHOT-005",
+        "start_s": 9.5,
+        "end_s": 11.2,
+        "sentences_overlap_s": {
+          "S05": 0.78,
+          "S06": 0.62
+        }
+      },
+      {
+        "shot": "SHOT-006",
+        "start_s": 11.2,
+        "end_s": 12.7,
+        "sentences_overlap_s": {
+          "S07": 0.7,
+          "S08": 0.18
+        }
+      },
+      {
+        "shot": "SHOT-007",
+        "start_s": 12.7,
+        "end_s": 13.6333,
+        "sentences_overlap_s": {
+          "S09": 0.69
+        }
+      },
+      {
+        "shot": "SHOT-008",
+        "start_s": 13.6333,
+        "end_s": 14.4,
+        "sentences_overlap_s": {
+          "S09": 0.77
+        }
+      },
+      {
+        "shot": "SHOT-009",
+        "start_s": 14.4,
+        "end_s": 16.8,
+        "sentences_overlap_s": {
+          "S09": 0.06,
+          "S10": 2.08
+        }
+      },
+      {
+        "shot": "SHOT-010",
+        "start_s": 16.8,
+        "end_s": 20.1667,
+        "sentences_overlap_s": {
+          "S11": 3.14
+        }
+      },
+      {
+        "shot": "SHOT-011",
+        "start_s": 20.1667,
+        "end_s": 21.7667,
+        "sentences_overlap_s": {
+          "S12": 1.26
+        }
+      },
+      {
+        "shot": "SHOT-012",
+        "start_s": 21.7667,
+        "end_s": 23.6667,
+        "sentences_overlap_s": {
+          "S13": 1.69
+        }
+      },
+      {
+        "shot": "SHOT-013",
+        "start_s": 23.6667,
+        "end_s": 25.9,
+        "sentences_overlap_s": {
+          "S13": 0.05,
+          "S14": 1.96
+        }
+      },
+      {
+        "shot": "SHOT-014",
+        "start_s": 25.9,
+        "end_s": 27.6667,
+        "sentences_overlap_s": {
+          "S15": 0.74,
+          "S16": 0.62
+        }
+      },
+      {
+        "shot": "SHOT-015",
+        "start_s": 27.6667,
+        "end_s": 29.9667,
+        "sentences_overlap_s": {
+          "S17": 1.08,
+          "S18": 0.98
+        }
+      },
+      {
+        "shot": "SHOT-016",
+        "start_s": 29.9667,
+        "end_s": 32.0667,
+        "sentences_overlap_s": {
+          "S19": 0.78,
+          "S20": 0.9
+        }
+      },
+      {
+        "shot": "SHOT-017",
+        "start_s": 32.0667,
+        "end_s": 34.9,
+        "sentences_overlap_s": {
+          "S21": 2.6
+        }
+      },
+      {
+        "shot": "SHOT-018",
+        "start_s": 34.9,
+        "end_s": 36.8,
+        "sentences_overlap_s": {
+          "S22": 1.68
+        }
+      },
+      {
+        "shot": "SHOT-019",
+        "start_s": 36.8,
+        "end_s": 39.0,
+        "sentences_overlap_s": {
+          "S23": 0.74,
+          "S24": 0.98
+        }
+      },
+      {
+        "shot": "SHOT-020",
+        "start_s": 39.0,
+        "end_s": 40.6667,
+        "sentences_overlap_s": {
+          "S25": 1.42
+        }
+      },
+      {
+        "shot": "SHOT-021",
+        "start_s": 40.6667,
+        "end_s": 42.0,
+        "sentences_overlap_s": {
+          "S26": 1.12
+        }
+      },
+      {
+        "shot": "SHOT-022",
+        "start_s": 42.0,
+        "end_s": 43.5,
+        "sentences_overlap_s": {
+          "S26": 0.08,
+          "S27": 1.2
+        }
+      },
+      {
+        "shot": "SHOT-023",
+        "start_s": 43.5,
+        "end_s": 46.1,
+        "sentences_overlap_s": {
+          "S28": 2.26
+        }
+      },
+      {
+        "shot": "SHOT-024",
+        "start_s": 46.1,
+        "end_s": 49.6,
+        "sentences_overlap_s": {
+          "S29": 3.2
+        }
+      },
+      {
+        "shot": "SHOT-025",
+        "start_s": 49.6,
+        "end_s": 51.1667,
+        "sentences_overlap_s": {
+          "S30": 0.58,
+          "S31": 0.61
+        }
+      },
+      {
+        "shot": "SHOT-026",
+        "start_s": 51.1667,
+        "end_s": 55.5,
+        "sentences_overlap_s": {
+          "S31": 0.07,
+          "S32": 1.2,
+          "S33": 0.46
+        }
+      }
+    ],
+    "audio_onset_after_cut": {
+      "matched": 19,
+      "of": 25,
+      "median_lag_s": 0.133,
+      "lags_s": [
+        0.2,
+        0.033,
+        0.1,
+        0.133,
+        0.167,
+        null,
+        0.333,
+        0.133,
+        0.133,
+        null,
+        0.1,
+        0.2,
+        0.1,
+        0.067,
+        null,
+        0.133,
+        0.133,
+        0.133,
+        0.133,
+        0.033,
+        0.167,
+        null,
+        null,
+        null,
+        0.267
+      ]
+    },
+    "motion_energy": {
+      "in_shot_median": 0.0207,
+      "in_shot_p5": 0.0057,
+      "in_shot_p95": 0.0691,
+      "zero_diff_frames": 1,
+      "holds": 0
+    }
+  },
+  "scope": [
+    "FPS",
+    "Toplam kare sayısı",
+    "Sahne süreleri",
+    "Eylem süreleri",
+    "Duraklama süreleri",
+    "Geçiş süreleri",
+    "Hareket başlangıç zamanları",
+    "Hareket bitiş zamanları",
+    "Eşzamanlı olaylar",
+    "Zamanlama bağımlılıkları",
+    "Ritim",
+    "Hızlanma ve yavaşlama"
+  ],
+  "observations": [
+    {
+      "id": "TIM-OBS-001",
+      "statement": "Video 30 fps (30/1), 1665 kare, 55.5 sn; ses akışı 55.565 sn.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/probe.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-002",
+      "statement": "Benzersiz kare oranı 0.9994, sıfır-fark kare sayısı 1 (yalnız kare 0), hold aralığı yok → animasyon 'on ones', efektif 29.98 fps; on twos yok.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "unique_frame_ratio, holds=[]"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-003",
+      "statement": "Araç 26 sahne verdi: ortalama 2.135 sn, medyan 1.95, std 0.789, min 0.767 (SHOT-008), max 4.333 (SHOT-026), p25 1.617, p75 2.475, CV 0.37; 27.03 kesim/dk.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-004",
+      "statement": "Kare 409'daki (13.633 sn) SHOT-007/008 sınırı sert kesim değil: kare 406-412 arası aynı kadraj, aynı karakter, aynı altyazı akışı ('yapsan'); kareler arası gri fark 26-36 (gerçek kesim kare 149→150'de 67); cut_score 0.211 tüm kesimlerin en düşüğü.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000405.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000408.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000411.png"
+        },
+        {
+          "source": "tool",
+          "ref": "ffmpeg select n=406..412 + numpy absdiff",
+          "note": "ortalama |Δ| 3.1/26.0/35.8/31.4/21.1/18.6"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "TIM-OBS-005",
+      "statement": "25 araç kesiminden 22'si en yakın cümle sonuna ±0.10 sn, 23'ü ±0.20 sn içinde; cümle sonuna ofset medyanı +0.007 sn; bir sonraki cümle başlangıcına ofset medyanı -0.22 sn (kesim, cümle arası boşluğun başına oturuyor).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-006",
+      "statement": "Cümle sınırından uzak iki kesim: 5.0 sn (S02 içinde, 'yüksek' kelimesi sırasında; ofset +1.90 sn sonlanmadan) ve 13.633 sn (S09 içinde; bkz. TIM-OBS-004 sahte kesim). 5.0 sn kesimi gerçek: kare 149 mühendis+vinç, kare 150 halkalarla indirilen top ('dev').",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000147.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000150.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000153.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "TIM-OBS-007",
+      "statement": "32 cümle sınırının 8'inde kesim yok (S03|S04 8.12, S05|S06 10.44, S15|S16 26.8, S17|S18 28.82, S19|S20 30.96, S23|S24 37.76, S30|S31 50.4, S32|S33 52.62): sahneler çoğunlukla 1-2 cümle taşıyor (ör. 'Patron deliye dönüyor.'+'Binayı başımıza mı yıkacaksın?' tek sahnede).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-008",
+      "statement": "Cümleler arası boşluk: n=32, ortalama 0.225 sn, medyan 0.20, std 0.079, min 0.00 (S17→S18 28.82), max 0.38 (S18→S19). Hiçbir boşluk 0.4 sn'yi aşmıyor; -35 dB'de 0.3 sn üzeri sessizlik yok.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "silences=[]"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-009",
+      "statement": "Kelime süresi: n=139, ortalama 0.329 sn, medyan 0.32, std 0.140, p10 0.14, p90 0.50, max 0.80 ('Tepende' 0.0 sn) ve 0.78 ('660'); kelime arası boşlukların %75'i sıfır (bitişik konuşma). Cümle süresi ortalama 1.40, medyan 1.16, max 3.62 sn.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-010",
+      "statement": "İlk 3 sn: tek sahne (SHOT-001 0-3.1 sn), 0 kesim, 6 kelime (2.0 kelime/sn, en uzun iki kelime burada), kanca cümlesi S01 'Tepende 660 ton sallanıyor. Ya düşerse?' 0.0-3.1 sn ve ilk kesim tam 3.1 sn'de (ofset 0.000). Kareler: büyük top altında patron, kollar yukarı panik.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000000.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000030.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000060.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000087.png"
+        },
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "TIM-OBS-011",
+      "statement": "Son 5 sn (50.5-55.5): 1 kesim (51.167), 7 kelime (1.4 kelime/sn); son konuşma 53.42'de bitiyor, ardından 2.08 sn konuşmasız kuyruk. Son sahne (SHOT-026, 4.333 sn) videonun en uzun sahnesi; hareket enerjisi üçte birlerde 0.010→0.036→0.073 artıyor, 54.0-55.27 sn arasında 4 tepe. Kare 1608 sonrası altyazı yok, patron gülümsemeden endişeli/terli ifadeye geçiyor, kamera itiliyor.",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001536.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001590.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001626.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001662.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "peaks 1620,1648,1655,1658"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "TIM-OBS-012",
+      "statement": "Desil kesim yoğunluğu (kesim sayısı/ kesim/dk): 0-10% 2/21.6, 10-20% 2/21.6, 20-30% 4/43.2, 30-40% 3/32.4, 40-50% 3/32.4, 50-60% 2/21.6, 60-70% 2/21.6, 70-80% 4/43.2, 80-90% 2/21.6, 90-100% 1/10.8. Çeyrek: 7/7/6/5 kesim; ortalama sahne 1.80/2.22/2.01/2.70 sn. (20-30% desilindeki 4 kesimden biri sahte kesimdir.)",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-013",
+      "statement": "Konuşma hızı desillere göre: 141,162,151,141,151,130,195,162,184,86 kelime/dk; zirve 60-70% (33.3-38.9 sn, denge tahtası açıklaması) ve 80-90% (fatura/bilet), son desilde yarıya düşüş.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-014",
+      "statement": "Sahne içi düşük enerji aralıkları (eşik = sahne içi p10 = 0.00727, ≥10 kare): 36.97-37.27 sn (10 kare), 38.17-38.93 (24 kare), 40.03-40.60 (18 kare); SHOT-019/020/021 ortalama enerji 0.006-0.009 videonun en düşüğü. Kareler: mühendis KULE/TOP panosu önünde, patron yakın plan — kamera neredeyse sabit, yalnız karakter jestleri. Tam donma (sıfır fark) yok.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001110.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001146.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001203.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001218.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "TIM-OBS-015",
+      "statement": "Kesim dışı hareket tepeleri: 6.67-6.87 sn (SHOT-003 sonu, ~0.10), 20.9-21.0 (tayfun), 23.0-23.57 sn (7 tepe, yağmur/sokak, SHOT-012 enerjisi 0.0775 en yüksek), 28.2 (mühendis atlıyor), 54.0-55.27 (final).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "peaks"
+        },
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-016",
+      "statement": "25 kesimin 19'unda kesimden sonraki 0.5 sn içinde ses onset'i var; gecikme medyanı 0.133 sn (4 kare) — kesim, sonraki cümlenin ilk heceden ~0.13-0.22 sn önce.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json",
+          "note": "onsets"
+        },
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OBS-017",
+      "statement": "Altyazı tek kelime, konuşulan kelimeyle eşzamanlı değişiyor (kare 30 'yüz' = '660' okunuşu, kare 60 'sallanıyor.', kare 87 'düşerse?'); kare 1608 ve sonrasında altyazı yok (konuşma bitti).",
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000030.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000060.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000087.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001608.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "TIM-OBS-018",
+      "statement": "Doğrulanan gerçek kesim kare 149→150'de tek karede gerçekleşiyor (|Δ| 67.2, komşu kareler 4.0 ve 13.7) — geçiş süresi 0 kare (sert kesim).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg select n=148..151 + numpy absdiff"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000147.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000150.png"
+        }
+      ],
+      "confidence": "measured"
+    }
+  ],
+  "inferences": [
+    {
+      "id": "TIM-INF-001",
+      "statement": "Kurgu anlatım-güdümlü: kesimler transkript cümle sonlarına kare hassasiyetinde (medyan +0.007 sn, ~0 kare) oturuyor; görüntü ses kaydına göre kesilmiş (audio-first / VO-locked edit).",
+      "based_on": [
+        "TIM-OBS-005",
+        "TIM-OBS-007",
+        "TIM-OBS-016"
+      ],
+      "alternatives": [
+        "Görsel sahneler önce üretilip VO sonradan sahne sürelerine göre kesilmiş olabilir (ters bağımlılık) — boşlukların 0.14-0.38 sn tutarlılığı TTS/VO kesimine işaret eder ama kanıt kesin değil"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "TIM-INF-002",
+      "statement": "Sahne süresi = taşıdığı 1-2 cümlenin süresi + sonraki cümle boşluğu (~0.2 sn); bu yüzden sahne dağılımı cümle dağılımının birleştirilmiş versiyonu (sahne CV 0.32 vs cümle CV 0.63). Kural: cümle ≥ ~1.9 sn ise tek başına sahne, kısa cümleler (<1.2 sn) çiftlenir.",
+      "based_on": [
+        "TIM-OBS-003",
+        "TIM-OBS-007",
+        "TIM-OBS-009"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "TIM-INF-003",
+      "statement": "Kare 409 sınırı detect_shots'ın sahte pozitifi; düzeltilmiş dağılım 25 sahne, ortalama 2.22, medyan 2.00, std 0.718, 25.9 kesim/dk. Bu durumda gerçek kesimlerin 23/24'ü cümle sonunda; tek istisna 5.0 sn (uzun S02 cümlesi, 3.62 sn, görsel vuruşla ikiye bölünmüş).",
+      "based_on": [
+        "TIM-OBS-004",
+        "TIM-OBS-005",
+        "TIM-OBS-006"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "TIM-INF-004",
+      "statement": "Kanca ritmi: ilk 3.1 sn tek sahne, yavaş-vurgulu okuma (2 kelime/sn, en uzun kelimeler 0.78-0.80 sn) — açılış soru cümlesi bitmeden kesim yapılmıyor.",
+      "based_on": [
+        "TIM-OBS-010",
+        "TIM-OBS-009"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "TIM-INF-005",
+      "statement": "Kapanış yavaşlaması (ritardando): son desilde kesim yoğunluğu 10.8/dk ve konuşma 86 kelime/dk'ya düşerken görüntü enerjisi artıyor ve 2.08 sn sözsüz kuyrukla bitiyor — punchline'dan ('Güvenin bana.') sonra tepki planı tutuluyor.",
+      "based_on": [
+        "TIM-OBS-011",
+        "TIM-OBS-012",
+        "TIM-OBS-013"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "TIM-INF-006",
+      "statement": "Kesim yoğunluğu iki tepe yapıyor: 20-30% (kurulum: yıl/Tayvan/deprem-rüzgar) ve 70-80% (çözüm diyalogu); ortası (tayfun) daha uzun sahnelerle ama yüksek iç hareket enerjisiyle taşınıyor — ritim kesimle değil sahne içi hareketle hızlandırılıyor.",
+      "based_on": [
+        "TIM-OBS-012",
+        "TIM-OBS-015"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "TIM-INF-007",
+      "statement": "Duraklamalar gerçek donma değil 'yaşayan hold': en sakin bölümler (SHOT-019..021, açıklama anı) enerji ~0.006 ile karakter jest döngüsü; sert hold/freeze-frame kullanılmıyor.",
+      "based_on": [
+        "TIM-OBS-002",
+        "TIM-OBS-014"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "TIM-INF-008",
+      "statement": "Altyazı kelime zaman damgasından otomatik üretiliyor (kelime başına bir kart, kelime süresi kadar ekranda).",
+      "based_on": [
+        "TIM-OBS-017",
+        "TIM-OBS-009"
+      ],
+      "confidence": "inferred_low"
+    }
+  ],
+  "unknowns": [
+    {
+      "parameter": "Karakter eylemlerinin bireysel başlangıç/bitiş kareleri ve easing eğrileri",
+      "reason": "Nesne/eklem takibi yapılmadı; motion_energy yalnız global kare farkı veriyor.",
+      "how_to_resolve": "Sahne başına ROI takibi + tools/fit_easing.py; MOTION agent çıktısıyla birleştir."
+    },
+    {
+      "parameter": "Geçiş süreleri (dissolve adayları 155-168, 507-594, 606-709 vb.)",
+      "reason": "shots.json adaylarını inferred_low veriyor; yalnız kare 150 kesimi tek kare olarak doğrulandı. Adayların çoğu sahne içi hareket (yağmur, yıl tabelaları) olabilir.",
+      "how_to_resolve": "Aday aralıklarda kare kare çıkarım ve iki komşu sahneye SSIM karışım oranı fit'i."
+    },
+    {
+      "parameter": "Kamera hızlanma/yavaşlama eğrileri",
+      "reason": "global_shift_px yalnız 229 karede sıfırdan farklı, tam sayı piksel çözünürlüğü (192 px genişlik) eğri fit'i için yetersiz.",
+      "how_to_resolve": "Tam çözünürlükte optik akış (cv2.calcOpticalFlowFarneback) ile sahne başına hız profili; CAMERA agent'la paylaş."
+    },
+    {
+      "parameter": "Transkript zaman damgası hassasiyeti",
+      "reason": "faster-whisper kelime sınırları ±0.02-0.1 sn hata taşıyabilir; 9 kesimin kelime sonuna 0.02-0.08 sn 'içeri' düşmesi bu hatayla açıklanabilir.",
+      "how_to_resolve": "Zorunlu hizalama (MFA / whisperX wav2vec2) ile kelime sınırlarını yeniden ölç."
+    },
+    {
+      "parameter": "Müzik/ritim ızgarası (BPM) ve kesimlerin beat'e oturup oturmadığı",
+      "reason": "audio_analysis müzik ayrıştırması ve tempo tahmini içermiyor.",
+      "how_to_resolve": "Kaynak ayrıştırma (demucs) + librosa.beat.beat_track; kesim-beat ofset dağılımını hesapla."
+    },
+    {
+      "parameter": "Üretim yönü: VO mu görüntüye, görüntü mü VO'ya göre kesildi",
+      "reason": "Hizalama her iki yönle de tutarlı.",
+      "how_to_resolve": "Aynı kanalın başka videolarında sahne içi animasyonun kesimden önce bitip bitmediği (pre-roll/kuyruk tamponu) karşılaştırılmalı."
+    },
+    {
+      "parameter": "Altyazı kartlarının kare-kesin giriş/çıkış zamanları",
+      "reason": "OCR yapılmadı; analysis/frames/all her 3 karede bir.",
+      "how_to_resolve": "Alt %60-75 bandında kare-kare OCR (tesseract/easyocr) ve kelime zaman damgalarıyla ofset ölçümü."
+    }
+  ],
+  "components": [
+    {
+      "id": "TIM-FPS-001",
+      "type": "frame_rate",
+      "function": "Video zaman tabanı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "fps": {
+          "value": 30.0,
+          "confidence": "measured",
+          "unit": "fps"
+        },
+        "frame_count": {
+          "value": 1665,
+          "confidence": "measured",
+          "unit": "frames"
+        },
+        "duration": {
+          "value": 55.5,
+          "confidence": "measured",
+          "unit": "s"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Yeniden üretim 30/1 sabit kare hızında olmalı"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/probe.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-ANIM-001",
+      "type": "animation_rate",
+      "function": "Animasyon kare tekrar oranı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "animation_on": {
+          "value": "ones",
+          "confidence": "measured"
+        },
+        "unique_frame_ratio": {
+          "value": 0.9994,
+          "confidence": "measured"
+        },
+        "effective_fps": {
+          "value": 29.98,
+          "confidence": "measured",
+          "unit": "fps"
+        },
+        "hold_count": {
+          "value": 0,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "TIM-FPS-001"
+      ],
+      "constraints": [
+        "On twos/threes kullanılmamalı; her kare benzersiz render"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-SHOT-001",
+      "type": "shot_duration_distribution",
+      "function": "Kurgu ritminin sayısal imzası",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "shot_count": {
+          "value": 25,
+          "confidence": "inferred_high"
+        },
+        "mean": {
+          "value": 2.22,
+          "confidence": "inferred_high",
+          "unit": "s"
+        },
+        "median": {
+          "value": 2.0,
+          "confidence": "inferred_high",
+          "unit": "s"
+        },
+        "std": {
+          "value": 0.718,
+          "confidence": "inferred_high",
+          "unit": "s"
+        },
+        "range": {
+          "value": [
+            1.333,
+            4.333
+          ],
+          "confidence": "inferred_high",
+          "unit": "s"
+        },
+        "cv": {
+          "value": 0.323,
+          "confidence": "inferred_high"
+        },
+        "cuts_per_min": {
+          "value": 25.95,
+          "confidence": "inferred_high",
+          "unit": "1/min"
+        },
+        "tool_raw_mean": {
+          "value": 2.135,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "tool_raw_median": {
+          "value": 1.95,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "tool_raw_std": {
+          "value": 0.789,
+          "confidence": "measured",
+          "unit": "s"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "TIM-CUT-001"
+      ],
+      "constraints": [
+        "Sahne süresi taşıdığı cümle(ler)in süresiyle belirlenir",
+        "1.3-4.4 sn aralığı dışına çıkma"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000408.png",
+          "note": "sahte kesim birleştirildi"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "TIM-CUT-001",
+      "type": "cut_alignment_rule",
+      "function": "Kesimleri anlatıcı cümle sonuna kilitleme",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "offset_from_sentence_end_median": {
+          "value": 0.007,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "offset_from_next_sentence_start_median": {
+          "value": -0.22,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "share_within_0_1s": {
+          "value": "22/25",
+          "confidence": "measured"
+        },
+        "share_within_0_2s": {
+          "value": "23/25",
+          "confidence": "measured"
+        },
+        "real_cuts_on_sentence_end": {
+          "value": "23/24",
+          "confidence": "inferred_high"
+        }
+      },
+      "trigger": "Cümle sonu (transcript segment end_s)",
+      "dependencies": [
+        "TIM-GAP-001"
+      ],
+      "constraints": [
+        "Kesim = cümle end_s'e en yakın kare (round(end_s*30))",
+        "Cümle ortasında kesim yalnız ≥3 sn'lik cümlede görsel vuruş için"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-CUT-002",
+      "type": "mid_sentence_cut",
+      "function": "Uzun cümleyi görsel vuruşla bölme istisnası",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "cut_time": {
+          "value": 5.0,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "sentence_duration": {
+          "value": 3.62,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "split_ratio": {
+          "value": 0.448,
+          "confidence": "measured"
+        }
+      },
+      "trigger": "S02 içinde 'yüksek/binasının' kelimesi; görüntü mühendis→top indirme",
+      "dependencies": [
+        "TIM-CUT-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 209,
+        "start_s": 3.1,
+        "end_s": 7.0
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000147.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000150.png"
+        },
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "TIM-GAP-001",
+      "type": "inter_sentence_gap",
+      "function": "Cümleler arası nefes boşluğu",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "mean": {
+          "value": 0.225,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "median": {
+          "value": 0.2,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "std": {
+          "value": 0.079,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "range": {
+          "value": [
+            0.0,
+            0.38
+          ],
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "count": {
+          "value": 32,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Boşluk 0.4 sn'yi aşmaz; 0.3 sn üzeri sessizlik yok"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 1589,
+        "start_s": 3.1,
+        "end_s": 52.96
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-WORD-001",
+      "type": "word_duration_distribution",
+      "function": "Kelime/altyazı kartı zamanlaması",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "mean": {
+          "value": 0.329,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "median": {
+          "value": 0.32,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "std": {
+          "value": 0.14,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "p10_p90": {
+          "value": [
+            0.14,
+            0.5
+          ],
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "max": {
+          "value": 0.8,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "zero_gap_share": {
+          "value": 0.754,
+          "confidence": "measured"
+        },
+        "words_per_minute": {
+          "value": 156.1,
+          "confidence": "measured",
+          "unit": "wpm"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1602,
+        "start_s": 0.0,
+        "end_s": 53.42
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000030.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000060.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-OPEN-001",
+      "type": "opening_rhythm",
+      "function": "İlk 3 sn kanca ritmi",
+      "initial_state": "Patron dev top altında",
+      "final_state": "'Ya düşerse?' bitişi = ilk kesim",
+      "parameters": {
+        "shots": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "cuts": {
+          "value": 0,
+          "confidence": "measured"
+        },
+        "words": {
+          "value": 6,
+          "confidence": "measured"
+        },
+        "words_per_s": {
+          "value": 2.0,
+          "confidence": "measured",
+          "unit": "words/s"
+        },
+        "first_cut": {
+          "value": 3.1,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "hook_sentence_end_offset": {
+          "value": 0.0,
+          "confidence": "measured",
+          "unit": "s"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Kanca cümlesi bitmeden kesim yok"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 92,
+        "start_s": 0.0,
+        "end_s": 3.1
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000000.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000030.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000060.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000087.png"
+        },
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-END-001",
+      "type": "closing_rhythm",
+      "function": "Son 5 sn yavaşlama ve sözsüz kuyruk",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "cuts": {
+          "value": 1,
+          "confidence": "measured"
+        },
+        "words": {
+          "value": 7,
+          "confidence": "measured"
+        },
+        "words_per_s": {
+          "value": 1.4,
+          "confidence": "measured",
+          "unit": "words/s"
+        },
+        "final_shot_duration": {
+          "value": 4.333,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "speechless_tail": {
+          "value": 2.08,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "energy_thirds": {
+          "value": [
+            0.0102,
+            0.0364,
+            0.0734
+          ],
+          "confidence": "measured"
+        }
+      },
+      "trigger": "Son cümle 'Güvenin bana.' (52.96-53.42)",
+      "dependencies": [],
+      "constraints": [
+        "Final sahne en uzun sahne olmalı",
+        "Punchline sonrası ~2 sn tepki"
+      ],
+      "time_range": {
+        "start_frame": 1515,
+        "end_frame": 1664,
+        "start_s": 50.5,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001536.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001590.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001626.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001662.png"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-DENS-001",
+      "type": "cut_density_profile",
+      "function": "Videonun yüzde dilimlerine göre kesim yoğunluğu",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "cuts_per_decile": {
+          "value": [
+            2,
+            2,
+            4,
+            3,
+            3,
+            2,
+            2,
+            4,
+            2,
+            1
+          ],
+          "confidence": "measured"
+        },
+        "cuts_per_min_per_decile": {
+          "value": [
+            21.6,
+            21.6,
+            43.2,
+            32.4,
+            32.4,
+            21.6,
+            21.6,
+            43.2,
+            21.6,
+            10.8
+          ],
+          "confidence": "measured",
+          "unit": "1/min"
+        },
+        "cuts_per_quartile": {
+          "value": [
+            7,
+            7,
+            6,
+            5
+          ],
+          "confidence": "measured"
+        },
+        "mean_shot_per_quartile": {
+          "value": [
+            1.8,
+            2.22,
+            2.01,
+            2.7
+          ],
+          "confidence": "measured",
+          "unit": "s"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "TIM-SHOT-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-SPD-001",
+      "type": "speech_rate_profile",
+      "function": "Anlatım hızı eğrisi (hızlanma/yavaşlama)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "wpm_per_decile": {
+          "value": [
+            140.5,
+            162.2,
+            151.4,
+            140.5,
+            151.4,
+            129.7,
+            194.6,
+            162.2,
+            183.8,
+            86.5
+          ],
+          "confidence": "measured",
+          "unit": "wpm"
+        },
+        "speech_ratio": {
+          "value": 0.833,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/transcript.json"
+        },
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-PAUSE-001",
+      "type": "low_motion_interval",
+      "function": "Sahne içi sakin (yaşayan hold) aralıklar",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "threshold": {
+          "value": 0.00727,
+          "confidence": "measured"
+        },
+        "intervals_s": {
+          "value": [
+            [
+              36.97,
+              37.27
+            ],
+            [
+              38.17,
+              38.93
+            ],
+            [
+              40.03,
+              40.6
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "frames": {
+          "value": [
+            10,
+            24,
+            18
+          ],
+          "confidence": "measured",
+          "unit": "frames"
+        },
+        "freeze_frames": {
+          "value": 0,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "TIM-ANIM-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1109,
+        "end_frame": 1218,
+        "start_s": 36.97,
+        "end_s": 40.6
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001146.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001203.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-ACT-001",
+      "type": "motion_peak_set",
+      "function": "Kesim dışı yüksek hareket olayları",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "peaks_s": {
+          "value": [
+            [
+              6.67,
+              6.87
+            ],
+            [
+              20.9,
+              21.0
+            ],
+            [
+              23.0,
+              23.57
+            ],
+            [
+              28.2,
+              28.2
+            ],
+            [
+              54.0,
+              55.27
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "max_shot_energy": {
+          "value": 0.0775,
+          "confidence": "measured"
+        },
+        "max_shot": {
+          "value": "SHOT-012",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-SYNC-001",
+      "type": "cut_audio_sync",
+      "function": "Kesim → sonraki konuşma onset gecikmesi",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "matched": {
+          "value": "19/25",
+          "confidence": "measured"
+        },
+        "median_lag": {
+          "value": 0.133,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "median_lag_frames": {
+          "value": 4,
+          "confidence": "measured",
+          "unit": "frames"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "TIM-CUT-001",
+        "TIM-GAP-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.5
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/audio_analysis.json"
+        },
+        {
+          "source": "tool",
+          "ref": "python3 inline script (scratchpad metrics): shots.json x transcript.json segments/words"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "TIM-TRANS-001",
+      "type": "transition",
+      "function": "Sahne geçiş türü/süresi",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "verified_cut_duration": {
+          "value": 0,
+          "confidence": "measured",
+          "unit": "frames"
+        },
+        "verified_at": {
+          "value": 150,
+          "confidence": "measured"
+        },
+        "other_transitions": {
+          "value": "sert kesim varsayımı",
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 149,
+        "end_frame": 150,
+        "start_s": 4.967,
+        "end_s": 5.0
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "ffmpeg absdiff 148..151"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000147.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000150.png"
+        }
+      ],
+      "confidence": "measured"
+    }
+  ]
+}

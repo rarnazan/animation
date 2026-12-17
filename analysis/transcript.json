@@ -1,0 +1,1150 @@
+{
+  "status": "observed",
+  "tool": "faster-whisper/medium",
+  "language": "tr",
+  "full_text": "Tepende 660 ton sallanıyor. Ya düşerse? Bu mühendis dünyanın en yüksek binasının tepesine dev bir top asıyor. Patron deliye dönüyor. Binayı başımıza mı yıkacaksın? Mühendis sakin. Güvenin bana. Yıl 2004. Taiwan. Kuleyi sert yapsan deprem kırar. Esnek yapsan rüzgarda gemi gibi sallanır. Patron 11 yıl boyunca topun yanından parmak ucunda geçiyor. Derken tayfun bastırıyor. Aşağıda ağaçlar kökünden sökülüyor. Yukarıda top tam 1 metre savruluyor. Patron bağırıyor. Bağlayın şunu! Mühendis önüne atlıyor. Sakın dokunmayın! Fırtına diniyor. Kule yerli yerinde. Mühendis patronu denge tahtasına çıkarıp hafifçe itiyor. Adam düşmemek için öbür yana yatıyor. Top da bunu yapıyor. Kule sağa, o sola. Yani o olmasa yıkılacaktık. Yok, kule yine dururdu. Ama hepimizi deniz tutardı. 4 milyon doları midemiz bulanmasın diye mi verdim? Bugün insanlar o topu görmek için Taipei 101'e bilet alıyor. Biri soruyor. Ya düşerse? Patron bileti uzatıyor. Güvenin bana.",
+  "word_count": 139,
+  "words_per_minute": 156.1,
+  "segments": [
+    {
+      "start_s": 0.0,
+      "end_s": 3.1,
+      "text": "Tepende 660 ton sallanıyor. Ya düşerse?"
+    },
+    {
+      "start_s": 3.38,
+      "end_s": 7.0,
+      "text": "Bu mühendis dünyanın en yüksek binasının tepesine dev bir top asıyor."
+    },
+    {
+      "start_s": 7.2,
+      "end_s": 8.12,
+      "text": "Patron deliye dönüyor."
+    },
+    {
+      "start_s": 8.28,
+      "end_s": 9.44,
+      "text": "Binayı başımıza mı yıkacaksın?"
+    },
+    {
+      "start_s": 9.66,
+      "end_s": 10.44,
+      "text": "Mühendis sakin."
+    },
+    {
+      "start_s": 10.58,
+      "end_s": 11.2,
+      "text": "Güvenin bana."
+    },
+    {
+      "start_s": 11.54,
+      "end_s": 12.24,
+      "text": "Yıl 2004."
+    },
+    {
+      "start_s": 12.52,
+      "end_s": 12.74,
+      "text": "Taiwan."
+    },
+    {
+      "start_s": 12.94,
+      "end_s": 14.46,
+      "text": "Kuleyi sert yapsan deprem kırar."
+    },
+    {
+      "start_s": 14.64,
+      "end_s": 16.72,
+      "text": "Esnek yapsan rüzgarda gemi gibi sallanır."
+    },
+    {
+      "start_s": 17.02,
+      "end_s": 20.16,
+      "text": "Patron 11 yıl boyunca topun yanından parmak ucunda geçiyor."
+    },
+    {
+      "start_s": 20.48,
+      "end_s": 21.74,
+      "text": "Derken tayfun bastırıyor."
+    },
+    {
+      "start_s": 21.98,
+      "end_s": 23.72,
+      "text": "Aşağıda ağaçlar kökünden sökülüyor."
+    },
+    {
+      "start_s": 23.92,
+      "end_s": 25.88,
+      "text": "Yukarıda top tam 1 metre savruluyor."
+    },
+    {
+      "start_s": 26.06,
+      "end_s": 26.8,
+      "text": "Patron bağırıyor."
+    },
+    {
+      "start_s": 26.96,
+      "end_s": 27.58,
+      "text": "Bağlayın şunu!"
+    },
+    {
+      "start_s": 27.74,
+      "end_s": 28.82,
+      "text": "Mühendis önüne atlıyor."
+    },
+    {
+      "start_s": 28.82,
+      "end_s": 29.8,
+      "text": "Sakın dokunmayın!"
+    },
+    {
+      "start_s": 30.18,
+      "end_s": 30.96,
+      "text": "Fırtına diniyor."
+    },
+    {
+      "start_s": 31.12,
+      "end_s": 32.02,
+      "text": "Kule yerli yerinde."
+    },
+    {
+      "start_s": 32.3,
+      "end_s": 34.92,
+      "text": "Mühendis patronu denge tahtasına çıkarıp hafifçe itiyor."
+    },
+    {
+      "start_s": 35.12,
+      "end_s": 36.84,
+      "text": "Adam düşmemek için öbür yana yatıyor."
+    },
+    {
+      "start_s": 37.02,
+      "end_s": 37.76,
+      "text": "Top da bunu yapıyor."
+    },
+    {
+      "start_s": 37.98,
+      "end_s": 38.96,
+      "text": "Kule sağa, o sola."
+    },
+    {
+      "start_s": 39.24,
+      "end_s": 40.66,
+      "text": "Yani o olmasa yıkılacaktık."
+    },
+    {
+      "start_s": 40.88,
+      "end_s": 42.08,
+      "text": "Yok, kule yine dururdu."
+    },
+    {
+      "start_s": 42.26,
+      "end_s": 43.46,
+      "text": "Ama hepimizi deniz tutardı."
+    },
+    {
+      "start_s": 43.8,
+      "end_s": 46.06,
+      "text": "4 milyon doları midemiz bulanmasın diye mi verdim?"
+    },
+    {
+      "start_s": 46.4,
+      "end_s": 49.64,
+      "text": "Bugün insanlar o topu görmek için Taipei 101'e bilet alıyor."
+    },
+    {
+      "start_s": 49.82,
+      "end_s": 50.4,
+      "text": "Biri soruyor."
+    },
+    {
+      "start_s": 50.56,
+      "end_s": 51.24,
+      "text": "Ya düşerse?"
+    },
+    {
+      "start_s": 51.42,
+      "end_s": 52.62,
+      "text": "Patron bileti uzatıyor."
+    },
+    {
+      "start_s": 52.96,
+      "end_s": 53.42,
+      "text": "Güvenin bana."
+    }
+  ],
+  "words": [
+    {
+      "word": "Tepende",
+      "start_s": 0.0,
+      "end_s": 0.8,
+      "start_frame": 0,
+      "prob": 0.847
+    },
+    {
+      "word": "660",
+      "start_s": 0.8,
+      "end_s": 1.58,
+      "start_frame": 24,
+      "prob": 0.984
+    },
+    {
+      "word": "ton",
+      "start_s": 1.58,
+      "end_s": 1.76,
+      "start_frame": 47,
+      "prob": 0.972
+    },
+    {
+      "word": "sallanıyor.",
+      "start_s": 1.76,
+      "end_s": 2.34,
+      "start_frame": 53,
+      "prob": 0.993
+    },
+    {
+      "word": "Ya",
+      "start_s": 2.56,
+      "end_s": 2.62,
+      "start_frame": 77,
+      "prob": 0.976
+    },
+    {
+      "word": "düşerse?",
+      "start_s": 2.62,
+      "end_s": 3.1,
+      "start_frame": 79,
+      "prob": 0.999
+    },
+    {
+      "word": "Bu",
+      "start_s": 3.38,
+      "end_s": 3.5,
+      "start_frame": 101,
+      "prob": 0.993
+    },
+    {
+      "word": "mühendis",
+      "start_s": 3.5,
+      "end_s": 4.0,
+      "start_frame": 105,
+      "prob": 0.994
+    },
+    {
+      "word": "dünyanın",
+      "start_s": 4.0,
+      "end_s": 4.52,
+      "start_frame": 120,
+      "prob": 0.79
+    },
+    {
+      "word": "en",
+      "start_s": 4.52,
+      "end_s": 4.76,
+      "start_frame": 136,
+      "prob": 0.995
+    },
+    {
+      "word": "yüksek",
+      "start_s": 4.76,
+      "end_s": 5.06,
+      "start_frame": 143,
+      "prob": 0.994
+    },
+    {
+      "word": "binasının",
+      "start_s": 5.06,
+      "end_s": 5.5,
+      "start_frame": 152,
+      "prob": 0.951
+    },
+    {
+      "word": "tepesine",
+      "start_s": 5.5,
+      "end_s": 6.0,
+      "start_frame": 165,
+      "prob": 0.991
+    },
+    {
+      "word": "dev",
+      "start_s": 6.0,
+      "end_s": 6.28,
+      "start_frame": 180,
+      "prob": 0.994
+    },
+    {
+      "word": "bir",
+      "start_s": 6.28,
+      "end_s": 6.52,
+      "start_frame": 188,
+      "prob": 0.999
+    },
+    {
+      "word": "top",
+      "start_s": 6.52,
+      "end_s": 6.58,
+      "start_frame": 196,
+      "prob": 0.995
+    },
+    {
+      "word": "asıyor.",
+      "start_s": 6.58,
+      "end_s": 7.0,
+      "start_frame": 197,
+      "prob": 0.976
+    },
+    {
+      "word": "Patron",
+      "start_s": 7.2,
+      "end_s": 7.44,
+      "start_frame": 216,
+      "prob": 0.983
+    },
+    {
+      "word": "deliye",
+      "start_s": 7.44,
+      "end_s": 7.76,
+      "start_frame": 223,
+      "prob": 0.87
+    },
+    {
+      "word": "dönüyor.",
+      "start_s": 7.76,
+      "end_s": 8.12,
+      "start_frame": 233,
+      "prob": 0.999
+    },
+    {
+      "word": "Binayı",
+      "start_s": 8.28,
+      "end_s": 8.56,
+      "start_frame": 248,
+      "prob": 0.551
+    },
+    {
+      "word": "başımıza",
+      "start_s": 8.56,
+      "end_s": 8.98,
+      "start_frame": 257,
+      "prob": 0.997
+    },
+    {
+      "word": "mı",
+      "start_s": 8.98,
+      "end_s": 9.06,
+      "start_frame": 269,
+      "prob": 0.998
+    },
+    {
+      "word": "yıkacaksın?",
+      "start_s": 9.06,
+      "end_s": 9.44,
+      "start_frame": 272,
+      "prob": 0.987
+    },
+    {
+      "word": "Mühendis",
+      "start_s": 9.66,
+      "end_s": 10.08,
+      "start_frame": 290,
+      "prob": 0.867
+    },
+    {
+      "word": "sakin.",
+      "start_s": 10.08,
+      "end_s": 10.44,
+      "start_frame": 302,
+      "prob": 0.988
+    },
+    {
+      "word": "Güvenin",
+      "start_s": 10.58,
+      "end_s": 10.96,
+      "start_frame": 317,
+      "prob": 0.981
+    },
+    {
+      "word": "bana.",
+      "start_s": 10.96,
+      "end_s": 11.2,
+      "start_frame": 329,
+      "prob": 0.999
+    },
+    {
+      "word": "Yıl",
+      "start_s": 11.54,
+      "end_s": 11.72,
+      "start_frame": 346,
+      "prob": 0.979
+    },
+    {
+      "word": "2004.",
+      "start_s": 11.72,
+      "end_s": 12.24,
+      "start_frame": 352,
+      "prob": 0.991
+    },
+    {
+      "word": "Taiwan.",
+      "start_s": 12.52,
+      "end_s": 12.74,
+      "start_frame": 376,
+      "prob": 0.465
+    },
+    {
+      "word": "Kuleyi",
+      "start_s": 12.94,
+      "end_s": 13.24,
+      "start_frame": 388,
+      "prob": 0.989
+    },
+    {
+      "word": "sert",
+      "start_s": 13.24,
+      "end_s": 13.4,
+      "start_frame": 397,
+      "prob": 0.988
+    },
+    {
+      "word": "yapsan",
+      "start_s": 13.4,
+      "end_s": 13.78,
+      "start_frame": 402,
+      "prob": 0.997
+    },
+    {
+      "word": "deprem",
+      "start_s": 13.78,
+      "end_s": 14.16,
+      "start_frame": 413,
+      "prob": 0.963
+    },
+    {
+      "word": "kırar.",
+      "start_s": 14.16,
+      "end_s": 14.46,
+      "start_frame": 425,
+      "prob": 0.993
+    },
+    {
+      "word": "Esnek",
+      "start_s": 14.64,
+      "end_s": 14.9,
+      "start_frame": 439,
+      "prob": 0.816
+    },
+    {
+      "word": "yapsan",
+      "start_s": 14.9,
+      "end_s": 15.26,
+      "start_frame": 447,
+      "prob": 0.998
+    },
+    {
+      "word": "rüzgarda",
+      "start_s": 15.26,
+      "end_s": 15.74,
+      "start_frame": 458,
+      "prob": 0.908
+    },
+    {
+      "word": "gemi",
+      "start_s": 15.74,
+      "end_s": 16.08,
+      "start_frame": 472,
+      "prob": 0.985
+    },
+    {
+      "word": "gibi",
+      "start_s": 16.08,
+      "end_s": 16.22,
+      "start_frame": 482,
+      "prob": 0.999
+    },
+    {
+      "word": "sallanır.",
+      "start_s": 16.22,
+      "end_s": 16.72,
+      "start_frame": 487,
+      "prob": 0.995
+    },
+    {
+      "word": "Patron",
+      "start_s": 17.02,
+      "end_s": 17.34,
+      "start_frame": 511,
+      "prob": 0.999
+    },
+    {
+      "word": "11",
+      "start_s": 17.34,
+      "end_s": 17.68,
+      "start_frame": 520,
+      "prob": 0.899
+    },
+    {
+      "word": "yıl",
+      "start_s": 17.68,
+      "end_s": 17.94,
+      "start_frame": 530,
+      "prob": 0.995
+    },
+    {
+      "word": "boyunca",
+      "start_s": 17.94,
+      "end_s": 18.32,
+      "start_frame": 538,
+      "prob": 0.997
+    },
+    {
+      "word": "topun",
+      "start_s": 18.32,
+      "end_s": 18.66,
+      "start_frame": 550,
+      "prob": 0.991
+    },
+    {
+      "word": "yanından",
+      "start_s": 18.66,
+      "end_s": 19.04,
+      "start_frame": 560,
+      "prob": 0.995
+    },
+    {
+      "word": "parmak",
+      "start_s": 19.04,
+      "end_s": 19.4,
+      "start_frame": 571,
+      "prob": 0.978
+    },
+    {
+      "word": "ucunda",
+      "start_s": 19.4,
+      "end_s": 19.68,
+      "start_frame": 582,
+      "prob": 0.99
+    },
+    {
+      "word": "geçiyor.",
+      "start_s": 19.68,
+      "end_s": 20.16,
+      "start_frame": 590,
+      "prob": 0.998
+    },
+    {
+      "word": "Derken",
+      "start_s": 20.48,
+      "end_s": 20.8,
+      "start_frame": 614,
+      "prob": 0.992
+    },
+    {
+      "word": "tayfun",
+      "start_s": 20.8,
+      "end_s": 21.2,
+      "start_frame": 624,
+      "prob": 0.902
+    },
+    {
+      "word": "bastırıyor.",
+      "start_s": 21.2,
+      "end_s": 21.74,
+      "start_frame": 636,
+      "prob": 0.998
+    },
+    {
+      "word": "Aşağıda",
+      "start_s": 21.98,
+      "end_s": 22.32,
+      "start_frame": 659,
+      "prob": 0.985
+    },
+    {
+      "word": "ağaçlar",
+      "start_s": 22.32,
+      "end_s": 22.74,
+      "start_frame": 670,
+      "prob": 0.997
+    },
+    {
+      "word": "kökünden",
+      "start_s": 22.74,
+      "end_s": 23.16,
+      "start_frame": 682,
+      "prob": 0.992
+    },
+    {
+      "word": "sökülüyor.",
+      "start_s": 23.16,
+      "end_s": 23.72,
+      "start_frame": 695,
+      "prob": 0.985
+    },
+    {
+      "word": "Yukarıda",
+      "start_s": 23.92,
+      "end_s": 24.32,
+      "start_frame": 718,
+      "prob": 0.973
+    },
+    {
+      "word": "top",
+      "start_s": 24.32,
+      "end_s": 24.5,
+      "start_frame": 730,
+      "prob": 0.985
+    },
+    {
+      "word": "tam",
+      "start_s": 24.5,
+      "end_s": 24.78,
+      "start_frame": 735,
+      "prob": 0.996
+    },
+    {
+      "word": "1",
+      "start_s": 24.78,
+      "end_s": 25.06,
+      "start_frame": 743,
+      "prob": 0.739
+    },
+    {
+      "word": "metre",
+      "start_s": 25.06,
+      "end_s": 25.3,
+      "start_frame": 752,
+      "prob": 0.929
+    },
+    {
+      "word": "savruluyor.",
+      "start_s": 25.3,
+      "end_s": 25.88,
+      "start_frame": 759,
+      "prob": 0.929
+    },
+    {
+      "word": "Patron",
+      "start_s": 26.06,
+      "end_s": 26.34,
+      "start_frame": 782,
+      "prob": 0.998
+    },
+    {
+      "word": "bağırıyor.",
+      "start_s": 26.34,
+      "end_s": 26.8,
+      "start_frame": 790,
+      "prob": 0.882
+    },
+    {
+      "word": "Bağlayın",
+      "start_s": 26.96,
+      "end_s": 27.4,
+      "start_frame": 809,
+      "prob": 0.923
+    },
+    {
+      "word": "şunu!",
+      "start_s": 27.4,
+      "end_s": 27.58,
+      "start_frame": 822,
+      "prob": 0.988
+    },
+    {
+      "word": "Mühendis",
+      "start_s": 27.74,
+      "end_s": 28.16,
+      "start_frame": 832,
+      "prob": 0.948
+    },
+    {
+      "word": "önüne",
+      "start_s": 28.16,
+      "end_s": 28.44,
+      "start_frame": 845,
+      "prob": 0.989
+    },
+    {
+      "word": "atlıyor.",
+      "start_s": 28.44,
+      "end_s": 28.82,
+      "start_frame": 853,
+      "prob": 0.997
+    },
+    {
+      "word": "Sakın",
+      "start_s": 28.82,
+      "end_s": 29.36,
+      "start_frame": 865,
+      "prob": 0.85
+    },
+    {
+      "word": "dokunmayın!",
+      "start_s": 29.36,
+      "end_s": 29.8,
+      "start_frame": 881,
+      "prob": 0.989
+    },
+    {
+      "word": "Fırtına",
+      "start_s": 30.18,
+      "end_s": 30.5,
+      "start_frame": 905,
+      "prob": 0.993
+    },
+    {
+      "word": "diniyor.",
+      "start_s": 30.5,
+      "end_s": 30.96,
+      "start_frame": 915,
+      "prob": 0.928
+    },
+    {
+      "word": "Kule",
+      "start_s": 31.12,
+      "end_s": 31.26,
+      "start_frame": 934,
+      "prob": 0.978
+    },
+    {
+      "word": "yerli",
+      "start_s": 31.26,
+      "end_s": 31.66,
+      "start_frame": 938,
+      "prob": 0.987
+    },
+    {
+      "word": "yerinde.",
+      "start_s": 31.66,
+      "end_s": 32.02,
+      "start_frame": 950,
+      "prob": 0.996
+    },
+    {
+      "word": "Mühendis",
+      "start_s": 32.3,
+      "end_s": 32.68,
+      "start_frame": 969,
+      "prob": 0.774
+    },
+    {
+      "word": "patronu",
+      "start_s": 32.68,
+      "end_s": 33.04,
+      "start_frame": 980,
+      "prob": 0.953
+    },
+    {
+      "word": "denge",
+      "start_s": 33.04,
+      "end_s": 33.34,
+      "start_frame": 991,
+      "prob": 0.996
+    },
+    {
+      "word": "tahtasına",
+      "start_s": 33.34,
+      "end_s": 33.72,
+      "start_frame": 1000,
+      "prob": 0.996
+    },
+    {
+      "word": "çıkarıp",
+      "start_s": 33.72,
+      "end_s": 34.12,
+      "start_frame": 1012,
+      "prob": 0.99
+    },
+    {
+      "word": "hafifçe",
+      "start_s": 34.12,
+      "end_s": 34.56,
+      "start_frame": 1024,
+      "prob": 0.97
+    },
+    {
+      "word": "itiyor.",
+      "start_s": 34.56,
+      "end_s": 34.92,
+      "start_frame": 1037,
+      "prob": 0.994
+    },
+    {
+      "word": "Adam",
+      "start_s": 35.12,
+      "end_s": 35.26,
+      "start_frame": 1054,
+      "prob": 0.998
+    },
+    {
+      "word": "düşmemek",
+      "start_s": 35.26,
+      "end_s": 35.8,
+      "start_frame": 1058,
+      "prob": 0.996
+    },
+    {
+      "word": "için",
+      "start_s": 35.8,
+      "end_s": 35.96,
+      "start_frame": 1074,
+      "prob": 0.999
+    },
+    {
+      "word": "öbür",
+      "start_s": 35.96,
+      "end_s": 36.28,
+      "start_frame": 1079,
+      "prob": 0.979
+    },
+    {
+      "word": "yana",
+      "start_s": 36.28,
+      "end_s": 36.42,
+      "start_frame": 1088,
+      "prob": 0.998
+    },
+    {
+      "word": "yatıyor.",
+      "start_s": 36.42,
+      "end_s": 36.84,
+      "start_frame": 1093,
+      "prob": 0.996
+    },
+    {
+      "word": "Top",
+      "start_s": 37.02,
+      "end_s": 37.1,
+      "start_frame": 1111,
+      "prob": 0.994
+    },
+    {
+      "word": "da",
+      "start_s": 37.1,
+      "end_s": 37.26,
+      "start_frame": 1113,
+      "prob": 0.991
+    },
+    {
+      "word": "bunu",
+      "start_s": 37.26,
+      "end_s": 37.38,
+      "start_frame": 1118,
+      "prob": 0.998
+    },
+    {
+      "word": "yapıyor.",
+      "start_s": 37.38,
+      "end_s": 37.76,
+      "start_frame": 1121,
+      "prob": 0.992
+    },
+    {
+      "word": "Kule",
+      "start_s": 37.98,
+      "end_s": 38.16,
+      "start_frame": 1139,
+      "prob": 0.995
+    },
+    {
+      "word": "sağa,",
+      "start_s": 38.16,
+      "end_s": 38.54,
+      "start_frame": 1145,
+      "prob": 0.913
+    },
+    {
+      "word": "o",
+      "start_s": 38.62,
+      "end_s": 38.74,
+      "start_frame": 1159,
+      "prob": 0.988
+    },
+    {
+      "word": "sola.",
+      "start_s": 38.74,
+      "end_s": 38.96,
+      "start_frame": 1162,
+      "prob": 0.999
+    },
+    {
+      "word": "Yani",
+      "start_s": 39.24,
+      "end_s": 39.44,
+      "start_frame": 1177,
+      "prob": 0.994
+    },
+    {
+      "word": "o",
+      "start_s": 39.44,
+      "end_s": 39.7,
+      "start_frame": 1183,
+      "prob": 0.86
+    },
+    {
+      "word": "olmasa",
+      "start_s": 39.7,
+      "end_s": 39.98,
+      "start_frame": 1191,
+      "prob": 0.976
+    },
+    {
+      "word": "yıkılacaktık.",
+      "start_s": 39.98,
+      "end_s": 40.66,
+      "start_frame": 1199,
+      "prob": 0.996
+    },
+    {
+      "word": "Yok,",
+      "start_s": 40.88,
+      "end_s": 41.14,
+      "start_frame": 1226,
+      "prob": 0.988
+    },
+    {
+      "word": "kule",
+      "start_s": 41.36,
+      "end_s": 41.42,
+      "start_frame": 1241,
+      "prob": 0.988
+    },
+    {
+      "word": "yine",
+      "start_s": 41.42,
+      "end_s": 41.64,
+      "start_frame": 1243,
+      "prob": 0.978
+    },
+    {
+      "word": "dururdu.",
+      "start_s": 41.64,
+      "end_s": 42.08,
+      "start_frame": 1249,
+      "prob": 0.997
+    },
+    {
+      "word": "Ama",
+      "start_s": 42.26,
+      "end_s": 42.44,
+      "start_frame": 1268,
+      "prob": 0.995
+    },
+    {
+      "word": "hepimizi",
+      "start_s": 42.44,
+      "end_s": 42.78,
+      "start_frame": 1273,
+      "prob": 0.98
+    },
+    {
+      "word": "deniz",
+      "start_s": 42.78,
+      "end_s": 43.06,
+      "start_frame": 1283,
+      "prob": 0.996
+    },
+    {
+      "word": "tutardı.",
+      "start_s": 43.06,
+      "end_s": 43.46,
+      "start_frame": 1292,
+      "prob": 0.998
+    },
+    {
+      "word": "4",
+      "start_s": 43.8,
+      "end_s": 44.06,
+      "start_frame": 1314,
+      "prob": 0.52
+    },
+    {
+      "word": "milyon",
+      "start_s": 44.06,
+      "end_s": 44.36,
+      "start_frame": 1322,
+      "prob": 0.948
+    },
+    {
+      "word": "doları",
+      "start_s": 44.36,
+      "end_s": 44.6,
+      "start_frame": 1331,
+      "prob": 0.966
+    },
+    {
+      "word": "midemiz",
+      "start_s": 44.6,
+      "end_s": 45.04,
+      "start_frame": 1338,
+      "prob": 0.981
+    },
+    {
+      "word": "bulanmasın",
+      "start_s": 45.04,
+      "end_s": 45.48,
+      "start_frame": 1351,
+      "prob": 0.991
+    },
+    {
+      "word": "diye",
+      "start_s": 45.48,
+      "end_s": 45.6,
+      "start_frame": 1364,
+      "prob": 0.993
+    },
+    {
+      "word": "mi",
+      "start_s": 45.6,
+      "end_s": 45.74,
+      "start_frame": 1368,
+      "prob": 0.996
+    },
+    {
+      "word": "verdim?",
+      "start_s": 45.74,
+      "end_s": 46.06,
+      "start_frame": 1372,
+      "prob": 0.997
+    },
+    {
+      "word": "Bugün",
+      "start_s": 46.4,
+      "end_s": 46.66,
+      "start_frame": 1392,
+      "prob": 0.983
+    },
+    {
+      "word": "insanlar",
+      "start_s": 46.66,
+      "end_s": 47.18,
+      "start_frame": 1400,
+      "prob": 0.794
+    },
+    {
+      "word": "o",
+      "start_s": 47.18,
+      "end_s": 47.42,
+      "start_frame": 1415,
+      "prob": 0.987
+    },
+    {
+      "word": "topu",
+      "start_s": 47.42,
+      "end_s": 47.66,
+      "start_frame": 1423,
+      "prob": 0.993
+    },
+    {
+      "word": "görmek",
+      "start_s": 47.66,
+      "end_s": 47.96,
+      "start_frame": 1430,
+      "prob": 0.998
+    },
+    {
+      "word": "için",
+      "start_s": 47.96,
+      "end_s": 48.22,
+      "start_frame": 1439,
+      "prob": 1.0
+    },
+    {
+      "word": "Taipei",
+      "start_s": 48.22,
+      "end_s": 48.64,
+      "start_frame": 1447,
+      "prob": 0.953
+    },
+    {
+      "word": "101",
+      "start_s": 48.64,
+      "end_s": 48.92,
+      "start_frame": 1459,
+      "prob": 0.974
+    },
+    {
+      "word": "'e",
+      "start_s": 48.92,
+      "end_s": 49.04,
+      "start_frame": 1468,
+      "prob": 0.973
+    },
+    {
+      "word": "bilet",
+      "start_s": 49.04,
+      "end_s": 49.28,
+      "start_frame": 1471,
+      "prob": 0.997
+    },
+    {
+      "word": "alıyor.",
+      "start_s": 49.28,
+      "end_s": 49.64,
+      "start_frame": 1478,
+      "prob": 0.998
+    },
+    {
+      "word": "Biri",
+      "start_s": 49.82,
+      "end_s": 50.04,
+      "start_frame": 1495,
+      "prob": 0.926
+    },
+    {
+      "word": "soruyor.",
+      "start_s": 50.04,
+      "end_s": 50.4,
+      "start_frame": 1501,
+      "prob": 0.997
+    },
+    {
+      "word": "Ya",
+      "start_s": 50.56,
+      "end_s": 50.64,
+      "start_frame": 1517,
+      "prob": 0.853
+    },
+    {
+      "word": "düşerse?",
+      "start_s": 50.64,
+      "end_s": 51.24,
+      "start_frame": 1519,
+      "prob": 0.999
+    },
+    {
+      "word": "Patron",
+      "start_s": 51.42,
+      "end_s": 51.78,
+      "start_frame": 1543,
+      "prob": 0.989
+    },
+    {
+      "word": "bileti",
+      "start_s": 51.78,
+      "end_s": 52.1,
+      "start_frame": 1553,
+      "prob": 0.984
+    },
+    {
+      "word": "uzatıyor.",
+      "start_s": 52.1,
+      "end_s": 52.62,
+      "start_frame": 1563,
+      "prob": 0.998
+    },
+    {
+      "word": "Güvenin",
+      "start_s": 52.96,
+      "end_s": 53.22,
+      "start_frame": 1589,
+      "prob": 0.996
+    },
+    {
+      "word": "bana.",
+      "start_s": 53.22,
+      "end_s": 53.42,
+      "start_frame": 1597,
+      "prob": 0.999
+    }
+  ]
+}

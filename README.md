@@ -4,7 +4,7 @@ Bu repo tek bir referans videonun tersine mühendislik **sonuçlarını** içeri
 Sonuçları üreten motor (araçlar, şemalar, agent tanımları):
 https://github.com/rarnazan/tersinem-hendislik
 
-> Durum: **ara sonuç: FAZ 0–4 tamam, FAZ 5 (yeniden üretim) sürüyor**.
+> Durum: **ara sonuç: FAZ 0–5 tamam (yeniden üretim), FAZ 6 (doğrulama) sürüyor**.
 > Referans video ve çıkarılan kareler bu repoda yoktur.
 
 ## Referans
@@ -40,3 +40,9 @@ https://github.com/rarnazan/tersinem-hendislik
 - `reconstruction/available_tools.json` — yeniden üretimde kullanılabilecek araçlar
 
 Güven seviyeleri: `measured` > `observed` > `inferred_high` > `inferred_low` > `hypothesis`.
+
+## Yeniden üretim
+`reconstruction/scenes/` içindeki betikler (`build_params.py`, `render.py`, `build_manifest.py`) DNA ve mekanizma
+dosyalarından parametre okuyarak videoyu Python + Pillow + ffmpeg ile **mekanizma düzeyinde** yeniden üretir
+(3D motor yok; ortamlar 2.5D proxy). Çıkan video referansın görüntüsünü birebir vermez; ölçümler `validation/metrics.json`'da.
+Render videoları (referanstan kopyalanan ses içerdiği için) bu repoda yoktur.

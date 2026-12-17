@@ -1,0 +1,12 @@
+{
+ "render_seconds": 43.5,
+ "total_seconds": 43.6,
+ "frames": 1665,
+ "outputs": {
+  "silent": "output/render_silent.mp4",
+  "with_reference_audio": "output/render.mp4"
+ },
+ "font": "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",
+ "caption_font_size_px": 46.55,
+ "caption_stroke_px": 6
+}

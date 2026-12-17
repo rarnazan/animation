@@ -1,0 +1,3532 @@
+{
+ "version": 1,
+ "generator": "reconstruction/scenes/build_params.py",
+ "video": {
+  "width": 720,
+  "height": 1280,
+  "fps": 30.0,
+  "frame_count": 1665,
+  "duration_s": 55.5,
+  "source": "analysis/probe.json, analysis/shots.json"
+ },
+ "editing": {
+  "mechanism": "MEC-EDT-001",
+  "used_for_render": "reference_measured",
+  "used_for_render_reason": "Shot içerikleri (mekân, kadraj, karakter, prop) referans shot ID'lerine bağlı DNA'dan geliyor; türetilmiş kesim listesi 3 noktada referanstan sapıyor ve bu shot'lara içerik atanamıyor. Bu yüzden render analysis/shots.json (+SHOTFIX-001 düzeltmesi) kesimlerini kullanır; türetilmiş liste karşılaştırma için kaydedildi.",
+  "reference_cuts": [
+   93,
+   150,
+   210,
+   285,
+   336,
+   381,
+   432,
+   504,
+   605,
+   653,
+   710,
+   777,
+   830,
+   899,
+   962,
+   1047,
+   1104,
+   1170,
+   1220,
+   1260,
+   1305,
+   1383,
+   1488,
+   1535
+  ],
+  "derived_cuts": [
+   93,
+   150,
+   210,
+   283,
+   336,
+   382,
+   434,
+   502,
+   605,
+   652,
+   712,
+   777,
+   828,
+   894,
+   961,
+   1048,
+   1105,
+   1169,
+   1220,
+   1263,
+   1304,
+   1382,
+   1489,
+   1537,
+   1579
+  ],
+  "derived_candidates": [
+   93,
+   150,
+   210,
+   244,
+   283,
+   313,
+   336,
+   367,
+   382,
+   434,
+   502,
+   605,
+   652,
+   712,
+   777,
+   804,
+   828,
+   862,
+   894,
+   929,
+   961,
+   1048,
+   1105,
+   1133,
+   1169,
+   1220,
+   1263,
+   1304,
+   1382,
+   1489,
+   1512,
+   1537,
+   1579
+  ],
+  "derived_vs_reference": {
+   "tolerance_frames": 2,
+   "reference_cut_count": 24,
+   "derived_cut_count": 25,
+   "matched": 22,
+   "unmatched_reference": [
+    899,
+    1260
+   ],
+   "extra_derived": [
+    894,
+    1263,
+    1579
+   ]
+  },
+  "transition_frames": 0
+ },
+ "shots": [
+  {
+   "id": "REC-SHOT-001",
+   "source_shots": [
+    "SHOT-001"
+   ],
+   "start_frame": 0,
+   "end_frame": 92,
+   "start_s": 0.0,
+   "end_s": 3.1,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-001",
+   "location_confidence": "inferred_low",
+   "sub_set": null,
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-001"
+    ],
+    "shot_scale": "MFS",
+    "angle": "low_angle_strong",
+    "move_type": "dolly_in_fast",
+    "dolly_rate_pct_per_s": 15.14,
+    "dolly_rate_confidence": "inferred_low",
+    "dolly_rate_source": "CAM-SHOT-001.scale_rate",
+    "max_scale": 1.255,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron",
+    "subject_x_pct": 45,
+    "head_top_y_pct": 47,
+    "bottom_y_pct": 97,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-001",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     121.9,
+     88.1,
+     66.4
+    ],
+    "target_luma": 93.72,
+    "luma_top_half": 108.7,
+    "luma_bottom_half": 82.8,
+    "saturation_mean": 0.3355,
+    "dominant_colors": [
+     "#c57609",
+     "#3e3b51",
+     "#6e5d84",
+     "#1c1b2d",
+     "#a05b0d",
+     "#b09cab"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-001"
+    ]
+   },
+   "proxy_kind_reason": "ENV-MAP-001 düşük güvenli; ışık ölçümü 'interior_ballroom_blue' -> iç mekân proxy"
+  },
+  {
+   "id": "REC-SHOT-002",
+   "source_shots": [
+    "SHOT-002"
+   ],
+   "start_frame": 93,
+   "end_frame": 149,
+   "start_s": 3.1,
+   "end_s": 5.0,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-001",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "exterior_rooftop_site",
+   "camera": {
+    "source": [
+     "CAM-SHOT-002"
+    ],
+    "shot_scale": "FS",
+    "angle": "eye_level_slight_low",
+    "move_type": "dolly_in_slow",
+    "dolly_rate_pct_per_s": 6.15,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-002.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Mühendis",
+    "subject_x_pct": 63,
+    "head_top_y_pct": 45,
+    "bottom_y_pct": 97,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "muhendis"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-002",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     164.1,
+     125.7,
+     88.9
+    ],
+    "target_luma": 131.18,
+    "luma_top_half": 118.8,
+    "luma_bottom_half": 147.2,
+    "saturation_mean": 0.3931,
+    "dominant_colors": [
+     "#d9a31e",
+     "#9a5c33",
+     "#433752",
+     "#c6bebd",
+     "#d97e60",
+     "#7081a5"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-002"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-003",
+   "source_shots": [
+    "SHOT-003"
+   ],
+   "start_frame": 150,
+   "end_frame": 209,
+   "start_s": 5.0,
+   "end_s": 7.0,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-001",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "exterior_rooftop_site",
+   "camera": {
+    "source": [
+     "CAM-SHOT-003"
+    ],
+    "shot_scale": "WS_object",
+    "angle": "high_angle",
+    "move_type": "push_in_with_vertical",
+    "dolly_rate_pct_per_s": 12.27,
+    "dolly_rate_confidence": "inferred_low",
+    "dolly_rate_source": "CAM-SHOT-003.scale_rate",
+    "max_scale": 1.245,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": null,
+    "subject_x_pct": 50,
+    "head_top_y_pct": null,
+    "bottom_y_pct": null,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-003",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     166.2,
+     150.1,
+     128.1
+    ],
+    "target_luma": 151.95,
+    "luma_top_half": 155.3,
+    "luma_bottom_half": 149.6,
+    "saturation_mean": 0.2875,
+    "dominant_colors": [
+     "#c6bbb7",
+     "#7b93ac",
+     "#db9c1b",
+     "#464a70",
+     "#c5a374",
+     "#9b682b"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-003"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-004",
+   "source_shots": [
+    "SHOT-004"
+   ],
+   "start_frame": 210,
+   "end_frame": 284,
+   "start_s": 7.0,
+   "end_s": 9.5,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-001",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "exterior_rooftop_site",
+   "camera": {
+    "source": [
+     "CAM-SHOT-004"
+    ],
+    "shot_scale": "FS_two_shot",
+    "angle": "eye_level_slight_low",
+    "move_type": "dolly_in_slow",
+    "dolly_rate_pct_per_s": 4.5,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-004.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron+Mühendis",
+    "subject_x_pct": 30,
+    "head_top_y_pct": 37,
+    "bottom_y_pct": 95,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron",
+    "muhendis"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-004",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     184.1,
+     156.3,
+     105.4
+    ],
+    "target_luma": 158.55,
+    "luma_top_half": 158.0,
+    "luma_bottom_half": 159.7,
+    "saturation_mean": 0.409,
+    "dominant_colors": [
+     "#cec1b6",
+     "#eec227",
+     "#d1951c",
+     "#797ab3",
+     "#8f6337",
+     "#3e3a53"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-004"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-005",
+   "source_shots": [
+    "SHOT-005"
+   ],
+   "start_frame": 285,
+   "end_frame": 335,
+   "start_s": 9.5,
+   "end_s": 11.2,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-001",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "exterior_rooftop_site",
+   "camera": {
+    "source": [
+     "CAM-SHOT-005"
+    ],
+    "shot_scale": "FS",
+    "angle": "eye_level_slight_low",
+    "move_type": "dolly_in_slow",
+    "dolly_rate_pct_per_s": 4.35,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-005.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Mühendis",
+    "subject_x_pct": 50,
+    "head_top_y_pct": 30,
+    "bottom_y_pct": 92,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "muhendis"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-005",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     181.9,
+     154.3,
+     99.5
+    ],
+    "target_luma": 156.18,
+    "luma_top_half": 162.2,
+    "luma_bottom_half": 150.5,
+    "saturation_mean": 0.4148,
+    "dominant_colors": [
+     "#cdc2bc",
+     "#dc9f17",
+     "#a67030",
+     "#6f84ab",
+     "#453f53",
+     "#f3ce2e"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-005"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-006",
+   "source_shots": [
+    "SHOT-006"
+   ],
+   "start_frame": 336,
+   "end_frame": 380,
+   "start_s": 11.2,
+   "end_s": 12.7,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-003",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "exterior_panorama_day",
+   "camera": {
+    "source": [
+     "CAM-SHOT-006"
+    ],
+    "shot_scale": "EWS",
+    "angle": "eye_level",
+    "move_type": "push_in_slow",
+    "dolly_rate_pct_per_s": 3.69,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-006.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": null,
+    "subject_x_pct": 55,
+    "head_top_y_pct": null,
+    "bottom_y_pct": null,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-006",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     103.6,
+     164.4,
+     150.9
+    ],
+    "target_luma": 150.48,
+    "luma_top_half": 178.2,
+    "luma_bottom_half": 111.1,
+    "saturation_mean": 0.3086,
+    "dominant_colors": [
+     "#1a822e",
+     "#a1badd",
+     "#70aeaf",
+     "#c4cfe3",
+     "#4d9bc9",
+     "#a8a262"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-006"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-007",
+   "source_shots": [
+    "SHOT-007",
+    "SHOT-008"
+   ],
+   "start_frame": 381,
+   "end_frame": 431,
+   "start_s": 12.7,
+   "end_s": 14.4,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-001",
+   "location_confidence": "observed",
+   "sub_set": "masa-ustu maket seti (ENV-SET-001)",
+   "proxy_kind": "exterior_rooftop_site",
+   "camera": {
+    "source": [
+     "CAM-SHOT-007",
+     "CAM-SHOT-008"
+    ],
+    "shot_scale": "MS",
+    "angle": "eye_level",
+    "move_type": "push_in_very_slow",
+    "dolly_rate_pct_per_s": 1.67,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-007.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Mühendis",
+    "subject_x_pct": 40,
+    "head_top_y_pct": 25,
+    "bottom_y_pct": 62,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "muhendis"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-007",
+     "analysis/lighting_measurements.json:SHOT-008",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     175.25,
+     150.85,
+     95.95
+    ],
+    "target_luma": 152.07,
+    "luma_top_half": 157.95,
+    "luma_bottom_half": 145.85,
+    "saturation_mean": 0.4472,
+    "dominant_colors": [
+     "#eab923",
+     "#ccc2b9",
+     "#c68c17",
+     "#ae885f",
+     "#517eb5",
+     "#4e4142"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-007",
+     "analysis/palette.json:mid_SHOT-008"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-008",
+   "source_shots": [
+    "SHOT-009"
+   ],
+   "start_frame": 432,
+   "end_frame": 503,
+   "start_s": 14.4,
+   "end_s": 16.8,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-001",
+   "location_confidence": "observed",
+   "sub_set": "masa-ustu maket seti (ENV-SET-001)",
+   "proxy_kind": "exterior_rooftop_site",
+   "camera": {
+    "source": [
+     "CAM-SHOT-009"
+    ],
+    "shot_scale": "MS",
+    "angle": "eye_level",
+    "move_type": "lateral_content_right",
+    "dolly_rate_pct_per_s": 4.35,
+    "dolly_rate_confidence": "measured(base)",
+    "dolly_rate_source": "CAM-RULE-001.rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron",
+    "subject_x_pct": 40,
+    "head_top_y_pct": 33,
+    "bottom_y_pct": 70,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-009",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     174.4,
+     147.7,
+     98.5
+    ],
+    "target_luma": 149.83,
+    "luma_top_half": 153.7,
+    "luma_bottom_half": 146.5,
+    "saturation_mean": 0.4549,
+    "dominant_colors": [
+     "#e0a817",
+     "#5d70b0",
+     "#c9bebb",
+     "#a87a3b",
+     "#d8ad61",
+     "#4b414c"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-009"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-009",
+   "source_shots": [
+    "SHOT-010"
+   ],
+   "start_frame": 504,
+   "end_frame": 604,
+   "start_s": 16.8,
+   "end_s": 20.1667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-010"
+    ],
+    "shot_scale": "FS",
+    "angle": "eye_level",
+    "move_type": "static_or_slight_lateral",
+    "dolly_rate_pct_per_s": 4.35,
+    "dolly_rate_confidence": "measured(base)",
+    "dolly_rate_source": "CAM-RULE-001.rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron",
+    "subject_x_pct": 45,
+    "head_top_y_pct": 37,
+    "bottom_y_pct": 80,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-010",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     119.5,
+     96.2,
+     84.7
+    ],
+    "target_luma": 100.3,
+    "luma_top_half": 129.9,
+    "luma_bottom_half": 73.8,
+    "saturation_mean": 0.3576,
+    "dominant_colors": [
+     "#38375b",
+     "#d0861d",
+     "#83562a",
+     "#6d63b1",
+     "#d9cacc",
+     "#35bb61"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-010"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-010",
+   "source_shots": [
+    "SHOT-011"
+   ],
+   "start_frame": 605,
+   "end_frame": 652,
+   "start_s": 20.1667,
+   "end_s": 21.7667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-004",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "exterior_typhoon_night",
+   "camera": {
+    "source": [
+     "CAM-SHOT-011"
+    ],
+    "shot_scale": "EWS",
+    "angle": "low_angle_mild",
+    "move_type": "push_in_slow",
+    "dolly_rate_pct_per_s": 5.87,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-011.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": null,
+    "subject_x_pct": 47,
+    "head_top_y_pct": null,
+    "bottom_y_pct": null,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-011",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     114.4,
+     125.4,
+     147.8
+    ],
+    "target_luma": 124.71,
+    "luma_top_half": 138.5,
+    "luma_bottom_half": 110.9,
+    "saturation_mean": 0.1439,
+    "dominant_colors": [
+     "#9299ae",
+     "#788092",
+     "#5b6478",
+     "#30425c",
+     "#b5bfd5",
+     "#4a658e"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-011"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-011",
+   "source_shots": [
+    "SHOT-012"
+   ],
+   "start_frame": 653,
+   "end_frame": 709,
+   "start_s": 21.7667,
+   "end_s": 23.6667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-005",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "exterior_rain_street",
+   "camera": {
+    "source": [
+     "CAM-SHOT-012"
+    ],
+    "shot_scale": "WS",
+    "angle": "eye_level",
+    "move_type": "push_in_very_slow",
+    "dolly_rate_pct_per_s": 1.65,
+    "dolly_rate_confidence": "inferred_low",
+    "dolly_rate_source": "CAM-SHOT-012.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": null,
+    "subject_x_pct": 50,
+    "head_top_y_pct": null,
+    "bottom_y_pct": null,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-012",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     57.2,
+     68.8,
+     85.4
+    ],
+    "target_luma": 67.5,
+    "luma_top_half": 75.2,
+    "luma_bottom_half": 59.2,
+    "saturation_mean": 0.1519,
+    "dominant_colors": [
+     "#203443",
+     "#0f202d",
+     "#364359",
+     "#52576f",
+     "#697287",
+     "#c89f89"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-012"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-012",
+   "source_shots": [
+    "SHOT-013"
+   ],
+   "start_frame": 710,
+   "end_frame": 776,
+   "start_s": 23.6667,
+   "end_s": 25.9,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-013"
+    ],
+    "shot_scale": "FS",
+    "angle": "eye_level_slight_low",
+    "move_type": "push_in",
+    "dolly_rate_pct_per_s": 5.48,
+    "dolly_rate_confidence": "inferred_low",
+    "dolly_rate_source": "CAM-SHOT-013.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron",
+    "subject_x_pct": 40,
+    "head_top_y_pct": 48,
+    "bottom_y_pct": 85,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-013",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     85.1,
+     63.4,
+     61.2
+    ],
+    "target_luma": 67.88,
+    "luma_top_half": 66.3,
+    "luma_bottom_half": 73.0,
+    "saturation_mean": 0.2847,
+    "dominant_colors": [
+     "#252b67",
+     "#1e1b2f",
+     "#644025",
+     "#a56b16",
+     "#807072",
+     "#b78cdc"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-013"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-013",
+   "source_shots": [
+    "SHOT-014"
+   ],
+   "start_frame": 777,
+   "end_frame": 829,
+   "start_s": 25.9,
+   "end_s": 27.6667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-014"
+    ],
+    "shot_scale": "FS_group",
+    "angle": "eye_level_slight_low",
+    "move_type": "push_in_slow",
+    "dolly_rate_pct_per_s": 5.04,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-014.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron+2 işçi",
+    "subject_x_pct": 45,
+    "head_top_y_pct": 37,
+    "bottom_y_pct": 78,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "isci",
+    "patron",
+    "isci"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-014",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     92.0,
+     71.7,
+     70.8
+    ],
+    "target_luma": 75.95,
+    "luma_top_half": 90.9,
+    "luma_bottom_half": 64.4,
+    "saturation_mean": 0.3083,
+    "dominant_colors": [
+     "#1e214d",
+     "#a46815",
+     "#45312d",
+     "#2c3da0",
+     "#766265",
+     "#cabec9"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-014"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-014",
+   "source_shots": [
+    "SHOT-015"
+   ],
+   "start_frame": 830,
+   "end_frame": 898,
+   "start_s": 27.6667,
+   "end_s": 29.9667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-015"
+    ],
+    "shot_scale": "FS_group",
+    "angle": "eye_level_slight_low",
+    "move_type": "unknown",
+    "dolly_rate_pct_per_s": 4.35,
+    "dolly_rate_confidence": "measured(base)",
+    "dolly_rate_source": "CAM-RULE-001.rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron+Mühendis+işçi",
+    "subject_x_pct": 50,
+    "head_top_y_pct": 30,
+    "bottom_y_pct": 80,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron",
+    "muhendis",
+    "isci"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-015",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     93.9,
+     72.6,
+     69.0
+    ],
+    "target_luma": 76.83,
+    "luma_top_half": 93.2,
+    "luma_bottom_half": 63.8,
+    "saturation_mean": 0.2999,
+    "dominant_colors": [
+     "#292545",
+     "#b27417",
+     "#774613",
+     "#715e60",
+     "#2a419d",
+     "#bcbcd3"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-015"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-015",
+   "source_shots": [
+    "SHOT-016"
+   ],
+   "start_frame": 899,
+   "end_frame": 961,
+   "start_s": 29.9667,
+   "end_s": 32.0667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-006",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "exterior_day_street",
+   "camera": {
+    "source": [
+     "CAM-SHOT-016"
+    ],
+    "shot_scale": "WS",
+    "angle": "eye_level",
+    "move_type": "tilt_up_or_crane",
+    "dolly_rate_pct_per_s": 4.35,
+    "dolly_rate_confidence": "measured(base)",
+    "dolly_rate_source": "CAM-RULE-001.rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "2 küçük karakter",
+    "subject_x_pct": 65,
+    "head_top_y_pct": 50,
+    "bottom_y_pct": 72,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "turist_teal",
+    "turist_green"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-016",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     77.6,
+     103.2,
+     125.0
+    ],
+    "target_luma": 99.32,
+    "luma_top_half": 130.7,
+    "luma_bottom_half": 65.4,
+    "saturation_mean": 0.2789,
+    "dominant_colors": [
+     "#192d58",
+     "#304e26",
+     "#4c5882",
+     "#5b9dd8",
+     "#b3bfd2",
+     "#8d8c65"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-016"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-016",
+   "source_shots": [
+    "SHOT-017"
+   ],
+   "start_frame": 962,
+   "end_frame": 1046,
+   "start_s": 32.0667,
+   "end_s": 34.9,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-017"
+    ],
+    "shot_scale": "FS_two_shot",
+    "angle": "eye_level_slight_low",
+    "move_type": "push_in_slow",
+    "dolly_rate_pct_per_s": 4.25,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-017.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron+Mühendis",
+    "subject_x_pct": 50,
+    "head_top_y_pct": 30,
+    "bottom_y_pct": 75,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron",
+    "muhendis"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-017",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     118.3,
+     93.4,
+     80.1
+    ],
+    "target_luma": 97.69,
+    "luma_top_half": 117.7,
+    "luma_bottom_half": 80.9,
+    "saturation_mean": 0.3631,
+    "dominant_colors": [
+     "#312f54",
+     "#d08e1c",
+     "#915a1c",
+     "#6e5f66",
+     "#435aba",
+     "#cdc2bf"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-017"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-017",
+   "source_shots": [
+    "SHOT-018"
+   ],
+   "start_frame": 1047,
+   "end_frame": 1103,
+   "start_s": 34.9,
+   "end_s": 36.8,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-018"
+    ],
+    "shot_scale": "FS",
+    "angle": "eye_level_slight_low",
+    "move_type": "unknown",
+    "dolly_rate_pct_per_s": 4.35,
+    "dolly_rate_confidence": "measured(base)",
+    "dolly_rate_source": "CAM-RULE-001.rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron",
+    "subject_x_pct": 55,
+    "head_top_y_pct": 33,
+    "bottom_y_pct": 80,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-018",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     122.2,
+     92.7,
+     75.6
+    ],
+    "target_luma": 97.79,
+    "luma_top_half": 115.3,
+    "luma_bottom_half": 83.9,
+    "saturation_mean": 0.3768,
+    "dominant_colors": [
+     "#342e45",
+     "#a2671e",
+     "#d8941d",
+     "#2a3788",
+     "#6b5961",
+     "#b299c1"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-018"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-018",
+   "source_shots": [
+    "SHOT-019"
+   ],
+   "start_frame": 1104,
+   "end_frame": 1169,
+   "start_s": 36.8,
+   "end_s": 39.0,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": "kaide maket + KULE/TOP panosu (ENV-SET-002)",
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-019"
+    ],
+    "shot_scale": "FS",
+    "angle": "eye_level_slight_low",
+    "move_type": "push_in_very_slow",
+    "dolly_rate_pct_per_s": 2.54,
+    "dolly_rate_confidence": "inferred_low",
+    "dolly_rate_source": "CAM-SHOT-019.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Mühendis",
+    "subject_x_pct": 30,
+    "head_top_y_pct": 30,
+    "bottom_y_pct": 95,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "muhendis"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-019",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     92.9,
+     82.6,
+     90.0
+    ],
+    "target_luma": 85.34,
+    "luma_top_half": 103.2,
+    "luma_bottom_half": 69.9,
+    "saturation_mean": 0.3563,
+    "dominant_colors": [
+     "#373247",
+     "#212e79",
+     "#c88415",
+     "#7d5b39",
+     "#2d57b1",
+     "#b1bec4"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-019"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-019",
+   "source_shots": [
+    "SHOT-020"
+   ],
+   "start_frame": 1170,
+   "end_frame": 1219,
+   "start_s": 39.0,
+   "end_s": 40.6667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-020"
+    ],
+    "shot_scale": "FS",
+    "angle": "eye_level_slight_low",
+    "move_type": "dolly_in_slow",
+    "dolly_rate_pct_per_s": 4.26,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-020.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron",
+    "subject_x_pct": 50,
+    "head_top_y_pct": 38,
+    "bottom_y_pct": 97,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-020",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     119.2,
+     89.9,
+     73.6
+    ],
+    "target_luma": 94.86,
+    "luma_top_half": 115.8,
+    "luma_bottom_half": 77.8,
+    "saturation_mean": 0.3758,
+    "dominant_colors": [
+     "#2e2e55",
+     "#d08b15",
+     "#915b1e",
+     "#5e5464",
+     "#614ec0",
+     "#c9bdba"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-020"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-020",
+   "source_shots": [
+    "SHOT-021"
+   ],
+   "start_frame": 1220,
+   "end_frame": 1259,
+   "start_s": 40.6667,
+   "end_s": 42.0,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": "kaide maket + KULE/TOP panosu (ENV-SET-002)",
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-021"
+    ],
+    "shot_scale": "FS",
+    "angle": "eye_level_slight_low",
+    "move_type": "dolly_in_slow",
+    "dolly_rate_pct_per_s": 4.8,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-021.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Mühendis",
+    "subject_x_pct": 40,
+    "head_top_y_pct": 30,
+    "bottom_y_pct": 95,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "muhendis"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-021",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     92.9,
+     83.7,
+     89.0
+    ],
+    "target_luma": 86.06,
+    "luma_top_half": 104.7,
+    "luma_bottom_half": 69.4,
+    "saturation_mean": 0.3579,
+    "dominant_colors": [
+     "#353249",
+     "#1f3a96",
+     "#c88413",
+     "#855c30",
+     "#4277ba",
+     "#d5d2c9"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-021"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-021",
+   "source_shots": [
+    "SHOT-022"
+   ],
+   "start_frame": 1260,
+   "end_frame": 1304,
+   "start_s": 42.0,
+   "end_s": 43.5,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-022"
+    ],
+    "shot_scale": "FS_group",
+    "angle": "eye_level_slight_high",
+    "move_type": "push_in_very_slow",
+    "dolly_rate_pct_per_s": 2.53,
+    "dolly_rate_confidence": "inferred_low",
+    "dolly_rate_source": "CAM-SHOT-022.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "4 turist",
+    "subject_x_pct": 50,
+    "head_top_y_pct": 35,
+    "bottom_y_pct": 75,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "turist_teal",
+    "turist_pink",
+    "turist_green",
+    "turist_orange"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-022",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     57.0,
+     64.0,
+     92.5
+    ],
+    "target_luma": 64.59,
+    "luma_top_half": 68.4,
+    "luma_bottom_half": 62.0,
+    "saturation_mean": 0.2535,
+    "dominant_colors": [
+     "#27233b",
+     "#1b296c",
+     "#3b5480",
+     "#5a4e46",
+     "#b69c5e",
+     "#1758ae"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-022"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-022",
+   "source_shots": [
+    "SHOT-023"
+   ],
+   "start_frame": 1305,
+   "end_frame": 1382,
+   "start_s": 43.5,
+   "end_s": 46.1,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-002",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_observatory",
+   "camera": {
+    "source": [
+     "CAM-SHOT-023"
+    ],
+    "shot_scale": "MFS",
+    "angle": "eye_level_slight_low",
+    "move_type": "dolly_in_slow",
+    "dolly_rate_pct_per_s": 3.85,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-023.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron",
+    "subject_x_pct": 45,
+    "head_top_y_pct": 38,
+    "bottom_y_pct": 90,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-023",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     127.3,
+     97.1,
+     76.2
+    ],
+    "target_luma": 102.01,
+    "luma_top_half": 120.6,
+    "luma_bottom_half": 86.9,
+    "saturation_mean": 0.3853,
+    "dominant_colors": [
+     "#363149",
+     "#d48f1a",
+     "#946022",
+     "#364281",
+     "#e0d4c0",
+     "#8a5cb1"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-023"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-023",
+   "source_shots": [
+    "SHOT-024"
+   ],
+   "start_frame": 1383,
+   "end_frame": 1487,
+   "start_s": 46.1,
+   "end_s": 49.6,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-007",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_ticket_booth",
+   "camera": {
+    "source": [
+     "CAM-SHOT-024"
+    ],
+    "shot_scale": "WS_group",
+    "angle": "eye_level_slight_high",
+    "move_type": "dolly_in_fast",
+    "dolly_rate_pct_per_s": 22.04,
+    "dolly_rate_confidence": "inferred_low",
+    "dolly_rate_source": "CAM-SHOT-024.scale_rate",
+    "max_scale": 1.212,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Bilet gişesi+turistler",
+    "subject_x_pct": 50,
+    "head_top_y_pct": 45,
+    "bottom_y_pct": 90,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron",
+    "turist_yellow",
+    "turist_teal"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-024",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     128.0,
+     98.9,
+     82.7
+    ],
+    "target_luma": 103.89,
+    "luma_top_half": 121.6,
+    "luma_bottom_half": 89.9,
+    "saturation_mean": 0.3892,
+    "dominant_colors": [
+     "#393553",
+     "#d28d15",
+     "#91653f",
+     "#386eb0",
+     "#cec3ba",
+     "#d12925"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-024"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-024",
+   "source_shots": [
+    "SHOT-025"
+   ],
+   "start_frame": 1488,
+   "end_frame": 1534,
+   "start_s": 49.6,
+   "end_s": 51.1667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-007",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_ticket_booth",
+   "camera": {
+    "source": [
+     "CAM-SHOT-025"
+    ],
+    "shot_scale": "MCU_group",
+    "angle": "eye_level",
+    "move_type": "push_in_slow",
+    "dolly_rate_pct_per_s": 3.65,
+    "dolly_rate_confidence": "measured",
+    "dolly_rate_source": "CAM-SHOT-025.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Turistler",
+    "subject_x_pct": 55,
+    "head_top_y_pct": 35,
+    "bottom_y_pct": 70,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "turist_teal",
+    "turist_yellow",
+    "turist_pink"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-025",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     130.0,
+     123.5,
+     124.8
+    ],
+    "target_luma": 124.95,
+    "luma_top_half": 119.4,
+    "luma_bottom_half": 131.8,
+    "saturation_mean": 0.2472,
+    "dominant_colors": [
+     "#1e1f44",
+     "#97b8cf",
+     "#e5d0ae",
+     "#767277",
+     "#913d23",
+     "#daa646"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-025"
+    ]
+   }
+  },
+  {
+   "id": "REC-SHOT-025",
+   "source_shots": [
+    "SHOT-026"
+   ],
+   "start_frame": 1535,
+   "end_frame": 1664,
+   "start_s": 51.1667,
+   "end_s": 55.5,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "location": "ENV-LOC-007",
+   "location_confidence": "observed",
+   "sub_set": null,
+   "proxy_kind": "interior_ticket_booth",
+   "camera": {
+    "source": [
+     "CAM-SHOT-026"
+    ],
+    "shot_scale": "MS",
+    "angle": "eye_level",
+    "move_type": "push_in_then_tilt_up",
+    "dolly_rate_pct_per_s": 2.31,
+    "dolly_rate_confidence": "inferred_low",
+    "dolly_rate_source": "CAM-SHOT-026.scale_rate",
+    "max_scale": null,
+    "curve": "linear (MEC-CAM-001, easing yok)",
+    "horizon_y_pct": [
+     55,
+     62
+    ]
+   },
+   "framing": {
+    "subject": "Patron (gişe arkası)",
+    "subject_x_pct": 45,
+    "head_top_y_pct": 44,
+    "bottom_y_pct": 60,
+    "two_subject_x_pct": [
+     30,
+     70
+    ]
+   },
+   "cast": [
+    "patron"
+   ],
+   "grade": {
+    "source": [
+     "analysis/lighting_measurements.json:SHOT-026",
+     "MEC-LGT-001"
+    ],
+    "target_mean_rgb": [
+     176.2,
+     106.3,
+     73.2
+    ],
+    "target_luma": 118.77,
+    "luma_top_half": 117.9,
+    "luma_bottom_half": 128.9,
+    "saturation_mean": 0.5078,
+    "dominant_colors": [
+     "#d9241f",
+     "#d79315",
+     "#dcc8b4",
+     "#b06d2d",
+     "#3a458d",
+     "#663e2c"
+    ],
+    "dominant_source": [
+     "analysis/palette.json:mid_SHOT-026"
+    ]
+   }
+  }
+ ],
+ "characters": {
+  "template": {
+   "source": "CHR-TMPL-001",
+   "head_aspect_h_over_w": 0.89,
+   "limb_thickness_HU": 0.083,
+   "hand_diameter_HU": 0.14,
+   "face_fill_rgb": [
+    254,
+    250,
+    234
+   ],
+   "arm_length_HU": 0.9,
+   "outline_thin_ratio_h": 0.0047,
+   "outline_thick_ratio_h": 0.0082,
+   "outline_thick_side": "sol/sol-alt (MEC-STY-001)",
+   "cast_shadow": false,
+   "cheek_hex": "#ffe0d8",
+   "green_face_hex": "#afdc78"
+  },
+  "patron": {
+   "source": "CHR-CAST-001",
+   "body_light": "#ac4de9",
+   "body_dark": "#961fe5",
+   "tie": "#fccd30",
+   "boutonniere": "#d82d37",
+   "hair_young": "#1f192e",
+   "hair_old": "#a6a3a9",
+   "body_width_HU": 0.96,
+   "body_visible_height_HU": 1.12,
+   "leg_length_HU": 1.2,
+   "chin_to_feet_HU": 2.33,
+   "total_height_HU": 3.2,
+   "mustache": true
+  },
+  "muhendis": {
+   "source": "CHR-CAST-002",
+   "body_light": "#57b2f9",
+   "body_dark": "#2887eb",
+   "helmet": "#f7f3e7",
+   "glasses": true,
+   "hair": "#1f192e",
+   "body_width_HU": 0.6,
+   "body_visible_height_HU": 1.35,
+   "leg_length_HU": 1.43,
+   "chin_to_feet_HU": 2.79,
+   "total_height_HU": 3.68
+  },
+  "isci": {
+   "source": "CHR-CAST-003",
+   "body_light": "#fe823c",
+   "body_dark": "#1d56e8",
+   "helmet": "#fcbd18",
+   "body_width_HU": 0.78,
+   "body_visible_height_HU": 1.235,
+   "leg_length_HU": 1.315,
+   "chin_to_feet_HU": 2.55,
+   "total_height_HU": 3.44
+  },
+  "turist_yellow": {
+   "source": "CHR-CAST-004.variant_yellow",
+   "body_light": "#fdc90e",
+   "body_dark": "#fd4626",
+   "hat": "#fd4626",
+   "body_width_HU": 0.78,
+   "body_visible_height_HU": 1.235,
+   "leg_length_HU": 1.315,
+   "chin_to_feet_HU": 2.55,
+   "total_height_HU": 3.44
+  },
+  "turist_teal": {
+   "source": "CHR-CAST-004.variant_teal",
+   "body_light": "#18eac6",
+   "body_dark": "#28e8d6",
+   "hat": null,
+   "body_width_HU": 0.78,
+   "body_visible_height_HU": 1.235,
+   "leg_length_HU": 1.315,
+   "chin_to_feet_HU": 2.55,
+   "total_height_HU": 3.44
+  },
+  "turist_orange": {
+   "source": "CHR-CAST-004.variant_orange",
+   "body_light": "#fc8e45",
+   "body_dark": "#fe8638",
+   "hat": null,
+   "body_width_HU": 0.78,
+   "body_visible_height_HU": 1.235,
+   "leg_length_HU": 1.315,
+   "chin_to_feet_HU": 2.55,
+   "total_height_HU": 3.44
+  },
+  "turist_pink": {
+   "source": "CHR-CAST-004.variant_pink",
+   "body_light": "#f83b69",
+   "body_dark": "#f83b69",
+   "hat": null,
+   "body_width_HU": 0.78,
+   "body_visible_height_HU": 1.235,
+   "leg_length_HU": 1.315,
+   "chin_to_feet_HU": 2.55,
+   "total_height_HU": 3.44
+  },
+  "turist_green": {
+   "source": "CHR-CAST-004.variant_green",
+   "body_light": "#37cc34",
+   "body_dark": "#37cc34",
+   "hat": null,
+   "body_width_HU": 0.78,
+   "body_visible_height_HU": 1.235,
+   "leg_length_HU": 1.315,
+   "chin_to_feet_HU": 2.55,
+   "total_height_HU": 3.44
+  },
+  "turist_purple": {
+   "source": "CHR-CAST-004.variant_purple",
+   "body_light": "#8d32e8",
+   "body_dark": "#2d73d7",
+   "hat": "#2d73d7",
+   "body_width_HU": 0.78,
+   "body_visible_height_HU": 1.235,
+   "leg_length_HU": 1.315,
+   "chin_to_feet_HU": 2.55,
+   "total_height_HU": 3.44
+  }
+ },
+ "camera": {
+  "mechanism": "MEC-CAM-001",
+  "base_rate_pct_per_s": 4.35,
+  "drift": 0,
+  "shake": {
+   "mechanism": "MEC-FXS-001",
+   "onset_frame": 408,
+   "amp_frame_width": 0.0233,
+   "decay_frames": 11,
+   "fracture_frame": 426
+  }
+ },
+ "oscillation": {
+  "mechanism": "MEC-OSC-001",
+  "period_frames": 88.4,
+  "f_max": 716.3,
+  "amplitude_by_source_shot": {
+   "SHOT-013": 0.1503,
+   "SHOT-014": 0.2539,
+   "SHOT-015": 0.2295
+  },
+  "damping_zeta": 0.0,
+  "counter": {
+   "v0": 34,
+   "v1": 100,
+   "color_switch_value": 91,
+   "visible_in": "SHOT-013",
+   "bbox": [
+    0.37,
+    0.25,
+    0.85,
+    0.39
+   ],
+   "bbox_source": "ENV-PROP-010"
+  }
+ },
+ "balance_board": {
+  "mechanism": "MEC-REA-001",
+  "f0": 1036,
+  "f_peak": 1061,
+  "peak_deg": 24.3,
+  "settle_frames": 37,
+  "lag_frames": 9,
+  "gain": -0.292,
+  "residual_deg": -4.0,
+  "visible_in": [
+   "SHOT-017",
+   "SHOT-018"
+  ],
+  "board_bbox_shot017": [
+   0.08,
+   0.74,
+   0.55,
+   0.84
+  ],
+  "board_bbox_source": "ENV-PROP-012",
+  "end_val": 3.3
+ },
+ "timelapse": {
+  "mechanism": "MEC-TLP-001",
+  "f_start": 504,
+  "f_end": 604,
+  "chip_speed_px_per_frame_720": -11.62,
+  "ramp_in": 6,
+  "ramp_out": 4,
+  "step_period_frames": 7.8,
+  "years": [
+   2004,
+   2007,
+   2010,
+   2013,
+   2015
+  ],
+  "hair_from": "#1f192e",
+  "hair_to": "#a6a3a9",
+  "hair_f0": 540.0,
+  "hair_f1": 580.0,
+  "chip_colors": [
+   "kırmızı",
+   "mor",
+   "yeşil",
+   "kırmızı-turuncu",
+   "mavi"
+  ],
+  "chip_y_band": "≈0.12-0.25 H (ENV-PROP-009)"
+ },
+ "model_sway": {
+  "mechanism": "MEC-OSC-002",
+  "period_frames": 47.5,
+  "theta0_deg": 10.285,
+  "growth_per_frame": 0.009,
+  "green_face_frame": 474,
+  "visible_in": "SHOT-009",
+  "f0": 440
+ },
+ "captions": {
+  "mechanism": "MEC-CAP-001",
+  "lead_frames": 2,
+  "pop_s0": 1.089,
+  "pop_frames": 3,
+  "pop_power_p": 1.8,
+  "center_x_ratio": 0.499,
+  "center_y_ratio": 0.695,
+  "x_height_ratio_h": 0.02,
+  "stroke_ratio_h": 0.0043,
+  "tail_s": 1.8,
+  "fill": "#FFFFFF",
+  "stroke_color": "#000000",
+  "track": [
+   [
+    "Tepende",
+    0,
+    22
+   ],
+   [
+    "660",
+    22,
+    45
+   ],
+   [
+    "ton",
+    45,
+    51
+   ],
+   [
+    "sallanıyor.",
+    51,
+    75
+   ],
+   [
+    "Ya",
+    75,
+    77
+   ],
+   [
+    "düşerse?",
+    77,
+    99
+   ],
+   [
+    "Bu",
+    99,
+    103
+   ],
+   [
+    "mühendis",
+    103,
+    118
+   ],
+   [
+    "dünyanın",
+    118,
+    134
+   ],
+   [
+    "en",
+    134,
+    141
+   ],
+   [
+    "yüksek",
+    141,
+    150
+   ],
+   [
+    "binasının",
+    150,
+    163
+   ],
+   [
+    "tepesine",
+    163,
+    178
+   ],
+   [
+    "dev",
+    178,
+    186
+   ],
+   [
+    "bir",
+    186,
+    194
+   ],
+   [
+    "top",
+    194,
+    195
+   ],
+   [
+    "asıyor.",
+    195,
+    214
+   ],
+   [
+    "Patron",
+    214,
+    221
+   ],
+   [
+    "deliye",
+    221,
+    231
+   ],
+   [
+    "dönüyor.",
+    231,
+    246
+   ],
+   [
+    "Binayı",
+    246,
+    255
+   ],
+   [
+    "başımıza",
+    255,
+    267
+   ],
+   [
+    "mı",
+    267,
+    270
+   ],
+   [
+    "yıkacaksın?",
+    270,
+    288
+   ],
+   [
+    "Mühendis",
+    288,
+    300
+   ],
+   [
+    "sakin.",
+    300,
+    315
+   ],
+   [
+    "Güvenin",
+    315,
+    327
+   ],
+   [
+    "bana.",
+    327,
+    344
+   ],
+   [
+    "Yıl",
+    344,
+    350
+   ],
+   [
+    "2004.",
+    350,
+    374
+   ],
+   [
+    "Taiwan.",
+    374,
+    386
+   ],
+   [
+    "Kuleyi",
+    386,
+    395
+   ],
+   [
+    "sert",
+    395,
+    400
+   ],
+   [
+    "yapsan",
+    400,
+    411
+   ],
+   [
+    "deprem",
+    411,
+    423
+   ],
+   [
+    "kırar.",
+    423,
+    437
+   ],
+   [
+    "Esnek",
+    437,
+    445
+   ],
+   [
+    "yapsan",
+    445,
+    456
+   ],
+   [
+    "rüzgarda",
+    456,
+    470
+   ],
+   [
+    "gemi",
+    470,
+    480
+   ],
+   [
+    "gibi",
+    480,
+    485
+   ],
+   [
+    "sallanır.",
+    485,
+    509
+   ],
+   [
+    "Patron",
+    509,
+    518
+   ],
+   [
+    "11",
+    518,
+    528
+   ],
+   [
+    "yıl",
+    528,
+    536
+   ],
+   [
+    "boyunca",
+    536,
+    548
+   ],
+   [
+    "topun",
+    548,
+    558
+   ],
+   [
+    "yanından",
+    558,
+    569
+   ],
+   [
+    "parmak",
+    569,
+    580
+   ],
+   [
+    "ucunda",
+    580,
+    588
+   ],
+   [
+    "geçiyor.",
+    588,
+    612
+   ],
+   [
+    "Derken",
+    612,
+    622
+   ],
+   [
+    "tayfun",
+    622,
+    634
+   ],
+   [
+    "bastırıyor.",
+    634,
+    657
+   ],
+   [
+    "Aşağıda",
+    657,
+    668
+   ],
+   [
+    "ağaçlar",
+    668,
+    680
+   ],
+   [
+    "kökünden",
+    680,
+    693
+   ],
+   [
+    "sökülüyor.",
+    693,
+    716
+   ],
+   [
+    "Yukarıda",
+    716,
+    728
+   ],
+   [
+    "top",
+    728,
+    733
+   ],
+   [
+    "tam",
+    733,
+    741
+   ],
+   [
+    "1",
+    741,
+    750
+   ],
+   [
+    "metre",
+    750,
+    757
+   ],
+   [
+    "savruluyor.",
+    757,
+    780
+   ],
+   [
+    "Patron",
+    780,
+    788
+   ],
+   [
+    "bağırıyor.",
+    788,
+    807
+   ],
+   [
+    "Bağlayın",
+    807,
+    820
+   ],
+   [
+    "şunu!",
+    820,
+    830
+   ],
+   [
+    "Mühendis",
+    830,
+    843
+   ],
+   [
+    "önüne",
+    843,
+    851
+   ],
+   [
+    "atlıyor.",
+    851,
+    863
+   ],
+   [
+    "Sakın",
+    863,
+    879
+   ],
+   [
+    "dokunmayın!",
+    879,
+    903
+   ],
+   [
+    "Fırtına",
+    903,
+    913
+   ],
+   [
+    "diniyor.",
+    913,
+    932
+   ],
+   [
+    "Kule",
+    932,
+    936
+   ],
+   [
+    "yerli",
+    936,
+    948
+   ],
+   [
+    "yerinde.",
+    948,
+    967
+   ],
+   [
+    "Mühendis",
+    967,
+    978
+   ],
+   [
+    "patronu",
+    978,
+    989
+   ],
+   [
+    "denge",
+    989,
+    998
+   ],
+   [
+    "tahtasına",
+    998,
+    1010
+   ],
+   [
+    "çıkarıp",
+    1010,
+    1022
+   ],
+   [
+    "hafifçe",
+    1022,
+    1035
+   ],
+   [
+    "itiyor.",
+    1035,
+    1052
+   ],
+   [
+    "Adam",
+    1052,
+    1056
+   ],
+   [
+    "düşmemek",
+    1056,
+    1072
+   ],
+   [
+    "için",
+    1072,
+    1077
+   ],
+   [
+    "öbür",
+    1077,
+    1086
+   ],
+   [
+    "yana",
+    1086,
+    1091
+   ],
+   [
+    "yatıyor.",
+    1091,
+    1109
+   ],
+   [
+    "Top",
+    1109,
+    1111
+   ],
+   [
+    "da",
+    1111,
+    1116
+   ],
+   [
+    "bunu",
+    1116,
+    1119
+   ],
+   [
+    "yapıyor.",
+    1119,
+    1137
+   ],
+   [
+    "Kule",
+    1137,
+    1143
+   ],
+   [
+    "sağa,",
+    1143,
+    1157
+   ],
+   [
+    "o",
+    1157,
+    1160
+   ],
+   [
+    "sola.",
+    1160,
+    1175
+   ],
+   [
+    "Yani",
+    1175,
+    1181
+   ],
+   [
+    "o",
+    1181,
+    1189
+   ],
+   [
+    "olmasa",
+    1189,
+    1197
+   ],
+   [
+    "yıkılacaktık.",
+    1197,
+    1224
+   ],
+   [
+    "Yok,",
+    1224,
+    1239
+   ],
+   [
+    "kule",
+    1239,
+    1241
+   ],
+   [
+    "yine",
+    1241,
+    1247
+   ],
+   [
+    "dururdu.",
+    1247,
+    1266
+   ],
+   [
+    "Ama",
+    1266,
+    1271
+   ],
+   [
+    "hepimizi",
+    1271,
+    1281
+   ],
+   [
+    "deniz",
+    1281,
+    1290
+   ],
+   [
+    "tutardı.",
+    1290,
+    1312
+   ],
+   [
+    "4",
+    1312,
+    1320
+   ],
+   [
+    "milyon",
+    1320,
+    1329
+   ],
+   [
+    "doları",
+    1329,
+    1336
+   ],
+   [
+    "midemiz",
+    1336,
+    1349
+   ],
+   [
+    "bulanmasın",
+    1349,
+    1362
+   ],
+   [
+    "diye",
+    1362,
+    1366
+   ],
+   [
+    "mi",
+    1366,
+    1370
+   ],
+   [
+    "verdim?",
+    1370,
+    1390
+   ],
+   [
+    "Bugün",
+    1390,
+    1398
+   ],
+   [
+    "insanlar",
+    1398,
+    1413
+   ],
+   [
+    "o",
+    1413,
+    1421
+   ],
+   [
+    "topu",
+    1421,
+    1428
+   ],
+   [
+    "görmek",
+    1428,
+    1437
+   ],
+   [
+    "için",
+    1437,
+    1445
+   ],
+   [
+    "Taipei",
+    1445,
+    1457
+   ],
+   [
+    "101",
+    1457,
+    1466
+   ],
+   [
+    "'e",
+    1466,
+    1469
+   ],
+   [
+    "bilet",
+    1469,
+    1476
+   ],
+   [
+    "alıyor.",
+    1476,
+    1493
+   ],
+   [
+    "Biri",
+    1493,
+    1499
+   ],
+   [
+    "soruyor.",
+    1499,
+    1515
+   ],
+   [
+    "Ya",
+    1515,
+    1517
+   ],
+   [
+    "düşerse?",
+    1517,
+    1541
+   ],
+   [
+    "Patron",
+    1541,
+    1551
+   ],
+   [
+    "bileti",
+    1551,
+    1561
+   ],
+   [
+    "uzatıyor.",
+    1561,
+    1587
+   ],
+   [
+    "Güvenin",
+    1587,
+    1595
+   ],
+   [
+    "bana.",
+    1595,
+    1611
+   ]
+  ],
+  "text_source": "analysis/transcript.json words (faster-whisper); rakamlar rakam olarak kaldı"
+ },
+ "props": {
+  "sphere": {
+   "source": "ENV-PROP-001",
+   "screen_coverage_range": [
+    0.167,
+    0.393
+   ],
+   "label": "660 TON",
+   "gold": [
+    "#bb6e1c",
+    "#e0a522",
+    "#7d4f29"
+   ]
+  },
+  "counter": {
+   "v0": 34,
+   "v1": 100,
+   "color_switch_value": 91,
+   "visible_in": "SHOT-013",
+   "bbox": [
+    0.37,
+    0.25,
+    0.85,
+    0.39
+   ],
+   "bbox_source": "ENV-PROP-010"
+  },
+  "arrow_board": {
+   "source": "ENV-PROP-013",
+   "board_bbox": [
+    0.62,
+    0.31,
+    0.95,
+    0.7
+   ],
+   "pedestal_bbox": [
+    0.62,
+    0.62,
+    0.8,
+    0.92
+   ],
+   "shots": [
+    "SHOT-019",
+    "SHOT-021"
+   ]
+  },
+  "invoice": {
+   "source": "ENV-PROP-015",
+   "bbox": [
+    0.7,
+    0.47,
+    0.92,
+    0.65
+   ],
+   "text": [
+    "FATURA",
+    "1 ADET TOP",
+    "$4.000.000"
+   ],
+   "shots": [
+    "SHOT-023"
+   ]
+  },
+  "lasso": {
+   "source": "ENV-PROP-011",
+   "bbox": [
+    0.2,
+    0.2,
+    0.65,
+    0.8
+   ],
+   "shots": [
+    "SHOT-014"
+   ]
+  },
+  "models": {
+   "source": "ENV-PROP-007",
+   "grey_bbox": [
+    0.14,
+    0.47,
+    0.28,
+    0.75
+   ],
+   "green_bbox": [
+    0.68,
+    0.47,
+    0.8,
+    0.75
+   ],
+   "shots": [
+    "SHOT-007",
+    "SHOT-008",
+    "SHOT-009"
+   ]
+  },
+  "fan": {
+   "source": "ENV-PROP-008",
+   "bbox": [
+    0.72,
+    0.55,
+    0.9,
+    0.75
+   ],
+   "shots": [
+    "SHOT-009"
+   ]
+  },
+  "year_chips": {
+   "source": "ENV-PROP-009",
+   "y_band": [
+    0.12,
+    0.25
+   ]
+  },
+  "floor_text_A": {
+   "source": "ENV-PROP-006",
+   "text": "DİKKAT ASKIDA YÜK",
+   "bbox": [
+    0.05,
+    0.82,
+    1.0,
+    1.0
+   ]
+  },
+  "floor_text_B": {
+   "source": "ENV-PROP-018",
+   "text": "TAIPEI 101",
+   "y_band": [
+    0.85,
+    1.0
+   ]
+  },
+  "title_2004": {
+   "source": "ENV-PROP-019",
+   "bbox": [
+    0.08,
+    0.57,
+    0.4,
+    0.68
+   ],
+   "lines": [
+    "TAYVAN",
+    "2004"
+   ]
+  },
+  "tower_bbox": {
+   "SHOT-006": [
+    0.4,
+    0.22,
+    0.62,
+    0.66
+   ],
+   "SHOT-011": [
+    0.42,
+    0.25,
+    0.62,
+    0.68
+   ],
+   "SHOT-016": [
+    0.58,
+    0.05,
+    0.75,
+    0.55
+   ]
+  },
+  "tree_fall_frame": 705,
+  "booth": {
+   "source": "ENV-PROP-016",
+   "sign_bbox_026": [
+    0.0,
+    0.17,
+    0.32,
+    0.32
+   ],
+   "plate_bbox_026": [
+    0.2,
+    0.82,
+    0.62,
+    0.97
+   ],
+   "counter_y_026": [
+    0.66,
+    1.0
+   ]
+  },
+  "info_prop_rule": {
+   "source": "MEC-PRP-001",
+   "placement": "karakter MG merkez/sol, prop MG sağ (SHOT-013,019,021,023)"
+  }
+ },
+ "style": {
+  "mechanism": "MEC-STY-001",
+  "layer_order": [
+   "env_proxy",
+   "char_card_unlit",
+   "caption_2d"
+  ],
+  "env_outline": false,
+  "char_outline": true
+ },
+ "render_assumptions": {
+  "occluded_visible_body_frac": {
+   "default": 1.0,
+   "low_span": 0.25,
+   "low_span_threshold_h": 0.2
+  },
+  "grade_gain_clamp": [
+   0.7,
+   1.4
+  ]
+ },
+ "interpretation_tables": {
+  "LOC_KIND": {
+   "ENV-LOC-001": "exterior_rooftop_site",
+   "ENV-LOC-002": "interior_observatory",
+   "ENV-LOC-003": "exterior_panorama_day",
+   "ENV-LOC-004": "exterior_typhoon_night",
+   "ENV-LOC-005": "exterior_rain_street",
+   "ENV-LOC-006": "exterior_day_street",
+   "ENV-LOC-007": "interior_ticket_booth"
+  },
+  "SUBJECT_CAST": {
+   "Patron": [
+    "patron"
+   ],
+   "Mühendis": [
+    "muhendis"
+   ],
+   "Patron+Mühendis": [
+    "patron",
+    "muhendis"
+   ],
+   "Patron+2 işçi": [
+    "isci",
+    "patron",
+    "isci"
+   ],
+   "Patron+Mühendis+işçi": [
+    "patron",
+    "muhendis",
+    "isci"
+   ],
+   "2 küçük karakter": [
+    "turist_teal",
+    "turist_green"
+   ],
+   "4 turist": [
+    "turist_teal",
+    "turist_pink",
+    "turist_green",
+    "turist_orange"
+   ],
+   "Bilet gişesi+turistler": [
+    "patron",
+    "turist_yellow",
+    "turist_teal"
+   ],
+   "Turistler": [
+    "turist_teal",
+    "turist_yellow",
+    "turist_pink"
+   ],
+   "Patron (gişe arkası)": [
+    "patron"
+   ],
+   "None": []
+  }
+ },
+ "assumed_values": [
+  {
+   "name": "isci_turist.body_width_HU",
+   "value": 0.78,
+   "confidence": "inferred_low",
+   "source": [
+    "CHR-CAST-001",
+    "CHR-CAST-002"
+   ],
+   "reason": "CHR-CAST-003/004 oran ölçümü yok; iki ölçülü karakterin ortalaması"
+  },
+  {
+   "name": "isci_turist.body_visible_height_HU",
+   "value": 1.235,
+   "confidence": "inferred_low",
+   "source": [
+    "CHR-CAST-001",
+    "CHR-CAST-002"
+   ],
+   "reason": "aynı"
+  },
+  {
+   "name": "isci_turist.leg_length_HU",
+   "value": 1.315,
+   "confidence": "inferred_low",
+   "source": [
+    "CHR-CAST-001",
+    "CHR-CAST-002"
+   ],
+   "reason": "aynı"
+  },
+  {
+   "name": "arm_length_HU",
+   "value": 0.9,
+   "confidence": "hypothesis",
+   "source": [
+    "CHR-CAST-001.arm_length"
+   ],
+   "reason": "CHR-CAST-001 arm_length=null (hypothesis); çubuk kol uzunluğu kare görünümüne göre ≈0.9 HU seçildi"
+  },
+  {
+   "name": "REC-SHOT-001.dolly_rate",
+   "value": 15.14,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-001.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-001.dolly_max_scale",
+   "value": 1.255,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-001.scale_curve_quarters"
+   ],
+   "reason": "vurgu (kanca/ifşa) hızı yarım/çeyrek shot üzerinden ölçüldü; tüm shot'a doğrusal uygulanınca ölçülen çeyrek ölçeklerini aşıyor -> ölçek ölçülen maksimumda kenetlendi"
+  },
+  {
+   "name": "REC-SHOT-001.proxy_kind",
+   "value": "interior_observatory",
+   "confidence": "inferred_low",
+   "source": [
+    "ENV-MAP-001",
+    "analysis/lighting_measurements.json"
+   ],
+   "reason": "ENV-MAP-001 düşük güvenli; ışık ölçümü 'interior_ballroom_blue' -> iç mekân proxy"
+  },
+  {
+   "name": "REC-SHOT-003.dolly_rate",
+   "value": 12.27,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-003.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-003.dolly_max_scale",
+   "value": 1.245,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-003.scale_curve_quarters"
+   ],
+   "reason": "vurgu (kanca/ifşa) hızı yarım/çeyrek shot üzerinden ölçüldü; tüm shot'a doğrusal uygulanınca ölçülen çeyrek ölçeklerini aşıyor -> ölçek ölçülen maksimumda kenetlendi"
+  },
+  {
+   "name": "REC-SHOT-007.dolly_rate",
+   "value": 1.67,
+   "confidence": "measured",
+   "source": [
+    "CAM-SHOT-007",
+    "CAM-SHOT-008"
+   ],
+   "reason": "SHOTFIX-001 birleşik shot: kamera kesimde sıfırlanmadığı için tek dolly; ilk alt shot'un hızı kullanıldı"
+  },
+  {
+   "name": "REC-SHOT-008.dolly_rate",
+   "value": 4.35,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-009",
+    "CAM-RULE-001"
+   ],
+   "reason": "shot hızı ölçülemedi (scale_rate=null); MEC-CAM-001 taban hızı uygulandı"
+  },
+  {
+   "name": "REC-SHOT-009.dolly_rate",
+   "value": 4.35,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-010",
+    "CAM-RULE-001"
+   ],
+   "reason": "shot hızı ölçülemedi (scale_rate=null); MEC-CAM-001 taban hızı uygulandı"
+  },
+  {
+   "name": "REC-SHOT-011.dolly_rate",
+   "value": 1.65,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-012.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-012.dolly_rate",
+   "value": 5.48,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-013.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-014.dolly_rate",
+   "value": 4.35,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-015",
+    "CAM-RULE-001"
+   ],
+   "reason": "shot hızı ölçülemedi (scale_rate=null); MEC-CAM-001 taban hızı uygulandı"
+  },
+  {
+   "name": "REC-SHOT-015.dolly_rate",
+   "value": 4.35,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-016",
+    "CAM-RULE-001"
+   ],
+   "reason": "shot hızı ölçülemedi (scale_rate=null); MEC-CAM-001 taban hızı uygulandı"
+  },
+  {
+   "name": "REC-SHOT-017.dolly_rate",
+   "value": 4.35,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-018",
+    "CAM-RULE-001"
+   ],
+   "reason": "shot hızı ölçülemedi (scale_rate=null); MEC-CAM-001 taban hızı uygulandı"
+  },
+  {
+   "name": "REC-SHOT-018.dolly_rate",
+   "value": 2.54,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-019.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-021.dolly_rate",
+   "value": 2.53,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-022.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-023.dolly_rate",
+   "value": 22.04,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-024.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-023.dolly_max_scale",
+   "value": 1.212,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-024.scale_curve_quarters"
+   ],
+   "reason": "vurgu (kanca/ifşa) hızı yarım/çeyrek shot üzerinden ölçüldü; tüm shot'a doğrusal uygulanınca ölçülen çeyrek ölçeklerini aşıyor -> ölçek ölçülen maksimumda kenetlendi"
+  },
+  {
+   "name": "REC-SHOT-025.dolly_rate",
+   "value": 2.31,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-026.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-001.location",
+   "value": "ENV-LOC-001",
+   "confidence": "inferred_low",
+   "source": [
+    "ENV-MAP-001"
+   ],
+   "reason": "ışık ölçümü 'interior_ballroom_blue' diyor; mekân eşlemesi düşük güvenli. Renk hedefi ölçümden alındı"
+  },
+  {
+   "name": "MEC-OSC-001.damping_zeta",
+   "value": 0.0,
+   "confidence": "hypothesis",
+   "source": [
+    "MOT-OSC-001"
+   ],
+   "reason": "sönüm görsel olarak yok varsayıldı"
+  },
+  {
+   "name": "ball_static_outside_SHOT-013..015",
+   "value": true,
+   "confidence": "hypothesis",
+   "source": [
+    "MEC-OSC-001"
+   ],
+   "reason": "salınım genliği yalnız SHOT-013/014/015'te ölçüldü; diğer shot'larda küre durağan çizildi"
+  },
+  {
+   "name": "MEC-TLP-001.hair_ramp_full_frames",
+   "value": [
+    540.0,
+    580.0
+   ],
+   "confidence": "inferred_low",
+   "source": [
+    "PRC-PAR-001"
+   ],
+   "reason": "ölçülen %10-%90 karelerinden (544/576) doğrusal uzatma"
+  },
+  {
+   "name": "year_chip_initial_x",
+   "value": "x(yıl)=0.05W+(yıl-2004)*px_yıl; son çip shot sonunda 0.38W",
+   "confidence": "hypothesis",
+   "source": [
+    "ENV-PROP-009",
+    "MOT-TRAJ-001"
+   ],
+   "reason": "çiplerin başlangıç yerleşimi ölçülmedi; toplam yol (-1139 px) ve kontak karelerinden kurgulandı"
+  },
+  {
+   "name": "MEC-FXS-001.tau_frames",
+   "value": "decay/3",
+   "confidence": "hypothesis",
+   "source": [
+    "PHY-SHAKE-001"
+   ],
+   "reason": "üstel sönüm sabiti ölçülmedi"
+  },
+  {
+   "name": "MEC-CAP-001.pop_power_p",
+   "value": 1.8,
+   "confidence": "inferred_low",
+   "source": [
+    "MOT-POP-001"
+   ],
+   "reason": "ease-out üssü bezier'den yaklaşık"
+  },
+  {
+   "name": "caption_text",
+   "value": "whisper kelimeleri",
+   "confidence": "inferred_low",
+   "source": [
+    "EDT-CAP-001.text_source"
+   ],
+   "reason": "referans rakamları yazıyla yazıyor ve bölüyor (ör. 'dört,'); alt-kelime zaman damgası yok -> rakam kartı tek kart"
+  },
+  {
+   "name": "sphere_geometry",
+   "value": "merkez (0.5W, 0.30H), yarıçap kapsama aralığı ortası",
+   "confidence": "inferred_low",
+   "source": [
+    "ENV-PROP-001",
+    "ENV-LAYER-001"
+   ],
+   "reason": "shot başına küre bbox ölçümü yok; kapsama aralığı [0.167,0.393] ortası kullanıldı"
+  },
+  {
+   "name": "prop_bboxes_other_shots",
+   "value": "SHOT-007 bbox'ları SHOT-008/009'a, SHOT-019 bbox'ları SHOT-021'e kopyalandı",
+   "confidence": "inferred_low",
+   "source": [
+    "ENV-PROP-007",
+    "ENV-PROP-013"
+   ],
+   "reason": "yalnız bir shot'ta ölçüldü"
+  },
+  {
+   "name": "group_positions",
+   "value": "çoklu karakter x konumları kontak karelerinden",
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-RULE-002"
+   ],
+   "reason": "grup üyelerinin tek tek x konumu ölçülmedi; CAM-SHOT subject_x_center grup merkezi kabul edildi"
+  },
+  {
+   "name": "cast_from_subject_text",
+   "value": {
+    "Patron": [
+     "patron"
+    ],
+    "Mühendis": [
+     "muhendis"
+    ],
+    "Patron+Mühendis": [
+     "patron",
+     "muhendis"
+    ],
+    "Patron+2 işçi": [
+     "isci",
+     "patron",
+     "isci"
+    ],
+    "Patron+Mühendis+işçi": [
+     "patron",
+     "muhendis",
+     "isci"
+    ],
+    "2 küçük karakter": [
+     "turist_teal",
+     "turist_green"
+    ],
+    "4 turist": [
+     "turist_teal",
+     "turist_pink",
+     "turist_green",
+     "turist_orange"
+    ],
+    "Bilet gişesi+turistler": [
+     "patron",
+     "turist_yellow",
+     "turist_teal"
+    ],
+    "Turistler": [
+     "turist_teal",
+     "turist_yellow",
+     "turist_pink"
+    ],
+    "Patron (gişe arkası)": [
+     "patron"
+    ],
+    "null": []
+   },
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-*.subject",
+    "CHR-CAST-004"
+   ],
+   "reason": "turist varyantlarının hangi shot'ta hangisi olduğu yalnız kontak karelerinden"
+  },
+  {
+   "name": "grade_gain_clamp",
+   "value": [
+    0.7,
+    1.4
+   ],
+   "confidence": "hypothesis",
+   "source": [
+    "MEC-LGT-001"
+   ],
+   "reason": "shot başına ortam derecelendirme kazancı (hedef ortalama RGB'ye eşleme) renk tonunu bozmasın diye sınırlandı; kalan fark compare.py ile ölçülür"
+  },
+  {
+   "name": "occluded_visible_body_frac",
+   "value": {
+    "default": 1.0,
+    "low_span": 0.25,
+    "low_span_threshold_h": 0.2
+   },
+   "confidence": "hypothesis",
+   "source": [
+    "CAM-SHOT-007",
+    "CAM-SHOT-026"
+   ],
+   "reason": "masa/gişe arkasındaki karakterde CAM subject_bottom_y kesen nesneyi gösteriyor; HU için görünen gövde oranı varsayıldı"
+  },
+  {
+   "name": "sphere_radius_from_coverage_upper",
+   "value": "kapsama aralığının üst sınırı (0.393)",
+   "confidence": "inferred_low",
+   "source": [
+    "ENV-PROP-001"
+   ],
+   "reason": "ölçülen kapsama karakter örtmesiyle düşük; üst sınır kullanıldı. SHOT-001'de küre alt yüzü kadraj üstünde (r=0.75W, cy=-0.07H) kontak karesinden"
+  },
+  {
+   "name": "tree_fall_animation",
+   "value": "f705-8'den itibaren 8°/kare, 80°'de dur",
+   "confidence": "hypothesis",
+   "source": [
+    "ENV-PROP-020"
+   ],
+   "reason": "yalnız devrilme karesi gözlendi"
+  },
+  {
+   "name": "SHOT-009_green_model_x",
+   "value": 0.47,
+   "confidence": "hypothesis",
+   "source": [
+    "ENV-PROP-007"
+   ],
+   "reason": "SHOT-009'da maket bbox ölçülmedi"
+  }
+ ]
+}

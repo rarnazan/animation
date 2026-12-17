@@ -1,0 +1,265 @@
+{
+  "reference": "input/reference.mp4",
+  "output": "output/render.mp4",
+  "confidence": "measured",
+  "format": {
+    "duration_diff_s": 0.0,
+    "fps_ref": 30.0,
+    "fps_out": 30.0,
+    "resolution_ref": [
+      720,
+      1280
+    ],
+    "resolution_out": [
+      720,
+      1280
+    ]
+  },
+  "ssim_ffmpeg_all": 0.451413,
+  "psnr_ffmpeg_avg_db": 13.948265,
+  "ssim_gray_mean": 0.2171,
+  "ssim_gray_worst_frames": [
+    {
+      "frame": 1534,
+      "ssim": -0.0463
+    },
+    {
+      "frame": 1664,
+      "ssim": -0.0458
+    },
+    {
+      "frame": 1533,
+      "ssim": -0.0443
+    },
+    {
+      "frame": 1532,
+      "ssim": -0.042
+    },
+    {
+      "frame": 1663,
+      "ssim": -0.0419
+    },
+    {
+      "frame": 1661,
+      "ssim": -0.0404
+    },
+    {
+      "frame": 1662,
+      "ssim": -0.0403
+    },
+    {
+      "frame": 1531,
+      "ssim": -0.0399
+    },
+    {
+      "frame": 1530,
+      "ssim": -0.038
+    },
+    {
+      "frame": 1529,
+      "ssim": -0.0353
+    }
+  ],
+  "per_shot": [
+    {
+      "id": "SHOT-001",
+      "ssim_gray": 0.0875
+    },
+    {
+      "id": "SHOT-002",
+      "ssim_gray": 0.1515
+    },
+    {
+      "id": "SHOT-003",
+      "ssim_gray": 0.1617
+    },
+    {
+      "id": "SHOT-004",
+      "ssim_gray": 0.0762
+    },
+    {
+      "id": "SHOT-005",
+      "ssim_gray": 0.0988
+    },
+    {
+      "id": "SHOT-006",
+      "ssim_gray": 0.6836
+    },
+    {
+      "id": "SHOT-007",
+      "ssim_gray": 0.1015
+    },
+    {
+      "id": "SHOT-009",
+      "ssim_gray": 0.0836
+    },
+    {
+      "id": "SHOT-010",
+      "ssim_gray": 0.2865
+    },
+    {
+      "id": "SHOT-011",
+      "ssim_gray": 0.0388
+    },
+    {
+      "id": "SHOT-012",
+      "ssim_gray": 0.1927
+    },
+    {
+      "id": "SHOT-013",
+      "ssim_gray": 0.2096
+    },
+    {
+      "id": "SHOT-014",
+      "ssim_gray": 0.3711
+    },
+    {
+      "id": "SHOT-015",
+      "ssim_gray": 0.3204
+    },
+    {
+      "id": "SHOT-016",
+      "ssim_gray": 0.2722
+    },
+    {
+      "id": "SHOT-017",
+      "ssim_gray": 0.2659
+    },
+    {
+      "id": "SHOT-018",
+      "ssim_gray": 0.3126
+    },
+    {
+      "id": "SHOT-019",
+      "ssim_gray": 0.413
+    },
+    {
+      "id": "SHOT-020",
+      "ssim_gray": 0.3382
+    },
+    {
+      "id": "SHOT-021",
+      "ssim_gray": 0.3764
+    },
+    {
+      "id": "SHOT-022",
+      "ssim_gray": 0.2802
+    },
+    {
+      "id": "SHOT-023",
+      "ssim_gray": 0.3374
+    },
+    {
+      "id": "SHOT-024",
+      "ssim_gray": 0.0701
+    },
+    {
+      "id": "SHOT-025",
+      "ssim_gray": 0.0109
+    },
+    {
+      "id": "SHOT-026",
+      "ssim_gray": 0.1622
+    }
+  ],
+  "cuts": {
+    "reference": [
+      93,
+      150,
+      210,
+      285,
+      336,
+      381,
+      432,
+      504,
+      605,
+      653,
+      710,
+      777,
+      830,
+      899,
+      962,
+      1047,
+      1104,
+      1170,
+      1220,
+      1260,
+      1305,
+      1383,
+      1488,
+      1535
+    ],
+    "output": [
+      93,
+      150,
+      210,
+      285,
+      336,
+      381,
+      409,
+      432,
+      504,
+      605,
+      653,
+      710,
+      777,
+      830,
+      899,
+      962,
+      1047,
+      1104,
+      1170,
+      1220,
+      1260,
+      1305,
+      1383,
+      1488,
+      1535
+    ],
+    "matched": 24,
+    "total_ref": 24,
+    "tolerance_frames": 2,
+    "offsets_frames": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "motion_energy_correlation": 0.7783,
+  "motion_energy_best_lag": {
+    "correlation": 0.7783,
+    "lag_frames": 0,
+    "note": "pozitif lag = çıktı referanstan geç"
+  },
+  "palette_distance_rgb": 29.07,
+  "history": [
+    {
+      "ssim_ffmpeg_all": 0.451413,
+      "ssim_gray_mean": 0.2171,
+      "motion_energy_correlation": 0.7783,
+      "palette_distance_rgb": 29.07
+    }
+  ],
+  "improvement_ssim_pct": 0.0
+}

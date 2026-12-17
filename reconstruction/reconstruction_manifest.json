@@ -1,0 +1,4136 @@
+{
+ "agent": "RECONSTRUCTION",
+ "version": 1,
+ "status": "complete",
+ "source_video": "input/reference.mp4",
+ "goal": "Mekanizma düzeyinde yeniden üretim (zaman çizelgesi, kurgu, kamera, altyazı, hareket, renk). Referansın 3D render ortamı birebir üretilmedi ve bu iddia edilmez.",
+ "tools_used": [
+  {
+   "name": "python3",
+   "available": true,
+   "role": "params/renderer/manifest betikleri"
+  },
+  {
+   "name": "numpy",
+   "available": true,
+   "role": "gradyan, küre sprite, derecelendirme istatistiği"
+  },
+  {
+   "name": "PIL",
+   "available": true,
+   "role": "kare çizimi (Pillow), metin, kompozit"
+  },
+  {
+   "name": "ffmpeg",
+   "available": true,
+   "role": "rawvideo stdin -> H.264, referans ses mux"
+  },
+  {
+   "name": "ffprobe",
+   "available": true,
+   "role": "çıktı doğrulama"
+  },
+  {
+   "name": "jsonschema",
+   "available": true,
+   "role": "REC bileşen şema kontrolü"
+  }
+ ],
+ "tools_unavailable_relevant": [
+  "blender",
+  "bpy",
+  "manim",
+  "sox",
+  "cv2",
+  "chromium"
+ ],
+ "pipeline": [
+  "reconstruction/scenes/build_params.py -> reconstruction/scenes/params.json",
+  "reconstruction/scenes/render.py -> ffmpeg rawvideo stdin -> output/render_silent.mp4",
+  "ffmpeg mux (referans ses kopyası) -> output/render.mp4",
+  "reconstruction/scenes/build_manifest.py -> bu dosya"
+ ],
+ "params": "reconstruction/scenes/params.json",
+ "mechanism_code_execution": "render.py MEC-CAM-001, MEC-OSC-001, MEC-REA-001, MEC-TLP-001, MEC-FXS-001, MEC-OSC-002, MEC-CAP-001 formula.code alanlarını intelligence/mechanism_library.json'dan doğrudan exec eder; build_params.py MEC-EDT-001 ve MEC-CAP-001'i.",
+ "editing": {
+  "used_for_render": "reference_measured",
+  "used_for_render_reason": "Shot içerikleri (mekân, kadraj, karakter, prop) referans shot ID'lerine bağlı DNA'dan geliyor; türetilmiş kesim listesi 3 noktada referanstan sapıyor ve bu shot'lara içerik atanamıyor. Bu yüzden render analysis/shots.json (+SHOTFIX-001 düzeltmesi) kesimlerini kullanır; türetilmiş liste karşılaştırma için kaydedildi.",
+  "derived_vs_reference": {
+   "tolerance_frames": 2,
+   "reference_cut_count": 24,
+   "derived_cut_count": 25,
+   "matched": 22,
+   "unmatched_reference": [
+    899,
+    1260
+   ],
+   "extra_derived": [
+    894,
+    1263,
+    1579
+   ]
+  },
+  "reference_cuts": [
+   93,
+   150,
+   210,
+   285,
+   336,
+   381,
+   432,
+   504,
+   605,
+   653,
+   710,
+   777,
+   830,
+   899,
+   962,
+   1047,
+   1104,
+   1170,
+   1220,
+   1260,
+   1305,
+   1383,
+   1488,
+   1535
+  ],
+  "derived_cuts": [
+   93,
+   150,
+   210,
+   283,
+   336,
+   382,
+   434,
+   502,
+   605,
+   652,
+   712,
+   777,
+   828,
+   894,
+   961,
+   1048,
+   1105,
+   1169,
+   1220,
+   1263,
+   1304,
+   1382,
+   1489,
+   1537,
+   1579
+  ]
+ },
+ "audio": {
+  "reproduced": false,
+  "source": "input/reference.mp4 ses izi (aac, stream copy)",
+  "purpose": "yalnız dahili ses-görüntü senkron karşılaştırması",
+  "note": "Seslendirme/müzik yeniden üretilmedi; TTS/müzik aracı yok. Sessiz kopya: output/render_silent.mp4"
+ },
+ "scenes": [
+  {
+   "id": "REC-SHOT-001",
+   "source_shots": [
+    "SHOT-001"
+   ],
+   "start_frame": 0,
+   "end_frame": 92,
+   "start_s": 0.0,
+   "end_s": 3.1,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-001",
+   "sub_set": null,
+   "cast": [
+    "patron"
+   ],
+   "components_used": [
+    "CAM-SHOT-001",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 15.14,
+    "confidence": "inferred_low",
+    "max_scale": 1.255
+   },
+   "grade_target_mean_rgb": [
+    121.9,
+    88.1,
+    66.4
+   ],
+   "assumption_flags": [
+    "REC-SHOT-001.dolly_rate",
+    "REC-SHOT-001.dolly_max_scale",
+    "REC-SHOT-001.proxy_kind",
+    "REC-SHOT-001.location"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-002",
+   "source_shots": [
+    "SHOT-002"
+   ],
+   "start_frame": 93,
+   "end_frame": 149,
+   "start_s": 3.1,
+   "end_s": 5.0,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "exterior_rooftop_site",
+   "location": "ENV-LOC-001",
+   "sub_set": null,
+   "cast": [
+    "muhendis"
+   ],
+   "components_used": [
+    "CAM-SHOT-002",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-002",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 6.15,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    164.1,
+    125.7,
+    88.9
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-003",
+   "source_shots": [
+    "SHOT-003"
+   ],
+   "start_frame": 150,
+   "end_frame": 209,
+   "start_s": 5.0,
+   "end_s": 7.0,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "exterior_rooftop_site",
+   "location": "ENV-LOC-001",
+   "sub_set": null,
+   "cast": [],
+   "components_used": [
+    "CAM-SHOT-003",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "ENV-PROP-004"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 12.27,
+    "confidence": "inferred_low",
+    "max_scale": 1.245
+   },
+   "grade_target_mean_rgb": [
+    166.2,
+    150.1,
+    128.1
+   ],
+   "assumption_flags": [
+    "REC-SHOT-003.dolly_rate",
+    "REC-SHOT-003.dolly_max_scale"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-004",
+   "source_shots": [
+    "SHOT-004"
+   ],
+   "start_frame": 210,
+   "end_frame": 284,
+   "start_s": 7.0,
+   "end_s": 9.5,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "exterior_rooftop_site",
+   "location": "ENV-LOC-001",
+   "sub_set": null,
+   "cast": [
+    "patron",
+    "muhendis"
+   ],
+   "components_used": [
+    "CAM-SHOT-004",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "CHR-CAST-002",
+    "ENV-PROP-006",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 4.5,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    184.1,
+    156.3,
+    105.4
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-005",
+   "source_shots": [
+    "SHOT-005"
+   ],
+   "start_frame": 285,
+   "end_frame": 335,
+   "start_s": 9.5,
+   "end_s": 11.2,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "exterior_rooftop_site",
+   "location": "ENV-LOC-001",
+   "sub_set": null,
+   "cast": [
+    "muhendis"
+   ],
+   "components_used": [
+    "CAM-SHOT-005",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-002",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 4.35,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    181.9,
+    154.3,
+    99.5
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-006",
+   "source_shots": [
+    "SHOT-006"
+   ],
+   "start_frame": 336,
+   "end_frame": 380,
+   "start_s": 11.2,
+   "end_s": 12.7,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "exterior_panorama_day",
+   "location": "ENV-LOC-003",
+   "sub_set": null,
+   "cast": [],
+   "components_used": [
+    "CAM-SHOT-006",
+    "ENV-LOC-003",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "ENV-PROP-019"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 3.69,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    103.6,
+    164.4,
+    150.9
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-007",
+   "source_shots": [
+    "SHOT-007",
+    "SHOT-008"
+   ],
+   "start_frame": 381,
+   "end_frame": 431,
+   "start_s": 12.7,
+   "end_s": 14.4,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "exterior_rooftop_site",
+   "location": "ENV-LOC-001",
+   "sub_set": "masa-ustu maket seti (ENV-SET-001)",
+   "cast": [
+    "muhendis"
+   ],
+   "components_used": [
+    "CAM-SHOT-007",
+    "CAM-SHOT-008",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-002",
+    "ENV-PROP-007",
+    "ENV-SET-001",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-FXS-001",
+    "MEC-PHY-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 1.67,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    175.25,
+    150.85,
+    95.95
+   ],
+   "assumption_flags": [
+    "REC-SHOT-007.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-008",
+   "source_shots": [
+    "SHOT-009"
+   ],
+   "start_frame": 432,
+   "end_frame": 503,
+   "start_s": 14.4,
+   "end_s": 16.8,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "exterior_rooftop_site",
+   "location": "ENV-LOC-001",
+   "sub_set": "masa-ustu maket seti (ENV-SET-001)",
+   "cast": [
+    "patron"
+   ],
+   "components_used": [
+    "CAM-SHOT-009",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-007",
+    "ENV-PROP-008",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-OSC-002"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 4.35,
+    "confidence": "measured(base)",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    174.4,
+    147.7,
+    98.5
+   ],
+   "assumption_flags": [
+    "REC-SHOT-008.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-009",
+   "source_shots": [
+    "SHOT-010"
+   ],
+   "start_frame": 504,
+   "end_frame": 604,
+   "start_s": 16.8,
+   "end_s": 20.1667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": null,
+   "cast": [
+    "patron"
+   ],
+   "components_used": [
+    "CAM-SHOT-010",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-009",
+    "CHR-VAR-001",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-TLP-001",
+    "MEC-PRP-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 4.35,
+    "confidence": "measured(base)",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    119.5,
+    96.2,
+    84.7
+   ],
+   "assumption_flags": [
+    "REC-SHOT-009.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-010",
+   "source_shots": [
+    "SHOT-011"
+   ],
+   "start_frame": 605,
+   "end_frame": 652,
+   "start_s": 20.1667,
+   "end_s": 21.7667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "exterior_typhoon_night",
+   "location": "ENV-LOC-004",
+   "sub_set": null,
+   "cast": [],
+   "components_used": [
+    "CAM-SHOT-011",
+    "ENV-LOC-004",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 5.87,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    114.4,
+    125.4,
+    147.8
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-011",
+   "source_shots": [
+    "SHOT-012"
+   ],
+   "start_frame": 653,
+   "end_frame": 709,
+   "start_s": 21.7667,
+   "end_s": 23.6667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "exterior_rain_street",
+   "location": "ENV-LOC-005",
+   "sub_set": null,
+   "cast": [],
+   "components_used": [
+    "CAM-SHOT-012",
+    "ENV-LOC-005",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "ENV-PROP-020"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 1.65,
+    "confidence": "inferred_low",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    57.2,
+    68.8,
+    85.4
+   ],
+   "assumption_flags": [
+    "REC-SHOT-011.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-012",
+   "source_shots": [
+    "SHOT-013"
+   ],
+   "start_frame": 710,
+   "end_frame": 776,
+   "start_s": 23.6667,
+   "end_s": 25.9,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": null,
+   "cast": [
+    "patron"
+   ],
+   "components_used": [
+    "CAM-SHOT-013",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-010",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-OSC-001",
+    "MEC-PHY-001",
+    "MEC-PRP-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 5.48,
+    "confidence": "inferred_low",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    85.1,
+    63.4,
+    61.2
+   ],
+   "assumption_flags": [
+    "REC-SHOT-012.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-013",
+   "source_shots": [
+    "SHOT-014"
+   ],
+   "start_frame": 777,
+   "end_frame": 829,
+   "start_s": 25.9,
+   "end_s": 27.6667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": null,
+   "cast": [
+    "isci",
+    "patron",
+    "isci"
+   ],
+   "components_used": [
+    "CAM-SHOT-014",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "CHR-CAST-003",
+    "ENV-PROP-011",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-OSC-001",
+    "MEC-PHY-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 5.04,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    92.0,
+    71.7,
+    70.8
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-014",
+   "source_shots": [
+    "SHOT-015"
+   ],
+   "start_frame": 830,
+   "end_frame": 898,
+   "start_s": 27.6667,
+   "end_s": 29.9667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": null,
+   "cast": [
+    "patron",
+    "muhendis",
+    "isci"
+   ],
+   "components_used": [
+    "CAM-SHOT-015",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "CHR-CAST-002",
+    "CHR-CAST-003",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-OSC-001",
+    "MEC-PHY-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 4.35,
+    "confidence": "measured(base)",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    93.9,
+    72.6,
+    69.0
+   ],
+   "assumption_flags": [
+    "REC-SHOT-014.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-015",
+   "source_shots": [
+    "SHOT-016"
+   ],
+   "start_frame": 899,
+   "end_frame": 961,
+   "start_s": 29.9667,
+   "end_s": 32.0667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "exterior_day_street",
+   "location": "ENV-LOC-006",
+   "sub_set": null,
+   "cast": [
+    "turist_teal",
+    "turist_green"
+   ],
+   "components_used": [
+    "CAM-SHOT-016",
+    "ENV-LOC-006",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-004",
+    "ENV-PROP-021"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 4.35,
+    "confidence": "measured(base)",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    77.6,
+    103.2,
+    125.0
+   ],
+   "assumption_flags": [
+    "REC-SHOT-015.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-016",
+   "source_shots": [
+    "SHOT-017"
+   ],
+   "start_frame": 962,
+   "end_frame": 1046,
+   "start_s": 32.0667,
+   "end_s": 34.9,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": null,
+   "cast": [
+    "patron",
+    "muhendis"
+   ],
+   "components_used": [
+    "CAM-SHOT-017",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "CHR-CAST-002",
+    "ENV-PROP-012",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-REA-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 4.25,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    118.3,
+    93.4,
+    80.1
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-017",
+   "source_shots": [
+    "SHOT-018"
+   ],
+   "start_frame": 1047,
+   "end_frame": 1103,
+   "start_s": 34.9,
+   "end_s": 36.8,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": null,
+   "cast": [
+    "patron"
+   ],
+   "components_used": [
+    "CAM-SHOT-018",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-012",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-REA-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 4.35,
+    "confidence": "measured(base)",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    122.2,
+    92.7,
+    75.6
+   ],
+   "assumption_flags": [
+    "REC-SHOT-017.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-018",
+   "source_shots": [
+    "SHOT-019"
+   ],
+   "start_frame": 1104,
+   "end_frame": 1169,
+   "start_s": 36.8,
+   "end_s": 39.0,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": "kaide maket + KULE/TOP panosu (ENV-SET-002)",
+   "cast": [
+    "muhendis"
+   ],
+   "components_used": [
+    "CAM-SHOT-019",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-002",
+    "ENV-PROP-013",
+    "ENV-SET-002",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-PRP-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 2.54,
+    "confidence": "inferred_low",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    92.9,
+    82.6,
+    90.0
+   ],
+   "assumption_flags": [
+    "REC-SHOT-018.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-019",
+   "source_shots": [
+    "SHOT-020"
+   ],
+   "start_frame": 1170,
+   "end_frame": 1219,
+   "start_s": 39.0,
+   "end_s": 40.6667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": null,
+   "cast": [
+    "patron"
+   ],
+   "components_used": [
+    "CAM-SHOT-020",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 4.26,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    119.2,
+    89.9,
+    73.6
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-020",
+   "source_shots": [
+    "SHOT-021"
+   ],
+   "start_frame": 1220,
+   "end_frame": 1259,
+   "start_s": 40.6667,
+   "end_s": 42.0,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": "kaide maket + KULE/TOP panosu (ENV-SET-002)",
+   "cast": [
+    "muhendis"
+   ],
+   "components_used": [
+    "CAM-SHOT-021",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-002",
+    "ENV-PROP-013",
+    "ENV-SET-002",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-PRP-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 4.8,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    92.9,
+    83.7,
+    89.0
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-021",
+   "source_shots": [
+    "SHOT-022"
+   ],
+   "start_frame": 1260,
+   "end_frame": 1304,
+   "start_s": 42.0,
+   "end_s": 43.5,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": null,
+   "cast": [
+    "turist_teal",
+    "turist_pink",
+    "turist_green",
+    "turist_orange"
+   ],
+   "components_used": [
+    "CAM-SHOT-022",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-004",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-NAR-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 2.53,
+    "confidence": "inferred_low",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    57.0,
+    64.0,
+    92.5
+   ],
+   "assumption_flags": [
+    "REC-SHOT-021.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-022",
+   "source_shots": [
+    "SHOT-023"
+   ],
+   "start_frame": 1305,
+   "end_frame": 1382,
+   "start_s": 43.5,
+   "end_s": 46.1,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_observatory",
+   "location": "ENV-LOC-002",
+   "sub_set": null,
+   "cast": [
+    "patron"
+   ],
+   "components_used": [
+    "CAM-SHOT-023",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-015",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-PRP-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 3.85,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    127.3,
+    97.1,
+    76.2
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-023",
+   "source_shots": [
+    "SHOT-024"
+   ],
+   "start_frame": 1383,
+   "end_frame": 1487,
+   "start_s": 46.1,
+   "end_s": 49.6,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_ticket_booth",
+   "location": "ENV-LOC-007",
+   "sub_set": null,
+   "cast": [
+    "patron",
+    "turist_yellow",
+    "turist_teal"
+   ],
+   "components_used": [
+    "CAM-SHOT-024",
+    "ENV-LOC-007",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "CHR-CAST-004",
+    "ENV-PROP-016",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-PRP-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 22.04,
+    "confidence": "inferred_low",
+    "max_scale": 1.212
+   },
+   "grade_target_mean_rgb": [
+    128.0,
+    98.9,
+    82.7
+   ],
+   "assumption_flags": [
+    "REC-SHOT-023.dolly_rate",
+    "REC-SHOT-023.dolly_max_scale"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-024",
+   "source_shots": [
+    "SHOT-025"
+   ],
+   "start_frame": 1488,
+   "end_frame": 1534,
+   "start_s": 49.6,
+   "end_s": 51.1667,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_ticket_booth",
+   "location": "ENV-LOC-007",
+   "sub_set": null,
+   "cast": [
+    "turist_teal",
+    "turist_yellow",
+    "turist_pink"
+   ],
+   "components_used": [
+    "CAM-SHOT-025",
+    "ENV-LOC-007",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-004",
+    "ENV-PROP-016"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-NAR-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 3.65,
+    "confidence": "measured",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    130.0,
+    123.5,
+    124.8
+   ],
+   "assumption_flags": [],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  },
+  {
+   "id": "REC-SHOT-025",
+   "source_shots": [
+    "SHOT-026"
+   ],
+   "start_frame": 1535,
+   "end_frame": 1664,
+   "start_s": 51.1667,
+   "end_s": 55.5,
+   "timing_source": "analysis/shots.json (+SHOTFIX-001)",
+   "proxy_kind": "interior_ticket_booth",
+   "location": "ENV-LOC-007",
+   "sub_set": null,
+   "cast": [
+    "patron"
+   ],
+   "components_used": [
+    "CAM-SHOT-026",
+    "ENV-LOC-007",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-016",
+    "ENV-PROP-001"
+   ],
+   "mechanisms_used": [
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-PRP-001",
+    "MEC-NAR-001"
+   ],
+   "camera": {
+    "dolly_rate_pct_per_s": 2.31,
+    "confidence": "inferred_low",
+    "max_scale": null
+   },
+   "grade_target_mean_rgb": [
+    176.2,
+    106.3,
+    73.2
+   ],
+   "assumption_flags": [
+    "REC-SHOT-025.dolly_rate"
+   ],
+   "tool": "python3+PIL+numpy -> ffmpeg",
+   "script": "reconstruction/scenes/render.py",
+   "output": "output/render.mp4"
+  }
+ ],
+ "components": [
+  {
+   "id": "REC-SHOT-001",
+   "type": "proxy_scene",
+   "function": "SHOT-001 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 0,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 92
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 15.14,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      121.9,
+      88.1,
+      66.4
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "inferred_low"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-001",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 0,
+    "end_frame": 92,
+    "start_s": 0.0,
+    "end_s": 3.1
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-001"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-002",
+   "type": "proxy_scene",
+   "function": "SHOT-002 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 93,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 149
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 6.15,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      164.1,
+      125.7,
+      88.9
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "muhendis"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "exterior_rooftop_site",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-002",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-002",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 93,
+    "end_frame": 149,
+    "start_s": 3.1,
+    "end_s": 5.0
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-002"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-003",
+   "type": "proxy_scene",
+   "function": "SHOT-003 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 150,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 209
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 12.27,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      166.2,
+      150.1,
+      128.1
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "exterior_rooftop_site",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-003",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "ENV-PROP-004",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 150,
+    "end_frame": 209,
+    "start_s": 5.0,
+    "end_s": 7.0
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-003"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-004",
+   "type": "proxy_scene",
+   "function": "SHOT-004 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 210,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 284
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 4.5,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      184.1,
+      156.3,
+      105.4
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron",
+      "muhendis"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "exterior_rooftop_site",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-004",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "CHR-CAST-002",
+    "ENV-PROP-006",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 210,
+    "end_frame": 284,
+    "start_s": 7.0,
+    "end_s": 9.5
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-004"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-005",
+   "type": "proxy_scene",
+   "function": "SHOT-005 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 285,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 335
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 4.35,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      181.9,
+      154.3,
+      99.5
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "muhendis"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "exterior_rooftop_site",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-005",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-002",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 285,
+    "end_frame": 335,
+    "start_s": 9.5,
+    "end_s": 11.2
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-005"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-006",
+   "type": "proxy_scene",
+   "function": "SHOT-006 için 2.5D proxy sahne (exterior_panorama_day): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 336,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 380
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 3.69,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      103.6,
+      164.4,
+      150.9
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "exterior_panorama_day",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-006",
+    "ENV-LOC-003",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "ENV-PROP-019",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 336,
+    "end_frame": 380,
+    "start_s": 11.2,
+    "end_s": 12.7
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-006"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-007",
+   "type": "proxy_scene",
+   "function": "SHOT-007+SHOT-008 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 381,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 431
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 1.67,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      175.25,
+      150.85,
+      95.95
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "muhendis"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "exterior_rooftop_site",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-007",
+    "CAM-SHOT-008",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-002",
+    "ENV-PROP-007",
+    "ENV-SET-001",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-FXS-001",
+    "MEC-PHY-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 381,
+    "end_frame": 431,
+    "start_s": 12.7,
+    "end_s": 14.4
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-007"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-008",
+   "type": "proxy_scene",
+   "function": "SHOT-009 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 432,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 503
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 4.35,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      174.4,
+      147.7,
+      98.5
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "exterior_rooftop_site",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-009",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-007",
+    "ENV-PROP-008",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-OSC-002"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 432,
+    "end_frame": 503,
+    "start_s": 14.4,
+    "end_s": 16.8
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-009"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-009",
+   "type": "proxy_scene",
+   "function": "SHOT-010 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 504,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 604
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 4.35,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      119.5,
+      96.2,
+      84.7
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-010",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-009",
+    "CHR-VAR-001",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-TLP-001",
+    "MEC-PRP-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 504,
+    "end_frame": 604,
+    "start_s": 16.8,
+    "end_s": 20.1667
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-010"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-010",
+   "type": "proxy_scene",
+   "function": "SHOT-011 için 2.5D proxy sahne (exterior_typhoon_night): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 605,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 652
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 5.87,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      114.4,
+      125.4,
+      147.8
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "exterior_typhoon_night",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-011",
+    "ENV-LOC-004",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 605,
+    "end_frame": 652,
+    "start_s": 20.1667,
+    "end_s": 21.7667
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-011"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-011",
+   "type": "proxy_scene",
+   "function": "SHOT-012 için 2.5D proxy sahne (exterior_rain_street): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 653,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 709
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 1.65,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      57.2,
+      68.8,
+      85.4
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "exterior_rain_street",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-012",
+    "ENV-LOC-005",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "ENV-PROP-020",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 653,
+    "end_frame": 709,
+    "start_s": 21.7667,
+    "end_s": 23.6667
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-012"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-012",
+   "type": "proxy_scene",
+   "function": "SHOT-013 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 710,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 776
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 5.48,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      85.1,
+      63.4,
+      61.2
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-013",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-010",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-OSC-001",
+    "MEC-PHY-001",
+    "MEC-PRP-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 710,
+    "end_frame": 776,
+    "start_s": 23.6667,
+    "end_s": 25.9
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-013"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-013",
+   "type": "proxy_scene",
+   "function": "SHOT-014 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 777,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 829
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 5.04,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      92.0,
+      71.7,
+      70.8
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "isci",
+      "patron",
+      "isci"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-014",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "CHR-CAST-003",
+    "ENV-PROP-011",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-OSC-001",
+    "MEC-PHY-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 777,
+    "end_frame": 829,
+    "start_s": 25.9,
+    "end_s": 27.6667
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-014"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-014",
+   "type": "proxy_scene",
+   "function": "SHOT-015 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 830,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 898
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 4.35,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      93.9,
+      72.6,
+      69.0
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron",
+      "muhendis",
+      "isci"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-015",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "CHR-CAST-002",
+    "CHR-CAST-003",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-OSC-001",
+    "MEC-PHY-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 830,
+    "end_frame": 898,
+    "start_s": 27.6667,
+    "end_s": 29.9667
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-015"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-015",
+   "type": "proxy_scene",
+   "function": "SHOT-016 için 2.5D proxy sahne (exterior_day_street): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 899,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 961
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 4.35,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      77.6,
+      103.2,
+      125.0
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "turist_teal",
+      "turist_green"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "exterior_day_street",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-016",
+    "ENV-LOC-006",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-004",
+    "ENV-PROP-021",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 899,
+    "end_frame": 961,
+    "start_s": 29.9667,
+    "end_s": 32.0667
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-016"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-016",
+   "type": "proxy_scene",
+   "function": "SHOT-017 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 962,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 1046
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 4.25,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      118.3,
+      93.4,
+      80.1
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron",
+      "muhendis"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-017",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "CHR-CAST-002",
+    "ENV-PROP-012",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-REA-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 962,
+    "end_frame": 1046,
+    "start_s": 32.0667,
+    "end_s": 34.9
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-017"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-017",
+   "type": "proxy_scene",
+   "function": "SHOT-018 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 1047,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 1103
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 4.35,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      122.2,
+      92.7,
+      75.6
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-018",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-012",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-REA-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 1047,
+    "end_frame": 1103,
+    "start_s": 34.9,
+    "end_s": 36.8
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-018"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-018",
+   "type": "proxy_scene",
+   "function": "SHOT-019 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 1104,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 1169
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 2.54,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      92.9,
+      82.6,
+      90.0
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "muhendis"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-019",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-002",
+    "ENV-PROP-013",
+    "ENV-SET-002",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-PRP-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 1104,
+    "end_frame": 1169,
+    "start_s": 36.8,
+    "end_s": 39.0
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-019"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-019",
+   "type": "proxy_scene",
+   "function": "SHOT-020 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 1170,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 1219
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 4.26,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      119.2,
+      89.9,
+      73.6
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-020",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 1170,
+    "end_frame": 1219,
+    "start_s": 39.0,
+    "end_s": 40.6667
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-020"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-020",
+   "type": "proxy_scene",
+   "function": "SHOT-021 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 1220,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 1259
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 4.8,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      92.9,
+      83.7,
+      89.0
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "muhendis"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-021",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-002",
+    "ENV-PROP-013",
+    "ENV-SET-002",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-PRP-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 1220,
+    "end_frame": 1259,
+    "start_s": 40.6667,
+    "end_s": 42.0
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-021"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-021",
+   "type": "proxy_scene",
+   "function": "SHOT-022 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 1260,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 1304
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 2.53,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      57.0,
+      64.0,
+      92.5
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "turist_teal",
+      "turist_pink",
+      "turist_green",
+      "turist_orange"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-022",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-004",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-NAR-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 1260,
+    "end_frame": 1304,
+    "start_s": 42.0,
+    "end_s": 43.5
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-022"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-022",
+   "type": "proxy_scene",
+   "function": "SHOT-023 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 1305,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 1382
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 3.85,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      127.3,
+      97.1,
+      76.2
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_observatory",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-023",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-015",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-PRP-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 1305,
+    "end_frame": 1382,
+    "start_s": 43.5,
+    "end_s": 46.1
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-023"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-023",
+   "type": "proxy_scene",
+   "function": "SHOT-024 için 2.5D proxy sahne (interior_ticket_booth): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 1383,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 1487
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 22.04,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      128.0,
+      98.9,
+      82.7
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron",
+      "turist_yellow",
+      "turist_teal"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_ticket_booth",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-024",
+    "ENV-LOC-007",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "CHR-CAST-004",
+    "ENV-PROP-016",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-PRP-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 1383,
+    "end_frame": 1487,
+    "start_s": 46.1,
+    "end_s": 49.6
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-024"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  },
+  {
+   "id": "REC-SHOT-024",
+   "type": "proxy_scene",
+   "function": "SHOT-025 için 2.5D proxy sahne (interior_ticket_booth): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 1488,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 1534
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 3.65,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "measured"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      130.0,
+      123.5,
+      124.8
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "turist_teal",
+      "turist_yellow",
+      "turist_pink"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_ticket_booth",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-025",
+    "ENV-LOC-007",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-004",
+    "ENV-PROP-016",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-NAR-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 1488,
+    "end_frame": 1534,
+    "start_s": 49.6,
+    "end_s": 51.1667
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-025"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_high"
+  },
+  {
+   "id": "REC-SHOT-025",
+   "type": "proxy_scene",
+   "function": "SHOT-026 için 2.5D proxy sahne (interior_ticket_booth): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "initial_state": {
+    "frame": 1535,
+    "camera_scale": 1.0
+   },
+   "final_state": {
+    "frame": 1664
+   },
+   "parameters": {
+    "dolly_rate_pct_per_s": {
+     "value": 2.31,
+     "unit": "%/s ln-ölçek",
+     "curve": "linear",
+     "confidence": "inferred_low"
+    },
+    "grade_target_mean_rgb": {
+     "value": [
+      176.2,
+      106.3,
+      73.2
+     ],
+     "confidence": "measured"
+    },
+    "cast": {
+     "value": [
+      "patron"
+     ],
+     "confidence": "inferred_low"
+    },
+    "proxy_kind": {
+     "value": "interior_ticket_booth",
+     "confidence": "observed"
+    }
+   },
+   "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
+   "dependencies": [
+    "CAM-SHOT-026",
+    "ENV-LOC-007",
+    "ENV-MAP-001",
+    "CHR-TMPL-001",
+    "CAM-RULE-001",
+    "CHR-CAST-001",
+    "ENV-PROP-016",
+    "ENV-PROP-001",
+    "MEC-EDT-001",
+    "MEC-CAM-001",
+    "MEC-CAP-001",
+    "MEC-STY-001",
+    "MEC-LGT-001",
+    "MEC-SYN-001",
+    "MEC-PRP-001",
+    "MEC-NAR-001"
+   ],
+   "constraints": [
+    "3D geometri yok: Pillow 2D proxy",
+    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "altyazı kamera dışında en üst katman"
+   ],
+   "time_range": {
+    "start_frame": 1535,
+    "end_frame": 1664,
+    "start_s": 51.1667,
+    "end_s": 55.5
+   },
+   "evidence": [
+    {
+     "source": "shot",
+     "ref": "analysis/shots.json",
+     "note": "+SHOTFIX-001"
+    },
+    {
+     "source": "component",
+     "ref": "CAM-SHOT-026"
+    },
+    {
+     "source": "tool",
+     "ref": "analysis/lighting_measurements.json",
+     "note": "hedef ortalama RGB"
+    }
+   ],
+   "confidence": "inferred_low"
+  }
+ ],
+ "assumed_values": [
+  {
+   "name": "isci_turist.body_width_HU",
+   "value": 0.78,
+   "confidence": "inferred_low",
+   "source": [
+    "CHR-CAST-001",
+    "CHR-CAST-002"
+   ],
+   "reason": "CHR-CAST-003/004 oran ölçümü yok; iki ölçülü karakterin ortalaması"
+  },
+  {
+   "name": "isci_turist.body_visible_height_HU",
+   "value": 1.235,
+   "confidence": "inferred_low",
+   "source": [
+    "CHR-CAST-001",
+    "CHR-CAST-002"
+   ],
+   "reason": "aynı"
+  },
+  {
+   "name": "isci_turist.leg_length_HU",
+   "value": 1.315,
+   "confidence": "inferred_low",
+   "source": [
+    "CHR-CAST-001",
+    "CHR-CAST-002"
+   ],
+   "reason": "aynı"
+  },
+  {
+   "name": "arm_length_HU",
+   "value": 0.9,
+   "confidence": "hypothesis",
+   "source": [
+    "CHR-CAST-001.arm_length"
+   ],
+   "reason": "CHR-CAST-001 arm_length=null (hypothesis); çubuk kol uzunluğu kare görünümüne göre ≈0.9 HU seçildi"
+  },
+  {
+   "name": "REC-SHOT-001.dolly_rate",
+   "value": 15.14,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-001.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-001.dolly_max_scale",
+   "value": 1.255,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-001.scale_curve_quarters"
+   ],
+   "reason": "vurgu (kanca/ifşa) hızı yarım/çeyrek shot üzerinden ölçüldü; tüm shot'a doğrusal uygulanınca ölçülen çeyrek ölçeklerini aşıyor -> ölçek ölçülen maksimumda kenetlendi"
+  },
+  {
+   "name": "REC-SHOT-001.proxy_kind",
+   "value": "interior_observatory",
+   "confidence": "inferred_low",
+   "source": [
+    "ENV-MAP-001",
+    "analysis/lighting_measurements.json"
+   ],
+   "reason": "ENV-MAP-001 düşük güvenli; ışık ölçümü 'interior_ballroom_blue' -> iç mekân proxy"
+  },
+  {
+   "name": "REC-SHOT-003.dolly_rate",
+   "value": 12.27,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-003.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-003.dolly_max_scale",
+   "value": 1.245,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-003.scale_curve_quarters"
+   ],
+   "reason": "vurgu (kanca/ifşa) hızı yarım/çeyrek shot üzerinden ölçüldü; tüm shot'a doğrusal uygulanınca ölçülen çeyrek ölçeklerini aşıyor -> ölçek ölçülen maksimumda kenetlendi"
+  },
+  {
+   "name": "REC-SHOT-007.dolly_rate",
+   "value": 1.67,
+   "confidence": "measured",
+   "source": [
+    "CAM-SHOT-007",
+    "CAM-SHOT-008"
+   ],
+   "reason": "SHOTFIX-001 birleşik shot: kamera kesimde sıfırlanmadığı için tek dolly; ilk alt shot'un hızı kullanıldı"
+  },
+  {
+   "name": "REC-SHOT-008.dolly_rate",
+   "value": 4.35,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-009",
+    "CAM-RULE-001"
+   ],
+   "reason": "shot hızı ölçülemedi (scale_rate=null); MEC-CAM-001 taban hızı uygulandı"
+  },
+  {
+   "name": "REC-SHOT-009.dolly_rate",
+   "value": 4.35,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-010",
+    "CAM-RULE-001"
+   ],
+   "reason": "shot hızı ölçülemedi (scale_rate=null); MEC-CAM-001 taban hızı uygulandı"
+  },
+  {
+   "name": "REC-SHOT-011.dolly_rate",
+   "value": 1.65,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-012.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-012.dolly_rate",
+   "value": 5.48,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-013.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-014.dolly_rate",
+   "value": 4.35,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-015",
+    "CAM-RULE-001"
+   ],
+   "reason": "shot hızı ölçülemedi (scale_rate=null); MEC-CAM-001 taban hızı uygulandı"
+  },
+  {
+   "name": "REC-SHOT-015.dolly_rate",
+   "value": 4.35,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-016",
+    "CAM-RULE-001"
+   ],
+   "reason": "shot hızı ölçülemedi (scale_rate=null); MEC-CAM-001 taban hızı uygulandı"
+  },
+  {
+   "name": "REC-SHOT-017.dolly_rate",
+   "value": 4.35,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-018",
+    "CAM-RULE-001"
+   ],
+   "reason": "shot hızı ölçülemedi (scale_rate=null); MEC-CAM-001 taban hızı uygulandı"
+  },
+  {
+   "name": "REC-SHOT-018.dolly_rate",
+   "value": 2.54,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-019.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-021.dolly_rate",
+   "value": 2.53,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-022.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-023.dolly_rate",
+   "value": 22.04,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-024.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-023.dolly_max_scale",
+   "value": 1.212,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-024.scale_curve_quarters"
+   ],
+   "reason": "vurgu (kanca/ifşa) hızı yarım/çeyrek shot üzerinden ölçüldü; tüm shot'a doğrusal uygulanınca ölçülen çeyrek ölçeklerini aşıyor -> ölçek ölçülen maksimumda kenetlendi"
+  },
+  {
+   "name": "REC-SHOT-025.dolly_rate",
+   "value": 2.31,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-026.scale_rate"
+   ],
+   "reason": "DNA güveni düşük"
+  },
+  {
+   "name": "REC-SHOT-001.location",
+   "value": "ENV-LOC-001",
+   "confidence": "inferred_low",
+   "source": [
+    "ENV-MAP-001"
+   ],
+   "reason": "ışık ölçümü 'interior_ballroom_blue' diyor; mekân eşlemesi düşük güvenli. Renk hedefi ölçümden alındı"
+  },
+  {
+   "name": "MEC-OSC-001.damping_zeta",
+   "value": 0.0,
+   "confidence": "hypothesis",
+   "source": [
+    "MOT-OSC-001"
+   ],
+   "reason": "sönüm görsel olarak yok varsayıldı"
+  },
+  {
+   "name": "ball_static_outside_SHOT-013..015",
+   "value": true,
+   "confidence": "hypothesis",
+   "source": [
+    "MEC-OSC-001"
+   ],
+   "reason": "salınım genliği yalnız SHOT-013/014/015'te ölçüldü; diğer shot'larda küre durağan çizildi"
+  },
+  {
+   "name": "MEC-TLP-001.hair_ramp_full_frames",
+   "value": [
+    540.0,
+    580.0
+   ],
+   "confidence": "inferred_low",
+   "source": [
+    "PRC-PAR-001"
+   ],
+   "reason": "ölçülen %10-%90 karelerinden (544/576) doğrusal uzatma"
+  },
+  {
+   "name": "year_chip_initial_x",
+   "value": "x(yıl)=0.05W+(yıl-2004)*px_yıl; son çip shot sonunda 0.38W",
+   "confidence": "hypothesis",
+   "source": [
+    "ENV-PROP-009",
+    "MOT-TRAJ-001"
+   ],
+   "reason": "çiplerin başlangıç yerleşimi ölçülmedi; toplam yol (-1139 px) ve kontak karelerinden kurgulandı"
+  },
+  {
+   "name": "MEC-FXS-001.tau_frames",
+   "value": "decay/3",
+   "confidence": "hypothesis",
+   "source": [
+    "PHY-SHAKE-001"
+   ],
+   "reason": "üstel sönüm sabiti ölçülmedi"
+  },
+  {
+   "name": "MEC-CAP-001.pop_power_p",
+   "value": 1.8,
+   "confidence": "inferred_low",
+   "source": [
+    "MOT-POP-001"
+   ],
+   "reason": "ease-out üssü bezier'den yaklaşık"
+  },
+  {
+   "name": "caption_text",
+   "value": "whisper kelimeleri",
+   "confidence": "inferred_low",
+   "source": [
+    "EDT-CAP-001.text_source"
+   ],
+   "reason": "referans rakamları yazıyla yazıyor ve bölüyor (ör. 'dört,'); alt-kelime zaman damgası yok -> rakam kartı tek kart"
+  },
+  {
+   "name": "sphere_geometry",
+   "value": "merkez (0.5W, 0.30H), yarıçap kapsama aralığı ortası",
+   "confidence": "inferred_low",
+   "source": [
+    "ENV-PROP-001",
+    "ENV-LAYER-001"
+   ],
+   "reason": "shot başına küre bbox ölçümü yok; kapsama aralığı [0.167,0.393] ortası kullanıldı"
+  },
+  {
+   "name": "prop_bboxes_other_shots",
+   "value": "SHOT-007 bbox'ları SHOT-008/009'a, SHOT-019 bbox'ları SHOT-021'e kopyalandı",
+   "confidence": "inferred_low",
+   "source": [
+    "ENV-PROP-007",
+    "ENV-PROP-013"
+   ],
+   "reason": "yalnız bir shot'ta ölçüldü"
+  },
+  {
+   "name": "group_positions",
+   "value": "çoklu karakter x konumları kontak karelerinden",
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-RULE-002"
+   ],
+   "reason": "grup üyelerinin tek tek x konumu ölçülmedi; CAM-SHOT subject_x_center grup merkezi kabul edildi"
+  },
+  {
+   "name": "cast_from_subject_text",
+   "value": {
+    "Patron": [
+     "patron"
+    ],
+    "Mühendis": [
+     "muhendis"
+    ],
+    "Patron+Mühendis": [
+     "patron",
+     "muhendis"
+    ],
+    "Patron+2 işçi": [
+     "isci",
+     "patron",
+     "isci"
+    ],
+    "Patron+Mühendis+işçi": [
+     "patron",
+     "muhendis",
+     "isci"
+    ],
+    "2 küçük karakter": [
+     "turist_teal",
+     "turist_green"
+    ],
+    "4 turist": [
+     "turist_teal",
+     "turist_pink",
+     "turist_green",
+     "turist_orange"
+    ],
+    "Bilet gişesi+turistler": [
+     "patron",
+     "turist_yellow",
+     "turist_teal"
+    ],
+    "Turistler": [
+     "turist_teal",
+     "turist_yellow",
+     "turist_pink"
+    ],
+    "Patron (gişe arkası)": [
+     "patron"
+    ],
+    "null": []
+   },
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-*.subject",
+    "CHR-CAST-004"
+   ],
+   "reason": "turist varyantlarının hangi shot'ta hangisi olduğu yalnız kontak karelerinden"
+  },
+  {
+   "name": "grade_gain_clamp",
+   "value": [
+    0.7,
+    1.4
+   ],
+   "confidence": "hypothesis",
+   "source": [
+    "MEC-LGT-001"
+   ],
+   "reason": "shot başına ortam derecelendirme kazancı (hedef ortalama RGB'ye eşleme) renk tonunu bozmasın diye sınırlandı; kalan fark compare.py ile ölçülür"
+  },
+  {
+   "name": "occluded_visible_body_frac",
+   "value": {
+    "default": 1.0,
+    "low_span": 0.25,
+    "low_span_threshold_h": 0.2
+   },
+   "confidence": "hypothesis",
+   "source": [
+    "CAM-SHOT-007",
+    "CAM-SHOT-026"
+   ],
+   "reason": "masa/gişe arkasındaki karakterde CAM subject_bottom_y kesen nesneyi gösteriyor; HU için görünen gövde oranı varsayıldı"
+  },
+  {
+   "name": "sphere_radius_from_coverage_upper",
+   "value": "kapsama aralığının üst sınırı (0.393)",
+   "confidence": "inferred_low",
+   "source": [
+    "ENV-PROP-001"
+   ],
+   "reason": "ölçülen kapsama karakter örtmesiyle düşük; üst sınır kullanıldı. SHOT-001'de küre alt yüzü kadraj üstünde (r=0.75W, cy=-0.07H) kontak karesinden"
+  },
+  {
+   "name": "tree_fall_animation",
+   "value": "f705-8'den itibaren 8°/kare, 80°'de dur",
+   "confidence": "hypothesis",
+   "source": [
+    "ENV-PROP-020"
+   ],
+   "reason": "yalnız devrilme karesi gözlendi"
+  },
+  {
+   "name": "SHOT-009_green_model_x",
+   "value": 0.47,
+   "confidence": "hypothesis",
+   "source": [
+    "ENV-PROP-007"
+   ],
+   "reason": "SHOT-009'da maket bbox ölçülmedi"
+  }
+ ],
+ "interpretation_tables": {
+  "LOC_KIND": {
+   "ENV-LOC-001": "exterior_rooftop_site",
+   "ENV-LOC-002": "interior_observatory",
+   "ENV-LOC-003": "exterior_panorama_day",
+   "ENV-LOC-004": "exterior_typhoon_night",
+   "ENV-LOC-005": "exterior_rain_street",
+   "ENV-LOC-006": "exterior_day_street",
+   "ENV-LOC-007": "interior_ticket_booth"
+  },
+  "SUBJECT_CAST": {
+   "Patron": [
+    "patron"
+   ],
+   "Mühendis": [
+    "muhendis"
+   ],
+   "Patron+Mühendis": [
+    "patron",
+    "muhendis"
+   ],
+   "Patron+2 işçi": [
+    "isci",
+    "patron",
+    "isci"
+   ],
+   "Patron+Mühendis+işçi": [
+    "patron",
+    "muhendis",
+    "isci"
+   ],
+   "2 küçük karakter": [
+    "turist_teal",
+    "turist_green"
+   ],
+   "4 turist": [
+    "turist_teal",
+    "turist_pink",
+    "turist_green",
+    "turist_orange"
+   ],
+   "Bilet gişesi+turistler": [
+    "patron",
+    "turist_yellow",
+    "turist_teal"
+   ],
+   "Turistler": [
+    "turist_teal",
+    "turist_yellow",
+    "turist_pink"
+   ],
+   "Patron (gişe arkası)": [
+    "patron"
+   ],
+   "None": []
+  }
+ },
+ "not_reproduced": [
+  {
+   "item": "3D sahne geometrisi (kafes, halat, piston, gözlem katı, şehir)",
+   "reason": "Blender/bpy/3D motor yok (available_tools); 2D proxy şekillerle temsil edildi"
+  },
+  {
+   "item": "PBR-benzeri materyaller, cast shadow, AO, atmosfer perspektifi (MEC-STY-001 env_3d)",
+   "reason": "ışık/gölge simülasyonu aracı yok; yalnız shot başına ortalama renk derecelendirmesi"
+  },
+  {
+   "item": "Gerçek karakter çizimleri (ifade swap'ları CHR-EXPR-001..009, kostüm detayları, el pozları)",
+   "reason": "çizim varlığı yok; CHR-TMPL-001 şablonundan geometrik proxy (sabit nötr yüz, kol pozları basit)"
+  },
+  {
+   "item": "Karakter rig/eylem animasyonu (jestler, MOT-BEND-001 maket bükülmesi, MOT-STEP-001 tahtaya çıkış, MOT-PUSH-001 itme kolu)",
+   "reason": "rig yok; yalnız ölçülmüş sayısal eğrisi olan hareketler (tahta/eğilme, salınım, yürüyüş fazı, maket sallanması) uygulandı"
+  },
+  {
+   "item": "Dudak hareketi (MOT-LIP-001)",
+   "reason": "fonem senkronu yok, generic flap bile uygulanmadı"
+  },
+  {
+   "item": "Seslendirme ve müzik/SFX",
+   "reason": "TTS/müzik aracı yok (sox yok); output/render.mp4'teki ses REFERANSTAN kopyalandı, yeniden üretilmedi"
+  },
+  {
+   "item": "Şimşek, bulut/sis hacmi, yaprak parçacıkları, su yansımaları",
+   "reason": "parçacık/hacim aracı yok; yağmur yalnız deterministik çizgilerle"
+  },
+  {
+   "item": "Rakamların yazıyla bölünmüş altyazı kartları (ör. 'iki bin dört')",
+   "reason": "alt-kelime zaman damgası yok; rakam tek kart"
+  },
+  {
+   "item": "Altyazının koyu gölgesi (EDT-CAP-001 'kontur + koyu gölge')",
+   "reason": "gölge ofseti ölçülmedi"
+  },
+  {
+   "item": "Kamera tilt/pan (CAM-TILT-001/002, CAM-PAN-001) ve SHOT-001/024 vurgu dolly'sinin tam eğrisi",
+   "reason": "yalnız merkezî ölçek uygulandı; vurgu shot'larında ölçek ölçülen maksimumda kenetli"
+  },
+  {
+   "item": "Mizah ritmi (MEC-HUM-001) ve gerilim eğrisi sürekli modeli",
+   "reason": "possible_mechanism; görsel atımlar yalnız yeşil yüz/turist durumu olarak temsil edildi"
+  }
+ ],
+ "unknowns": [
+  {
+   "param": "küre shot başına konum/çap",
+   "how_to_resolve": "shot başına küre bbox ölçümü (segmentasyon) ENVIRONMENT agent'a"
+  },
+  {
+   "param": "grup karakterlerinin tek tek x/ölçek değerleri",
+   "how_to_resolve": "CAM/CHARACTER agent kare bazlı bbox ölçümü"
+  },
+  {
+   "param": "yıl çiplerinin başlangıç x yerleşimi",
+   "how_to_resolve": "SHOT-010 karelerinde çip takibi"
+  },
+  {
+   "param": "kol uzunluğu (CHR-CAST-001.arm_length=null)",
+   "how_to_resolve": "kol açık pozlu karelerde ölçüm"
+  }
+ ],
+ "scope_coverage": {
+  "sahne_geometrisi": "proxy (2D gradyan + perspektif zemin + silüet)",
+  "karakter_yapilandirma": "proxy (CHR-TMPL-001 oranları, CHR-CAST renkleri)",
+  "materyaller": "not_reproduced (düz renk; ortam shot ortalama rengine derecelendirildi)",
+  "rig": "not_reproduced (yalnız gövde eğimi/bacak fazı)",
+  "zaman_cizelgesi": "reproduced (referans kesimleri; türetilmiş kesimler kaydedildi)",
+  "fiziksel_etkilesimler": "reproduced (MEC-OSC-001/002, MEC-REA-001, MEC-FXS-001 formülleri)",
+  "kamera": "reproduced (MEC-CAM-001 doğrusal dolly, MEC-FXS-001 sarsıntı); tilt/pan yok",
+  "isiklandirma": "partial (MEC-LGT-001 basamak derecelendirme; ışık/gölge yok)",
+  "ses_senkronu": "reference_audio_muxed (dahili karşılaştırma); altyazı MEC-CAP-001 ile kelime zamanına kilitli",
+  "kurgu_sirasi": "reproduced (25 shot, sert kesim)"
+ },
+ "output": {
+  "video": "output/render.mp4",
+  "video_silent": "output/render_silent.mp4",
+  "ffprobe_render": [
+   {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 720,
+    "height": 1280,
+    "r_frame_rate": "30/1",
+    "duration": "55.500000",
+    "nb_read_frames": "1665"
+   },
+   {
+    "codec_name": "aac",
+    "codec_type": "audio",
+    "r_frame_rate": "0/0",
+    "duration": "55.495692",
+    "nb_read_frames": "2390"
+   }
+  ],
+  "ffprobe_render_silent": [
+   {
+    "codec_name": "h264",
+    "codec_type": "video",
+    "width": 720,
+    "height": 1280,
+    "r_frame_rate": "30/1",
+    "duration": "55.500000",
+    "nb_read_frames": "1665"
+   }
+  ],
+  "matches_reference": {
+   "width": 720,
+   "height": 1280,
+   "fps": 30,
+   "frames": 1665
+  }
+ },
+ "render_time_s": 43.5,
+ "render_log": {
+  "render_seconds": 43.5,
+  "total_seconds": 43.6,
+  "frames": 1665,
+  "outputs": {
+   "silent": "output/render_silent.mp4",
+   "with_reference_audio": "output/render.mp4"
+  },
+  "font": "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",
+  "caption_font_size_px": 46.55,
+  "caption_stroke_px": 6
+ },
+ "self_check": {
+  "tool": "tools/compare.py",
+  "file": "validation/metrics.json",
+  "note": "ölçüm; yorum/puanlama validation agent'ta",
+  "ssim_ffmpeg_all": 0.451413,
+  "psnr_ffmpeg_avg_db": 13.948265,
+  "ssim_gray_mean": 0.2171,
+  "cuts_matched": "25/25",
+  "motion_energy_correlation": 0.7783,
+  "palette_distance_rgb": 29.07
+ }
+}

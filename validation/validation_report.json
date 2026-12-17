@@ -1,0 +1,1129 @@
+{
+ "version": 1,
+ "status": "complete",
+ "iteration": 1,
+ "metrics_file": "validation/metrics.json",
+ "measurements_file": "validation/val_measurements.json",
+ "deviations_file": "validation/deviations.json",
+ "summary": {
+  "overall": "Mekanizma düzeyinde yeniden üretim: zamanlama/kurgu/altyazı/sayısal hareket eğrileri referansa yakın; görsel benzerlik düşük (3D ortam yok).",
+  "measured_scores": {
+   "ssim_ffmpeg_all": 0.451413,
+   "ssim_gray_mean": 0.2171,
+   "psnr_db": 13.948265,
+   "palette_distance_rgb": 29.07,
+   "cuts_matched": "24/24 (render kesimleri referanstan alındığı için girdi eşleşmesi)",
+   "motion_energy_corr": 0.7783,
+   "motion_energy_corr_excluding_cuts": 0.3479
+  },
+  "note": "Bileşik/ağırlıklı benzerlik puanı üretilmedi (O-7); yalnız araç çıktıları yukarıda.",
+  "deviation_count": 14,
+  "by_status": {
+   "open": 13,
+   "wont_fix": 1,
+   "fixed": 0,
+   "regressed": 0
+  },
+  "by_fixability": {
+   "fixable_with_current_tools": 10,
+   "partially_fixable": 3,
+   "tool_limit": 1
+  },
+  "dna_root_cause_yes": [
+   "DEV-004",
+   "DEV-005",
+   "DEV-009",
+   "DEV-013"
+  ],
+  "dna_root_cause_partial_or_possible": [
+   "DEV-006",
+   "DEV-007",
+   "DEV-011",
+   "DEV-012",
+   "DEV-014"
+  ],
+  "top5": [
+   "DEV-001",
+   "DEV-002",
+   "DEV-003",
+   "DEV-004",
+   "DEV-005"
+  ]
+ },
+ "areas": {
+  "gorsel_stil": {
+   "name": "Görsel stil",
+   "measurement_status": "measured",
+   "measurements": [
+    {
+     "tool": "python3 tools/compare.py",
+     "path": "validation/metrics.json",
+     "value": {
+      "ssim_ffmpeg_all": 0.451413,
+      "ssim_gray_mean": 0.2171,
+      "psnr_db": 13.948265,
+      "palette_distance_rgb": 29.07
+     }
+    },
+    {
+     "tool": "tools/compare.py per_shot",
+     "path": "validation/metrics.json#per_shot",
+     "value": {
+      "median": 0.2096,
+      "min": {
+       "id": "SHOT-025",
+       "ssim_gray": 0.0109
+      },
+      "max": {
+       "id": "SHOT-006",
+       "ssim_gray": 0.6836
+      },
+      "shots_below_0.10": 7,
+      "worst5": [
+       {
+        "id": "SHOT-025",
+        "ssim_gray": 0.0109
+       },
+       {
+        "id": "SHOT-011",
+        "ssim_gray": 0.0388
+       },
+       {
+        "id": "SHOT-024",
+        "ssim_gray": 0.0701
+       },
+       {
+        "id": "SHOT-004",
+        "ssim_gray": 0.0762
+       },
+       {
+        "id": "SHOT-009",
+        "ssim_gray": 0.0836
+       }
+      ]
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/light_color.py",
+     "path": "validation/val_measurements.json#light_color",
+     "value": {
+      "d_sat_mean": -0.0424,
+      "d_contrast_mean": -0.0355
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Referans 3D PBR-benzeri ortam + ışıksız toon karakter; render düz gradyan/silüet ortam + aynı toon karakter kartı. Karakter çizgi stili (siyah kontur, çubuk uzuvlar, top eller) eşleşiyor; ortam dokusu, ışık-gölge, parçacıklar yok.",
+     "evidence": [
+      "validation/side_by_side/m1.jpg",
+      "validation/side_by_side/m2.jpg",
+      "validation/side_by_side/m3.jpg",
+      "validation/side_by_side/m4.jpg"
+     ]
+    }
+   ],
+   "inferences": [
+    {
+     "text": "SSIM düşüklüğünün ana kaynağı ortam geometrisi/dokusu (3D), karakter şablonu değil.",
+     "based_on": [
+      "metrics.json per_shot: ortam ağırlıklı shotlar SHOT-025 0.011, SHOT-011 0.039, SHOT-024 0.070",
+      "m4.jpg"
+     ]
+    }
+   ],
+   "unknowns": [],
+   "deviations": [
+    "DEV-001",
+    "DEV-008"
+   ]
+  },
+  "anatomik_oranlar": {
+   "name": "Anatomik oranlar",
+   "measurement_status": "measured",
+   "measurements": [
+    {
+     "tool": "analysis/scripts/val/char_ratio.py",
+     "path": "validation/val_measurements.json#character_ratio",
+     "value": {
+      "patron_body_w_HU": {
+       "ref_mean(n=3)": 0.942,
+       "render_mean(n=4)": 0.915,
+       "DNA": 0.96
+      },
+      "render_chin_to_feet_HU(tam görünen 2 kare)": [
+       2.34,
+       2.321
+      ],
+      "DNA_chin_to_feet_HU": 2.33,
+      "visible_face_aspect": {
+       "ref": 0.779,
+       "render": 0.55
+      }
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Render gövde genişliği/HU 0.915, referans yeniden ölçümü 0.94 (±3%), DNA 0.96 -> DNA doğrulandı. Render çene->ayak 2.32-2.34 HU = DNA 2.33 (şablon uygulanıyor; referansta renk-segmentasyonla ayak ölçümü güvenilir değil: zemin koyu pikselleri).",
+     "evidence": [
+      "validation/val_measurements.json#character_ratio"
+     ]
+    },
+    {
+     "text": "Render saç kapağı yüzü daha çok örtüyor (görünen yüz en-boy oranı 0.55 vs 0.71-0.75).",
+     "evidence": [
+      "side_by_side/m3.jpg f1190"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "Referans karakter çene->ayak oranı bağımsız doğrulanamadı (segmentasyon güvenilmez); DNA değerine güveniliyor."
+   ],
+   "deviations": [
+    "DEV-013"
+   ]
+  },
+  "karakter_tutarliligi": {
+   "name": "Karakter tutarlılığı",
+   "measurement_status": "measured",
+   "measurements": [
+    {
+     "tool": "analysis/scripts/val/char_consistency.py",
+     "path": "validation/val_measurements.json#character_consistency",
+     "value": {
+      "patron_mor_gövde_RGB_mesafe_ort": 17.7,
+      "n_shot": 13,
+      "shotlar_arası_std_ref": [
+       3.9,
+       5.2,
+       5.8
+      ],
+      "shotlar_arası_std_render": [
+       0.7,
+       1.7,
+       0.4
+      ]
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Render karakter rengi shotlar arasında sabit (std ≤1.7), referansta shot ışığına göre değişiyor (std 3.9-5.8); renk ortalama mesafesi 17.7 RGB. İfade/yüz değişimi yok.",
+     "evidence": [
+      "side_by_side/m1.jpg",
+      "side_by_side/m3.jpg"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "Karakter kimliği tutarlılığı (yüz/kostüm detayı) için sayısal metrik yok; yalnız gövde rengi ölçüldü."
+   ],
+   "deviations": [
+    "DEV-003"
+   ]
+  },
+  "nesne_konumlari": {
+   "name": "Nesne konumları",
+   "measurement_status": "measured",
+   "measurements": [
+    {
+     "tool": "analysis/scripts/val/obj_pos.py",
+     "path": "validation/val_measurements.json#object_position_gold_sphere",
+     "value": {
+      "n_shots_sphere_visible_in_either": 21,
+      "area_ratio_out_over_ref_median": 1.05,
+      "n_ratio_gt_1.5": 2,
+      "n_ratio": 21,
+      "mean_abs_centroid_dx": 0.035,
+      "mean_abs_centroid_dy": 0.074
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/counter_compare.py",
+     "path": "validation/val_measurements.json#counter",
+     "value": {
+      "counter_bbox": "ölçülmedi, yalnız değer eğrisi"
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Küre ekran alanı medyan oran 1.05 (çoğu shotta iyi); fakat merkez dikey olarak ort. 0.074 yukarıda, SHOT-022/025/013/002 belirgin sapma. Tabela/plakalar kırpık.",
+     "evidence": [
+      "side_by_side/m3.jpg f1280",
+      "side_by_side/m4.jpg f1530"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "Diğer prop'ların (halat, piston, bilgi ekranları, tahta) konumu ölçülmedi."
+   ],
+   "deviations": [
+    "DEV-005",
+    "DEV-011"
+   ]
+  },
+  "kadraj": {
+   "name": "Kadraj",
+   "measurement_status": "measured",
+   "measurements": [
+    {
+     "tool": "analysis/scripts/val/char_ratio.py",
+     "path": "validation/val_measurements.json#character_ratio",
+     "value": {
+      "head_width_ratio_out_over_ref": [
+       {
+        "frame": 40,
+        "out_head_w_frac": 0.319,
+        "ref_head_w_frac": 0.242,
+        "ratio": 1.32,
+        "out_face_aspect": 0.557,
+        "ref_face_aspect": 0.747
+       },
+       {
+        "frame": 1190,
+        "out_head_w_frac": 0.319,
+        "ref_head_w_frac": 0.253,
+        "ratio": 1.26,
+        "out_face_aspect": 0.557,
+        "ref_face_aspect": 0.714
+       },
+       {
+        "frame": 1340,
+        "out_head_w_frac": 0.286,
+        "ref_head_w_frac": 0.244,
+        "ratio": 1.17,
+        "out_face_aspect": 0.553,
+        "ref_face_aspect": 0.727
+       },
+       {
+        "frame": 800,
+        "out_head_w_frac": 0.203,
+        "ref_head_w_frac": 0.156,
+        "ratio": 1.3,
+        "out_face_aspect": 0.534,
+        "ref_face_aspect": 0.929
+       }
+      ],
+      "range": [
+       1.17,
+       1.32
+      ]
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Karakter başı ref'ten %17-32 geniş (4 kare, düşük örnek); geniş çekimlerde (f1440) karakterler çok büyük.",
+     "evidence": [
+      "side_by_side/m3.jpg f1190/f1340/f1440"
+     ]
+    }
+   ],
+   "inferences": [
+    {
+     "text": "HU'nun CAM-SHOT head_top/bottom yüzdelerinden türetilmesi ölçeği şişiriyor (test edilmedi).",
+     "based_on": [
+      "render.py::place_cast",
+      "params.json shots[].framing"
+     ]
+    }
+   ],
+   "unknowns": [
+    "Shot başına kafa genişliği referansta yalnız 4 karede ölçüldü."
+   ],
+   "deviations": [
+    "DEV-004"
+   ]
+  },
+  "perspektif": {
+   "name": "Perspektif",
+   "measurement_status": "not_measured",
+   "measurements": [],
+   "observations": [
+    {
+     "text": "Render zemin ızgarası perspektifli, binalar/kule yaklaşık ortografik düz silüet; referansta güçlü perspektif ve derinlik katmanları.",
+     "evidence": [
+      "side_by_side/m2.jpg f940",
+      "side_by_side/m1.jpg f360"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "FOV/ufuk çizgisi ölçülmedi (CAM-PERSP-001 fov_deg null/hypothesis); referans 3D perspektif geometrisi sayısal çıkarılmadı."
+   ],
+   "deviations": [
+    "DEV-001"
+   ]
+  },
+  "kamera_hareketleri": {
+   "name": "Kamera hareketleri",
+   "measurement_status": "measured",
+   "measurements": [
+    {
+     "tool": "analysis/scripts/val/cam_compare.py",
+     "path": "validation/val_measurements.json#cam_dolly",
+     "value": {
+      "n_shots": 26,
+      "n_reliable_ref(min_peak>=0.10)": 12,
+      "reliable_ids": [
+       "SHOT-002",
+       "SHOT-004",
+       "SHOT-005",
+       "SHOT-006",
+       "SHOT-007",
+       "SHOT-008",
+       "SHOT-011",
+       "SHOT-016",
+       "SHOT-020",
+       "SHOT-021",
+       "SHOT-023",
+       "SHOT-025"
+      ],
+      "mean_abs_rate_err_pct_s_reliable": 0.9,
+      "median_abs_rate_err_pct_s_reliable": 0.47,
+      "n_unreliable_ref": 14,
+      "out_min_peak_overall": 0.104
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/shake_compare.py",
+     "path": "validation/val_measurements.json#shake",
+     "value": {
+      "ref_dx_f408": -1.8,
+      "out_dx_f408": 4.1,
+      "amplitude_ratio": 2.28
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Güvenilir ölçülebilen 12 shotta dolly oranı ort. mutlak hata 0.90 %/s (SHOT-016 hariç 0.62); SHOT-001/024'te referans geri dönüşü render'da yok; render ölçümü güvenilir (peak ≥0.10), referans 14/26 shotta (SHOT-007/008 ayrı sayıldı) güvenilmez (parallaks).",
+     "evidence": [
+      "validation/val_measurements.json#cam_dolly"
+     ]
+    }
+   ],
+   "inferences": [
+    {
+     "text": "MEC-CAM-001 doğrusal merkezî dolly tahmini, ref ölçeğinin güvenilir olduğu shotlarda tutuyor.",
+     "based_on": [
+      "cam_compare: 12 güvenilir shot, medyan hata 0.47 %/s"
+     ]
+    }
+   ],
+   "unknowns": [
+    "14 shotta referans dolly oranı doğrulanamadı (faz korelasyonu peak<0.10): özellik takibi gerekir.",
+    "Tilt/pan (CAM-TILT-001/002, CAM-PAN-001) ölçülmedi, render'da yok."
+   ],
+   "deviations": [
+    "DEV-007",
+    "DEV-009"
+   ]
+  },
+  "hareket_yorungeleri": {
+   "name": "Hareket yörüngeleri",
+   "measurement_status": "measured",
+   "measurements": [
+    {
+     "tool": "analysis/scripts/val/osc_compare.py",
+     "path": "validation/val_measurements.json#ball_oscillation",
+     "value": {
+      "period_ref_fit": 86.25,
+      "period_out_fit": 90.5,
+      "peak_ref": {
+       "SHOT-013": [
+        715.7
+       ],
+       "SHOT-014": [
+        801.9
+       ],
+       "SHOT-015": []
+      },
+      "peak_out": {
+       "SHOT-013": [
+        715.7
+       ],
+       "SHOT-014": [
+        804.6
+       ],
+       "SHOT-015": [
+        893.4
+       ]
+      },
+      "detrended_corr": {
+       "SHOT-013": 0.994,
+       "SHOT-014": 0.926,
+       "SHOT-015": 0.994
+      }
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/rea_compare.py",
+     "path": "validation/val_measurements.json#board_tilt",
+     "value": {
+      "board_angle_rmse_deg_1047_1103": 1.28,
+      "rmse_at_lag_-2": 0.6,
+      "peak": {
+       "ref": [
+        1061,
+        24.26
+       ],
+       "out": [
+        1063,
+        23.98
+       ]
+      }
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/counter_compare.py",
+     "path": "validation/val_measurements.json#counter",
+     "value": {
+      "n": 67,
+      "mean_abs_diff": 4.28,
+      "max_abs_diff": 10,
+      "exact_match_frames": 25,
+      "first_frame_ge_91_ref": 746,
+      "first_frame_ge_91_out": 750,
+      "first_frame_100_ref": 754,
+      "first_frame_100_out": 759,
+      "first_frame_gt34_ref": 717,
+      "first_frame_gt34_out": 724,
+      "mean_iou": 0.89
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Top x(t): tepe fazı ≤2.7 kare, korelasyon 0.93-0.99. Denge tahtası eğimi: RMSE 1.3° (peak 24.26° k1061 vs 23.98° k1063). SAPMA sayacı ~7 kare gecikmeli.",
+     "evidence": [
+      "side_by_side/m5.jpg f1042/f1051/f1059",
+      "side_by_side/m2.jpg f740"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "Yeşil maket sallanması (MOT-OSC-002), yıl çipleri (MOT-TRANS), tırmanış fazı ölçülmedi.",
+    "Tahta eğimi k1036-1046 (yükselişin başı) render'da güvenilir maskelenemedi."
+   ],
+   "deviations": [
+    "DEV-010",
+    "DEV-014",
+    "DEV-012"
+   ]
+  },
+  "hareket_zamanlamasi": {
+   "name": "Hareket zamanlaması",
+   "measurement_status": "measured",
+   "measurements": [
+    {
+     "tool": "python3 tools/compare.py",
+     "path": "validation/metrics.json",
+     "value": {
+      "cuts_matched": "24/24",
+      "cut_offsets_frames": "tümü 0 (tolerans ±2)",
+      "motion_energy_corr": 0.7783,
+      "best_lag": 0,
+      "duration_diff_s": 0.0
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/me_compare.py",
+     "path": "validation/val_measurements.json#motion_energy",
+     "value": {
+      "corr_excluding_cut_frames": 0.3479,
+      "energy_ratio_out_over_ref": 0.26,
+      "median_per_shot_corr": 0.217
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/cap_compare.py",
+     "path": "validation/val_measurements.json#captions",
+     "value": {
+      "median_offset_frames": 0.0,
+      "matched": "102/125 (±4 kare)",
+      "p90_abs_offset": 3.0
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Kesim zamanı birebir (24/24, ofset 0) AMA render kesimleri referans shots.json'dan alındı (manifest editing.used_for_render=reference_measured): bu mekanizmanın değil girdinin eşleşmesi. Türetilmiş kesimler 22/24 eşleşti. Altyazı kelime başlangıçları ref ile medyan 0 kare, 102/125 onset ±4 içinde. Shot içi hareket enerjisi referansın 0.26'sı; compare.py korelasyonu 0.78 kesim darbeleri nedeniyle iyimser (0.35 kesimsiz).",
+     "evidence": [
+      "validation/metrics.json",
+      "reconstruction/reconstruction_manifest.json#editing"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [],
+   "deviations": [
+    "DEV-002",
+    "DEV-006"
+   ]
+  },
+  "olay_sirasi": {
+   "name": "Olay sırası",
+   "measurement_status": "measured",
+   "measurements": [
+    {
+     "tool": "analysis/scripts/val/event_order.py",
+     "path": "validation/val_measurements.json#event_order",
+     "value": {
+      "SHOT-009": {
+       "threshold_frac": 0.003,
+       "ref_first_frame": 478,
+       "out_first_frame": 474,
+       "ref_max_frac": 0.0141,
+       "out_max_frac": 0.0189,
+       "ref_mean_frac": 0.0048,
+       "out_mean_frac": 0.0072
+      },
+      "SHOT-022": {
+       "threshold_frac": 0.003,
+       "ref_first_frame": 1260,
+       "out_first_frame": 1260,
+       "ref_max_frac": 0.0294,
+       "out_max_frac": 0.0303,
+       "ref_mean_frac": 0.028,
+       "out_mean_frac": 0.029
+      }
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/cap_compare.py",
+     "path": "validation/val_measurements.json#captions",
+     "value": {
+      "render_onset_equals_track_start": "118/139 kelime tam 0 kare"
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Yeşil yüz olayı SHOT-009: ref eşik geçişi k478, render k474 (-4 kare); SHOT-022 yeşil yüz k1260 ikisinde de. Kesim sırası ve kelime sırası aynı. Maket kırılması (k426) gri blok proxy olarak render'da var (görsel), sayısal doğrulanmadı.",
+     "evidence": [
+      "side_by_side/m6.jpg f426/f474"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "Diğer EVT-EVENT-001..021 olaylarının kare zamanları sayısal karşılaştırılmadı (yalnız yeşil yüz, tahta, sayaç)."
+   ],
+   "deviations": []
+  },
+  "surec_sirasi": {
+   "name": "Süreç sırası",
+   "measurement_status": "partially_measured",
+   "measurements": [
+    {
+     "tool": "analysis/scripts/val/rea_compare.py",
+     "path": "validation/val_measurements.json#board_tilt",
+     "value": {
+      "tahta_yukselis_ve_sonum_RMSE_deg": 1.28
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/counter_compare.py",
+     "path": "validation/val_measurements.json#counter",
+     "value": {
+      "sayac_100e_ulaşma_kare": {
+       "ref": 754,
+       "out": 759
+      }
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Tahta süreci (yükseliş-sönüm) eşleşiyor, sayaç süreci gecikmeli; maket bükülme-kırılma-sönüm zinciri ve zaman atlama (yıl çipleri) süreç adımları ölçülmedi.",
+     "evidence": [
+      "validation/val_measurements.json#board_tilt"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "PRC-SM-001..006 durum makinelerinin render'daki geçiş kareleri ölçülmedi."
+   ],
+   "deviations": [
+    "DEV-010"
+   ]
+  },
+  "fiziksel_etkilesimler": {
+   "name": "Fiziksel etkileşimler",
+   "measurement_status": "partially_measured",
+   "measurements": [
+    {
+     "tool": "analysis/scripts/val/rea_compare.py",
+     "path": "validation/val_measurements.json#board_tilt",
+     "value": {
+      "tahta_acisi_rmse_deg": 1.28,
+      "karşı_eğilme_corr": 0.253
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/shake_compare.py",
+     "path": "validation/val_measurements.json#shake",
+     "value": {
+      "sarsıntı_genlik_orani": 2.28
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Tahta eğimi ve top salınımı uyuyor; sarsıntı genliği/sönümü yanlış (DNA hatası), karşı eğilme uyuşmuyor, itme/adım/bükülme eylemleri yok.",
+     "evidence": [
+      "side_by_side/m5.jpg",
+      "side_by_side/m6.jpg"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "Esnek maketin rüzgârla sallanması (MEC-OSC-002) sayısal doğrulanmadı."
+   ],
+   "deviations": [
+    "DEV-009",
+    "DEV-012"
+   ]
+  },
+  "carpismalar": {
+   "name": "Çarpışmalar",
+   "measurement_status": "not_measured",
+   "measurements": [],
+   "observations": [
+    {
+     "text": "Referanstaki temas/çarpışma olayları (ENV-COLL-001, PHY-FRAC-001 kırılma k426) render'da yalnız proxy çizim; fizik çarpışma motoru yok.",
+     "evidence": [
+      "side_by_side/m6.jpg f426"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "Temas anı karelerinin render'da sayısal eşleştirmesi yapılmadı; ölçülebilir bir temas/çarpışma izi çıkaran araç yok (compare.py kapsamı dışı)."
+   ],
+   "deviations": [
+    "DEV-012"
+   ]
+  },
+  "nesne_penetrasyonu": {
+   "name": "Nesne penetrasyonu",
+   "measurement_status": "not_measured",
+   "measurements": [],
+   "observations": [
+    {
+     "text": "Render 2D katmanlı olduğu için nesneler gerçek anlamda kesişmez; ancak katman sırası hataları görülüyor (karakter bacakları \"TAIPEI 101\" zemin yazısı ve gişe önü üstünde, f1190/f1440).",
+     "evidence": [
+      "side_by_side/m3.jpg f1190/f1440"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "Derinlik/geometri verisi yok (3D yok); penetrasyon ölçülemez."
+   ],
+   "deviations": []
+  },
+  "renk_isik": {
+   "name": "Renk ve ışık",
+   "measurement_status": "measured",
+   "measurements": [
+    {
+     "tool": "analysis/scripts/val/light_color.py",
+     "path": "validation/val_measurements.json#light_color",
+     "value": {
+      "n_shots": 25,
+      "d_luma_mean": 0.0037,
+      "d_luma_mean_abs": 0.013,
+      "d_luma_max_abs": 0.0672,
+      "d_sat_mean": -0.0424,
+      "d_sat_mean_abs": 0.0596,
+      "d_contrast_mean": -0.0355,
+      "d_rgb_mean_abs_mean": 3.83,
+      "ref_sat_mean": 0.5774,
+      "out_sat_mean": 0.535
+     }
+    },
+    {
+     "tool": "python3 tools/compare.py",
+     "path": "validation/metrics.json",
+     "value": {
+      "palette_distance_rgb": 29.07
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Shot ortalama RGB eşleşiyor (ort. |ΔRGB| 3.8) ama bu hedef ölçülmüş değer olduğu için kısmen tautolojik; kontrast ve doygunluk düşük.",
+     "evidence": [
+      "validation/val_measurements.json#light_color"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "Işık yönü/gölge sertliği/AO ölçülemedi (render'da yok)."
+   ],
+   "deviations": [
+    "DEV-008"
+   ]
+  },
+  "sahne_devamliligi": {
+   "name": "Sahne devamlılığı",
+   "measurement_status": "partially_measured",
+   "measurements": [
+    {
+     "tool": "python3 tools/compare.py",
+     "path": "validation/metrics.json#cuts",
+     "value": {
+      "matched": "24/24",
+      "render_cut_count": 25,
+      "note": "render kesim listesindeki fazla k409, referansın kendi shots.json'ında da SHOT-008 olarak bulunan sarsıntı kaynaklı yanlış pozitif (SHOTFIX-001); gerçek kesim değil"
+     }
+    },
+    {
+     "tool": "analysis/scripts/val/char_consistency.py",
+     "path": "validation/val_measurements.json#character_consistency",
+     "value": {
+      "renk_sürekliliği": "render shotlar arası std ≤1.7"
+     }
+    }
+   ],
+   "observations": [
+    {
+     "text": "Kesim konumları doğru; altyazı kesimlerden bağımsız tutuluyor (EDT-CAPTIME). Karakter saç grileşmesi (SHOT-010) var (gözlem).",
+     "evidence": [
+      "side_by_side/m1.jpg f460 vs f560"
+     ]
+    }
+   ],
+   "inferences": [],
+   "unknowns": [
+    "Shotlar arası prop/karakter pozisyon devamlılığı sayısal ölçülmedi."
+   ],
+   "deviations": []
+  },
+  "ses_senkronu": {
+   "name": "Ses senkronizasyonu",
+   "measurement_status": "not_measured",
+   "measurements": [],
+   "observations": [
+    {
+     "text": "output/render.mp4 sesi referanstan stream-copy kopyalandı (manifest audio.reproduced=false); ses karşılaştırması anlamsız (ses özdeş).",
+     "evidence": [
+      "reconstruction/reconstruction_manifest.json#audio"
+     ]
+    }
+   ],
+   "inferences": [
+    {
+     "text": "Ses birebir olduğu için altyazı onset'inin ref ile eşleşmesi (medyan 0 kare) dolaylı olarak altyazı-ses senkronunu temsil eder; ses-görüntü olay senkronu (MEC-SYN-001, görsel kelimeden ~0.13 s önce) bağımsız doğrulanmadı.",
+     "based_on": [
+      "cap_compare"
+     ]
+    }
+   ],
+   "unknowns": [
+    "Seslendirme/müzik/SFX üretilmediği için ses senkron ölçümü uygulanamaz."
+   ],
+   "deviations": []
+  }
+ },
+ "not_measured": [
+  {
+   "area": "Perspektif",
+   "reason": "FOV/ufuk çizgisi ölçülmedi (CAM-PERSP-001 fov_deg null/hypothesis); referans 3D perspektif geometrisi sayısal çıkarılmadı."
+  },
+  {
+   "area": "Çarpışmalar",
+   "reason": "Temas anı karelerinin render'da sayısal eşleştirmesi yapılmadı; ölçülebilir bir temas/çarpışma izi çıkaran araç yok (compare.py kapsamı dışı)."
+  },
+  {
+   "area": "Nesne penetrasyonu",
+   "reason": "Derinlik/geometri verisi yok (3D yok); penetrasyon ölçülemez."
+  },
+  {
+   "area": "Ses senkronizasyonu",
+   "reason": "Seslendirme/müzik/SFX üretilmediği için ses senkron ölçümü uygulanamaz."
+  },
+  {
+   "area": "Süreç sırası (kapsam)",
+   "reason": "yalnız tahta ve sayaç süreçleri ölçüldü; PRC-SM durum makineleri ölçülmedi"
+  }
+ ],
+ "mechanism_status_proposals": {
+  "note": "intelligence/mechanism_library.json DEĞİŞTİRİLMEDİ; yalnız öneri. \"verified (kısmi kapsam)\" yalnız ölçümle desteklenen alt davranışı kapsar.",
+  "proposals": [
+   {
+    "id": "MEC-EDT-001",
+    "current_status": "supported",
+    "proposed_status": "no_change",
+    "result": "not_verified",
+    "evidence": "Kurgu kesimleri referanstan alındı; türetilmiş kesimler 22/24 (kapsam dışı eşleşme), mekanizma girdisi doğrulanamaz.",
+    "unverified_parts": []
+   },
+   {
+    "id": "MEC-CAP-001",
+    "current_status": "verified",
+    "proposed_status": "verified",
+    "result": "verified",
+    "evidence": "Altyazı onset: render track başlangıcıyla 118/139 kelime tam 0 kare; ref onset'leriyle medyan fark 0 kare, 102/125 ±4 kare içinde, p90 3 kare.",
+    "unverified_parts": [
+     "cap_compare: -2 kare öncü kuralı ref onset ile tutarlı"
+    ]
+   },
+   {
+    "id": "MEC-CAM-001",
+    "current_status": "supported",
+    "proposed_status": "verified (kısmi kapsam)",
+    "result": "verified_partial",
+    "evidence": "Doğrusal merkezî dolly oranı güvenilir ölçülen 12 shotta medyan hata 0.47 %/s; ancak vurgu shotlarında geri dönüş ve 14 shotta doğrulama yok.",
+    "unverified_parts": [
+     "yalnız oran/doğrusallık; vurgu push-return doğrulanmadı"
+    ]
+   },
+   {
+    "id": "MEC-STY-001",
+    "current_status": "supported",
+    "proposed_status": "no_change",
+    "result": "not_verified",
+    "evidence": "3D ortam katmanı üretilemedi; yalnız toon karakter kartı katmanı eşleşiyor.",
+    "unverified_parts": []
+   },
+   {
+    "id": "MEC-OSC-001",
+    "current_status": "supported",
+    "proposed_status": "verified (kısmi kapsam)",
+    "result": "verified_partial",
+    "evidence": "Top x(t): tepe fazı ≤2.7 kare, korelasyon 0.93-0.99; periyot render fit 90.5 vs ref fit 86.25 (+4.9%). Sayaç alt kuralı reddedildi (7 kare gecikme).",
+    "unverified_parts": [
+     "sayaç=f(x) kuralı DNA MOT-CNT-001 ile çelişiyor (DEV-010)"
+    ]
+   },
+   {
+    "id": "MEC-REA-001",
+    "current_status": "supported",
+    "proposed_status": "verified (kısmi kapsam)",
+    "result": "verified_partial",
+    "evidence": "Tahta eğimi: RMSE 1.3° (k1047-1103), tepe 24.26° k1061 vs 23.98° k1063. Karşı gövde eğilmesi doğrulanamadı (r=0.25).",
+    "unverified_parts": [
+     "karşı eğilme (gain -0.292, lag 9) ölçümle desteklenmedi"
+    ]
+   },
+   {
+    "id": "MEC-TLP-001",
+    "current_status": "supported",
+    "proposed_status": "no_change",
+    "result": "not_measured",
+    "evidence": "Ölçülmedi.",
+    "unverified_parts": []
+   },
+   {
+    "id": "MEC-SYN-001",
+    "current_status": "supported",
+    "proposed_status": "no_change",
+    "result": "not_measured",
+    "evidence": "Ses özdeş kopya olduğu için bağımsız ölçülemez.",
+    "unverified_parts": []
+   },
+   {
+    "id": "MEC-PRP-001",
+    "current_status": "supported",
+    "proposed_status": "no_change",
+    "result": "not_verified",
+    "evidence": "Prop yerleşimi kısmen kırpık (DEV-011); sayaç prop'u gecikmeli.",
+    "unverified_parts": []
+   },
+   {
+    "id": "MEC-NAR-001",
+    "current_status": "supported",
+    "proposed_status": "no_change",
+    "result": "not_measured",
+    "evidence": "Anlatı mekanizması ölçülebilir görsel metrik değil.",
+    "unverified_parts": []
+   },
+   {
+    "id": "MEC-LGT-001",
+    "current_status": "possible_mechanism",
+    "proposed_status": "no_change",
+    "result": "not_verified",
+    "evidence": "Shot ortalama derecelendirme eşleşiyor ama hedef ölçülmüş değer (tautolojik); doygunluk/kontrast tutmuyor.",
+    "unverified_parts": []
+   },
+   {
+    "id": "MEC-HUM-001",
+    "current_status": "possible_mechanism",
+    "proposed_status": "no_change",
+    "result": "not_measured",
+    "evidence": "Ölçülmedi.",
+    "unverified_parts": []
+   },
+   {
+    "id": "MEC-PHY-001",
+    "current_status": "supported",
+    "proposed_status": "no_change",
+    "result": "not_measured",
+    "evidence": "Zaman sıkıştırma oranı (≈2.3) ölçülmedi.",
+    "unverified_parts": []
+   },
+   {
+    "id": "MEC-FXS-001",
+    "current_status": "supported",
+    "proposed_status": "no_change (parametre düzeltmesi gerekli)",
+    "result": "contradicted_parameters",
+    "evidence": "Sarsıntı genliği 2.28x, sönüm 11 vs ~3 kare: parametreler yanlış (DEV-009); mekanizma yapısı (kelimeden önce başlama) doğrulanmadı.",
+    "unverified_parts": [
+     "PHY-SHAKE-001 genliği/sönümü yeniden ölç"
+    ]
+   },
+   {
+    "id": "MEC-OSC-002",
+    "current_status": "supported",
+    "proposed_status": "no_change",
+    "result": "not_measured",
+    "evidence": "Ölçülmedi.",
+    "unverified_parts": []
+   }
+  ]
+ },
+ "dna_validation": {
+  "verified_by_independent_measurement": [
+   {
+    "component": "CHR-CAST-001.body_width",
+    "dna": 0.96,
+    "measured": 0.942,
+    "note": "referans karelerinde bağımsız yeniden ölçüm n=3, ±3%"
+   },
+   {
+    "component": "MOT-OSC-001.extrema_frames",
+    "dna": [
+     716.3,
+     800.7,
+     893.1
+    ],
+    "measured": "ref uyumundan tepe 715.7, 801.9, ~891",
+    "note": "≤2.4 kare"
+   },
+   {
+    "component": "MOT-CNT-001.samples",
+    "dna": "k740=79 cm",
+    "measured": "referans k740 karesinde \"79 CM\" (görsel, side_by_side/m2.jpg)",
+    "note": "1 örnek"
+   },
+   {
+    "component": "CAM-DOLLY-001.scale_at_half",
+    "dna": 1.255,
+    "measured": "render 1.249 (render ölçümü); ref aynı yöntem (cam_motion.json) 1.255",
+    "note": "ref ölçümü bağımsız değil (aynı yöntem)"
+   },
+   {
+    "component": "EDT-CAPTIME-001.change_vs_word_start",
+    "dna": -2,
+    "measured": "ref onset - kelime başı: medyan 0 (track zaten -2 kaydırmalı)",
+    "note": "tutarlı"
+   }
+  ],
+  "dna_errors_found": [
+   {
+    "component": "PHY-SHAKE-001 (amp 4.19 px, decay 11 kare)",
+    "finding": "kare-kare fark alınmış; taban çizgisine göre genlik ≈1.8 px, sönüm ≈3 kare",
+    "deviation": "DEV-009"
+   },
+   {
+    "component": "CAM-RULE-002 / CAM-SHOT head_top_y,bottom_y",
+    "finding": "karakter ölçeğini doğrudan tanımlamıyor; render karakterleri %17-32 büyük",
+    "deviation": "DEV-004"
+   },
+   {
+    "component": "CHR-CAST-001 (saç geometrisi yok)",
+    "finding": "eksik parametre",
+    "deviation": "DEV-013"
+   },
+   {
+    "component": "ENV (küre shot başına bbox, SHOT-022 küresiz alt set)",
+    "finding": "eksik parametre",
+    "deviation": "DEV-005"
+   }
+  ],
+  "dna_suspect": [
+   {
+    "component": "MOT-OSC-001 amplitude_shot014/015 (0.254/0.230)",
+    "finding": "maske ölçümü shotlar arası ≈eşit genlik veriyor; DNA ölçeği yeniden doğrulanmalı",
+    "deviation": "DEV-014"
+   },
+   {
+    "component": "MOT-LEAN-001 / MEC-REA-001 karşı eğilme",
+    "finding": "gövde eğimi r=0.25; formül/yöntem şüpheli",
+    "deviation": "DEV-012"
+   },
+   {
+    "component": "STY-TYPO-001.xheight_ratio_h 0.02",
+    "finding": "aralık içinde (0.017-0.028) ama medyan küçük kalmış görünüyor (alan oranı 0.73)",
+    "deviation": "DEV-006"
+   }
+  ]
+ },
+ "caveats": [
+  "Ses referanstan kopyalandı; ses senkron/ses metrikleri anlamsız.",
+  "Render kesimleri referanstan alındı: kesim eşleşmesi girdi eşleşmesidir, mekanizma kanıtı değildir.",
+  "Referansta kamera ölçeği 14/26 shotta (SHOT-007/008 ayrı sayıldı) güvenilir ölçülemedi (faz korelasyonu peak<0.10).",
+  "Altın-küre maske metrikleri (genlik, alan, merkez) proxy'dir; kırpma/örtme nedeniyle mutlak değer değil iki video arası oran anlamlıdır.",
+  "Karakter oranı ölçümü yalnız 4 kare; yüz-blob (saç dışı) tabanlı.",
+  "Render kesim listesindeki k409 fazlalığı referansın SHOTFIX-001'iyle aynı yanlış pozitif (sarsıntı); gerçek sapma değil."
+ ],
+ "unknowns": [
+  {
+   "param": "Referans kamera dolly (14 shot)",
+   "how_to_resolve": "arka plan özellik takibi (prop köşeleri) ile ölçek tahmini"
+  },
+  {
+   "param": "Karakter çene->ayak oranı bağımsız doğrulama",
+   "how_to_resolve": "zemin kontaktı maskeleme ile ayak tespiti"
+  },
+  {
+   "param": "Perspektif/FOV",
+   "how_to_resolve": "ufuk ve zemin ızgara kaçış noktası ölçümü (3D sahne yeniden kurulumu gerekir)"
+  }
+ ],
+ "tools_used": [
+  "python3 tools/compare.py",
+  "tools/graph_check.py --affected",
+  "ffmpeg",
+  "analysis/scripts/val/*.py"
+ ],
+ "artifacts": {
+  "scripts": "analysis/scripts/val/",
+  "side_by_side": [
+   "validation/side_by_side/m1.jpg (f40,120,250,360,460,560)",
+   "m2.jpg (f680,740,800,880,940,1000)",
+   "m3.jpg (f1080,1190,1280,1340,1440,1600)",
+   "m4.jpg (f620,1420,1510,1532,1630,1662)",
+   "m5.jpg (f1042,1051,1059)",
+   "m6.jpg (f426,474,1100)"
+  ]
+ },
+ "history": [
+  {
+   "iteration": 1,
+   "ssim_ffmpeg_all": 0.451413,
+   "ssim_gray_mean": 0.2171,
+   "psnr_db": 13.948265,
+   "motion_energy_correlation": 0.7783,
+   "palette_distance_rgb": 29.07,
+   "cuts_matched": "24/24",
+   "improvement_ssim_pct": null,
+   "note": "ilk iterasyon; önceki metrik yok"
+  }
+ ],
+ "stop_recommended": false,
+ "stop_reason": "Önceki iterasyon yok; iyileşme hesaplanamaz."
+}

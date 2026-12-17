@@ -4,7 +4,7 @@ Bu repo tek bir referans videonun tersine mühendislik **sonuçlarını** içeri
 Sonuçları üreten motor (araçlar, şemalar, agent tanımları):
 https://github.com/rarnazan/tersinem-hendislik
 
-> Durum: **ara sonuç: FAZ 0–5 tamam (yeniden üretim), FAZ 6 (doğrulama) sürüyor**.
+> Durum: **ara sonuç: FAZ 0–5 tamam, FAZ 6 doğrulama iterasyon 1 tamam; düzeltme turu sürüyor**.
 > Referans video ve çıkarılan kareler bu repoda yoktur.
 
 ## Referans

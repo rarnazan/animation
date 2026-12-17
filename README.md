@@ -4,7 +4,7 @@ Bu repo tek bir referans videonun tersine mühendislik **sonuçlarını** içeri
 Sonuçları üreten motor (araçlar, şemalar, agent tanımları):
 https://github.com/rarnazan/tersinem-hendislik
 
-> Durum: **ara sonuç: FAZ 0–3 tamam (13 DNA), FAZ 4 sürüyor**.
+> Durum: **ara sonuç: FAZ 0–3 tamam (13 DNA), FAZ 4'te bağıntı grafı tamam, mekanizma sürüyor**.
 > Referans video ve çıkarılan kareler bu repoda yoktur.
 
 ## Referans

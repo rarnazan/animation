@@ -46,3 +46,7 @@ Güven seviyeleri: `measured` > `observed` > `inferred_high` > `inferred_low` > 
 dosyalarından parametre okuyarak videoyu Python + Pillow + ffmpeg ile **mekanizma düzeyinde** yeniden üretir
 (3D motor yok; ortamlar 2.5D proxy). Çıkan video referansın görüntüsünü birebir vermez; ölçümler `validation/metrics.json`'da.
 Render videoları (referanstan kopyalanan ses içerdiği için) bu repoda yoktur.
+
+## Yeniden üretilen video
+
+`output/render_silent.mp4`: iterasyon 2 sonrası yeniden üretim (720x1280, 30 fps, 55.5 sn, sessiz). Görüntüler DNA parametrelerinden Python/Pillow ile çizildi; referans videodan kare kullanılmadı. Referansın sesi telif nedeniyle eklenmedi.

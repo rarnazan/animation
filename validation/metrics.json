@@ -15,87 +15,87 @@
       1280
     ]
   },
-  "ssim_ffmpeg_all": 0.451413,
-  "psnr_ffmpeg_avg_db": 13.948265,
-  "ssim_gray_mean": 0.2171,
+  "ssim_ffmpeg_all": 0.454637,
+  "psnr_ffmpeg_avg_db": 14.266299,
+  "ssim_gray_mean": 0.238,
   "ssim_gray_worst_frames": [
     {
-      "frame": 1534,
-      "ssim": -0.0463
+      "frame": 1472,
+      "ssim": -0.0202
     },
     {
-      "frame": 1664,
-      "ssim": -0.0458
+      "frame": 1474,
+      "ssim": -0.0193
     },
     {
-      "frame": 1533,
-      "ssim": -0.0443
+      "frame": 1473,
+      "ssim": -0.0192
     },
     {
-      "frame": 1532,
-      "ssim": -0.042
+      "frame": 1475,
+      "ssim": -0.0191
     },
     {
-      "frame": 1663,
-      "ssim": -0.0419
+      "frame": 1471,
+      "ssim": -0.0189
     },
     {
-      "frame": 1661,
-      "ssim": -0.0404
+      "frame": 1479,
+      "ssim": -0.0172
     },
     {
-      "frame": 1662,
-      "ssim": -0.0403
+      "frame": 1480,
+      "ssim": -0.0168
     },
     {
-      "frame": 1531,
-      "ssim": -0.0399
+      "frame": 1476,
+      "ssim": -0.0166
     },
     {
-      "frame": 1530,
-      "ssim": -0.038
+      "frame": 1478,
+      "ssim": -0.0162
     },
     {
-      "frame": 1529,
-      "ssim": -0.0353
+      "frame": 1481,
+      "ssim": -0.0161
     }
   ],
   "per_shot": [
     {
       "id": "SHOT-001",
-      "ssim_gray": 0.0875
+      "ssim_gray": 0.1573
     },
     {
       "id": "SHOT-002",
-      "ssim_gray": 0.1515
+      "ssim_gray": 0.1209
     },
     {
       "id": "SHOT-003",
-      "ssim_gray": 0.1617
+      "ssim_gray": 0.1618
     },
     {
       "id": "SHOT-004",
-      "ssim_gray": 0.0762
+      "ssim_gray": 0.1346
     },
     {
       "id": "SHOT-005",
-      "ssim_gray": 0.0988
+      "ssim_gray": 0.0997
     },
     {
       "id": "SHOT-006",
-      "ssim_gray": 0.6836
+      "ssim_gray": 0.6837
     },
     {
       "id": "SHOT-007",
-      "ssim_gray": 0.1015
+      "ssim_gray": 0.1037
     },
     {
       "id": "SHOT-009",
-      "ssim_gray": 0.0836
+      "ssim_gray": 0.1141
     },
     {
       "id": "SHOT-010",
-      "ssim_gray": 0.2865
+      "ssim_gray": 0.2598
     },
     {
       "id": "SHOT-011",
@@ -107,59 +107,59 @@
     },
     {
       "id": "SHOT-013",
-      "ssim_gray": 0.2096
+      "ssim_gray": 0.2227
     },
     {
       "id": "SHOT-014",
-      "ssim_gray": 0.3711
+      "ssim_gray": 0.406
     },
     {
       "id": "SHOT-015",
-      "ssim_gray": 0.3204
+      "ssim_gray": 0.399
     },
     {
       "id": "SHOT-016",
-      "ssim_gray": 0.2722
+      "ssim_gray": 0.2524
     },
     {
       "id": "SHOT-017",
-      "ssim_gray": 0.2659
+      "ssim_gray": 0.3072
     },
     {
       "id": "SHOT-018",
-      "ssim_gray": 0.3126
+      "ssim_gray": 0.3765
     },
     {
       "id": "SHOT-019",
-      "ssim_gray": 0.413
+      "ssim_gray": 0.387
     },
     {
       "id": "SHOT-020",
-      "ssim_gray": 0.3382
+      "ssim_gray": 0.4185
     },
     {
       "id": "SHOT-021",
-      "ssim_gray": 0.3764
+      "ssim_gray": 0.3401
     },
     {
       "id": "SHOT-022",
-      "ssim_gray": 0.2802
+      "ssim_gray": 0.2861
     },
     {
       "id": "SHOT-023",
-      "ssim_gray": 0.3374
+      "ssim_gray": 0.3619
     },
     {
       "id": "SHOT-024",
-      "ssim_gray": 0.0701
+      "ssim_gray": 0.0644
     },
     {
       "id": "SHOT-025",
-      "ssim_gray": 0.0109
+      "ssim_gray": 0.0465
     },
     {
       "id": "SHOT-026",
-      "ssim_gray": 0.1622
+      "ssim_gray": 0.223
     }
   ],
   "cuts": {
@@ -246,14 +246,20 @@
       0
     ]
   },
-  "motion_energy_correlation": 0.7783,
+  "motion_energy_correlation": 0.7797,
   "motion_energy_best_lag": {
-    "correlation": 0.7783,
+    "correlation": 0.7797,
     "lag_frames": 0,
     "note": "pozitif lag = çıktı referanstan geç"
   },
-  "palette_distance_rgb": 29.07,
+  "palette_distance_rgb": 25.43,
   "history": [
+    {
+      "ssim_ffmpeg_all": 0.451413,
+      "ssim_gray_mean": 0.2171,
+      "motion_energy_correlation": 0.7783,
+      "palette_distance_rgb": 29.07
+    },
     {
       "ssim_ffmpeg_all": 0.451413,
       "ssim_gray_mean": 0.2171,
@@ -261,5 +267,5 @@
       "palette_distance_rgb": 29.07
     }
   ],
-  "improvement_ssim_pct": 0.0
+  "improvement_ssim_pct": 9.627
 }

@@ -106,7 +106,7 @@ CH = P["characters"]
 T = CH["template"]
 
 
-def draw_char(d, role, cx, feet_y, HU, lean=0.0, hair=None, green=False, walk=None, k=1.0, arms_up=False):
+def draw_char(d, role, cx, feet_y, HU, lean=0.0, hair=None, green=False, walk=None, k=1.0, arms_up=False, expr=None):
     spec = CH[role]
     piv = (cx, feet_y)
     R = lambda pts: rot(pts, lean, piv)
@@ -168,23 +168,76 @@ def draw_char(d, role, cx, feet_y, HU, lean=0.0, hair=None, green=False, walk=No
     if role.startswith("turist") and spec.get("hat"):
         hat = ell(cx, hcy - hh * 0.2, hw * 0.42, hh * 0.32, 16, math.pi, 2 * math.pi)
         shape(d, R(hat), hx(spec["hat"]), k * 0.7)
-    # yüz (CHR-FACE-001): göz, kaş, ağız, allık
+    # yüz (CHR-FACE-001): göz, kaş, ağız, allık; expr (iterasyon 2, DEV-003) = CHR-EXPR öğe sözlüğü (None -> nötr yüz)
+    ex = expr or {"eyes": "normal", "brows": None, "mouth": "line", "sweat": False}
     ey = hcy + hh * 0.02
+    lw = max(2, int(TH_THIN * 0.6))
+    face_c = fillc + (255,)
     for sgn in (-1, 1):
         e = R([(cx + sgn * 0.17 * HU, ey)])[0]
-        dot(d, e, 0.11 * HU, (0, 0, 0, 255))
-        dot(d, e, 0.11 * HU - max(1.5, TH_THIN * 0.45 * k), (255, 255, 255, 255))
-        dot(d, e, 0.045 * HU)
+        kind = ex["eyes"]
+        if kind == "squeezed":
+            d.line([(e[0] - 0.09 * HU, e[1] - 0.04 * HU), (e[0] + 0.09 * HU, e[1]), (e[0] - 0.09 * HU, e[1] + 0.04 * HU)] if sgn < 0 else
+                   [(e[0] + 0.09 * HU, e[1] - 0.04 * HU), (e[0] - 0.09 * HU, e[1]), (e[0] + 0.09 * HU, e[1] + 0.04 * HU)], fill=(0, 0, 0, 255), width=lw)
+        else:
+            re = 0.11 * HU * (1.25 if kind in ("wide", "wide_up") else 1.0)
+            dot(d, e, re, (0, 0, 0, 255))
+            dot(d, e, re - max(1.5, TH_THIN * 0.45 * k), (255, 255, 255, 255))
+            if kind == "wide_up":
+                dot(d, (e[0], e[1] - 0.045 * HU), 0.032 * HU)
+            elif kind == "wide":
+                dot(d, e, 0.03 * HU)
+            else:
+                dot(d, e, 0.045 * HU)
+            if kind == "half":  # yarı kapalı: üst yarı yüz rengiyle kapatılır + kapak çizgisi
+                d.rectangle([e[0] - re, e[1] - re - 1, e[0] + re, e[1] - 0.01 * HU], fill=face_c)
+                d.line([(e[0] - re, e[1] - 0.01 * HU), (e[0] + re, e[1] - 0.01 * HU)], fill=(0, 0, 0, 255), width=lw)
         if role == "muhendis":
             d.ellipse([e[0] - 0.15 * HU, e[1] - 0.15 * HU, e[0] + 0.15 * HU, e[1] + 0.15 * HU], outline=(0, 0, 0, 255), width=max(1, int(TH_THIN * 0.5)))
+        bk = ex.get("brows")
+        if bk:
+            bx0, bx1 = cx + sgn * 0.07 * HU, cx + sgn * 0.27 * HU   # iç uç, dış uç
+            by = ey - 0.22 * HU
+            dy_in, dy_out = {"up": (-0.06, -0.02), "V": (0.07, -0.06), "flat": (0.0, 0.0), "worried": (-0.07, 0.04),
+                             "asym": (0.07, -0.05) if sgn < 0 else (0.0, 0.0)}[bk]
+            pts = R([(bx0, by + dy_in * HU), (bx1, by + dy_out * HU)])
+            d.line(pts, fill=(0, 0, 0, 255), width=max(3, int(TH_THIN * 1.3)))
         ch = R([(cx + sgn * 0.3 * HU, ey + 0.16 * HU)])[0]
         dot(d, ch, 0.06 * HU, hx(T["cheek_hex"]) + (255,))
-    m = R([(cx - 0.09 * HU, hcy + 0.25 * hh), (cx + 0.09 * HU, hcy + 0.25 * hh)])
-    d.line(m, fill=(0, 0, 0, 255), width=max(2, int(TH_THIN * 0.6)))
+    my = hcy + 0.25 * hh
+    mk = ex["mouth"]
+    blk, dark = (0, 0, 0, 255), (60, 15, 30, 255)
+    if mk in ("line", "smile", "wide_smile", "frown", "frown_small"):
+        if mk == "line":
+            d.line(R([(cx - 0.09 * HU, my), (cx + 0.09 * HU, my)]), fill=blk, width=lw)
+        else:
+            wd = {"smile": 0.11, "wide_smile": 0.17, "frown": 0.10, "frown_small": 0.06}[mk]
+            if mk in ("smile", "wide_smile"):
+                arc = ell(cx, my - 0.05 * HU, wd * HU, 0.10 * HU * (1.4 if mk == "wide_smile" else 1.0), 14, math.radians(20), math.radians(160))
+            else:
+                arc = ell(cx, my + 0.07 * HU, wd * HU, 0.06 * HU, 14, math.radians(200), math.radians(340))
+            d.line(R(arc), fill=blk, width=lw, joint="curve")
+    elif mk == "open_oval":
+        o = ell(cx, my + 0.02 * HU, 0.09 * HU, 0.10 * HU, 24)
+        d.polygon(R(o), fill=dark, outline=blk)
+        t = ell(cx, my + 0.07 * HU, 0.055 * HU, 0.04 * HU, 16)
+        d.polygon(R(t), fill=(235, 120, 130, 255))
+    elif mk == "teeth":
+        box = [(cx - 0.12 * HU, my - 0.04 * HU), (cx + 0.12 * HU, my - 0.04 * HU), (cx + 0.12 * HU, my + 0.07 * HU), (cx - 0.12 * HU, my + 0.07 * HU)]
+        d.polygon(R(box), fill=(255, 255, 255, 255), outline=blk)
+        d.line(R([(cx - 0.12 * HU, my + 0.015 * HU), (cx + 0.12 * HU, my + 0.015 * HU)]), fill=blk, width=max(1, lw // 2))
+        for q in (-0.06, 0.0, 0.06):
+            d.line(R([(cx + q * HU, my - 0.04 * HU), (cx + q * HU, my + 0.07 * HU)]), fill=blk, width=max(1, lw // 2))
+    elif mk == "small_O":
+        d.polygon(R(ell(cx, my + 0.01 * HU, 0.045 * HU, 0.055 * HU, 18)), fill=dark, outline=blk)
     if role == "patron":
         mc = hx(hair) if hair else (31, 25, 46)
         for sgn in (-1, 1):
             dot(d, R([(cx + sgn * 0.08 * HU, hcy + 0.17 * hh)])[0], 0.06 * HU, mc + (255,))
+    if ex.get("sweat"):  # mavi ter damlası (CHR-FACE-001 overlays)
+        sx_, sy_ = cx + 0.44 * HU, hcy - 0.1 * hh
+        drop = [(sx_, sy_ - 0.11 * HU), (sx_ - 0.055 * HU, sy_ + 0.01 * HU)] + ell(sx_, sy_ + 0.02 * HU, 0.055 * HU, 0.055 * HU, 10, math.pi, 0)[::-1] + [(sx_ + 0.055 * HU, sy_ + 0.01 * HU)]
+        d.polygon(R(drop), fill=(90, 175, 240, 255), outline=blk)
 
 
 def place_cast(shot, f, d, state):
@@ -203,6 +256,10 @@ def place_cast(shot, f, d, state):
     tot = (lead["body_visible_height_HU"] * vis_body + T["head_aspect_h_over_w"]) if occluded else lead["total_height_HU"]
     HU = (bot - top) / tot
     feet = bot + ((lead["leg_length_HU"] + lead["body_visible_height_HU"] * (1 - vis_body)) * HU if occluded else 0)
+    measured_head = fr.get("head_w_frac_H_predolly")
+    if measured_head:  # iterasyon 2 (DEV-004): HU referanstan ölçülen kafa genişliğinden, dikey konum ölçülen baş merkezinden
+        HU = measured_head * H + P["render_assumptions"]["head_blob_offset_px_at_H1280"] * H / 1280.0
+        feet = fr["head_cy_frac_H_predolly"] * H + (lead["leg_length_HU"] + lead["body_visible_height_HU"] + 0.38 * T["head_aspect_h_over_w"]) * HU
     if n == 1:
         xs = [sx]
     elif n == 2:
@@ -212,7 +269,7 @@ def place_cast(shot, f, d, state):
         xs = [sx - span / 2 + span * i / (n - 1) for i in range(n)]
     src = shot["source_shots"][0]
     for i, role in enumerate(cast):
-        hu = HU * (0.85 if role.startswith("turist") and n >= 3 else 1.0)
+        hu = HU * (0.85 if role.startswith("turist") and n >= 3 and not fr.get("head_w_frac_H_predolly") else 1.0)
         kw = {}
         if role == "patron":
             kw["hair"] = state["hair"]
@@ -222,6 +279,7 @@ def place_cast(shot, f, d, state):
             kw["arms_up"] = src == "SHOT-001"
         if role.startswith("turist"):
             kw["green"] = state.get("tourist_green", False)
+        kw["expr"] = state.get("expr", {}).get(role)
         fy = feet + state.get("feet_dy", {}).get(i, 0.0)
         draw_char(d, role, xs[i], fy, hu, **kw)
     state["cast_x"] = xs
@@ -444,14 +502,13 @@ def rain(d, f, density, col):
 
 
 # ------------------------------------------------------------------ shot başına dinamik katman
+EXPR = P["expressions"]
 OSCP, REAP, TLPP, FXSP, OS2 = P["oscillation"], P["balance_board"], P["timelapse"], P["camera"]["shake"], P["model_sway"]
 counter_vals = {}
 _s13 = next(s for s in P["shots"] if "SHOT-013" in s["source_shots"])
-_xs13 = [OSC["ball_x"](f, A=OSCP["amplitude_by_source_shot"]["SHOT-013"], T=OSCP["period_frames"], f_max=OSCP["f_max"])
-         for f in range(_s13["start_frame"], _s13["end_frame"] + 1)]
-for f, v in zip(range(_s13["start_frame"], _s13["end_frame"] + 1),
-                OSC["counter_from_x"](_xs13, v0=OSCP["counter"]["v0"], v1=OSCP["counter"]["v1"])):
-    counter_vals[f] = v
+for f in range(_s13["start_frame"], _s13["end_frame"] + 1):  # iterasyon 2 (DEV-010): sayaç bezier'den (MOT-CNT-001), top fazından değil
+    _c = OSCP["counter"]
+    counter_vals[f] = OSC["counter_bezier"](f, start=_c["start_frame"], duration=_c["duration_frames"], v0=_c["v0"], v1=_c["v1"], bez=tuple(_c["bezier"]))
 CHIP_COL = {"kırmızı": (226, 54, 54), "mor": (170, 60, 210), "yeşil": (50, 170, 70), "kırmızı-turuncu": (235, 80, 40), "mavi": (40, 110, 220)}
 
 
@@ -479,13 +536,18 @@ def render_layers(shot, f, plate):
     # küre
     has_sphere = kind in ("interior_observatory",) or (kind == "exterior_rooftop_site" and s0 != "SHOT-003") or \
         (kind == "interior_ticket_booth" and s0 != "SHOT-025")
+    msph = shot.get("sphere")  # iterasyon 2 (DEV-005): shot başına ölçülmüş küre (ENV-SPH-NNN); yoksa eski sabit düzen
+    if msph is not None:
+        has_sphere = bool(msph["present"])
     if has_sphere:
         cx, cy, r = W / 2, 0.30 * H, SPH_R
         if s0 == "SHOT-001":
             cy, r = -0.07 * H, 0.75 * W
+        if msph is not None and msph["present"] and "cx_frac_W" in msph:
+            cx, cy, r = msph["cx_frac_W"] * W, msph["cy_frac_H"] * H, msph["r_frac_W"] * W
         amp = next((OSCP["amplitude_by_source_shot"][s] for s in src if s in OSCP["amplitude_by_source_shot"]), None)
         if amp is not None:
-            cx = W / 2 + OSC["ball_x"](f, A=amp, T=OSCP["period_frames"], f_max=OSCP["f_max"]) * W
+            cx = (cx if msph is not None and msph["present"] and "cx_frac_W" in msph else W / 2) + OSC["ball_x"](f, A=amp, T=OSCP["period_frames"], f_max=OSCP["f_max"]) * W
         draw_sphere(env, d, cx, cy, r, yellow)
     if s0 == "SHOT-003":  # disk yığını + vinç kancası
         for k in range(9):
@@ -605,6 +667,18 @@ def render_layers(shot, f, plate):
         state["patron_green"] = True
     if any(s in ("SHOT-022",) for s in src):
         state["tourist_green"] = True
+    # yüz ifadesi (DEV-003): kare f için DNA tabanlı çizelge
+    state["expr"] = {}
+    for grp, roles in (("patron", ["patron"]), ("muhendis", ["muhendis"]), ("turist", [r_ for r_ in shot["cast"] if r_.startswith("turist")])):
+        if not EXPR.get("enabled", True):
+            break
+        cur = None
+        for a_, b_, ex_id, _src in EXPR["schedule"][grp]:
+            if a_ <= f <= b_:
+                cur = ex_id
+        if cur:
+            for r_ in roles:
+                state["expr"][r_] = EXPR["features"][cur]
     # karakter kartı katmanı
     layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     cd = ImageDraw.Draw(layer)
@@ -715,13 +789,17 @@ def main():
         S = CAM["dolly_scale"](t, rate_pct_per_s=s["camera"]["dolly_rate_pct_per_s"])
         if s["camera"]["max_scale"]:
             S = min(S, s["camera"]["max_scale"])
-        dx = FXS["shake_offset"](f, onset=FXSP["onset_frame"], amp=FXSP["amp_frame_width"], decay_frames=FXSP["decay_frames"]) * W
+        dx = FXS["shake_offset"](f, onset=FXSP["onset_frame"], amp=FXSP["amp_frame_width"], decay_frames=FXSP["decay_frames"],
+                                 tau_frames=FXSP["tau_frames"]) * W
+        dy = FXS["shake_offset"](f, onset=FXSP["onset_frame"], amp=FXSP["amp_y_frame_height"], decay_frames=FXSP["decay_frames"],
+                                 tau_frames=FXSP["tau_frames"]) * H  # iterasyon 2 (DEV-009): ikinci eksen
         w, h = W / S, H / S
-        x0, y0 = (W - w) / 2 - dx / S, (H - h) / 2
-        if x0 < 0 or x0 + w > W:  # sarsıntı kadraj dışına taşarsa kenar pikseliyle doldur
-            pad = int(math.ceil(max(-x0, x0 + w - W))) + 2
-            env = Image.fromarray(np.pad(np.asarray(env), ((0, 0), (pad, pad), (0, 0)), mode="edge"))
-            x0 += pad
+        x0, y0 = (W - w) / 2 - dx / S, (H - h) / 2 - dy / S
+        if x0 < 0 or x0 + w > W or y0 < 0 or y0 + h > H:  # sarsıntı kadraj dışına taşarsa kenar pikseliyle doldur
+            padx = int(math.ceil(max(-x0, x0 + w - W, 0))) + 2
+            pady = int(math.ceil(max(-y0, y0 + h - H, 0))) + 2
+            env = Image.fromarray(np.pad(np.asarray(env), ((pady, pady), (padx, padx), (0, 0)), mode="edge"))
+            x0 += padx; y0 += pady
         frame = env.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + w, y0 + h))
         draw_caption(frame, f)
         ff.stdin.write(frame.tobytes())

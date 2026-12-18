@@ -1,13 +1,13 @@
 {
   "agent": "ENVIRONMENT",
-  "version": 1,
+  "version": 2,
   "status": "in_progress",
   "source_video": "input/reference.mp4",
   "summary": {
     "locations": 7,
     "sub_sets": 2,
     "props": 21,
-    "component_count": 37,
+    "component_count": 62,
     "shot_counts": {
       "LOC-001 küre varyant A": 8,
       "LOC-002 küre varyant B": 11,
@@ -509,6 +509,17 @@
         }
       ],
       "confidence": "observed"
+    },
+    {
+      "id": "ENV-OBS-ITER2-SPH",
+      "statement": "Küre varlığı ve çemberi 25 shot x 5 referans karesinde altın maske + RANSAC çember uyumuyla ölçüldü; küre yok (alan<%2 veya geçersiz uyum): ENV-SPH-003, ENV-SPH-006, ENV-SPH-011, ENV-SPH-012, ENV-SPH-016, ENV-SPH-022, ENV-SPH-025. Küre var: 18 shot.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        }
+      ],
+      "confidence": "measured"
     }
   ],
   "inferences": [
@@ -2632,6 +2643,2017 @@
         }
       ],
       "confidence": "inferred_high"
+    },
+    {
+      "id": "ENV-SPH-001",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-001 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.3557 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.3557,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.4628,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.0261,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.6986,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            18,
+            32,
+            46,
+            59,
+            73
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.382,
+              0.701
+            ],
+            "cy_pre_range": [
+              -0.038,
+              0.034
+            ],
+            "r_pre_range": [
+              0.688,
+              0.764
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-001"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 92
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-001",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.4628W,0.0261H), r=0.6986W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-002",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-002 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.3111 kare alanı; geçerli çember uyumu 4/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.3111,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.4666,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3527,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.3939,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            104,
+            112,
+            121,
+            137
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.403,
+              0.509
+            ],
+            "cy_pre_range": [
+              0.267,
+              0.534
+            ],
+            "r_pre_range": [
+              0.34,
+              0.442
+            ]
+          },
+          "confidence": "measured"
+        },
+        "geometry_applied": {
+          "value": false,
+          "confidence": "measured",
+          "note": "iterasyon 2: held-out maske IoU 0.288 (eski düzen) -> 0.263 (ölçülmüş çember) düştü; çember uyumu bu shot'ta güvenilmez (alt yay kadraj/karakter/masa tarafından örtülü) -> geometri geri alındı, yalnız varlık bayrağı kullanılır"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-002"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 93,
+        "end_frame": 149
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-002",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.4666W,0.3527H), r=0.3939W"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py",
+          "note": "iterasyon 2: regresyon -> geometri uygulaması geri alındı (bkz. geometry_applied)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-003",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-003 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": false,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.2430 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum); SHOT-003'te altın alan var ama çember uyumu tutarsız (cx/cy/r kare başına değişiyor) -> küre değil/disk yığını gözlemi (ENV-PROP-001.geometry); küre çizilmez"
+        },
+        "gold_area_frac_median": {
+          "value": 0.243,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-003"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 150,
+        "end_frame": 209
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-003",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> küre yok (render çizmez)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-004",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-004 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.3438 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.3438,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.4874,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3707,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.4976,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            224,
+            235,
+            247,
+            258,
+            269
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.482,
+              0.506
+            ],
+            "cy_pre_range": [
+              0.353,
+              0.389
+            ],
+            "r_pre_range": [
+              0.472,
+              0.513
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-004"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 210,
+        "end_frame": 284
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-004",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.4874W,0.3707H), r=0.4976W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-005",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-005 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.4247 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.4247,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.5476,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3628,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.5461,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            295,
+            302,
+            310,
+            317,
+            325
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.508,
+              0.943
+            ],
+            "cy_pre_range": [
+              0.25,
+              0.377
+            ],
+            "r_pre_range": [
+              0.505,
+              0.653
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-005"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 285,
+        "end_frame": 335
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-005",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.5476W,0.3628H), r=0.5461W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-006",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-006 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": false,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.0015 kare alanı; geçerli çember uyumu 0/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.0015,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-006"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 336,
+        "end_frame": 380
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-006",
+          "note": "iterasyon 2: eski -> yeni: render küre çizmiyordu -> küre yok (render çizmez)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-007",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-007 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.3566 kare alanı; geçerli çember uyumu 4/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.3566,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.5161,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3315,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.4637,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            398,
+            406,
+            413,
+            421
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.498,
+              0.577
+            ],
+            "cy_pre_range": [
+              0.247,
+              0.422
+            ],
+            "r_pre_range": [
+              0.408,
+              0.511
+            ]
+          },
+          "confidence": "measured"
+        },
+        "geometry_applied": {
+          "value": false,
+          "confidence": "measured",
+          "note": "iterasyon 2: held-out maske IoU 0.586 (eski düzen) -> 0.530 (ölçülmüş çember) düştü; çember uyumu bu shot'ta güvenilmez (alt yay kadraj/karakter/masa tarafından örtülü) -> geometri geri alındı, yalnız varlık bayrağı kullanılır"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-007"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 381,
+        "end_frame": 431
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-007",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.5161W,0.3315H), r=0.4637W"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py",
+          "note": "iterasyon 2: regresyon -> geometri uygulaması geri alındı (bkz. geometry_applied)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-009",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-009 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.3730 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.373,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.4959,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.4074,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.4296,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            446,
+            456,
+            467,
+            478,
+            488
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.477,
+              0.52
+            ],
+            "cy_pre_range": [
+              0.405,
+              0.422
+            ],
+            "r_pre_range": [
+              0.424,
+              0.443
+            ]
+          },
+          "confidence": "measured"
+        },
+        "geometry_applied": {
+          "value": false,
+          "confidence": "measured",
+          "note": "iterasyon 2: held-out maske IoU 0.594 (eski düzen) -> 0.379 (ölçülmüş çember) düştü; çember uyumu bu shot'ta güvenilmez (alt yay kadraj/karakter/masa tarafından örtülü) -> geometri geri alındı, yalnız varlık bayrağı kullanılır"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-009"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 432,
+        "end_frame": 503
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-009",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.4959W,0.4074H), r=0.4296W"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py",
+          "note": "iterasyon 2: regresyon -> geometri uygulaması geri alındı (bkz. geometry_applied)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-010",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-010 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.2487 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.2487,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.3184,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.359,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.5289,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            524,
+            539,
+            554,
+            569,
+            584
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.283,
+              0.329
+            ],
+            "cy_pre_range": [
+              0.346,
+              0.368
+            ],
+            "r_pre_range": [
+              0.505,
+              0.54
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-010"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-010",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.3184W,0.359H), r=0.5289W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-011",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-011 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": false,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.0000 kare alanı; geçerli çember uyumu 0/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.0,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-011"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 605,
+        "end_frame": 652
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-011",
+          "note": "iterasyon 2: eski -> yeni: render küre çizmiyordu -> küre yok (render çizmez)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-012",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-012 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": false,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.0021 kare alanı; geçerli çember uyumu 0/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.0021,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-012"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 653,
+        "end_frame": 709
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-012",
+          "note": "iterasyon 2: eski -> yeni: render küre çizmiyordu -> küre yok (render çizmez)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-013",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-013 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.1395 kare alanı; geçerli çember uyumu 4/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.1395,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.5116,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3113,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.4131,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            733,
+            743,
+            752,
+            762
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.452,
+              0.528
+            ],
+            "cy_pre_range": [
+              0.134,
+              0.438
+            ],
+            "r_pre_range": [
+              0.396,
+              0.437
+            ]
+          },
+          "confidence": "measured"
+        },
+        "geometry_applied": {
+          "value": false,
+          "confidence": "measured",
+          "note": "iterasyon 2: held-out maske IoU 0.311 (eski düzen) -> 0.282 (ölçülmüş çember) düştü; çember uyumu bu shot'ta güvenilmez (alt yay kadraj/karakter/masa tarafından örtülü) -> geometri geri alındı, yalnız varlık bayrağı kullanılır"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-013"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 710,
+        "end_frame": 776
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-013",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.5116W,0.3113H), r=0.4131W"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py",
+          "note": "iterasyon 2: regresyon -> geometri uygulaması geri alındı (bkz. geometry_applied)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-014",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-014 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.2624 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.2624,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.464,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.377,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.4846,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            787,
+            795,
+            803,
+            810,
+            818
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.4,
+              0.563
+            ],
+            "cy_pre_range": [
+              0.354,
+              0.382
+            ],
+            "r_pre_range": [
+              0.429,
+              0.525
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-014"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 777,
+        "end_frame": 829
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-014",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.464W,0.377H), r=0.4846W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-015",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-015 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.2382 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.2382,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.5413,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3778,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.4473,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            843,
+            853,
+            864,
+            874,
+            884
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.472,
+              0.566
+            ],
+            "cy_pre_range": [
+              0.346,
+              0.383
+            ],
+            "r_pre_range": [
+              0.401,
+              0.461
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-015"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 830,
+        "end_frame": 898
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-015",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.5413W,0.3778H), r=0.4473W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-016",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-016 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": false,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.0023 kare alanı; geçerli çember uyumu 0/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.0023,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-016"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 899,
+        "end_frame": 961
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-016",
+          "note": "iterasyon 2: eski -> yeni: render küre çizmiyordu -> küre yok (render çizmez)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-017",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-017 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.2653 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.2653,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.4906,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3737,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.4743,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            978,
+            991,
+            1004,
+            1016,
+            1029
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.482,
+              0.499
+            ],
+            "cy_pre_range": [
+              0.369,
+              0.381
+            ],
+            "r_pre_range": [
+              0.463,
+              0.486
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-017"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 962,
+        "end_frame": 1046
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-017",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.4906W,0.3737H), r=0.4743W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-018",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-018 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.2911 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.2911,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.6025,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3861,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.5068,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            1058,
+            1066,
+            1075,
+            1083,
+            1091
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.582,
+              0.606
+            ],
+            "cy_pre_range": [
+              0.373,
+              0.389
+            ],
+            "r_pre_range": [
+              0.493,
+              0.535
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-018"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 1047,
+        "end_frame": 1103
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-018",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.6025W,0.3861H), r=0.5068W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-019",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-019 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.1889 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.1889,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.3891,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3921,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.5078,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            1117,
+            1126,
+            1136,
+            1146,
+            1156
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.378,
+              0.393
+            ],
+            "cy_pre_range": [
+              0.389,
+              0.393
+            ],
+            "r_pre_range": [
+              0.506,
+              0.519
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-019"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 1104,
+        "end_frame": 1169
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-019",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.3891W,0.3921H), r=0.5078W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-020",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-020 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.3183 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.3183,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.4588,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3741,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.4879,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            1179,
+            1187,
+            1194,
+            1201,
+            1209
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.448,
+              0.469
+            ],
+            "cy_pre_range": [
+              0.356,
+              0.385
+            ],
+            "r_pre_range": [
+              0.466,
+              0.515
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-020"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 1170,
+        "end_frame": 1219
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-020",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.4588W,0.3741H), r=0.4879W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-021",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-021 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.1952 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.1952,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.351,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3871,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.532,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            1227,
+            1233,
+            1239,
+            1245,
+            1251
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.339,
+              0.363
+            ],
+            "cy_pre_range": [
+              0.382,
+              0.401
+            ],
+            "r_pre_range": [
+              0.521,
+              0.555
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-021"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 1220,
+        "end_frame": 1259
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-021",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.351W,0.3871H), r=0.532W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-022",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-022 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": false,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.0152 kare alanı; geçerli çember uyumu 0/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.0152,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-022"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 1260,
+        "end_frame": 1304
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-022",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> küre yok (render çizmez)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-023",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-023 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.3106 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.3106,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.513,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3743,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.5068,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            1320,
+            1331,
+            1343,
+            1355,
+            1366
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.493,
+              0.537
+            ],
+            "cy_pre_range": [
+              0.334,
+              0.38
+            ],
+            "r_pre_range": [
+              0.454,
+              0.519
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-023"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 1305,
+        "end_frame": 1382
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-023",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.513W,0.3743H), r=0.5068W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-024",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-024 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.2545 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.2545,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.5301,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.3691,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.3505,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            1403,
+            1419,
+            1435,
+            1450,
+            1466
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.498,
+              0.548
+            ],
+            "cy_pre_range": [
+              0.356,
+              0.374
+            ],
+            "r_pre_range": [
+              0.327,
+              0.379
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-024"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 1383,
+        "end_frame": 1487
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-024",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.5301W,0.3691H), r=0.3505W"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-025",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-025 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": false,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.0211 kare alanı; geçerli çember uyumu 2/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.0211,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-025"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 1488,
+        "end_frame": 1534
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-025",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> küre yok (render çizmez)"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-SPH-026",
+      "type": "shot_sphere_geometry",
+      "function": "SHOT-026 için altın kürenin varlığı ve çember geometrisi (ENV-PROP-001 shot başına örneği)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "sphere_present": {
+          "value": true,
+          "confidence": "measured",
+          "note": "altın maske en büyük bileşen alanı medyanı 0.2933 kare alanı; geçerli çember uyumu 5/5 kare (esik: alan>=0.02 ve >=3 geçerli uyum)"
+        },
+        "gold_area_frac_median": {
+          "value": 0.2933,
+          "confidence": "measured",
+          "unit": "kare alanı oranı"
+        },
+        "cx_frac_W_predolly": {
+          "value": 0.508,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı",
+          "note": "dolly öncesi; salınımlı shotlarda MEC-OSC-001 top x(t) çıkarılmış taban merkezi"
+        },
+        "cy_frac_H_predolly": {
+          "value": 0.4112,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı"
+        },
+        "r_frac_W_predolly": {
+          "value": 0.4956,
+          "confidence": "measured",
+          "unit": "kare genişliği oranı"
+        },
+        "fit_frames": {
+          "value": [
+            1560,
+            1580,
+            1599,
+            1618,
+            1638
+          ],
+          "confidence": "measured"
+        },
+        "fit_spread": {
+          "value": {
+            "cx_pre_range": [
+              0.479,
+              0.599
+            ],
+            "cy_pre_range": [
+              0.181,
+              0.448
+            ],
+            "r_pre_range": [
+              0.399,
+              0.541
+            ]
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-PROP-001",
+        "CAM-SHOT-026"
+      ],
+      "constraints": [
+        "ölçüm dolly öncesine çevrilmiştir (MEC-CAM-001 dolly_scale, S(t))",
+        "kare başına RANSAC uyumu gürültülüdür; medyan kullanılır"
+      ],
+      "time_range": {
+        "start_frame": 1535,
+        "end_frame": 1664
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/sphere_fit.py"
+        },
+        {
+          "source": "tool",
+          "ref": "dna/environment_dna.json#ENV-SPH-026",
+          "note": "iterasyon 2: eski -> yeni: render sabit düzen: merkez (0.5W,0.30H), r=0.47W (ENV-PROP-001 kapsama üst sınırı) -> ölçülen merkez (0.508W,0.4112H), r=0.4956W"
+        }
+      ],
+      "confidence": "measured"
     }
   ]
 }

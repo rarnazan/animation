@@ -202,6 +202,61 @@ for k in ("isci",) + tuple(x for x in characters if x.startswith("turist")):
     characters[k]["chin_to_feet_HU"] = round(characters[k]["leg_length_HU"] + characters[k]["body_visible_height_HU"], 3)
     characters[k]["total_height_HU"] = round(characters[k]["chin_to_feet_HU"] + head_aspect, 3)
 
+
+# ---------------------------------------------------------------- yüz ifadeleri (iterasyon 2, DEV-003)
+# Yalnızca DNA'daki ifade seti (CHR-EXPR-001..009, CHR-FACE-001 öğe sözlüğü) ve EVT-STATE zaman aralıkları kullanılır.
+# EXPR_FEATURES: CHR-EXPR metinlerinin (eyes/mouth/brows/overlay) öğe sözlüğüne çevirisi = YORUM TABLOSU (manifestte raporlanır).
+import re as _re2
+EV = J("dna/event_dna.json")
+states = {c["id"]: c for c in EV["components"] if c["id"].startswith("EVT-STATE")}
+chrexp = {c["id"]: c for c in dna["character"]["components"] if c["id"].startswith("CHR-EXPR")}
+EXPR_FEATURES = {
+    "CHR-EXPR-001": {"eyes": "wide_up", "brows": "up", "mouth": "open_oval", "sweat": False},      # büyük beyaz daire, bebek yukarı; açık oval ağız+dil
+    "CHR-EXPR-002": {"eyes": "wide", "brows": "worried", "mouth": "frown", "sweat": True},         # endişe: ter damlası, aşağı ağız
+    "CHR-EXPR-003": {"eyes": "normal", "brows": "V", "mouth": "teeth", "sweat": False},            # öfke: V kaş, dişli dikdörtgen
+    "CHR-EXPR-004": {"eyes": "normal", "brows": "flat", "mouth": "smile", "sweat": False},         # sakin gülümseme
+    "CHR-EXPR-005": {"eyes": "normal", "brows": "flat", "mouth": "line", "sweat": False},          # düz çizgi ağız, düz kaş
+    "CHR-EXPR-006": {"eyes": "normal", "brows": "asym", "mouth": "teeth", "sweat": False},         # asimetrik çatık kaş, sıkılı düz dişler
+    "CHR-EXPR-007": {"eyes": "half", "brows": "worried", "mouth": "frown_small", "sweat": False},  # yarı kapalı göz, yukarı eğik kaş, küçük aşağı ağız
+    "CHR-EXPR-008": {"eyes": "normal", "brows": "flat", "mouth": "wide_smile", "sweat": False},    # geniş gülümseme, nötr kaş
+    "CHR-EXPR-009": {"eyes": "normal", "brows": "worried", "mouth": "small_O", "sweat": False},    # düşünceli tedirginlik
+}
+for _k, _v in EXPR_FEATURES.items():
+    _v["source_text"] = chrexp[_k]["function"]
+STATE_TO_EXPR = {"EVT-STATE-001": "CHR-EXPR-001", "EVT-STATE-002": "CHR-EXPR-003", "EVT-STATE-003": "CHR-EXPR-007", "EVT-STATE-004": "CHR-EXPR-009",
+                 "EVT-STATE-005": "CHR-EXPR-002", "EVT-STATE-006": "CHR-EXPR-003", "EVT-STATE-007": "CHR-EXPR-001", "EVT-STATE-008": "CHR-EXPR-008",
+                 "EVT-STATE-009": "CHR-EXPR-001", "EVT-STATE-010": None, "EVT-STATE-011": "CHR-EXPR-008", "EVT-STATE-012": "CHR-EXPR-001"}
+sched_patron = []   # (başlangıç, bitiş, ifade, kaynak); sonradan eklenen öncelikli
+for sid, ex in STATE_TO_EXPR.items():
+    tr = states[sid]["time_range"]
+    if ex:
+        sched_patron.append([tr["start_frame"], tr["end_frame"], ex, f"{sid} (duygu) -> {ex}"])
+def _sec_ranges(cid):
+    txt = pval(chrexp[cid], "transcript") or ""
+    return [(int(round(float(a) * fps)), int(round(float(b) * fps))) for a, b in _re2.findall(r"\(([\d.]+)-([\d.]+) sn\)", txt)]
+for cid in ("CHR-EXPR-002", "CHR-EXPR-003", "CHR-EXPR-006"):   # transkript saniye aralıkları (DNA transcript alanı) -> kare
+    for a, b in _sec_ranges(cid):
+        sched_patron.append([a, b, cid, f"{cid}.transcript {a/fps:.2f}-{b/fps:.2f} s"])
+_mim = [int(x) for x in _re2.findall(r"(\d{4})", pval(states["EVT-STATE-012"], "mimic"))]   # [1620, 1626, 1629, 1662]
+sched_patron.append([_mim[0], _mim[1] - 1, "CHR-EXPR-001", f"EVT-STATE-012.mimic: gözler büyür k{_mim[0]}"])
+sched_patron.append([_mim[1], states["EVT-STATE-012"]["time_range"]["end_frame"], "CHR-EXPR-002", f"EVT-STATE-012.mimic: ter damlası k{_mim[1]}, korku yüzü k{_mim[2]}-{_mim[3]}"])
+st13 = states["EVT-STATE-013"]
+sched_eng = [[st13["time_range"]["start_frame"], st13["time_range"]["end_frame"], "CHR-EXPR-004", "EVT-STATE-013 sakin/kendinden emin -> CHR-EXPR-004"]]
+_m = _re2.search(r"k(\d+)-(\d+) 'Sak", st13["function"])
+sched_eng.append([int(_m.group(1)), int(_m.group(2)), "CHR-EXPR-005", "EVT-STATE-013 istisna: kararlı-sert yüz -> CHR-EXPR-005"])
+tr7 = chrexp["CHR-EXPR-007"]["time_range"]
+sched_tourist = [[tr7["start_frame"], tr7["end_frame"], "CHR-EXPR-007", "CHR-EXPR-007.time_range (yeşil yüz, mide bulantısı)"]]
+expressions = {"mechanism": "CHR-FACE-001 swap tabanlı yüz öğeleri", "features": EXPR_FEATURES,
+               "schedule": {"patron": sched_patron, "muhendis": sched_eng, "turist": sched_tourist},
+               "priority": "sonra gelen kayıt öncelikli (daha özel DNA kaydı: transkript aralığı / mimic)",
+               # İterasyon 2 ölçümü: ifade açıkken kare başına gri SSIM ortalaması 0.2380 -> 0.2357 (düştü) => düzeltme GERİ ALINDI (enabled=False).
+               # Yüz-kırpma SSIM'i 0.212 -> 0.230 iyileşti ama genel metrik regresyonu kuralı (CLAUDE.md O-8/§11) gereği kapalı.
+               "enabled": False, "disabled_reason": "iterasyon 2 regresyon: genel ssim_gray_mean 0.2380 (ifade kapalı) > 0.2357 (ifade açık); analysis/scripts/iter2/ablate.py"}
+assume("expression_feature_mapping", "CHR-EXPR-001..009 -> (eyes,brows,mouth,sweat) öğe sözlüğü", "inferred_low", ["CHR-EXPR-001..009", "CHR-FACE-001"],
+       "DNA ifadeleri metinle tarif edilmiş; çizim parametreleri (kaş açısı, ağız boyutu) ölçülmedi, öğe sözlüğüne yorumla eşlendi")
+assume("EVT-STATE -> CHR-EXPR eşlemesi", STATE_TO_EXPR, "inferred_low", ["EVT-STATE-001..012", "CHR-EXPR-001..009"],
+       "duygu etiketi (korku/öfke/panik/güven...) ile ifade kaydı anahtar sözcükle eşlendi; EVT-STATE-010 'bıkkın' için ifade kaydı yok -> nötr")
+
 # ---------------------------------------------------------------- kamera
 rule = comp("camera", "CAM-RULE-001")
 base_rate = pval(rule, "rate")
@@ -264,6 +319,8 @@ for i, m in enumerate(merged):
     head_top = pval(cam, "subject_head_top_y")
     bottom = pval(cam, "subject_bottom_y")
     sx = pval(cam, "subject_x_center")
+    hw_pre = pval(cam, "head_w_frac_H_predolly")   # iterasyon 2 (DEV-004): ölçülmüş kafa genişliği/merkezi
+    hcy_pre = pval(cam, "head_cy_frac_H_predolly")
     shot = {
         "id": f"REC-SHOT-{i+1:03d}", "source_shots": src,
         "start_frame": m["start_frame"], "end_frame": m["end_frame"],
@@ -277,7 +334,8 @@ for i, m in enumerate(merged):
                    "max_scale": max_scale, "curve": "linear (MEC-CAM-001, easing yok)",
                    "horizon_y_pct": horizon},
         "framing": {"subject": subj, "subject_x_pct": sx, "head_top_y_pct": head_top, "bottom_y_pct": bottom,
-                    "two_subject_x_pct": two_x},
+                    "two_subject_x_pct": two_x, "head_w_frac_H_predolly": hw_pre, "head_cy_frac_H_predolly": hcy_pre,
+                    "head_source": cam["id"] + ".head_w_frac_H_predolly"},
         "cast": cast,
         "grade": {"source": [f"analysis/lighting_measurements.json:{s}" for s in src] + ["MEC-LGT-001"],
                   "target_mean_rgb": mean_rgb, "target_luma": luma, "luma_top_half": ltop, "luma_bottom_half": lbot,
@@ -290,6 +348,17 @@ for i, m in enumerate(merged):
         shot["proxy_kind_reason"] = f"ENV-MAP-001 düşük güvenli; ışık ölçümü '{seen[0]}' -> iç mekân proxy"
         assume(f"{shot['id']}.proxy_kind", "interior_observatory", "inferred_low", ["ENV-MAP-001", "analysis/lighting_measurements.json"],
                shot["proxy_kind_reason"])
+    # iterasyon 2 (DEV-005): shot başına küre varlığı/geometrisi (ENV-SPH-NNN, ölçülmüş)
+    sph = None
+    try:
+        sc = comp("environment", "ENV-SPH-" + src[0][-3:])
+        sp_ = sc["parameters"]
+        sph = {"source": sc["id"], "present": pval(sc, "sphere_present")}
+        if sph["present"] and (pval(sc, "geometry_applied") is not False):
+            sph.update({"cx_frac_W": pval(sc, "cx_frac_W_predolly"), "cy_frac_H": pval(sc, "cy_frac_H_predolly"), "r_frac_W": pval(sc, "r_frac_W_predolly")})
+    except KeyError:
+        pass
+    shot["sphere"] = sph
     if head_top is None and cast:
         assume(f"{shot['id']}.framing", "CAM-RULE-002 medyan", "inferred_low", ["CAM-RULE-002"], "shot kadraj ölçümü yok")
     shots.append(shot)
@@ -307,7 +376,10 @@ osc = {"mechanism": "MEC-OSC-001", "period_frames": mparam("MEC-OSC-001", "perio
        "damping_zeta": mparam("MEC-OSC-001", "damping_zeta"),
        "counter": {"v0": mparam("MEC-OSC-001", "counter_start"), "v1": mparam("MEC-OSC-001", "counter_end"),
                    "color_switch_value": mparam("MEC-OSC-001", "counter_color_switch_value"),
-                   "visible_in": "SHOT-013", "bbox": [0.37, 0.25, 0.85, 0.39], "bbox_source": "ENV-PROP-010"}}
+                   "visible_in": "SHOT-013", "bbox": [0.37, 0.25, 0.85, 0.39], "bbox_source": "ENV-PROP-010",
+                   # iterasyon 2 (DEV-010): sayaç MOT-CNT-001 bezier'inden sürülür (top-x türevli formül emekli)
+                   "driver": "MOT-CNT-001 cubic-bezier", "start_frame": mparam_full("MEC-OSC-001", "counter_hold_before_frames")["range"][1],
+                   "duration_frames": mparam("MEC-OSC-001", "counter_duration_frames"), "bezier": mparam("MEC-OSC-001", "counter_easing_bezier")}}
 assume("MEC-OSC-001.damping_zeta", osc["damping_zeta"], "hypothesis", ["MOT-OSC-001"], "sönüm görsel olarak yok varsayıldı")
 assume("ball_static_outside_SHOT-013..015", True, "hypothesis", ["MEC-OSC-001"],
        "salınım genliği yalnız SHOT-013/014/015'te ölçüldü; diğer shot'larda küre durağan çizildi")
@@ -338,8 +410,9 @@ assume("year_chip_initial_x", "x(yıl)=0.05W+(yıl-2004)*px_yıl; son çip shot 
 
 fxs = {"mechanism": "MEC-FXS-001", "onset_frame": mparam("MEC-FXS-001", "onset_frame"),
        "amp_frame_width": mparam("MEC-FXS-001", "amp_frame_width"), "decay_frames": mparam("MEC-FXS-001", "decay_frames"),
+       "amp_y_frame_height": mparam("MEC-FXS-001", "amp_y_frame_height"), "tau_frames": mparam("MEC-FXS-001", "tau_frames"),
        "fracture_frame": mparam("MEC-FXS-001", "fracture_frame")}
-assume("MEC-FXS-001.tau_frames", "decay/3", "hypothesis", ["PHY-SHAKE-001"], "üstel sönüm sabiti ölçülmedi")
+# iterasyon 2: tau artık ölçülmüş (PHY-SHAKE-001.tau_frames, shake_fit.py) -> varsayım kaydı kaldırıldı
 
 osc2 = {"mechanism": "MEC-OSC-002", "period_frames": mparam("MEC-OSC-002", "period_frames"),
         "theta0_deg": mparam("MEC-OSC-002", "amplitude_start_deg"), "growth_per_frame": mparam("MEC-OSC-002", "growth_per_frame"),
@@ -388,7 +461,9 @@ assume("group_positions", "çoklu karakter x konumları kontak karelerinden", "i
 assume("cast_from_subject_text", SUBJECT_CAST, "inferred_low", ["CAM-SHOT-*.subject", "CHR-CAST-004"],
        "turist varyantlarının hangi shot'ta hangisi olduğu yalnız kontak karelerinden")
 
-render_assumptions = {"occluded_visible_body_frac": {"default": 1.0, "low_span": 0.25, "low_span_threshold_h": 0.2}, "grade_gain_clamp": [0.7, 1.4]}
+render_assumptions = {"head_blob_offset_px_at_H1280": 11.52, "occluded_visible_body_frac": {"default": 1.0, "low_span": 0.25, "low_span_threshold_h": 0.2}, "grade_gain_clamp": [0.7, 1.4]}
+assume("head_blob_offset_px_at_H1280", 11.52, "measured", ["analysis/scripts/iter2/head_fit.py"],
+       "render yüz-blob genişliği = HU - 11.52 px (kontur payı; n=51 kare, aralık 9.85-13.38); ref blob -> HU çevirimi için kalibrasyon")
 assume("grade_gain_clamp", render_assumptions["grade_gain_clamp"], "hypothesis", ["MEC-LGT-001"],
        "shot başına ortam derecelendirme kazancı (hedef ortalama RGB'ye eşleme) renk tonunu bozmasın diye sınırlandı; kalan fark compare.py ile ölçülür")
 assume("occluded_visible_body_frac", render_assumptions["occluded_visible_body_frac"], "hypothesis", ["CAM-SHOT-007", "CAM-SHOT-026"],
@@ -408,7 +483,7 @@ params = {
     "oscillation": osc, "balance_board": rea, "timelapse": tlp, "model_sway": osc2, "captions": cap, "props": props,
     "style": {"mechanism": "MEC-STY-001", "layer_order": ["env_proxy", "char_card_unlit", "caption_2d"],
               "env_outline": False, "char_outline": True},
-    "render_assumptions": render_assumptions,
+    "render_assumptions": render_assumptions, "expressions": expressions,
     "interpretation_tables": {"LOC_KIND": LOC_KIND, "SUBJECT_CAST": {str(k): v for k, v in SUBJECT_CAST.items()}},
     "assumed_values": assumed,
 }

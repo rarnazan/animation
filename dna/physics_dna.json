@@ -1,6 +1,6 @@
 {
   "agent": "PHYSICS",
-  "version": 1,
+  "version": 2,
   "status": "complete",
   "source_video": "input/reference.mp4",
   "summary": {
@@ -453,6 +453,21 @@
         }
       ],
       "confidence": "observed"
+    },
+    {
+      "id": "PHY-OBS-019",
+      "statement": "Sarsıntı ofseti k407 tabanına göre faz korelasyonuyla yeniden ölçüldü: k408 dx -1.731/dy 1.419, k409 1.075/-1.315, k410 -0.93/0.994, k411 0.131/0.045 px@180; üstel fit A_dx=-1.799, A_dy=1.656, tau≈1.73 kare. PHY-OBS-011'deki 4.19 px ve 11 kare değerleri kare-kare fark/mutlak fark eğrisinden gelir (iterasyon 2 düzeltmesi).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/shake_fit.py"
+        },
+        {
+          "source": "frame",
+          "ref": "input/reference.mp4#f407-f416"
+        }
+      ],
+      "confidence": "measured"
     }
   ],
   "inferences": [
@@ -1080,7 +1095,7 @@
           "confidence": "hypothesis"
         },
         "stylized_physics": {
-          "value": "Global kamera ofseti: başlangıç k408, tepe 4.19 px (≈%2.3 gen.), işaret her kare değişiyor (≈15 Hz), 11 karede (0.37 s) üstel sönüm",
+          "value": "Global kamera ofseti (k407 tabanına göre): başlangıç k408, ofset genliği dx -1.799 px / dy 1.656 px @180 gen. (≈%1.00 kare gen.), işaret her kare değişiyor (≈15 Hz), zaman sabiti τ≈1.73 kare (≈4 karede <0.5 px). dx ve dy zıt işaretli, birlikte.",
           "confidence": "measured"
         },
         "deviation_from_real": {
@@ -1092,20 +1107,48 @@
           "confidence": "measured"
         },
         "peak_px_180": {
-          "value": 4.19,
+          "value": 1.799,
           "confidence": "measured",
-          "unit": "px@180"
+          "unit": "px@180",
+          "note": "iterasyon 2: eski 4.19 (kare-kare FARK tepesi) -> 1.80 (k407 tabanına göre ofset genliği)"
         },
         "decay_frames": {
-          "value": 11,
+          "value": 4,
           "confidence": "measured",
-          "unit": "kare"
+          "unit": "kare",
+          "note": "iterasyon 2: eski 11 (mutlak fark/hareket bulanıklığı eğrisi) -> 4 (ofset eğrisi <0.5 px)"
         },
         "freq_hz": {
           "value": 15.0,
           "confidence": "measured",
           "unit": "Hz",
           "note": "kare başına işaret değişimi"
+        },
+        "amp_x_px180": {
+          "value": -1.799,
+          "confidence": "measured",
+          "unit": "px@180",
+          "note": "faz korelasyonu k407 tabanı, üstel fit; ilk ofset negatif (sola)"
+        },
+        "amp_y_px180": {
+          "value": 1.656,
+          "confidence": "measured",
+          "unit": "px@180",
+          "note": "dikey eksen (180x320 ölçekte aynı piksel birimi); dx ile zıt işaretli"
+        },
+        "tau_frames": {
+          "value": 1.73,
+          "confidence": "measured",
+          "unit": "kare",
+          "note": "off_k=A*(-1)^k*exp(-k/tau) fit; dx tau=1.8, dy tau=1.65"
+        },
+        "axes": {
+          "value": [
+            "dx",
+            "dy"
+          ],
+          "confidence": "measured",
+          "note": "iterasyon 2: eski yalnız yatay"
         }
       },
       "trigger": "Anlatı 'deprem' (13.6 s civarı)",
@@ -1128,6 +1171,11 @@
         {
           "source": "tool",
           "ref": "analysis/scripts/phy/data/derived.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/shake_fit.py",
+          "note": "iterasyon 2: eski değer -> yeni değer: genlik 4.19 px (kare-kare fark) -> dx -1.799 / dy 1.656 px@180 (k407 tabanına göre ofset), sönüm 11 kare -> tau 1.73 kare (≈4 kare), tek eksen -> dx+dy. Neden: kare-kare fark ofsetin ≈2x'idir (işaret her karede değişir); 11 kare mutlak fark/bulanıklık eğrisinden alınmıştı. Ham veri: ref k408..416 offsets (shake_fit.py çıktısı)."
         }
       ],
       "confidence": "measured"

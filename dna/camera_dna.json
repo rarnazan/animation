@@ -1,6 +1,6 @@
 {
   "agent": "CAMERA",
-  "version": 1,
+  "version": 2,
   "status": "in_progress",
   "source_video": "input/reference.mp4",
   "summary": {
@@ -306,6 +306,21 @@
         }
       ],
       "confidence": "observed"
+    },
+    {
+      "id": "CAM-OBS-ITER2-HEAD",
+      "statement": "Kafa genişliği (yüz blob/kare yüksekliği) 21 karakterli shot x 3 kare = 63 referans karesinde ölçüldü; eski render ≈%22 geniş (medyan). Render blob = HU - 11.52 px kalibrasyonu (contour payı).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_fit.py"
+        }
+      ],
+      "confidence": "measured"
     }
   ],
   "inferences": [
@@ -566,6 +581,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.1391,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [23, 46, 69] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1127,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.5374,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            23,
+            46,
+            69
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-001",
@@ -595,6 +636,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-001"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1844 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1391 H (dolly öncesi 0.1127 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "observed"
@@ -712,6 +758,32 @@
           ],
           "confidence": "measured",
           "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        },
+        "head_w_frac_H": {
+          "value": 0.1141,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [107, 121, 135] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1063,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.548,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            107,
+            121,
+            135
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-002",
@@ -742,6 +814,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-002"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1406 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1141 H (dolly öncesi 0.1063 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -974,6 +1051,32 @@
           ],
           "confidence": "measured",
           "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        },
+        "head_w_frac_H": {
+          "value": 0.1109,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [228, 247, 265] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1049,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.3973,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            228,
+            247,
+            265
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-004",
@@ -1004,6 +1107,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-004"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1828 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1109 H (dolly öncesi 0.1049 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -1121,6 +1229,32 @@
           ],
           "confidence": "measured",
           "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        },
+        "head_w_frac_H": {
+          "value": 0.1406,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [297, 310, 322] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1351,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.4225,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            297,
+            310,
+            322
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-005",
@@ -1151,6 +1285,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-005"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1641 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1406 H (dolly öncesi 0.1351 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -1374,6 +1513,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.1359,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [393, 406, 418] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1335,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.3737,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            393,
+            406,
+            418
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-007",
@@ -1404,6 +1569,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-007"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1578 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1359 H (dolly öncesi 0.1335 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -1635,6 +1805,32 @@
             0.29,
             0.45
           ]
+        },
+        "head_w_frac_H": {
+          "value": 0.1312,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [449, 467, 485] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1262,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.419,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            449,
+            467,
+            485
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-009",
@@ -1664,6 +1860,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-009"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1828 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1312 H (dolly öncesi 0.1262 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "hypothesis"
@@ -1766,6 +1967,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.1172,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [529, 554, 579] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.109,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.447,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            529,
+            554,
+            579
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-010",
@@ -1795,6 +2022,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-010"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1344 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1172 H (dolly öncesi 0.109 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "observed"
@@ -2151,6 +2383,32 @@
           ],
           "confidence": "measured",
           "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        },
+        "head_w_frac_H": {
+          "value": 0.1172,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [726, 743, 759] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.11,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.5191,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            726,
+            743,
+            759
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-013",
@@ -2181,6 +2439,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-013"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1125 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1172 H (dolly öncesi 0.11 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "observed"
@@ -2289,6 +2552,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.125,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [790, 803, 816] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1215,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.4495,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            790,
+            803,
+            816
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-014",
@@ -2319,6 +2608,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-014"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1156 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.125 H (dolly öncesi 0.1215 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -2412,6 +2706,32 @@
             0.42,
             0.58
           ]
+        },
+        "head_w_frac_H": {
+          "value": 0.1172,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [847, 864, 881] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1116,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.442,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            847,
+            864,
+            881
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-015",
@@ -2441,6 +2761,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-015"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1547 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1172 H (dolly öncesi 0.1116 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "hypothesis"
@@ -2543,6 +2868,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.0734,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [914, 930, 945] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.0702,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.5866,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            914,
+            930,
+            945
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-016",
@@ -2572,6 +2923,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-016"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.057 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.0734 H (dolly öncesi 0.0702 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -2680,6 +3036,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.1234,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [983, 1004, 1025] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1172,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.3864,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            983,
+            1004,
+            1025
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-017",
@@ -2710,6 +3092,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-017"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1406 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1234 H (dolly öncesi 0.1172 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -2812,6 +3199,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.1344,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [1061, 1075, 1089] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1317,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.4204,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            1061,
+            1075,
+            1089
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-018",
@@ -2841,6 +3254,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-018"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1422 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1344 H (dolly öncesi 0.1317 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "observed"
@@ -2949,6 +3367,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.1266,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [1120, 1136, 1152] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1217,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.4159,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            1120,
+            1136,
+            1152
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-019",
@@ -2979,6 +3423,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-019"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1734 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1266 H (dolly öncesi 0.1217 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "observed"
@@ -3096,6 +3545,32 @@
           ],
           "confidence": "measured",
           "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        },
+        "head_w_frac_H": {
+          "value": 0.1453,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [1182, 1194, 1206] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1396,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.4554,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            1182,
+            1194,
+            1206
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-020",
@@ -3126,6 +3601,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-020"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1828 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1453 H (dolly öncesi 0.1396 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -3243,6 +3723,32 @@
           ],
           "confidence": "measured",
           "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        },
+        "head_w_frac_H": {
+          "value": 0.1375,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [1229, 1239, 1249] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1334,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.4181,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            1229,
+            1239,
+            1249
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-021",
@@ -3273,6 +3779,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-021"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1734 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1375 H (dolly öncesi 0.1334 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -3381,6 +3892,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.0984,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [1271, 1282, 1293] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.0966,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.4493,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            1271,
+            1282,
+            1293
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-022",
@@ -3411,6 +3948,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-022"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.0922 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.0984 H (dolly öncesi 0.0966 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "observed"
@@ -3528,6 +4070,32 @@
           ],
           "confidence": "measured",
           "unit": "y 0-30% / 35-70% / 75-100% bantları"
+        },
+        "head_w_frac_H": {
+          "value": 0.1391,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [1324, 1343, 1362] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1325,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.4404,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            1324,
+            1343,
+            1362
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-023",
@@ -3558,6 +4126,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-023"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1609 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1391 H (dolly öncesi 0.1325 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -3666,6 +4239,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.1109,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [1409, 1435, 1461] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.0915,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.6,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            1409,
+            1435,
+            1461
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-024",
@@ -3695,6 +4294,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-024"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1578 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1109 H (dolly öncesi 0.0915 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "observed"
@@ -3803,6 +4407,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.1547,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [1499, 1511, 1522] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1499,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.4461,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            1499,
+            1511,
+            1522
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-025",
@@ -3833,6 +4463,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-025"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1344 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1547 H (dolly öncesi 0.1499 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "measured"
@@ -3941,6 +4576,32 @@
           },
           "confidence": "measured",
           "unit": "% kare (+x sağ, +y aşağı = içerik kayması)"
+        },
+        "head_w_frac_H": {
+          "value": 0.1344,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "yüz-dolgu blob genişliği/1280, kareler [1567, 1599, 1631] medyanı (dolly dahil); head_meas.py"
+        },
+        "head_w_frac_H_predolly": {
+          "value": 0.1279,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "w/S(t): MEC-CAM-001 dolly ölçeğine bölünmüş (render girdisi)"
+        },
+        "head_cy_frac_H_predolly": {
+          "value": 0.5141,
+          "confidence": "measured",
+          "unit": "kare yüksekliği oranı",
+          "note": "baş merkezi y (blob bbox merkezi), dolly öncesine geri çevrilmiş"
+        },
+        "head_measure_frames": {
+          "value": [
+            1567,
+            1599,
+            1631
+          ],
+          "confidence": "measured"
         }
       },
       "trigger": "cut:SHOT-026",
@@ -3971,6 +4632,11 @@
           "source": "tool",
           "ref": "analysis/scripts/camagent/cam_motion.py -> cam_motion.json",
           "note": "merkez-ölçek ızgara araması + faz korelasyonu tepe değeri, 240x427 gri; SHOT-026"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter2/head_meas.py",
+          "note": "iterasyon 2: kafa genişliği render'da 0.1344 H (head_top/bottom_y_pct'ten türetilen HU) -> referansta ölçülen 0.1344 H (dolly öncesi 0.1279 H). Neden: subject_bottom_y ayak ucunu temsil etmiyor/kırpma; HU artık kafa genişliğinden türetilir, dikey konum baş merkezinden."
         }
       ],
       "confidence": "observed"

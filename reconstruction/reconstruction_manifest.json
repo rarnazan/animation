@@ -1,6 +1,6 @@
 {
  "agent": "RECONSTRUCTION",
- "version": 1,
+ "version": 2,
  "status": "complete",
  "source_video": "input/reference.mp4",
  "goal": "Mekanizma düzeyinde yeniden üretim (zaman çizelgesi, kurgu, kamera, altyazı, hareket, renk). Referansın 3D render ortamı birebir üretilmedi ve bu iddia edilmez.",
@@ -3555,6 +3555,39 @@
    "reason": "CHR-CAST-001 arm_length=null (hypothesis); çubuk kol uzunluğu kare görünümüne göre ≈0.9 HU seçildi"
   },
   {
+   "name": "expression_feature_mapping",
+   "value": "CHR-EXPR-001..009 -> (eyes,brows,mouth,sweat) öğe sözlüğü",
+   "confidence": "inferred_low",
+   "source": [
+    "CHR-EXPR-001..009",
+    "CHR-FACE-001"
+   ],
+   "reason": "DNA ifadeleri metinle tarif edilmiş; çizim parametreleri (kaş açısı, ağız boyutu) ölçülmedi, öğe sözlüğüne yorumla eşlendi"
+  },
+  {
+   "name": "EVT-STATE -> CHR-EXPR eşlemesi",
+   "value": {
+    "EVT-STATE-001": "CHR-EXPR-001",
+    "EVT-STATE-002": "CHR-EXPR-003",
+    "EVT-STATE-003": "CHR-EXPR-007",
+    "EVT-STATE-004": "CHR-EXPR-009",
+    "EVT-STATE-005": "CHR-EXPR-002",
+    "EVT-STATE-006": "CHR-EXPR-003",
+    "EVT-STATE-007": "CHR-EXPR-001",
+    "EVT-STATE-008": "CHR-EXPR-008",
+    "EVT-STATE-009": "CHR-EXPR-001",
+    "EVT-STATE-010": null,
+    "EVT-STATE-011": "CHR-EXPR-008",
+    "EVT-STATE-012": "CHR-EXPR-001"
+   },
+   "confidence": "inferred_low",
+   "source": [
+    "EVT-STATE-001..012",
+    "CHR-EXPR-001..009"
+   ],
+   "reason": "duygu etiketi (korku/öfke/panik/güven...) ile ifade kaydı anahtar sözcükle eşlendi; EVT-STATE-010 'bıkkın' için ifade kaydı yok -> nötr"
+  },
+  {
    "name": "REC-SHOT-001.dolly_rate",
    "value": 15.14,
    "confidence": "inferred_low",
@@ -3773,15 +3806,6 @@
    "reason": "çiplerin başlangıç yerleşimi ölçülmedi; toplam yol (-1139 px) ve kontak karelerinden kurgulandı"
   },
   {
-   "name": "MEC-FXS-001.tau_frames",
-   "value": "decay/3",
-   "confidence": "hypothesis",
-   "source": [
-    "PHY-SHAKE-001"
-   ],
-   "reason": "üstel sönüm sabiti ölçülmedi"
-  },
-  {
    "name": "MEC-CAP-001.pop_power_p",
    "value": 1.8,
    "confidence": "inferred_low",
@@ -3882,6 +3906,15 @@
     "CHR-CAST-004"
    ],
    "reason": "turist varyantlarının hangi shot'ta hangisi olduğu yalnız kontak karelerinden"
+  },
+  {
+   "name": "head_blob_offset_px_at_H1280",
+   "value": 11.52,
+   "confidence": "measured",
+   "source": [
+    "analysis/scripts/iter2/head_fit.py"
+   ],
+   "reason": "render yüz-blob genişliği = HU - 11.52 px (kontur payı; n=51 kare, aralık 9.85-13.38); ref blob -> HU çevirimi için kalibrasyon"
   },
   {
    "name": "grade_gain_clamp",
@@ -4109,10 +4142,10 @@
    "frames": 1665
   }
  },
- "render_time_s": 43.5,
+ "render_time_s": 39.0,
  "render_log": {
-  "render_seconds": 43.5,
-  "total_seconds": 43.6,
+  "render_seconds": 39.0,
+  "total_seconds": 39.1,
   "frames": 1665,
   "outputs": {
    "silent": "output/render_silent.mp4",
@@ -4126,11 +4159,11 @@
   "tool": "tools/compare.py",
   "file": "validation/metrics.json",
   "note": "ölçüm; yorum/puanlama validation agent'ta",
-  "ssim_ffmpeg_all": 0.451413,
-  "psnr_ffmpeg_avg_db": 13.948265,
-  "ssim_gray_mean": 0.2171,
-  "cuts_matched": "25/25",
-  "motion_energy_correlation": 0.7783,
-  "palette_distance_rgb": 29.07
+  "ssim_ffmpeg_all": 0.454637,
+  "psnr_ffmpeg_avg_db": 14.266299,
+  "ssim_gray_mean": 0.238,
+  "cuts_matched": "24/24",
+  "motion_energy_correlation": 0.7797,
+  "palette_distance_rgb": 25.43
  }
 }

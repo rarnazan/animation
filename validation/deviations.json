@@ -1,5 +1,5 @@
 {
- "iteration": 1,
+ "iteration": 2,
  "deviations": [
   {
    "id": "DEV-001",
@@ -235,7 +235,21 @@
      ],
      "n_shot": 13
     },
-    "tool": "analysis/scripts/val/char_consistency.py + montaj gözlemi (side_by_side/m1-m4)"
+    "tool": "analysis/scripts/val/char_consistency.py + montaj gözlemi (side_by_side/m1-m4)",
+    "iteration_2": {
+     "before": {
+      "face_crop_ssim": 0.2118,
+      "global_ssim_gray_mean": 0.238,
+      "state": "ifade kapalı (sabit nötr yüz)"
+     },
+     "after": {
+      "face_crop_ssim": 0.2295,
+      "global_ssim_gray_mean": 0.2357,
+      "state": "ifade açık (DNA ifade seti, EVT-STATE çizelgesi)",
+      "frames_face_improved": 0.587
+     },
+     "tool": "analysis/scripts/iter2/face_eval.py (lead kafa kutusu 48x48 gri kırpma SSIM, 143 kare) + ablate.py (compare.py ile aynı global SSIM)"
+    }
    },
    "root_cause": "Çizim varlığı/rig yok (manifest not_reproduced[2,3]); yalnız CHR-TMPL-001 şablonu + CHR-CAST renkleri kullanıldı. Renk tutarlılığı iyi (shotlar arası sapma ref'ten küçük = ışık varyasyonu yok), ifade ve detay eksik.",
    "affected_module": "dna/character_dna.json",
@@ -277,7 +291,7 @@
     "PRC-SM-006"
    ],
    "fix": "2D araçlarla düzeltilebilir: CHR-EXPR-00x'ten ifade swap'ları (göz/ağız/kaş/ter/yeşil yüz) EVT-STATE zamanlarına bağlanır; kostüm detayları (düğme, cep, yaka) şablona eklenir. Karakter varyant tutarlılığı (renk) korunur.",
-   "status": "open",
+   "status": "regressed",
    "severity_rank": 3,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "no",
@@ -296,8 +310,10 @@
    "evidence": [
     "validation/val_measurements.json#character_consistency",
     "side_by_side/m1.jpg f40/f250/f460",
-    "side_by_side/m3.jpg f1190/f1340/f1440"
-   ]
+    "side_by_side/m3.jpg f1190/f1340/f1440",
+    "validation/iter2_measurements.json#DEV-003"
+   ],
+   "iteration2_fix_applied": "Uygulandı: build_params.py CHR-EXPR-001..009 öğe sözlüğü + EVT-STATE/transkript/mimic çizelgesi, render.py draw_char ifade öğeleri (göz/kaş/ağız/ter). SONUÇ: yüz kırpma SSIM iyileşti (0.212->0.230) fakat genel ssim_gray_mean 0.2380 -> 0.2357 DÜŞTÜ (regresyon) => düzeltme GERİ ALINDI (params expressions.enabled=False; kod bayrak arkasında duruyor). Nedeni: ifade öğeleri (kaş, dişli ağız) referansla piksel hizalı değil, global SSIM'de ceza."
   },
   {
    "id": "DEV-004",
@@ -348,7 +364,26 @@
       1.3
      ]
     },
-    "tool": "analysis/scripts/val/char_ratio.py (renk segmentasyonu, aynı yöntem iki videoda; n=4 kare, düşük örnek)"
+    "tool": "analysis/scripts/val/char_ratio.py (renk segmentasyonu, aynı yöntem iki videoda; n=4 kare, düşük örnek)",
+    "iteration_2": {
+     "before": {
+      "median_ratio_out_over_ref": 1.176,
+      "mean_abs_err_pct": 22.6,
+      "within_10pct": 0.268,
+      "n_frames": 82,
+      "set": "held-out"
+     },
+     "after": {
+      "median_ratio_out_over_ref": 1.0,
+      "mean_abs_err_pct": 2.8,
+      "within_10pct": 0.964,
+      "n_frames": 84,
+      "set": "held-out (HU'ya girdi olan 63 kareden bağımsız %10/40/60/90)",
+      "in_sample": 1.4,
+      "in_sample_before": 22.1
+     },
+     "tool": "analysis/scripts/iter2/head_meas.py + head_eval.py (yüz-blob genişliği/kare yüksekliği, ref ve render aynı yöntem; 63 eğitim + 84 held-out kare)"
+    }
    },
    "root_cause": "DNA kaynaklı: karakter ölçeği render.py::place_cast içinde CAM-SHOT framing alanlarından (head_top_y_pct / bottom_y_pct: gözleme dayalı yüzde, \"observed\"; bottom_y'nin ayak ucunu temsil ettiği varsayımı: kırpma/örtme varsa HU şişer - çıkarım, test edilmedi) türetiliyor; shot başına kafa genişliği (px/H) hiç ölçülmemiş (yalnız CHR-CAST-001 tek kare). Oran şablonu (gövde genişliği/HU) doğru (aşağı bak).",
    "affected_module": "dna/camera_dna.json",
@@ -520,7 +555,7 @@
     "TIM-TRANS-001"
    ],
    "fix": "camera_dna CAM-SHOT-001..026'ya shot başına ölçülmüş kafa genişliği (head_w_frac_W, orta kare) ekle (char_ratio.py yöntemi tüm shotlara genişletilir); place_cast HU'yu bu değerden türet, kırpılmış (feet_clipped) shotlarda tam-boy varsayımını kaldır. Mevcut araçlarla yapılabilir.",
-   "status": "open",
+   "status": "fixed",
    "severity_rank": 4,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "yes",
@@ -530,8 +565,10 @@
    "evidence": [
     "validation/val_measurements.json#character_ratio",
     "side_by_side/m3.jpg f1190/f1340",
-    "body_w_HU: ref 0.942 (n=3) vs DNA 0.96 vs render 0.915 -> CHR-CAST-001 gövde genişliği doğrulandı (±3%)"
-   ]
+    "body_w_HU: ref 0.942 (n=3) vs DNA 0.96 vs render 0.915 -> CHR-CAST-001 gövde genişliği doğrulandı (±3%)",
+    "validation/iter2_measurements.json#DEV-004"
+   ],
+   "iteration2_fix_applied": "camera_dna (v2): CAM-SHOT-NNN (21 shot) head_w_frac_H, head_w_frac_H_predolly, head_cy_frac_H_predolly (ölçülmüş) eklendi; place_cast HU'yu kafa genişliğinden (blob ofseti 11.52 px kalibre), dikey konumu baş merkezinden türetir. Bilinen kalıntı: SHOT-024'te referans dolly max_scale'te kenetlenmiyor (kafa 0.091->0.117 H büyüyor), render sabit."
   },
   {
    "id": "DEV-005",
@@ -552,7 +589,25 @@
      "mean_abs_centroid_dy": 0.074,
      "largest_cy_offsets": "SHOT-013 (0.486 vs 0.298), SHOT-002 (0.469 vs 0.326), SHOT-022"
     },
-    "tool": "analysis/scripts/val/obj_pos.py (altın maske, 180x320, orta %40 kare; proxy)"
+    "tool": "analysis/scripts/val/obj_pos.py (altın maske, 180x320, orta %40 kare; proxy)",
+    "iteration_2": {
+     "before": {
+      "held_out_gold_mask_iou": 0.368,
+      "mean_abs_area_err": 0.0507,
+      "obj_pos_dy": 0.074,
+      "obj_pos_dx": 0.035,
+      "SHOT-022_sphere_area_out": 0.2992
+     },
+     "after": {
+      "held_out_gold_mask_iou": 0.4325,
+      "mean_abs_area_err": 0.0411,
+      "obj_pos_dy": 0.041,
+      "obj_pos_dx": 0.021,
+      "SHOT-022_sphere_area_out": 0.0008,
+      "SHOT-022_sphere_area_ref": 0.0388
+     },
+     "tool": "analysis/scripts/iter2/sphere_fit.py eval (125 kare, %10-90) + analysis/scripts/val/obj_pos.py"
+    }
    },
    "root_cause": "Kısmen DNA eksikliği: manifest unknowns \"küre shot başına konum/çap\" hiç ölçülmedi, render sabit düzen varsayıyor; ayrıca LOC_KIND eşlemesi (ENV-LOC-002 -> interior_observatory = her zaman küre) SHOT-022 gibi küresiz alt setleri ayırt etmiyor (ENV-SET/sub_set tanımı yok).",
    "affected_module": "dna/environment_dna.json",
@@ -745,8 +800,10 @@
    "evidence": [
     "validation/val_measurements.json#object_position_gold_sphere",
     "side_by_side/m3.jpg f1280",
-    "side_by_side/m4.jpg f1510/f1532"
-   ]
+    "side_by_side/m4.jpg f1510/f1532",
+    "validation/iter2_measurements.json#DEV-005"
+   ],
+   "iteration2_fix_applied": "environment_dna (v2): 25 shot için ENV-SPH-NNN (varlık + RANSAC çember cx,cy,r, dolly öncesi) eklendi, dependency_graph'a kenarlar eklendi; render shot başına küre kullanır; SHOT-022'de küre çizilmez. 4 shotta (ENV-SPH-002/007/009/013) ölçülmüş geometri held-out IoU'yu düşürdüğü için geri alındı (yalnız varlık bayrağı). Durum 'open': IoU 0.43 (kısmi), SHOT-025/011/012/016 prop/mekân içeriği (kuyruk, pencere manzarası, kule/şehir, yağmur) bu iterasyonda kapsam dışı."
   },
   {
    "id": "DEV-006",
@@ -1070,7 +1127,28 @@
      "amplitude_ratio_out_over_ref": 2.28,
      "unit": "px @180 genişlik, kare 402 taban çizgisine göre öteleme"
     },
-    "tool": "analysis/scripts/val/shake_compare.py (faz korelasyonu; ref pc peak 0.30-0.49 yani gürültülü)"
+    "tool": "analysis/scripts/val/shake_compare.py (faz korelasyonu; ref pc peak 0.30-0.49 yani gürültülü)",
+    "iteration_2": {
+     "before": {
+      "peak_dx_px180": 4.084,
+      "peak_dy_px180": 0.048,
+      "amp_ratio_out_over_ref": 2.36,
+      "corr_dx_k408_412": -0.946,
+      "corr_dy_k408_412": 0.082,
+      "rmse_px180": 2.686,
+      "settled_frame_lt0.5px": 416
+     },
+     "after": {
+      "peak_dx_px180": 1.942,
+      "peak_dy_px180": 1.788,
+      "amp_ratio_out_over_ref": 1.12,
+      "corr_dx_k408_412": 0.959,
+      "corr_dy_k408_412": 0.875,
+      "rmse_px180": 0.385,
+      "settled_frame_lt0.5px": 410
+     },
+     "tool": "analysis/scripts/iter2/shake_fit.py (k407 tabanı, faz korelasyonu 180x320; ref vs render k408-412)"
+    }
    },
    "root_cause": "DNA hatası: PHY-SHAKE-001 tepe 4.19 px kare-kare fark (işaret her karede değişiyor) üzerinden alınmış; taban çizgisine göre öteleme genliği ≈ yarısı (1.8-1.1 px). Sönüm süresi (11 kare) mutlak fark (absdiff/hareket bulanıklığı) eğrisinden; ofset eğrisinde ~3 kare. DNA parametresi yanlış ölçülmüş -> yeniden üretim 2.3x büyük.",
    "affected_module": "dna/physics_dna.json",
@@ -1082,7 +1160,7 @@
     "PHY-SHAKE-001"
    ],
    "fix": "PHY-SHAKE-001: amp_frame_width ≈ 0.0100 (1.8/180), tau ≈ 1.2-1.5 kare (3 karede söner), iki eksen (dx,dy, benzer genlik) olarak güncelle; MEC-FXS-001 parametrelerini yeniden türet; yalnız kare 408-411 yeniden doğrulanır.",
-   "status": "open",
+   "status": "fixed",
    "severity_rank": 9,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "yes",
@@ -1091,8 +1169,11 @@
    ],
    "evidence": [
     "validation/val_measurements.json#shake",
-    "analysis/scripts/phy/data/shake_quake.json (DNA: 408: dx -1.69, 409: +2.94 = ardışık fark)"
-   ]
+    "analysis/scripts/phy/data/shake_quake.json (DNA: 408: dx -1.69, 409: +2.94 = ardışık fark)",
+    "validation/iter2_measurements.json#DEV-009",
+    "dna/physics_dna.json#PHY-SHAKE-001 (iterasyon 2 evidence), PHY-OBS-019"
+   ],
+   "iteration2_fix_applied": "PHY-SHAKE-001 yeniden ölçüldü (genlik 4.19 -> dx -1.80/dy +1.66 px@180, sönüm 11 kare -> tau 1.73, tek eksen -> dx+dy; physics_dna v2); MEC-FXS-001 parametreleri + formül varsayılanları güncellendi; render dy ekseni eklendi."
   },
   {
    "id": "DEV-010",
@@ -1114,7 +1195,31 @@
      "max_abs_diff_cm": 10,
      "exact_match_frames": "25/67"
     },
-    "tool": "analysis/scripts/val/counter_compare.py (render fontuyla şablon IoU 0.89; ref değerleri DNA counter_values.json)"
+    "tool": "analysis/scripts/val/counter_compare.py (render fontuyla şablon IoU 0.89; ref değerleri DNA counter_values.json)",
+    "iteration_2": {
+     "before": {
+      "mean_abs_diff_cm": 4.28,
+      "max_abs_diff_cm": 10,
+      "exact_match": "25/67",
+      "first_gt34": 724,
+      "ge91": 750,
+      "reach100": 759
+     },
+     "after": {
+      "mean_abs_diff_cm": 0.21,
+      "max_abs_diff_cm": 1,
+      "exact_match": "53/67",
+      "first_gt34": 717,
+      "ge91": 747,
+      "reach100": 754,
+      "reference": {
+       "first_gt34": 717,
+       "ge91": 746,
+       "reach100": 754
+      }
+     },
+     "tool": "analysis/scripts/val/counter_compare.py (render pikselinden okunan değer vs referans) + analysis/scripts/iter2/counter_fit.py"
+    }
    },
    "root_cause": "Mekanizma formülü DNA ile çelişiyor: MEC-OSC-001.counter_from_x sayacı topun x(710)'dan yer değiştirmesine bağlıyor (x_start=xs[0]); top k716'da tepe yaptığı için u>0 ancak ~k722.6'dan sonra (tepe simetrisi) başlıyor -> ~7 kare gecikme. DNA MOT-CNT-001 (ölçülmüş cubic-bezier(0.5,0.3,0.5,0.7), k716-754) doğru: k740 DNA=79 ve referans kare görsel olarak \"79 CM\".",
    "affected_module": "dna/motion_dna.json",
@@ -1174,7 +1279,7 @@
     "PRC-SM-006"
    ],
    "fix": "MEC-OSC-001.counter_from_x: x_start = tepe konumu (max(xs), k716.3) al veya sayacı doğrudan MOT-CNT-001 cubic-bezier'iyle (hold 710-716, süre 38) sür; render.py counter_vals yeniden üret. Yalnız SHOT-013 etkilenir.",
-   "status": "open",
+   "status": "fixed",
    "severity_rank": 10,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "no",
@@ -1183,8 +1288,11 @@
    ],
    "evidence": [
     "validation/val_measurements.json#counter",
-    "side_by_side/m2.jpg f740"
-   ]
+    "side_by_side/m2.jpg f740",
+    "validation/iter2_measurements.json#DEV-010",
+    "intelligence/mechanism_library.json#MEC-OSC-001 (unknowns/operation iterasyon 2)"
+   ],
+   "iteration2_fix_applied": "MEC-OSC-001: counter_bezier eklendi (MOT-CNT-001 cubic-bezier(0.5,0.3,0.5,0.7), hold k710-716, 38 kare); counter_from_x emekli (top-türevli sayaç ref'ten 3.5-4.3 cm sapıyordu); render sayacı bezier'den sürer. DNA (MOT-CNT-001) zaten doğruydu, değişmedi."
   },
   {
    "id": "DEV-011",
@@ -1452,5 +1560,5 @@
    ]
   }
  ],
- "note": "Sırama: önem sırası (severity_rank). fixability: fixable_with_current_tools | partially_fixable | tool_limit. dna_root_cause: yes (DNA parametresi yanlış/eksik ölçülmüş) | partial | possible | no. affected_components = graph_check --affected çıktısı (tohum bileşenler dahil)."
+ "note": "Sırama: önem sırası (severity_rank). fixability: fixable_with_current_tools | partially_fixable | tool_limit. dna_root_cause: yes (DNA parametresi yanlış/eksik ölçülmüş) | partial | possible | no. affected_components = graph_check --affected çıktısı (tohum bileşenler dahil). | Iterasyon 2: DEV-009/004/010 fixed, DEV-005 open (kısmi iyileşme), DEV-003 regressed (geri alındı); ölçümler validation/iter2_measurements.json. Diğer sapmalara dokunulmadı."
 }

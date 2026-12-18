@@ -287,7 +287,32 @@
   "TIM-SPD-001",
   "TIM-SYNC-001",
   "TIM-TRANS-001",
-  "TIM-WORD-001"
+  "TIM-WORD-001",
+  "ENV-SPH-001",
+  "ENV-SPH-002",
+  "ENV-SPH-003",
+  "ENV-SPH-004",
+  "ENV-SPH-005",
+  "ENV-SPH-006",
+  "ENV-SPH-007",
+  "ENV-SPH-009",
+  "ENV-SPH-010",
+  "ENV-SPH-011",
+  "ENV-SPH-012",
+  "ENV-SPH-013",
+  "ENV-SPH-014",
+  "ENV-SPH-015",
+  "ENV-SPH-016",
+  "ENV-SPH-017",
+  "ENV-SPH-018",
+  "ENV-SPH-019",
+  "ENV-SPH-020",
+  "ENV-SPH-021",
+  "ENV-SPH-022",
+  "ENV-SPH-023",
+  "ENV-SPH-024",
+  "ENV-SPH-025",
+  "ENV-SPH-026"
  ],
  "edges": [
   {
@@ -20407,6 +20432,706 @@
     {
      "source": "tool",
      "ref": "analysis/palette.json"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-001",
+   "type": "spatial",
+   "relation": "ENV-SPH-001, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-001"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-001",
+   "target": "ENV-SPH-001",
+   "type": "spatial",
+   "relation": "ENV-SPH-001 dolly öncesi geometri, CAM-SHOT-001 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-001"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-002",
+   "type": "spatial",
+   "relation": "ENV-SPH-002, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-002"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-002",
+   "target": "ENV-SPH-002",
+   "type": "spatial",
+   "relation": "ENV-SPH-002 dolly öncesi geometri, CAM-SHOT-002 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-002"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-003",
+   "type": "spatial",
+   "relation": "ENV-SPH-003, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-003"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-003",
+   "target": "ENV-SPH-003",
+   "type": "spatial",
+   "relation": "ENV-SPH-003 dolly öncesi geometri, CAM-SHOT-003 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-003"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-004",
+   "type": "spatial",
+   "relation": "ENV-SPH-004, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-004"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-004",
+   "target": "ENV-SPH-004",
+   "type": "spatial",
+   "relation": "ENV-SPH-004 dolly öncesi geometri, CAM-SHOT-004 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-004"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-005",
+   "type": "spatial",
+   "relation": "ENV-SPH-005, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-005"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-005",
+   "target": "ENV-SPH-005",
+   "type": "spatial",
+   "relation": "ENV-SPH-005 dolly öncesi geometri, CAM-SHOT-005 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-005"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-006",
+   "type": "spatial",
+   "relation": "ENV-SPH-006, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-006"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-006",
+   "target": "ENV-SPH-006",
+   "type": "spatial",
+   "relation": "ENV-SPH-006 dolly öncesi geometri, CAM-SHOT-006 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-006"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-007",
+   "type": "spatial",
+   "relation": "ENV-SPH-007, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-007"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-007",
+   "target": "ENV-SPH-007",
+   "type": "spatial",
+   "relation": "ENV-SPH-007 dolly öncesi geometri, CAM-SHOT-007 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-007"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-009",
+   "type": "spatial",
+   "relation": "ENV-SPH-009, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-009"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-009",
+   "target": "ENV-SPH-009",
+   "type": "spatial",
+   "relation": "ENV-SPH-009 dolly öncesi geometri, CAM-SHOT-009 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-009"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-010",
+   "type": "spatial",
+   "relation": "ENV-SPH-010, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-010"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-010",
+   "target": "ENV-SPH-010",
+   "type": "spatial",
+   "relation": "ENV-SPH-010 dolly öncesi geometri, CAM-SHOT-010 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-010"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-011",
+   "type": "spatial",
+   "relation": "ENV-SPH-011, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-011"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-011",
+   "target": "ENV-SPH-011",
+   "type": "spatial",
+   "relation": "ENV-SPH-011 dolly öncesi geometri, CAM-SHOT-011 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-011"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-012",
+   "type": "spatial",
+   "relation": "ENV-SPH-012, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-012"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-012",
+   "target": "ENV-SPH-012",
+   "type": "spatial",
+   "relation": "ENV-SPH-012 dolly öncesi geometri, CAM-SHOT-012 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-012"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-013",
+   "type": "spatial",
+   "relation": "ENV-SPH-013, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-013"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-013",
+   "target": "ENV-SPH-013",
+   "type": "spatial",
+   "relation": "ENV-SPH-013 dolly öncesi geometri, CAM-SHOT-013 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-013"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-014",
+   "type": "spatial",
+   "relation": "ENV-SPH-014, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-014"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-014",
+   "target": "ENV-SPH-014",
+   "type": "spatial",
+   "relation": "ENV-SPH-014 dolly öncesi geometri, CAM-SHOT-014 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-014"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-015",
+   "type": "spatial",
+   "relation": "ENV-SPH-015, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-015"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-015",
+   "target": "ENV-SPH-015",
+   "type": "spatial",
+   "relation": "ENV-SPH-015 dolly öncesi geometri, CAM-SHOT-015 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-015"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-016",
+   "type": "spatial",
+   "relation": "ENV-SPH-016, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-016"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-016",
+   "target": "ENV-SPH-016",
+   "type": "spatial",
+   "relation": "ENV-SPH-016 dolly öncesi geometri, CAM-SHOT-016 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-016"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-017",
+   "type": "spatial",
+   "relation": "ENV-SPH-017, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-017"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-017",
+   "target": "ENV-SPH-017",
+   "type": "spatial",
+   "relation": "ENV-SPH-017 dolly öncesi geometri, CAM-SHOT-017 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-017"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-018",
+   "type": "spatial",
+   "relation": "ENV-SPH-018, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-018"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-018",
+   "target": "ENV-SPH-018",
+   "type": "spatial",
+   "relation": "ENV-SPH-018 dolly öncesi geometri, CAM-SHOT-018 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-018"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-019",
+   "type": "spatial",
+   "relation": "ENV-SPH-019, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-019"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-019",
+   "target": "ENV-SPH-019",
+   "type": "spatial",
+   "relation": "ENV-SPH-019 dolly öncesi geometri, CAM-SHOT-019 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-019"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-020",
+   "type": "spatial",
+   "relation": "ENV-SPH-020, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-020"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-020",
+   "target": "ENV-SPH-020",
+   "type": "spatial",
+   "relation": "ENV-SPH-020 dolly öncesi geometri, CAM-SHOT-020 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-020"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-021",
+   "type": "spatial",
+   "relation": "ENV-SPH-021, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-021"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-021",
+   "target": "ENV-SPH-021",
+   "type": "spatial",
+   "relation": "ENV-SPH-021 dolly öncesi geometri, CAM-SHOT-021 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-021"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-022",
+   "type": "spatial",
+   "relation": "ENV-SPH-022, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-022"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-022",
+   "target": "ENV-SPH-022",
+   "type": "spatial",
+   "relation": "ENV-SPH-022 dolly öncesi geometri, CAM-SHOT-022 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-022"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-023",
+   "type": "spatial",
+   "relation": "ENV-SPH-023, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-023"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-023",
+   "target": "ENV-SPH-023",
+   "type": "spatial",
+   "relation": "ENV-SPH-023 dolly öncesi geometri, CAM-SHOT-023 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-023"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-024",
+   "type": "spatial",
+   "relation": "ENV-SPH-024, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-024"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-024",
+   "target": "ENV-SPH-024",
+   "type": "spatial",
+   "relation": "ENV-SPH-024 dolly öncesi geometri, CAM-SHOT-024 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-024"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-025",
+   "type": "spatial",
+   "relation": "ENV-SPH-025, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-025"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-025",
+   "target": "ENV-SPH-025",
+   "type": "spatial",
+   "relation": "ENV-SPH-025 dolly öncesi geometri, CAM-SHOT-025 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-025"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "ENV-PROP-001",
+   "target": "ENV-SPH-026",
+   "type": "spatial",
+   "relation": "ENV-SPH-026, ENV-PROP-001'in shot başına örneğidir (iterasyon 2)",
+   "validity_condition": "küre geometrisi shot başına ölçüldüğü sürece",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-026"
+    }
+   ],
+   "confidence": "measured"
+  },
+  {
+   "source": "CAM-SHOT-026",
+   "target": "ENV-SPH-026",
+   "type": "spatial",
+   "relation": "ENV-SPH-026 dolly öncesi geometri, CAM-SHOT-026 dolly hızına bağlıdır",
+   "validity_condition": "dolly_rate_pct_per_s değişirse ölçüm dolly öncesine yeniden çevrilir",
+   "evidence": [
+    {
+     "source": "component",
+     "ref": "dna/environment_dna.json#ENV-SPH-026"
     }
    ],
    "confidence": "measured"

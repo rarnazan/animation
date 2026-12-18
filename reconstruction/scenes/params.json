@@ -158,7 +158,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1127,
+    "head_cy_frac_H_predolly": 0.5374,
+    "head_source": "CAM-SHOT-001.head_w_frac_H_predolly"
    },
    "cast": [
     "patron"
@@ -189,7 +192,14 @@
      "analysis/palette.json:mid_SHOT-001"
     ]
    },
-   "proxy_kind_reason": "ENV-MAP-001 düşük güvenli; ışık ölçümü 'interior_ballroom_blue' -> iç mekân proxy"
+   "proxy_kind_reason": "ENV-MAP-001 düşük güvenli; ışık ölçümü 'interior_ballroom_blue' -> iç mekân proxy",
+   "sphere": {
+    "source": "ENV-SPH-001",
+    "present": true,
+    "cx_frac_W": 0.4628,
+    "cy_frac_H": 0.0261,
+    "r_frac_W": 0.6986
+   }
   },
   {
    "id": "REC-SHOT-002",
@@ -230,7 +240,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1063,
+    "head_cy_frac_H_predolly": 0.548,
+    "head_source": "CAM-SHOT-002.head_w_frac_H_predolly"
    },
    "cast": [
     "muhendis"
@@ -260,6 +273,10 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-002"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-002",
+    "present": true
    }
   },
   {
@@ -301,7 +318,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": null,
+    "head_cy_frac_H_predolly": null,
+    "head_source": "CAM-SHOT-003.head_w_frac_H_predolly"
    },
    "cast": [],
    "grade": {
@@ -329,6 +349,10 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-003"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-003",
+    "present": false
    }
   },
   {
@@ -370,7 +394,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1049,
+    "head_cy_frac_H_predolly": 0.3973,
+    "head_source": "CAM-SHOT-004.head_w_frac_H_predolly"
    },
    "cast": [
     "patron",
@@ -401,6 +428,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-004"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-004",
+    "present": true,
+    "cx_frac_W": 0.4874,
+    "cy_frac_H": 0.3707,
+    "r_frac_W": 0.4976
    }
   },
   {
@@ -442,7 +476,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1351,
+    "head_cy_frac_H_predolly": 0.4225,
+    "head_source": "CAM-SHOT-005.head_w_frac_H_predolly"
    },
    "cast": [
     "muhendis"
@@ -472,6 +509,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-005"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-005",
+    "present": true,
+    "cx_frac_W": 0.5476,
+    "cy_frac_H": 0.3628,
+    "r_frac_W": 0.5461
    }
   },
   {
@@ -513,7 +557,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": null,
+    "head_cy_frac_H_predolly": null,
+    "head_source": "CAM-SHOT-006.head_w_frac_H_predolly"
    },
    "cast": [],
    "grade": {
@@ -541,6 +588,10 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-006"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-006",
+    "present": false
    }
   },
   {
@@ -584,7 +635,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1335,
+    "head_cy_frac_H_predolly": 0.3737,
+    "head_source": "CAM-SHOT-007.head_w_frac_H_predolly"
    },
    "cast": [
     "muhendis"
@@ -616,6 +670,10 @@
      "analysis/palette.json:mid_SHOT-007",
      "analysis/palette.json:mid_SHOT-008"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-007",
+    "present": true
    }
   },
   {
@@ -657,7 +715,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1262,
+    "head_cy_frac_H_predolly": 0.419,
+    "head_source": "CAM-SHOT-009.head_w_frac_H_predolly"
    },
    "cast": [
     "patron"
@@ -687,6 +748,10 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-009"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-009",
+    "present": true
    }
   },
   {
@@ -728,7 +793,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.109,
+    "head_cy_frac_H_predolly": 0.447,
+    "head_source": "CAM-SHOT-010.head_w_frac_H_predolly"
    },
    "cast": [
     "patron"
@@ -758,6 +826,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-010"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-010",
+    "present": true,
+    "cx_frac_W": 0.3184,
+    "cy_frac_H": 0.359,
+    "r_frac_W": 0.5289
    }
   },
   {
@@ -799,7 +874,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": null,
+    "head_cy_frac_H_predolly": null,
+    "head_source": "CAM-SHOT-011.head_w_frac_H_predolly"
    },
    "cast": [],
    "grade": {
@@ -827,6 +905,10 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-011"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-011",
+    "present": false
    }
   },
   {
@@ -868,7 +950,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": null,
+    "head_cy_frac_H_predolly": null,
+    "head_source": "CAM-SHOT-012.head_w_frac_H_predolly"
    },
    "cast": [],
    "grade": {
@@ -896,6 +981,10 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-012"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-012",
+    "present": false
    }
   },
   {
@@ -937,7 +1026,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.11,
+    "head_cy_frac_H_predolly": 0.5191,
+    "head_source": "CAM-SHOT-013.head_w_frac_H_predolly"
    },
    "cast": [
     "patron"
@@ -967,6 +1059,10 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-013"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-013",
+    "present": true
    }
   },
   {
@@ -1008,7 +1104,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1215,
+    "head_cy_frac_H_predolly": 0.4495,
+    "head_source": "CAM-SHOT-014.head_w_frac_H_predolly"
    },
    "cast": [
     "isci",
@@ -1040,6 +1139,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-014"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-014",
+    "present": true,
+    "cx_frac_W": 0.464,
+    "cy_frac_H": 0.377,
+    "r_frac_W": 0.4846
    }
   },
   {
@@ -1081,7 +1187,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1116,
+    "head_cy_frac_H_predolly": 0.442,
+    "head_source": "CAM-SHOT-015.head_w_frac_H_predolly"
    },
    "cast": [
     "patron",
@@ -1113,6 +1222,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-015"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-015",
+    "present": true,
+    "cx_frac_W": 0.5413,
+    "cy_frac_H": 0.3778,
+    "r_frac_W": 0.4473
    }
   },
   {
@@ -1154,7 +1270,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.0702,
+    "head_cy_frac_H_predolly": 0.5866,
+    "head_source": "CAM-SHOT-016.head_w_frac_H_predolly"
    },
    "cast": [
     "turist_teal",
@@ -1185,6 +1304,10 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-016"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-016",
+    "present": false
    }
   },
   {
@@ -1226,7 +1349,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1172,
+    "head_cy_frac_H_predolly": 0.3864,
+    "head_source": "CAM-SHOT-017.head_w_frac_H_predolly"
    },
    "cast": [
     "patron",
@@ -1257,6 +1383,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-017"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-017",
+    "present": true,
+    "cx_frac_W": 0.4906,
+    "cy_frac_H": 0.3737,
+    "r_frac_W": 0.4743
    }
   },
   {
@@ -1298,7 +1431,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1317,
+    "head_cy_frac_H_predolly": 0.4204,
+    "head_source": "CAM-SHOT-018.head_w_frac_H_predolly"
    },
    "cast": [
     "patron"
@@ -1328,6 +1464,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-018"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-018",
+    "present": true,
+    "cx_frac_W": 0.6025,
+    "cy_frac_H": 0.3861,
+    "r_frac_W": 0.5068
    }
   },
   {
@@ -1369,7 +1512,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1217,
+    "head_cy_frac_H_predolly": 0.4159,
+    "head_source": "CAM-SHOT-019.head_w_frac_H_predolly"
    },
    "cast": [
     "muhendis"
@@ -1399,6 +1545,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-019"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-019",
+    "present": true,
+    "cx_frac_W": 0.3891,
+    "cy_frac_H": 0.3921,
+    "r_frac_W": 0.5078
    }
   },
   {
@@ -1440,7 +1593,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1396,
+    "head_cy_frac_H_predolly": 0.4554,
+    "head_source": "CAM-SHOT-020.head_w_frac_H_predolly"
    },
    "cast": [
     "patron"
@@ -1470,6 +1626,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-020"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-020",
+    "present": true,
+    "cx_frac_W": 0.4588,
+    "cy_frac_H": 0.3741,
+    "r_frac_W": 0.4879
    }
   },
   {
@@ -1511,7 +1674,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1334,
+    "head_cy_frac_H_predolly": 0.4181,
+    "head_source": "CAM-SHOT-021.head_w_frac_H_predolly"
    },
    "cast": [
     "muhendis"
@@ -1541,6 +1707,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-021"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-021",
+    "present": true,
+    "cx_frac_W": 0.351,
+    "cy_frac_H": 0.3871,
+    "r_frac_W": 0.532
    }
   },
   {
@@ -1582,7 +1755,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.0966,
+    "head_cy_frac_H_predolly": 0.4493,
+    "head_source": "CAM-SHOT-022.head_w_frac_H_predolly"
    },
    "cast": [
     "turist_teal",
@@ -1615,6 +1791,10 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-022"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-022",
+    "present": false
    }
   },
   {
@@ -1656,7 +1836,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1325,
+    "head_cy_frac_H_predolly": 0.4404,
+    "head_source": "CAM-SHOT-023.head_w_frac_H_predolly"
    },
    "cast": [
     "patron"
@@ -1686,6 +1869,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-023"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-023",
+    "present": true,
+    "cx_frac_W": 0.513,
+    "cy_frac_H": 0.3743,
+    "r_frac_W": 0.5068
    }
   },
   {
@@ -1727,7 +1917,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.0915,
+    "head_cy_frac_H_predolly": 0.6,
+    "head_source": "CAM-SHOT-024.head_w_frac_H_predolly"
    },
    "cast": [
     "patron",
@@ -1759,6 +1952,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-024"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-024",
+    "present": true,
+    "cx_frac_W": 0.5301,
+    "cy_frac_H": 0.3691,
+    "r_frac_W": 0.3505
    }
   },
   {
@@ -1800,7 +2000,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1499,
+    "head_cy_frac_H_predolly": 0.4461,
+    "head_source": "CAM-SHOT-025.head_w_frac_H_predolly"
    },
    "cast": [
     "turist_teal",
@@ -1832,6 +2035,10 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-025"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-025",
+    "present": false
    }
   },
   {
@@ -1873,7 +2080,10 @@
     "two_subject_x_pct": [
      30,
      70
-    ]
+    ],
+    "head_w_frac_H_predolly": 0.1279,
+    "head_cy_frac_H_predolly": 0.5141,
+    "head_source": "CAM-SHOT-026.head_w_frac_H_predolly"
    },
    "cast": [
     "patron"
@@ -1903,6 +2113,13 @@
     "dominant_source": [
      "analysis/palette.json:mid_SHOT-026"
     ]
+   },
+   "sphere": {
+    "source": "ENV-SPH-026",
+    "present": true,
+    "cx_frac_W": 0.508,
+    "cy_frac_H": 0.4112,
+    "r_frac_W": 0.4956
    }
   }
  ],
@@ -2038,8 +2255,10 @@
   "shake": {
    "mechanism": "MEC-FXS-001",
    "onset_frame": 408,
-   "amp_frame_width": 0.0233,
-   "decay_frames": 11,
+   "amp_frame_width": -0.00999,
+   "decay_frames": 4,
+   "amp_y_frame_height": 0.00517,
+   "tau_frames": 1.73,
    "fracture_frame": 426
   }
  },
@@ -2064,7 +2283,16 @@
     0.85,
     0.39
    ],
-   "bbox_source": "ENV-PROP-010"
+   "bbox_source": "ENV-PROP-010",
+   "driver": "MOT-CNT-001 cubic-bezier",
+   "start_frame": 716,
+   "duration_frames": 38,
+   "bezier": [
+    0.5,
+    0.3,
+    0.5,
+    0.7
+   ]
   }
  },
  "balance_board": {
@@ -2863,7 +3091,16 @@
     0.85,
     0.39
    ],
-   "bbox_source": "ENV-PROP-010"
+   "bbox_source": "ENV-PROP-010",
+   "driver": "MOT-CNT-001 cubic-bezier",
+   "start_frame": 716,
+   "duration_frames": 38,
+   "bezier": [
+    0.5,
+    0.3,
+    0.5,
+    0.7
+   ]
   },
   "arrow_board": {
    "source": "ENV-PROP-013",
@@ -3039,6 +3276,7 @@
   "char_outline": true
  },
  "render_assumptions": {
+  "head_blob_offset_px_at_H1280": 11.52,
   "occluded_visible_body_frac": {
    "default": 1.0,
    "low_span": 0.25,
@@ -3048,6 +3286,205 @@
    0.7,
    1.4
   ]
+ },
+ "expressions": {
+  "mechanism": "CHR-FACE-001 swap tabanlı yüz öğeleri",
+  "features": {
+   "CHR-EXPR-001": {
+    "eyes": "wide_up",
+    "brows": "up",
+    "mouth": "open_oval",
+    "sweat": false,
+    "source_text": "Korku/şaşkınlık: kafa yukarı bakan iri göz, yukarı kaş, açık oval ağız."
+   },
+   "CHR-EXPR-002": {
+    "eyes": "wide",
+    "brows": "worried",
+    "mouth": "frown",
+    "sweat": true,
+    "source_text": "Endişe/yalvarma: kapalı sıkılmış göz veya iri göz + ter damlası, aşağı ağız."
+   },
+   "CHR-EXPR-003": {
+    "eyes": "normal",
+    "brows": "V",
+    "mouth": "teeth",
+    "sweat": false,
+    "source_text": "Öfke: içe çatık V kaşlar, sıkılı dişli dikdörtgen veya bağıran açık ağız."
+   },
+   "CHR-EXPR-004": {
+    "eyes": "normal",
+    "brows": "flat",
+    "mouth": "smile",
+    "sweat": false,
+    "source_text": "Sakin/güven veren gülümseme (Mühendis): nötr kaş, küçük yay ağız; konuşurken açık küçük ağız."
+   },
+   "CHR-EXPR-005": {
+    "eyes": "normal",
+    "brows": "flat",
+    "mouth": "line",
+    "sweat": false,
+    "source_text": "Sertlik/uyarı (Mühendis): düz çizgi ağız, düz kaş; 'Sakın dokunmayın!'"
+   },
+   "CHR-EXPR-006": {
+    "eyes": "normal",
+    "brows": "asym",
+    "mouth": "teeth",
+    "sweat": false,
+    "source_text": "Kararlılık/zorlanma (Patron denge tahtası): asimetrik çatık kaş, sıkılı düz dişler."
+   },
+   "CHR-EXPR-007": {
+    "eyes": "half",
+    "brows": "worried",
+    "mouth": "frown_small",
+    "sweat": false,
+    "source_text": "Mide bulantısı: yeşil yüz dolgusu, yarı kapalı göz, yukarı eğik kaş, küçük aşağı ağız, el ağızda, kusma torbası."
+   },
+   "CHR-EXPR-008": {
+    "eyes": "normal",
+    "brows": "flat",
+    "mouth": "wide_smile",
+    "sweat": false,
+    "source_text": "Kendinden emin/kurnaz gülümseme (Patron finali): geniş gülümseme, nötr kaş."
+   },
+   "CHR-EXPR-009": {
+    "eyes": "normal",
+    "brows": "worried",
+    "mouth": "small_O",
+    "sweat": false,
+    "source_text": "Düşünceli tedirginlik: el çenede, parmak ucunda yürüyüş (Patron 11 yıl)."
+   }
+  },
+  "schedule": {
+   "patron": [
+    [
+     0,
+     92,
+     "CHR-EXPR-001",
+     "EVT-STATE-001 (duygu) -> CHR-EXPR-001"
+    ],
+    [
+     219,
+     284,
+     "CHR-EXPR-003",
+     "EVT-STATE-002 (duygu) -> CHR-EXPR-003"
+    ],
+    [
+     474,
+     503,
+     "CHR-EXPR-007",
+     "EVT-STATE-003 (duygu) -> CHR-EXPR-007"
+    ],
+    [
+     504,
+     604,
+     "CHR-EXPR-009",
+     "EVT-STATE-004 (duygu) -> CHR-EXPR-009"
+    ],
+    [
+     710,
+     776,
+     "CHR-EXPR-002",
+     "EVT-STATE-005 (duygu) -> CHR-EXPR-002"
+    ],
+    [
+     777,
+     840,
+     "CHR-EXPR-003",
+     "EVT-STATE-006 (duygu) -> CHR-EXPR-003"
+    ],
+    [
+     843,
+     898,
+     "CHR-EXPR-001",
+     "EVT-STATE-007 (duygu) -> CHR-EXPR-001"
+    ],
+    [
+     962,
+     1034,
+     "CHR-EXPR-008",
+     "EVT-STATE-008 (duygu) -> CHR-EXPR-008"
+    ],
+    [
+     1038,
+     1219,
+     "CHR-EXPR-001",
+     "EVT-STATE-009 (duygu) -> CHR-EXPR-001"
+    ],
+    [
+     1434,
+     1614,
+     "CHR-EXPR-008",
+     "EVT-STATE-011 (duygu) -> CHR-EXPR-008"
+    ],
+    [
+     1617,
+     1664,
+     "CHR-EXPR-001",
+     "EVT-STATE-012 (duygu) -> CHR-EXPR-001"
+    ],
+    [
+     66,
+     93,
+     "CHR-EXPR-002",
+     "CHR-EXPR-002.transcript 2.20-3.10 s"
+    ],
+    [
+     717,
+     777,
+     "CHR-EXPR-002",
+     "CHR-EXPR-002.transcript 23.90-25.90 s"
+    ],
+    [
+     1314,
+     1380,
+     "CHR-EXPR-003",
+     "CHR-EXPR-003.transcript 43.80-46.00 s"
+    ],
+    [
+     1053,
+     1104,
+     "CHR-EXPR-006",
+     "CHR-EXPR-006.transcript 35.10-36.80 s"
+    ],
+    [
+     1620,
+     1625,
+     "CHR-EXPR-001",
+     "EVT-STATE-012.mimic: gözler büyür k1620"
+    ],
+    [
+     1626,
+     1664,
+     "CHR-EXPR-002",
+     "EVT-STATE-012.mimic: ter damlası k1626, korku yüzü k1629-1662"
+    ]
+   ],
+   "muhendis": [
+    [
+     93,
+     1259,
+     "CHR-EXPR-004",
+     "EVT-STATE-013 sakin/kendinden emin -> CHR-EXPR-004"
+    ],
+    [
+     840,
+     897,
+     "CHR-EXPR-005",
+     "EVT-STATE-013 istisna: kararlı-sert yüz -> CHR-EXPR-005"
+    ]
+   ],
+   "turist": [
+    [
+     1260,
+     1304,
+     "CHR-EXPR-007",
+     "CHR-EXPR-007.time_range (yeşil yüz, mide bulantısı)"
+    ]
+   ]
+  },
+  "priority": "sonra gelen kayıt öncelikli (daha özel DNA kaydı: transkript aralığı / mimic)",
+  "enabled": false,
+  "disabled_reason": "iterasyon 2 regresyon: genel ssim_gray_mean 0.2380 (ifade kapalı) > 0.2357 (ifade açık); analysis/scripts/iter2/ablate.py"
  },
  "interpretation_tables": {
   "LOC_KIND": {
@@ -3145,6 +3582,39 @@
     "CHR-CAST-001.arm_length"
    ],
    "reason": "CHR-CAST-001 arm_length=null (hypothesis); çubuk kol uzunluğu kare görünümüne göre ≈0.9 HU seçildi"
+  },
+  {
+   "name": "expression_feature_mapping",
+   "value": "CHR-EXPR-001..009 -> (eyes,brows,mouth,sweat) öğe sözlüğü",
+   "confidence": "inferred_low",
+   "source": [
+    "CHR-EXPR-001..009",
+    "CHR-FACE-001"
+   ],
+   "reason": "DNA ifadeleri metinle tarif edilmiş; çizim parametreleri (kaş açısı, ağız boyutu) ölçülmedi, öğe sözlüğüne yorumla eşlendi"
+  },
+  {
+   "name": "EVT-STATE -> CHR-EXPR eşlemesi",
+   "value": {
+    "EVT-STATE-001": "CHR-EXPR-001",
+    "EVT-STATE-002": "CHR-EXPR-003",
+    "EVT-STATE-003": "CHR-EXPR-007",
+    "EVT-STATE-004": "CHR-EXPR-009",
+    "EVT-STATE-005": "CHR-EXPR-002",
+    "EVT-STATE-006": "CHR-EXPR-003",
+    "EVT-STATE-007": "CHR-EXPR-001",
+    "EVT-STATE-008": "CHR-EXPR-008",
+    "EVT-STATE-009": "CHR-EXPR-001",
+    "EVT-STATE-010": null,
+    "EVT-STATE-011": "CHR-EXPR-008",
+    "EVT-STATE-012": "CHR-EXPR-001"
+   },
+   "confidence": "inferred_low",
+   "source": [
+    "EVT-STATE-001..012",
+    "CHR-EXPR-001..009"
+   ],
+   "reason": "duygu etiketi (korku/öfke/panik/güven...) ile ifade kaydı anahtar sözcükle eşlendi; EVT-STATE-010 'bıkkın' için ifade kaydı yok -> nötr"
   },
   {
    "name": "REC-SHOT-001.dolly_rate",
@@ -3365,15 +3835,6 @@
    "reason": "çiplerin başlangıç yerleşimi ölçülmedi; toplam yol (-1139 px) ve kontak karelerinden kurgulandı"
   },
   {
-   "name": "MEC-FXS-001.tau_frames",
-   "value": "decay/3",
-   "confidence": "hypothesis",
-   "source": [
-    "PHY-SHAKE-001"
-   ],
-   "reason": "üstel sönüm sabiti ölçülmedi"
-  },
-  {
    "name": "MEC-CAP-001.pop_power_p",
    "value": 1.8,
    "confidence": "inferred_low",
@@ -3474,6 +3935,15 @@
     "CHR-CAST-004"
    ],
    "reason": "turist varyantlarının hangi shot'ta hangisi olduğu yalnız kontak karelerinden"
+  },
+  {
+   "name": "head_blob_offset_px_at_H1280",
+   "value": 11.52,
+   "confidence": "measured",
+   "source": [
+    "analysis/scripts/iter2/head_fit.py"
+   ],
+   "reason": "render yüz-blob genişliği = HU - 11.52 px (kontur payı; n=51 kare, aralık 9.85-13.38); ref blob -> HU çevirimi için kalibrasyon"
   },
   {
    "name": "grade_gain_clamp",

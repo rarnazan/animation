@@ -1,6 +1,6 @@
 {
- "render_seconds": 43.5,
- "total_seconds": 43.6,
+ "render_seconds": 39.0,
+ "total_seconds": 39.1,
  "frames": 1665,
  "outputs": {
   "silent": "output/render_silent.mp4",

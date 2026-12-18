@@ -1,28 +1,28 @@
 {
- "version": 1,
+ "version": 2,
  "status": "complete",
- "iteration": 1,
+ "iteration": 2,
  "metrics_file": "validation/metrics.json",
  "measurements_file": "validation/val_measurements.json",
  "deviations_file": "validation/deviations.json",
  "summary": {
   "overall": "Mekanizma düzeyinde yeniden üretim: zamanlama/kurgu/altyazı/sayısal hareket eğrileri referansa yakın; görsel benzerlik düşük (3D ortam yok).",
   "measured_scores": {
-   "ssim_ffmpeg_all": 0.451413,
-   "ssim_gray_mean": 0.2171,
-   "psnr_db": 13.948265,
-   "palette_distance_rgb": 29.07,
+   "ssim_ffmpeg_all": 0.454637,
+   "ssim_gray_mean": 0.238,
+   "psnr_db": 14.266299,
+   "palette_distance_rgb": 25.43,
    "cuts_matched": "24/24 (render kesimleri referanstan alındığı için girdi eşleşmesi)",
-   "motion_energy_corr": 0.7783,
+   "motion_energy_corr": 0.7797,
    "motion_energy_corr_excluding_cuts": 0.3479
   },
   "note": "Bileşik/ağırlıklı benzerlik puanı üretilmedi (O-7); yalnız araç çıktıları yukarıda.",
   "deviation_count": 14,
   "by_status": {
-   "open": 13,
+   "open": 9,
    "wont_fix": 1,
-   "fixed": 0,
-   "regressed": 0
+   "fixed": 3,
+   "regressed": 1
   },
   "by_fixability": {
    "fixable_with_current_tools": 10,
@@ -48,7 +48,76 @@
    "DEV-003",
    "DEV-004",
    "DEV-005"
-  ]
+  ],
+  "iteration_2": {
+   "fixed": [
+    "DEV-009",
+    "DEV-004",
+    "DEV-010"
+   ],
+   "open_partial": [
+    "DEV-005"
+   ],
+   "regressed_reverted": [
+    "DEV-003"
+   ],
+   "wont_fix": [
+    "DEV-001"
+   ],
+   "untouched_open": [
+    "DEV-002",
+    "DEV-006",
+    "DEV-007",
+    "DEV-008",
+    "DEV-011",
+    "DEV-012",
+    "DEV-013",
+    "DEV-014"
+   ],
+   "metrics_before": {
+    "ssim_gray_mean": 0.2171,
+    "ssim_ffmpeg_all": 0.451413,
+    "psnr_db": 13.948265,
+    "palette_distance_rgb": 29.07,
+    "motion_energy_corr": 0.7783
+   },
+   "metrics_after": {
+    "ssim_gray_mean": 0.238,
+    "ssim_ffmpeg_all": 0.454637,
+    "psnr_db": 14.266299,
+    "palette_distance_rgb": 25.43,
+    "motion_energy_corr": 0.7797
+   },
+   "improvement_ssim_pct": 9.627,
+   "details": "validation/iter2_measurements.json",
+   "per_shot_ssim_dropped": {
+    "SHOT-002": [
+     0.1515,
+     0.1209
+    ],
+    "SHOT-010": [
+     0.2865,
+     0.2598
+    ],
+    "SHOT-016": [
+     0.2722,
+     0.2524
+    ],
+    "SHOT-019": [
+     0.413,
+     0.387
+    ],
+    "SHOT-021": [
+     0.3764,
+     0.3401
+    ],
+    "SHOT-024": [
+     0.0701,
+     0.0644
+    ]
+   },
+   "note": "Genel ssim_gray_mean arttı; 6 shotta shot-SSIM düştü (aşağıda); DEV-003 ifade eklemesi tek başına -0.0023 (geri alındı), kalan düşüşler DEV-004 baş yeniden konumlandırma/piksel hizası kaynaklı olabilir (ablasyonda baş ölçekleme ifade açıkken +0.0035 katkı verdi)."
+  }
  },
  "areas": {
   "gorsel_stil": {
@@ -1122,8 +1191,19 @@
    "cuts_matched": "24/24",
    "improvement_ssim_pct": null,
    "note": "ilk iterasyon; önceki metrik yok"
+  },
+  {
+   "iteration": 2,
+   "ssim_ffmpeg_all": 0.454637,
+   "ssim_gray_mean": 0.238,
+   "psnr_db": 14.266299,
+   "motion_energy_correlation": 0.7797,
+   "palette_distance_rgb": 25.43,
+   "cuts_matched": "24/24",
+   "improvement_ssim_pct": 9.627,
+   "note": "iterasyon 2: DEV-009/004/010 fixed, DEV-005 kısmi (open), DEV-003 regressed (geri alındı); kaynak: tools/compare.py"
   }
  ],
  "stop_recommended": false,
- "stop_reason": "Önceki iterasyon yok; iyileşme hesaplanamaz."
+ "stop_reason": "iyileşme %9.627 (>= %1); iki iterasyon üst üste <%1 koşulu sağlanmadı; iterasyon 2/5"
 }

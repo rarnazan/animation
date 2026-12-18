@@ -12,6 +12,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "scenes"))
 import render as R  # noqa: E402  (main() korumalı; içe aktarmak render başlatmaz)
 import motion_timeline as MT  # noqa: E402  (iterasyon 4: MOT-*/CHR-* karakter hareketleri)
+# iterasyon 5: ölçülen kamera yolu / karakter eğrileri / yağmur / şimşek (analysis/scripts/iter5/build_measured_motion.py)
+_MMP = os.path.join(HERE, "measured_motion.json")
+MM = json.load(open(_MMP)) if os.path.exists(_MMP) else None
 
 P = R.P
 NF, W, H, FPS = R.NF, R.W, R.H, R.FPS
@@ -77,6 +80,13 @@ def frame_state(si, s, f):
     m = MT.motion_state(s, f)
     if m:
         o["mot"] = m
+    if MM:
+        if MM["camera"][f]:
+            o["cam2"] = MM["camera"][f]
+        if MM["chars"][f]:
+            o["chm"] = MM["chars"][f]
+        if MM.get("flash") and MM["flash"][f]:
+            o["flash"] = MM["flash"][f]
     # altyazı (MEC-CAP-001)
     c = R.cap_at[f]
     if c:
@@ -95,7 +105,7 @@ def main():
     out = {"generator": "reconstruction/threejs/export_timeline.py",
            "inputs": ["dna/motion_dna.json", "dna/character_dna.json", "analysis/transcript.json", "reconstruction/scenes/params.json", "intelligence/mechanism_library.json", "reconstruction/scenes/render.py (durum fonksiyonları)"],
            "video": P["video"], "chip_total_px": R.hair_at(TLPP["f_end"])["chip_offset_px"],
-           "caption_font_px": R.CAP_SIZE, "caption_stroke_px": R.CAP_STROKE, "font_file": R.FONT_BOLD,
+           "rain": (MM or {}).get("rain"), "caption_font_px": R.CAP_SIZE, "caption_stroke_px": R.CAP_STROKE, "font_file": R.FONT_BOLD,
            "frames": frames}
     json.dump(out, open(os.path.join(HERE, "timeline.json"), "w"), ensure_ascii=False, separators=(",", ":"))
     print("timeline.json", NF, "kare")

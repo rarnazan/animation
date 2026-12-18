@@ -1,0 +1,637 @@
+{
+ "camera_shots": {
+  "SHOT-001": {
+   "valid_frac": 0.413,
+   "mean_inlier_valid": 0.622,
+   "camera_applied": false,
+   "reason": "ölçüm güvenilmez (kare geçerlilik/inlier eşiği): baskın hareketli nesne/yağmur/bulanık doku; iter4 kamera modeli korundu"
+  },
+  "SHOT-002": {
+   "valid_frac": 0.661,
+   "mean_inlier_valid": 0.911,
+   "camera_applied": true,
+   "L_ref_end": 0.0671,
+   "L_render_iter4_end": 0.0481,
+   "k_depth_ratio": 2.308,
+   "iter4_Sc_end": 1.122,
+   "rot_end_deg": -0.031,
+   "X_end_pctW": 0.24,
+   "Y_end_pctH": 0.42,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 0.031
+  },
+  "SHOT-003": {
+   "valid_frac": 0.288,
+   "mean_inlier_valid": 0.553,
+   "camera_applied": false,
+   "reason": "ölçüm güvenilmez (kare geçerlilik/inlier eşiği): baskın hareketli nesne/yağmur/bulanık doku; iter4 kamera modeli korundu"
+  },
+  "SHOT-004": {
+   "valid_frac": 0.892,
+   "mean_inlier_valid": 0.907,
+   "camera_applied": true,
+   "L_ref_end": 0.0585,
+   "L_render_iter4_end": 0.083,
+   "k_depth_ratio": 1.319,
+   "iter4_Sc_end": 1.117,
+   "rot_end_deg": -0.005,
+   "X_end_pctW": 0.61,
+   "Y_end_pctH": 0.35,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 0.015
+  },
+  "SHOT-005": {
+   "valid_frac": 0.92,
+   "mean_inlier_valid": 0.923,
+   "camera_applied": true,
+   "L_ref_end": 0.0362,
+   "L_render_iter4_end": 0.0401,
+   "k_depth_ratio": 1.78,
+   "iter4_Sc_end": 1.075,
+   "rot_end_deg": 0.009,
+   "X_end_pctW": -0.83,
+   "Y_end_pctH": 0.29,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 0.009
+  },
+  "SHOT-006": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.974,
+   "camera_applied": false,
+   "L_ref_end": 0.1553,
+   "L_render_iter4_end": 0.0063,
+   "k_depth_ratio": 8.376,
+   "iter4_Sc_end": 1.056,
+   "rot_end_deg": -1.076,
+   "X_end_pctW": 0.16,
+   "Y_end_pctH": 2.48,
+   "scale_applied": false,
+   "scale_note": "k kalibrasyonu aralık dışı/Sc>1.4: ölçek iter4 modelinde",
+   "reason": "ölçek uygulanamadı (render derinlik düzeni referanstan çok farklı) ve ölçek-bağımlı öteleme/dönme tek başına uygulanırsa kompozisyon bozuluyor (SHOT-024 palet/SSIM denemesi): iter4 kamera modeli korundu"
+  },
+  "SHOT-007": {
+   "valid_frac": 0.963,
+   "mean_inlier_valid": 0.923,
+   "camera_applied": true,
+   "L_ref_end": 0.0173,
+   "L_render_iter4_end": 0.0082,
+   "k_depth_ratio": 1.824,
+   "iter4_Sc_end": 1.015,
+   "rot_end_deg": 0.183,
+   "X_end_pctW": 0.32,
+   "Y_end_pctH": 0.22,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 0.183
+  },
+  "SHOT-008": {
+   "valid_frac": 0.955,
+   "mean_inlier_valid": 0.865,
+   "camera_applied": true,
+   "L_ref_end": 0.0093,
+   "L_render_iter4_end": 0.0069,
+   "k_depth_ratio": 3.965,
+   "iter4_Sc_end": 1.028,
+   "rot_end_deg": 0.33,
+   "X_end_pctW": 0.97,
+   "Y_end_pctH": -0.24,
+   "scale_applied": false,
+   "scale_note": "k kalibrasyonu aralık dışı/Sc>1.4: ölçek iter4 modelinde",
+   "rot_peak_abs_deg": 0.398
+  },
+  "SHOT-009": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.877,
+   "camera_applied": true,
+   "L_ref_end": 0.1015,
+   "L_render_iter4_end": 0.0721,
+   "k_depth_ratio": 1.406,
+   "iter4_Sc_end": 1.108,
+   "rot_end_deg": -2.437,
+   "X_end_pctW": -0.09,
+   "Y_end_pctH": -0.28,
+   "scale_applied": true,
+   "rot_trend_removed_deg_end": 0.609,
+   "rot_peak_abs_deg": 2.437
+  },
+  "SHOT-010": {
+   "valid_frac": 0.0,
+   "mean_inlier_valid": 0.0,
+   "camera_applied": false,
+   "reason": "ölçüm güvenilmez (kare geçerlilik/inlier eşiği): baskın hareketli nesne/yağmur/bulanık doku; iter4 kamera modeli korundu"
+  },
+  "SHOT-011": {
+   "valid_frac": 0.0,
+   "mean_inlier_valid": 0.0,
+   "camera_applied": false,
+   "reason": "ölçüm güvenilmez (kare geçerlilik/inlier eşiği): baskın hareketli nesne/yağmur/bulanık doku; iter4 kamera modeli korundu"
+  },
+  "SHOT-012": {
+   "valid_frac": 0.0,
+   "mean_inlier_valid": 0.0,
+   "camera_applied": false,
+   "reason": "ölçüm güvenilmez (kare geçerlilik/inlier eşiği): baskın hareketli nesne/yağmur/bulanık doku; iter4 kamera modeli korundu"
+  },
+  "SHOT-013": {
+   "valid_frac": 0.409,
+   "mean_inlier_valid": 0.791,
+   "camera_applied": false,
+   "reason": "ölçüm güvenilmez (kare geçerlilik/inlier eşiği): baskın hareketli nesne/yağmur/bulanık doku; iter4 kamera modeli korundu"
+  },
+  "SHOT-014": {
+   "valid_frac": 0.269,
+   "mean_inlier_valid": 0.673,
+   "camera_applied": false,
+   "reason": "ölçüm güvenilmez (kare geçerlilik/inlier eşiği): baskın hareketli nesne/yağmur/bulanık doku; iter4 kamera modeli korundu"
+  },
+  "SHOT-015": {
+   "valid_frac": 0.382,
+   "mean_inlier_valid": 0.673,
+   "camera_applied": false,
+   "reason": "ölçüm güvenilmez (kare geçerlilik/inlier eşiği): baskın hareketli nesne/yağmur/bulanık doku; iter4 kamera modeli korundu"
+  },
+  "SHOT-016": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.929,
+   "camera_applied": true,
+   "L_ref_end": 0.0862,
+   "L_render_iter4_end": 0.0626,
+   "k_depth_ratio": 1.418,
+   "iter4_Sc_end": 1.094,
+   "rot_end_deg": -0.106,
+   "X_end_pctW": -4.86,
+   "Y_end_pctH": 6.84,
+   "scale_applied": true,
+   "rot_trend_removed_deg_end": 2.216,
+   "rot_peak_abs_deg": 0.106
+  },
+  "SHOT-017": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.926,
+   "camera_applied": true,
+   "L_ref_end": 0.0869,
+   "L_render_iter4_end": 0.0861,
+   "k_depth_ratio": 1.36,
+   "iter4_Sc_end": 1.126,
+   "rot_end_deg": -0.003,
+   "X_end_pctW": 0.14,
+   "Y_end_pctH": 0.92,
+   "scale_applied": true,
+   "rot_trend_removed_deg_end": 0.126,
+   "rot_peak_abs_deg": 0.129
+  },
+  "SHOT-018": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.9,
+   "camera_applied": true,
+   "L_ref_end": 0.0557,
+   "L_render_iter4_end": 0.0597,
+   "k_depth_ratio": 1.346,
+   "iter4_Sc_end": 1.085,
+   "rot_end_deg": 0.326,
+   "X_end_pctW": 0.81,
+   "Y_end_pctH": 0.11,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 2.206
+  },
+  "SHOT-019": {
+   "valid_frac": 0.954,
+   "mean_inlier_valid": 0.951,
+   "camera_applied": true,
+   "L_ref_end": 0.0347,
+   "L_render_iter4_end": 0.0305,
+   "k_depth_ratio": 1.782,
+   "iter4_Sc_end": 1.057,
+   "rot_end_deg": -0.271,
+   "X_end_pctW": -0.39,
+   "Y_end_pctH": 0.4,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 0.271
+  },
+  "SHOT-020": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.895,
+   "camera_applied": true,
+   "L_ref_end": 0.0332,
+   "L_render_iter4_end": 0.0393,
+   "k_depth_ratio": 1.743,
+   "iter4_Sc_end": 1.072,
+   "rot_end_deg": -0.016,
+   "X_end_pctW": -0.21,
+   "Y_end_pctH": 0.24,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 0.016
+  },
+  "SHOT-021": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.899,
+   "camera_applied": true,
+   "L_ref_end": 0.031,
+   "L_render_iter4_end": 0.0326,
+   "k_depth_ratio": 1.886,
+   "iter4_Sc_end": 1.064,
+   "rot_end_deg": 0.082,
+   "X_end_pctW": 0.46,
+   "Y_end_pctH": 0.21,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 0.082
+  },
+  "SHOT-022": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.856,
+   "camera_applied": true,
+   "L_ref_end": 0.035,
+   "L_render_iter4_end": 0.0337,
+   "k_depth_ratio": 1.098,
+   "iter4_Sc_end": 1.038,
+   "rot_end_deg": 1.373,
+   "X_end_pctW": -0.13,
+   "Y_end_pctH": 0.48,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 5.533
+  },
+  "SHOT-023": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.902,
+   "camera_applied": true,
+   "L_ref_end": 0.0568,
+   "L_render_iter4_end": 0.0664,
+   "k_depth_ratio": 1.464,
+   "iter4_Sc_end": 1.104,
+   "rot_end_deg": -0.148,
+   "X_end_pctW": -1.14,
+   "Y_end_pctH": 0.56,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 0.155
+  },
+  "SHOT-024": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.806,
+   "camera_applied": false,
+   "L_ref_end": 0.3003,
+   "L_render_iter4_end": 0.0642,
+   "k_depth_ratio": 2.812,
+   "iter4_Sc_end": 1.212,
+   "rot_end_deg": -8.291,
+   "X_end_pctW": 13.62,
+   "Y_end_pctH": 2.25,
+   "scale_applied": false,
+   "scale_note": "k kalibrasyonu aralık dışı/Sc>1.4: ölçek iter4 modelinde",
+   "reason": "ölçek uygulanamadı (render derinlik düzeni referanstan çok farklı) ve ölçek-bağımlı öteleme/dönme tek başına uygulanırsa kompozisyon bozuluyor (SHOT-024 palet/SSIM denemesi): iter4 kamera modeli korundu"
+  },
+  "SHOT-025": {
+   "valid_frac": 1.0,
+   "mean_inlier_valid": 0.952,
+   "camera_applied": true,
+   "L_ref_end": 0.0495,
+   "L_render_iter4_end": 0.0064,
+   "k_depth_ratio": 8.583,
+   "iter4_Sc_end": 1.058,
+   "rot_end_deg": 0.152,
+   "X_end_pctW": 0.09,
+   "Y_end_pctH": 1.29,
+   "scale_applied": false,
+   "scale_note": "k kalibrasyonu aralık dışı/Sc>1.4: ölçek iter4 modelinde",
+   "rot_peak_abs_deg": 0.157
+  },
+  "SHOT-026": {
+   "valid_frac": 0.674,
+   "mean_inlier_valid": 0.889,
+   "camera_applied": true,
+   "L_ref_end": 0.0012,
+   "L_render_iter4_end": 0.0356,
+   "k_depth_ratio": 2.705,
+   "iter4_Sc_end": 1.104,
+   "rot_end_deg": -0.78,
+   "X_end_pctW": 0.3,
+   "Y_end_pctH": 17.84,
+   "scale_applied": true,
+   "rot_peak_abs_deg": 1.024
+  }
+ },
+ "char_shots": {
+  "SHOT-001": {
+   "patron": {
+    "valid_frac": 0.989,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.652,
+    "hp_std_dy_pctH": 0.15,
+    "hp_std_rot_deg": 0.475,
+    "hp_std_scale_pct": 0.49
+   }
+  },
+  "SHOT-002": {
+   "muhendis": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.07,
+    "hp_std_dy_pctH": 0.031,
+    "hp_std_rot_deg": 0.056,
+    "hp_std_scale_pct": 0.138
+   }
+  },
+  "SHOT-004": {
+   "patron": {
+    "valid_frac": 0.851,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.078,
+    "hp_std_dy_pctH": 0.027,
+    "hp_std_rot_deg": 0.046,
+    "hp_std_scale_pct": 0.167
+   },
+   "muhendis": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.037,
+    "hp_std_dy_pctH": 0.018,
+    "hp_std_rot_deg": 0.024,
+    "hp_std_scale_pct": 0.071
+   }
+  },
+  "SHOT-005": {
+   "muhendis": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.031,
+    "hp_std_dy_pctH": 0.032,
+    "hp_std_rot_deg": 0.027,
+    "hp_std_scale_pct": 0.182
+   }
+  },
+  "SHOT-007": {
+   "muhendis": {
+    "valid_frac": 0.963,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.026,
+    "hp_std_dy_pctH": 0.027,
+    "hp_std_rot_deg": 0.043,
+    "hp_std_scale_pct": 0.103
+   }
+  },
+  "SHOT-008": {
+   "muhendis": {
+    "valid_frac": 0.909,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.029,
+    "hp_std_dy_pctH": 0.033,
+    "hp_std_rot_deg": 0.075,
+    "hp_std_scale_pct": 0.107
+   }
+  },
+  "SHOT-009": {
+   "patron": {
+    "valid_frac": 0.662,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.666,
+    "hp_std_dy_pctH": 0.039,
+    "hp_std_rot_deg": 1.089,
+    "hp_std_scale_pct": 0.369
+   }
+  },
+  "SHOT-010": {
+   "patron": {
+    "valid_frac": 0.46,
+    "gate_open_frac": 0.0,
+    "hp_std_dx_pctW": 0.0,
+    "hp_std_dy_pctH": 0.0,
+    "hp_std_rot_deg": 0.0,
+    "hp_std_scale_pct": 0.0
+   }
+  },
+  "SHOT-013": {
+   "patron": {
+    "valid_frac": 0.955,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.886,
+    "hp_std_dy_pctH": 0.045,
+    "hp_std_rot_deg": 0.127,
+    "hp_std_scale_pct": 0.148
+   }
+  },
+  "SHOT-014": {
+   "isci": {
+    "valid_frac": 0.923,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.988,
+    "hp_std_dy_pctH": 0.056,
+    "hp_std_rot_deg": 0.348,
+    "hp_std_scale_pct": 0.133
+   },
+   "patron": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.984,
+    "hp_std_dy_pctH": 0.057,
+    "hp_std_rot_deg": 0.329,
+    "hp_std_scale_pct": 0.15
+   }
+  },
+  "SHOT-015": {
+   "patron": {
+    "valid_frac": 0.779,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.742,
+    "hp_std_dy_pctH": 0.044,
+    "hp_std_rot_deg": 0.397,
+    "hp_std_scale_pct": 0.162
+   },
+   "muhendis": {
+    "valid_frac": 0.721,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.728,
+    "hp_std_dy_pctH": 0.063,
+    "hp_std_rot_deg": 0.393,
+    "hp_std_scale_pct": 0.174
+   },
+   "isci": {
+    "valid_frac": 0.559,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.359,
+    "hp_std_dy_pctH": 0.099,
+    "hp_std_rot_deg": 0.162,
+    "hp_std_scale_pct": 0.308
+   }
+  },
+  "SHOT-016": {
+   "turist_teal": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.016,
+    "hp_std_dy_pctH": 0.023,
+    "hp_std_rot_deg": 0.047,
+    "hp_std_scale_pct": 0.209
+   },
+   "turist_green": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.017,
+    "hp_std_dy_pctH": 0.028,
+    "hp_std_rot_deg": 0.088,
+    "hp_std_scale_pct": 0.369
+   }
+  },
+  "SHOT-017": {
+   "patron": {
+    "valid_frac": 0.738,
+    "gate_open_frac": 0.0,
+    "hp_std_dx_pctW": 0.0,
+    "hp_std_dy_pctH": 0.0,
+    "hp_std_rot_deg": 0.0,
+    "hp_std_scale_pct": 0.0
+   },
+   "muhendis": {
+    "valid_frac": 0.869,
+    "gate_open_frac": 0.729,
+    "hp_std_dx_pctW": 0.033,
+    "hp_std_dy_pctH": 0.026,
+    "hp_std_rot_deg": 0.017,
+    "hp_std_scale_pct": 0.053
+   }
+  },
+  "SHOT-018": {
+   "patron": {
+    "valid_frac": 0.929,
+    "gate_open_frac": 0.0,
+    "hp_std_dx_pctW": 0.0,
+    "hp_std_dy_pctH": 0.0,
+    "hp_std_rot_deg": 0.0,
+    "hp_std_scale_pct": 0.0
+   }
+  },
+  "SHOT-019": {
+   "muhendis": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.143,
+    "hp_std_dy_pctH": 0.038,
+    "hp_std_rot_deg": 0.313,
+    "hp_std_scale_pct": 0.162
+   }
+  },
+  "SHOT-020": {
+   "patron": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.013,
+    "hp_std_dy_pctH": 0.035,
+    "hp_std_rot_deg": 0.036,
+    "hp_std_scale_pct": 0.137
+   }
+  },
+  "SHOT-021": {
+   "muhendis": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.072,
+    "hp_std_dy_pctH": 0.038,
+    "hp_std_rot_deg": 0.131,
+    "hp_std_scale_pct": 0.168
+   }
+  },
+  "SHOT-022": {
+   "turist_teal": {
+    "valid_frac": 0.864,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.467,
+    "hp_std_dy_pctH": 0.041,
+    "hp_std_rot_deg": 0.586,
+    "hp_std_scale_pct": 0.179
+   },
+   "turist_pink": {
+    "valid_frac": 0.773,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.394,
+    "hp_std_dy_pctH": 0.04,
+    "hp_std_rot_deg": 0.752,
+    "hp_std_scale_pct": 0.242
+   },
+   "turist_green": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.572,
+    "hp_std_dy_pctH": 0.043,
+    "hp_std_rot_deg": 1.481,
+    "hp_std_scale_pct": 0.288
+   },
+   "turist_orange": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.947,
+    "hp_std_dy_pctH": 0.029,
+    "hp_std_rot_deg": 2.094,
+    "hp_std_scale_pct": 0.427
+   }
+  },
+  "SHOT-023": {
+   "patron": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.02,
+    "hp_std_dy_pctH": 0.027,
+    "hp_std_rot_deg": 0.063,
+    "hp_std_scale_pct": 0.076
+   }
+  },
+  "SHOT-024": {
+   "patron": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.068,
+    "hp_std_dy_pctH": 0.023,
+    "hp_std_rot_deg": 0.065,
+    "hp_std_scale_pct": 0.405
+   },
+   "turist_yellow": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.153,
+    "hp_std_dy_pctH": 0.026,
+    "hp_std_rot_deg": 0.128,
+    "hp_std_scale_pct": 0.37
+   },
+   "turist_teal": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.216,
+    "hp_std_dy_pctH": 0.034,
+    "hp_std_rot_deg": 0.136,
+    "hp_std_scale_pct": 0.278
+   }
+  },
+  "SHOT-025": {
+   "turist_teal": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.011,
+    "hp_std_dy_pctH": 0.029,
+    "hp_std_rot_deg": 0.043,
+    "hp_std_scale_pct": 0.126
+   },
+   "turist_yellow": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.012,
+    "hp_std_dy_pctH": 0.041,
+    "hp_std_rot_deg": 0.023,
+    "hp_std_scale_pct": 0.178
+   },
+   "turist_pink": {
+    "valid_frac": 1.0,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.014,
+    "hp_std_dy_pctH": 0.039,
+    "hp_std_rot_deg": 0.081,
+    "hp_std_scale_pct": 0.11
+   }
+  },
+  "SHOT-026": {
+   "patron": {
+    "valid_frac": 0.814,
+    "gate_open_frac": 1.0,
+    "hp_std_dx_pctW": 0.515,
+    "hp_std_dy_pctH": 0.035,
+    "hp_std_rot_deg": 0.168,
+    "hp_std_scale_pct": 0.123
+   }
+  }
+ }
+}

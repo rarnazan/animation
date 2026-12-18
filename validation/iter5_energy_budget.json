@@ -1,0 +1,450 @@
+{
+ "method": "İterasyon 5 / AŞAMA 1e: referans hareket enerjisi bütçesi (kare başına ortalama |Δ gri|, 180x320; sahne başı 3 kare atlanır).\n  kamera_global = E_raw - E_cmp                     (tek benzerlik dönüşümüyle açıklanan; alt sınır)\n  paralaks      = max(E_cmp - E_band, 0)  (karakter dışı) (8 yatay bant, her biri kendi dönüşümüyle: derinlik-bağımlı kamera etkisi)\n  karakter      = E_band, genişletilmiş kadro maskesi içinde (hareket + çizgi titremesi)\n  yağmur        = E_band, maske dışı, SHOT-011/012 (rain_meas.py: tüm karelerde yoğun, her karede yeniden dağılan çizgiler)\n  ortam_listeli = E_band, maske dışı, sahneye özgü hareketli öğe kutuları içinde (kutular GÖZLE seçildi: ısı haritası montajları; enerji ÖLÇÜLDÜ)\n  açıklanamayan = geri kalan (doku titremesi/sıkıştırma gürültüsü/3B gölgelendirme değişimi/ışık parlaması)\nKullanım: ITER5_CACHE=... python3 energy_budget.py",
+ "overall_mean_abs_diff": {
+  "raw": 8.259105682373047,
+  "cam": 1.0759007930755615,
+  "par": 0.6952505111694336,
+  "char": 1.683406949043274,
+  "rain": 1.175027847290039,
+  "env": 1.0861939191818237,
+  "unx": 2.448406457901001
+ },
+ "overall_percent_of_raw": {
+  "cam": 13.0,
+  "par": 8.4,
+  "char": 20.4,
+  "rain": 14.2,
+  "env": 13.2,
+  "unx": 29.6
+ },
+ "per_shot": [
+  {
+   "shot": "SHOT-001",
+   "frames": 90,
+   "raw": 7.0103759765625,
+   "cam": 0.5296542048454285,
+   "par": 1.4442641735076904,
+   "char": 1.7392867803573608,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 2.7636919021606445,
+   "check_sum": 6.476897060871124
+  },
+  {
+   "shot": "SHOT-002",
+   "frames": 54,
+   "raw": 5.064751148223877,
+   "cam": 0.22937847673892975,
+   "par": 0.11879998445510864,
+   "char": 0.8432328104972839,
+   "rain": 0.0,
+   "env": 2.368706703186035,
+   "unx": 1.641302466392517,
+   "check_sum": 5.201420441269875
+  },
+  {
+   "shot": "SHOT-003",
+   "frames": 57,
+   "raw": 16.03830337524414,
+   "cam": 3.019319534301758,
+   "par": 1.5528923273086548,
+   "char": 0.0,
+   "rain": 0.0,
+   "env": 10.578269958496094,
+   "unx": 0.9400804042816162,
+   "check_sum": 16.090562224388123
+  },
+  {
+   "shot": "SHOT-004",
+   "frames": 72,
+   "raw": 4.198498249053955,
+   "cam": 0.09932760149240494,
+   "par": 0.039865151047706604,
+   "char": 2.0584230422973633,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 2.1299822330474854,
+   "check_sum": 4.32759802788496
+  },
+  {
+   "shot": "SHOT-005",
+   "frames": 48,
+   "raw": 2.81376576423645,
+   "cam": 0.02048438787460327,
+   "par": 0.05956578254699707,
+   "char": 0.9292905330657959,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 1.7859994173049927,
+   "check_sum": 2.795340120792389
+  },
+  {
+   "shot": "SHOT-006",
+   "frames": 42,
+   "raw": 3.8532872200012207,
+   "cam": 1.4440453052520752,
+   "par": 0.5809062123298645,
+   "char": 0.0,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 1.828335165977478,
+   "check_sum": 3.8532866835594177
+  },
+  {
+   "shot": "SHOT-007",
+   "frames": 25,
+   "raw": 4.027354717254639,
+   "cam": 0.35861632227897644,
+   "par": 0.23272880911827087,
+   "char": 0.8435916304588318,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 2.603774309158325,
+   "check_sum": 4.038711071014404
+  },
+  {
+   "shot": "SHOT-008",
+   "frames": 20,
+   "raw": 8.515623092651367,
+   "cam": 2.8370308876037598,
+   "par": 0.4767521917819977,
+   "char": 1.4740079641342163,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 3.783043622970581,
+   "check_sum": 8.570834666490555
+  },
+  {
+   "shot": "SHOT-009",
+   "frames": 69,
+   "raw": 8.9312105178833,
+   "cam": 2.7443790435791016,
+   "par": 0.0826718658208847,
+   "char": 1.99578857421875,
+   "rain": 0.0,
+   "env": 1.408008098602295,
+   "unx": 2.657148599624634,
+   "check_sum": 8.887996181845665
+  },
+  {
+   "shot": "SHOT-010",
+   "frames": 98,
+   "raw": 11.699955940246582,
+   "cam": -1.159928798675537,
+   "par": 1.1377671957015991,
+   "char": 3.0500504970550537,
+   "rain": 0.0,
+   "env": 4.183675765991211,
+   "unx": 4.391391754150391,
+   "check_sum": 11.602956414222717
+  },
+  {
+   "shot": "SHOT-011",
+   "frames": 45,
+   "raw": 18.251327514648438,
+   "cam": 2.0365004539489746,
+   "par": 0.3797494173049927,
+   "char": 0.0,
+   "rain": 16.121814727783203,
+   "env": 0.0,
+   "unx": 0.0,
+   "check_sum": 18.53806459903717
+  },
+  {
+   "shot": "SHOT-012",
+   "frames": 54,
+   "raw": 22.81364631652832,
+   "cam": -0.6215748190879822,
+   "par": 2.36580491065979,
+   "char": 0.0,
+   "rain": 21.097917556762695,
+   "env": 0.0,
+   "unx": 0.0,
+   "check_sum": 22.842147648334503
+  },
+  {
+   "shot": "SHOT-013",
+   "frames": 64,
+   "raw": 8.68149471282959,
+   "cam": 0.12690581381320953,
+   "par": 1.571972131729126,
+   "char": 2.1509718894958496,
+   "rain": 0.0,
+   "env": 0.7301183342933655,
+   "unx": 4.320433616638184,
+   "check_sum": 8.900401785969734
+  },
+  {
+   "shot": "SHOT-014",
+   "frames": 50,
+   "raw": 9.51772689819336,
+   "cam": -2.075993776321411,
+   "par": 1.2714542150497437,
+   "char": 4.38395357131958,
+   "rain": 0.0,
+   "env": 3.517335891723633,
+   "unx": 1.4888203144073486,
+   "check_sum": 8.585570216178894
+  },
+  {
+   "shot": "SHOT-015",
+   "frames": 66,
+   "raw": 10.268739700317383,
+   "cam": -0.2982798218727112,
+   "par": 1.2751126289367676,
+   "char": 4.824559688568115,
+   "rain": 0.0,
+   "env": 2.0768747329711914,
+   "unx": 1.7257578372955322,
+   "check_sum": 9.604025065898895
+  },
+  {
+   "shot": "SHOT-016",
+   "frames": 60,
+   "raw": 8.849071502685547,
+   "cam": 3.2562546730041504,
+   "par": 0.4202398657798767,
+   "char": 0.6697157025337219,
+   "rain": 0.0,
+   "env": 1.0355311632156372,
+   "unx": 3.443240165710449,
+   "check_sum": 8.824981570243835
+  },
+  {
+   "shot": "SHOT-017",
+   "frames": 82,
+   "raw": 4.485494613647461,
+   "cam": 0.06783239543437958,
+   "par": 0.14221708476543427,
+   "char": 2.168945550918579,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 2.090200424194336,
+   "check_sum": 4.469195455312729
+  },
+  {
+   "shot": "SHOT-018",
+   "frames": 54,
+   "raw": 5.926967144012451,
+   "cam": 0.9467170834541321,
+   "par": 0.08070313185453415,
+   "char": 1.7644060850143433,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 3.0966124534606934,
+   "check_sum": 5.888438753783703
+  },
+  {
+   "shot": "SHOT-019",
+   "frames": 63,
+   "raw": 2.0499935150146484,
+   "cam": -0.080833800137043,
+   "par": 0.03416556864976883,
+   "char": 0.5979376435279846,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 1.4768062829971313,
+   "check_sum": 2.028075695037842
+  },
+  {
+   "shot": "SHOT-020",
+   "frames": 47,
+   "raw": 2.216132879257202,
+   "cam": -0.027675455436110497,
+   "par": 0.04696115106344223,
+   "char": 0.6998739838600159,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 1.4864675998687744,
+   "check_sum": 2.205627279356122
+  },
+  {
+   "shot": "SHOT-021",
+   "frames": 37,
+   "raw": 3.0371413230895996,
+   "cam": 0.06004971265792847,
+   "par": 0.03989924117922783,
+   "char": 0.821564257144928,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 2.1446526050567627,
+   "check_sum": 3.066165816038847
+  },
+  {
+   "shot": "SHOT-022",
+   "frames": 42,
+   "raw": 7.3766608238220215,
+   "cam": 2.747915744781494,
+   "par": 0.01491701789200306,
+   "char": 2.576138973236084,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 2.0015745162963867,
+   "check_sum": 7.340546252205968
+  },
+  {
+   "shot": "SHOT-023",
+   "frames": 75,
+   "raw": 3.5453975200653076,
+   "cam": -0.03370034322142601,
+   "par": 0.033984601497650146,
+   "char": 1.1870440244674683,
+   "rain": 0.0,
+   "env": 0.8528720736503601,
+   "unx": 1.5470149517059326,
+   "check_sum": 3.587215308099985
+  },
+  {
+   "shot": "SHOT-024",
+   "frames": 102,
+   "raw": 10.753623008728027,
+   "cam": 2.709782361984253,
+   "par": 0.8440662622451782,
+   "char": 2.0045087337493896,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 4.728099346160889,
+   "check_sum": 10.28645670413971
+  },
+  {
+   "shot": "SHOT-025",
+   "frames": 44,
+   "raw": 2.804218053817749,
+   "cam": 0.036814816296100616,
+   "par": 0.1016763374209404,
+   "char": 2.860015630722046,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 0.5214027762413025,
+   "check_sum": 3.5199095606803894
+  },
+  {
+   "shot": "SHOT-026",
+   "frames": 127,
+   "raw": 12.06766128540039,
+   "cam": 5.382782459259033,
+   "par": 1.4312598705291748,
+   "char": 1.3576072454452515,
+   "rain": 0.0,
+   "env": 0.0,
+   "unx": 3.6750428676605225,
+   "check_sum": 11.846692442893982
+  }
+ ],
+ "env_boxes": {
+  "SHOT-002": [
+   {
+    "box_xyxy_frac": [
+     0.05,
+     0.0,
+     0.95,
+     0.5
+    ],
+    "item": "vinç kancası + kaldırılan plaka (kare 93-149 görsel)"
+   }
+  ],
+  "SHOT-003": [
+   {
+    "box_xyxy_frac": [
+     0.0,
+     0.0,
+     1.0,
+     0.7
+    ],
+    "item": "halatlarla yükselen plakalar + halat (kare 150-209 görsel)"
+   }
+  ],
+  "SHOT-009": [
+   {
+    "box_xyxy_frac": [
+     0.3,
+     0.3,
+     0.7,
+     0.8
+    ],
+    "item": "esnek maket sallanması"
+   },
+   {
+    "box_xyxy_frac": [
+     0.72,
+     0.5,
+     0.97,
+     0.78
+    ],
+    "item": "vantilatör"
+   }
+  ],
+  "SHOT-010": [
+   {
+    "box_xyxy_frac": [
+     0.0,
+     0.08,
+     1.0,
+     0.36
+    ],
+    "item": "yıl tabelaları kayması"
+   }
+  ],
+  "SHOT-013": [
+   {
+    "box_xyxy_frac": [
+     0.15,
+     0.1,
+     0.75,
+     0.3
+    ],
+    "item": "SAPMA sayacı"
+   }
+  ],
+  "SHOT-014": [
+   {
+    "box_xyxy_frac": [
+     0.05,
+     0.1,
+     0.95,
+     0.5
+    ],
+    "item": "kement halatı"
+   }
+  ],
+  "SHOT-015": [
+   {
+    "box_xyxy_frac": [
+     0.05,
+     0.1,
+     0.95,
+     0.5
+    ],
+    "item": "kement halatı"
+   }
+  ],
+  "SHOT-016": [
+   {
+    "box_xyxy_frac": [
+     0.2,
+     0.5,
+     1.0,
+     1.0
+    ],
+    "item": "yaprak/şemsiye"
+   }
+  ],
+  "SHOT-023": [
+   {
+    "box_xyxy_frac": [
+     0.55,
+     0.42,
+     0.9,
+     0.7
+    ],
+    "item": "fatura"
+   }
+  ]
+ },
+ "caveats": [
+  "kamera_global yalnız tek benzerlik dönüşümünün açıkladığı alt sınırdır; kalan kamera etkisi paralaks satırında",
+  "paralaks = 8 bant telafisiyle ek azalma (yalnız karakter dışı); 3B derinlik etkisi + yerel hareket ayrıştırılamaz",
+  "karakter maskesi OUTPUT renderının kadro silueti (iter4 kamerası) 25 px genişletilmiş; referans kadrosu birebir aynı yerde değil",
+  "ortam kutuları gözle seçildi, içlerindeki enerji ölçüldü; kutu dışı kalan ortam hareketi 'açıklanamayan'a düşer"
+ ]
+}

@@ -1,6 +1,6 @@
 {
   "agent": "CAMERA",
-  "version": 2,
+  "version": 3,
   "status": "in_progress",
   "source_video": "input/reference.mp4",
   "summary": {
@@ -321,6 +321,73 @@
         }
       ],
       "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-ITER5-001",
+      "statement": "Kare başına global kamera hareketi (Farneback akış + IRLS benzerlik, kadro maskesi dışı) 25 sahnede ölçüldü. 17 sahnede inlier>=%75 ile güvenilir: yüksek frekanslı titreme (handheld) YOK (jitter std <=0.02 px/kare) — istisnalar SHOT-008 (deprem sarsıntısı, bozunan işaret değiştiren öteleme) ve SHOT-022 (roll salınımı). Pan/tilt: yalnız SHOT-016 (+%6.8 H) ve SHOT-026 (+%17.8 H) yukarı tilt/crane; yatay pan yok. Orbit gözlenmedi.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/cam_path.py",
+          "note": "ref_cam_path.npz"
+        },
+        {
+          "source": "tool",
+          "ref": "validation/iter5_measured_motion_summary.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000960.png",
+          "note": "SHOT-016 sonu"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-ITER5-002",
+      "statement": "Paralaks var: üst bölge (uzak) ve alt bölge (zemin/yakın) ölçek hızları farklı (örn. SHOT-006 üst -0.2 / alt 13.1 %/s, SHOT-011 -4.5/16.9, SHOT-016 1.7/7.8, SHOT-024 6.9/14.7). 8 yatay bantta ölçek hızı alta doğru artıyor (SHOT-016 bant0 0.0010 -> bant7 0.0049 /kare) = ileri dolly + zemin düzlemi.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/cam_path.py",
+          "note": "TOP/BOT/B0..B7 bölgeleri"
+        },
+        {
+          "source": "tool",
+          "ref": "validation/iter5_camera_parallax.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-ITER5-003",
+      "statement": "SHOT-022'de kadro dışı arka planda ölçülen roll salınımı: sahne başına göre +5.5° tepe (k1288), sonra geri dönüş (k1304 +1.4°); ORB özellik eşleşmesi + RANSAC ile bağımsız doğrulandı (k1270 -1.1°, k1279 +2.2°, k1288 +5.5°, k1297 +4.7°, k1304 +1.6°).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/cam_path.py"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001287.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-OBS-ITER5-004",
+      "statement": "SHOT-008 başında (k410-425) işaret değiştiren, hızla sönen öteleme sarsıntısı: kare başı hız RMS ~2.2 px (k409-413), ~0.85 (k414-418), ~0.4 (k419-423), ~0.08 (k424-431) (360x640 ölçeği). iter4 modeli yalnız k408-412 5 kare, tek üstel sönüm kullanıyordu.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/cam_path.py"
+        },
+        {
+          "source": "tool",
+          "ref": "validation/iter5_camera_fidelity.json"
+        }
+      ],
+      "confidence": "measured"
     }
   ],
   "inferences": [
@@ -432,6 +499,36 @@
         "CAM-OBS-012"
       ],
       "confidence": "inferred_high"
+    },
+    {
+      "id": "CAM-INF-ITER5-001",
+      "statement": "iter4'ün 'her sahnede ~4.35 %/s doğrusal dolly' kuralı (CAM-INF-001) sahne başına ölçüleniyle değişti: referans ALL-ölçek hızları 1.6-10.9 %/s arasında dağılıyor; ALL (arka plan) ölçeği ve karakter ölçeği farklı derinliklerde olduğundan tek sabit hız yok.",
+      "based_on": [
+        "CAM-OBS-ITER5-001",
+        "CAM-OBS-ITER5-002"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "CAM-INF-ITER5-002",
+      "statement": "Kamera ölçeği Three.js'e kapalı çevrimle taşınır: aynı kestirimci iter4 renderında ölçülür, derinlik oranı k=(1-1/Sc)/(1-exp(-L_render)) çıkarılır, hedef Sc=1/(1-k(1-exp(-L_ref))). k∈[0.5,3] dışındaki sahnelerde (006, 008, 024, 025) render derinlik düzeni referanstan çok farklıdır ve ölçek uygulanamaz.",
+      "based_on": [
+        "CAM-OBS-ITER5-001",
+        "CAM-OBS-ITER5-002"
+      ],
+      "confidence": "inferred_low",
+      "alternatives": [
+        "tek ölçek hızı yerine derinlik başına ölçek: render sahne geometrisi referansla eşleşmeden mümkün değil"
+      ]
+    },
+    {
+      "id": "CAM-INF-ITER5-003",
+      "statement": "Güçlü dolly'de (|L_ref|>=0.08) ölçülen dönme eğilimi, 3B perspektifin görünür kıvrımı olarak yorumlanır ve uygulanmaz (SHOT-024 ham dönme -8.3° sürüklenme; uygulandığında kompozisyon/SSIM-palet bozuldu). Zayıf dolly'deki salınım (SHOT-022) gerçek roll kabul edilir.",
+      "based_on": [
+        "CAM-OBS-ITER5-001",
+        "CAM-OBS-ITER5-003"
+      ],
+      "confidence": "inferred_low"
     }
   ],
   "unknowns": [
@@ -474,6 +571,16 @@
       "parameter": "Kesim öncesi/sonrası hareket devamı",
       "reason": "Shot dışı görüntü yok.",
       "how_to_resolve": "Doğrulanamaz; reconstruction'da varsayılan lineer hareket olarak işaretle."
+    },
+    {
+      "parameter": "[it5] Kamera yolu: SHOT-001, 003, 010, 011, 012, 013, 014, 015",
+      "reason": "Kare geçerlilik oranı <0.6 veya inlier<0.7: baskın hareketli nesne (plakalar, sphere salınımı, yıl tabelaları), yağmur ya da bulanık doku global kamera kestirimini bozuyor.",
+      "how_to_resolve": "Nesne maskeli/katmanlı kestirim (sphere ve plakaların elle maskelenmesi) ya da 3B sahne eşleştirmesi."
+    },
+    {
+      "parameter": "[it5] Ölçek: SHOT-006, 024, 025 (ve 008)",
+      "reason": "Render proxy derinlik düzeni (uzak arka plan) referanstan çok farklı: k>3, hedef Sc>1.4 ya da payda<0.3; ölçek uygulanamadı, öteleme/dönme ölçeğe bağımlı olduğundan uygulanmadı (008 hariç).",
+      "how_to_resolve": "Bu sahneler için proxy 3B geometrinin referansla derinlik eşleştirmesi (zemin/duvar mesafeleri)."
     }
   ],
   "components": [
@@ -5128,6 +5235,806 @@
         }
       ],
       "confidence": "observed"
+    },
+    {
+      "id": "CAM-PATH-001",
+      "type": "camera_path",
+      "function": "Sahne başına ölçülen kamera yolu (kare başı benzerlik dönüşümü kümülatifi: ln ölçek, roll, x/y öteleme) — Three.js kamerasına uygulanır",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "per_shot": {
+          "value": {
+            "SHOT-001": {
+              "scale_pct_per_s_ALL": 6.95,
+              "scale_pct_per_s_TOP": 6.16,
+              "scale_pct_per_s_BOT": 5.1,
+              "tx_px360_per_frame": -0.268,
+              "ty_px360_per_frame": 0.348,
+              "rot_deg_per_s": -1.3,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.272,
+                0.058,
+                0.051
+              ],
+              "mean_inlier": 0.41,
+              "valid_frac": 0.413,
+              "camera_applied": false
+            },
+            "SHOT-002": {
+              "scale_pct_per_s_ALL": 3.72,
+              "scale_pct_per_s_TOP": 4.28,
+              "scale_pct_per_s_BOT": 4.27,
+              "tx_px360_per_frame": 0.017,
+              "ty_px360_per_frame": 0.048,
+              "rot_deg_per_s": -0.02,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.008,
+                0.009,
+                0.002
+              ],
+              "mean_inlier": 0.88,
+              "valid_frac": 0.661,
+              "camera_applied": true,
+              "L_ref_end": 0.0671,
+              "k_depth_ratio": 2.308,
+              "rot_end_deg": -0.031,
+              "X_end_pctW": 0.24,
+              "Y_end_pctH": 0.42,
+              "scale_applied": true
+            },
+            "SHOT-003": {
+              "scale_pct_per_s_ALL": 2.42,
+              "scale_pct_per_s_TOP": -2.68,
+              "scale_pct_per_s_BOT": 13.61,
+              "tx_px360_per_frame": -0.098,
+              "ty_px360_per_frame": 0.311,
+              "rot_deg_per_s": -0.91,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                1.242,
+                0.977,
+                0.555
+              ],
+              "mean_inlier": 0.47,
+              "valid_frac": 0.288,
+              "camera_applied": false
+            },
+            "SHOT-004": {
+              "scale_pct_per_s_ALL": 2.41,
+              "scale_pct_per_s_TOP": 1.85,
+              "scale_pct_per_s_BOT": 2.64,
+              "tx_px360_per_frame": 0.027,
+              "ty_px360_per_frame": 0.031,
+              "rot_deg_per_s": 0.0,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.008,
+                0.007,
+                0.001
+              ],
+              "mean_inlier": 0.9,
+              "valid_frac": 0.892,
+              "camera_applied": true,
+              "L_ref_end": 0.0585,
+              "k_depth_ratio": 1.319,
+              "rot_end_deg": -0.005,
+              "X_end_pctW": 0.61,
+              "Y_end_pctH": 0.35,
+              "scale_applied": true
+            },
+            "SHOT-005": {
+              "scale_pct_per_s_ALL": 2.22,
+              "scale_pct_per_s_TOP": 1.25,
+              "scale_pct_per_s_BOT": 2.97,
+              "tx_px360_per_frame": -0.059,
+              "ty_px360_per_frame": 0.038,
+              "rot_deg_per_s": 0.0,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.007,
+                0.004,
+                0.002
+              ],
+              "mean_inlier": 0.92,
+              "valid_frac": 0.92,
+              "camera_applied": true,
+              "L_ref_end": 0.0362,
+              "k_depth_ratio": 1.78,
+              "rot_end_deg": 0.009,
+              "X_end_pctW": -0.83,
+              "Y_end_pctH": 0.29,
+              "scale_applied": true
+            },
+            "SHOT-006": {
+              "scale_pct_per_s_ALL": 10.87,
+              "scale_pct_per_s_TOP": -0.2,
+              "scale_pct_per_s_BOT": 13.08,
+              "tx_px360_per_frame": 0.009,
+              "ty_px360_per_frame": 0.343,
+              "rot_deg_per_s": -0.75,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.008,
+                0.018,
+                0.002
+              ],
+              "mean_inlier": 0.97,
+              "valid_frac": 1.0,
+              "camera_applied": false,
+              "L_ref_end": 0.1553,
+              "k_depth_ratio": 8.376,
+              "rot_end_deg": -1.076,
+              "X_end_pctW": 0.16,
+              "Y_end_pctH": 2.48,
+              "scale_applied": false
+            },
+            "SHOT-007": {
+              "scale_pct_per_s_ALL": 1.97,
+              "scale_pct_per_s_TOP": 0.99,
+              "scale_pct_per_s_BOT": 2.69,
+              "tx_px360_per_frame": 0.043,
+              "ty_px360_per_frame": 0.052,
+              "rot_deg_per_s": 0.21,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.007,
+                0.007,
+                0.001
+              ],
+              "mean_inlier": 0.92,
+              "valid_frac": 0.963,
+              "camera_applied": true,
+              "L_ref_end": 0.0173,
+              "k_depth_ratio": 1.824,
+              "rot_end_deg": 0.183,
+              "X_end_pctW": 0.32,
+              "Y_end_pctH": 0.22,
+              "scale_applied": true
+            },
+            "SHOT-008": {
+              "scale_pct_per_s_ALL": 1.82,
+              "scale_pct_per_s_TOP": 0.76,
+              "scale_pct_per_s_BOT": 2.46,
+              "tx_px360_per_frame": 0.009,
+              "ty_px360_per_frame": 0.041,
+              "rot_deg_per_s": 0.46,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.402,
+                0.668,
+                0.134
+              ],
+              "mean_inlier": 0.88,
+              "valid_frac": 0.955,
+              "camera_applied": true,
+              "L_ref_end": 0.0093,
+              "k_depth_ratio": 3.965,
+              "rot_end_deg": 0.33,
+              "X_end_pctW": 0.97,
+              "Y_end_pctH": -0.24,
+              "scale_applied": false
+            },
+            "SHOT-009": {
+              "scale_pct_per_s_ALL": 4.35,
+              "scale_pct_per_s_TOP": 2.19,
+              "scale_pct_per_s_BOT": 5.12,
+              "tx_px360_per_frame": -0.004,
+              "ty_px360_per_frame": -0.024,
+              "rot_deg_per_s": -0.7,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.021,
+                0.009,
+                0.085
+              ],
+              "mean_inlier": 0.88,
+              "valid_frac": 1.0,
+              "camera_applied": true,
+              "L_ref_end": 0.1015,
+              "k_depth_ratio": 1.406,
+              "rot_end_deg": -2.437,
+              "X_end_pctW": -0.09,
+              "Y_end_pctH": -0.28,
+              "scale_applied": true
+            },
+            "SHOT-010": {
+              "scale_pct_per_s_ALL": 5.81,
+              "scale_pct_per_s_TOP": 13.57,
+              "scale_pct_per_s_BOT": 8.45,
+              "tx_px360_per_frame": -2.223,
+              "ty_px360_per_frame": 0.091,
+              "rot_deg_per_s": 3.45,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.316,
+                0.068,
+                0.047
+              ],
+              "mean_inlier": 0.15,
+              "valid_frac": 0.0,
+              "camera_applied": false
+            },
+            "SHOT-011": {
+              "scale_pct_per_s_ALL": 12.17,
+              "scale_pct_per_s_TOP": -4.51,
+              "scale_pct_per_s_BOT": 16.85,
+              "tx_px360_per_frame": -0.062,
+              "ty_px360_per_frame": 0.252,
+              "rot_deg_per_s": 0.41,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.457,
+                0.23,
+                0.126
+              ],
+              "mean_inlier": 0.42,
+              "valid_frac": 0.0,
+              "camera_applied": false
+            },
+            "SHOT-012": {
+              "scale_pct_per_s_ALL": 10.3,
+              "scale_pct_per_s_TOP": 2.79,
+              "scale_pct_per_s_BOT": 31.67,
+              "tx_px360_per_frame": 0.118,
+              "ty_px360_per_frame": 1.029,
+              "rot_deg_per_s": -14.09,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                1.475,
+                1.432,
+                0.564
+              ],
+              "mean_inlier": 0.22,
+              "valid_frac": 0.0,
+              "camera_applied": false
+            },
+            "SHOT-013": {
+              "scale_pct_per_s_ALL": 4.5,
+              "scale_pct_per_s_TOP": 4.27,
+              "scale_pct_per_s_BOT": 4.94,
+              "tx_px360_per_frame": -0.658,
+              "ty_px360_per_frame": 0.055,
+              "rot_deg_per_s": -2.21,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.353,
+                0.014,
+                0.035
+              ],
+              "mean_inlier": 0.4,
+              "valid_frac": 0.409,
+              "camera_applied": false
+            },
+            "SHOT-014": {
+              "scale_pct_per_s_ALL": 2.87,
+              "scale_pct_per_s_TOP": 1.54,
+              "scale_pct_per_s_BOT": 5.33,
+              "tx_px360_per_frame": -0.135,
+              "ty_px360_per_frame": 0.172,
+              "rot_deg_per_s": -1.8,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.117,
+                0.044,
+                0.009
+              ],
+              "mean_inlier": 0.29,
+              "valid_frac": 0.269,
+              "camera_applied": false
+            },
+            "SHOT-015": {
+              "scale_pct_per_s_ALL": 2.24,
+              "scale_pct_per_s_TOP": -0.83,
+              "scale_pct_per_s_BOT": 3.84,
+              "tx_px360_per_frame": 0.624,
+              "ty_px360_per_frame": 0.059,
+              "rot_deg_per_s": 4.0,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.736,
+                0.607,
+                0.143
+              ],
+              "mean_inlier": 0.41,
+              "valid_frac": 0.382,
+              "camera_applied": false
+            },
+            "SHOT-016": {
+              "scale_pct_per_s_ALL": 4.23,
+              "scale_pct_per_s_TOP": 1.72,
+              "scale_pct_per_s_BOT": 8.18,
+              "tx_px360_per_frame": -0.262,
+              "ty_px360_per_frame": 0.692,
+              "rot_deg_per_s": 1.03,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.013,
+                0.029,
+                0.003
+              ],
+              "mean_inlier": 0.93,
+              "valid_frac": 1.0,
+              "camera_applied": true,
+              "L_ref_end": 0.0862,
+              "k_depth_ratio": 1.418,
+              "rot_end_deg": -0.106,
+              "X_end_pctW": -4.86,
+              "Y_end_pctH": 6.84,
+              "scale_applied": true
+            },
+            "SHOT-017": {
+              "scale_pct_per_s_ALL": 3.15,
+              "scale_pct_per_s_TOP": 2.02,
+              "scale_pct_per_s_BOT": 4.31,
+              "tx_px360_per_frame": 0.008,
+              "ty_px360_per_frame": 0.068,
+              "rot_deg_per_s": 0.05,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.009,
+                0.005,
+                0.002
+              ],
+              "mean_inlier": 0.93,
+              "valid_frac": 1.0,
+              "camera_applied": true,
+              "L_ref_end": 0.0869,
+              "k_depth_ratio": 1.36,
+              "rot_end_deg": -0.003,
+              "X_end_pctW": 0.14,
+              "Y_end_pctH": 0.92,
+              "scale_applied": true
+            },
+            "SHOT-018": {
+              "scale_pct_per_s_ALL": 3.06,
+              "scale_pct_per_s_TOP": 1.72,
+              "scale_pct_per_s_BOT": 4.06,
+              "tx_px360_per_frame": 0.05,
+              "ty_px360_per_frame": 0.015,
+              "rot_deg_per_s": 0.12,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.075,
+                0.008,
+                0.025
+              ],
+              "mean_inlier": 0.9,
+              "valid_frac": 1.0,
+              "camera_applied": true,
+              "L_ref_end": 0.0557,
+              "k_depth_ratio": 1.346,
+              "rot_end_deg": 0.326,
+              "X_end_pctW": 0.81,
+              "Y_end_pctH": 0.11,
+              "scale_applied": true
+            },
+            "SHOT-019": {
+              "scale_pct_per_s_ALL": 1.63,
+              "scale_pct_per_s_TOP": 1.2,
+              "scale_pct_per_s_BOT": 2.27,
+              "tx_px360_per_frame": -0.022,
+              "ty_px360_per_frame": 0.039,
+              "rot_deg_per_s": -0.13,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.007,
+                0.004,
+                0.002
+              ],
+              "mean_inlier": 0.95,
+              "valid_frac": 0.954,
+              "camera_applied": true,
+              "L_ref_end": 0.0347,
+              "k_depth_ratio": 1.782,
+              "rot_end_deg": -0.271,
+              "X_end_pctW": -0.39,
+              "Y_end_pctH": 0.4,
+              "scale_applied": true
+            },
+            "SHOT-020": {
+              "scale_pct_per_s_ALL": 2.08,
+              "scale_pct_per_s_TOP": 1.62,
+              "scale_pct_per_s_BOT": 2.68,
+              "tx_px360_per_frame": -0.014,
+              "ty_px360_per_frame": 0.032,
+              "rot_deg_per_s": -0.01,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.008,
+                0.004,
+                0.001
+              ],
+              "mean_inlier": 0.89,
+              "valid_frac": 1.0,
+              "camera_applied": true,
+              "L_ref_end": 0.0332,
+              "k_depth_ratio": 1.743,
+              "rot_end_deg": -0.016,
+              "X_end_pctW": -0.21,
+              "Y_end_pctH": 0.24,
+              "scale_applied": true
+            },
+            "SHOT-021": {
+              "scale_pct_per_s_ALL": 2.46,
+              "scale_pct_per_s_TOP": 1.22,
+              "scale_pct_per_s_BOT": 3.09,
+              "tx_px360_per_frame": 0.043,
+              "ty_px360_per_frame": 0.035,
+              "rot_deg_per_s": 0.06,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.008,
+                0.004,
+                0.002
+              ],
+              "mean_inlier": 0.9,
+              "valid_frac": 1.0,
+              "camera_applied": true,
+              "L_ref_end": 0.031,
+              "k_depth_ratio": 1.886,
+              "rot_end_deg": 0.082,
+              "X_end_pctW": 0.46,
+              "Y_end_pctH": 0.21,
+              "scale_applied": true
+            },
+            "SHOT-022": {
+              "scale_pct_per_s_ALL": 2.4,
+              "scale_pct_per_s_TOP": 0.76,
+              "scale_pct_per_s_BOT": 3.4,
+              "tx_px360_per_frame": -0.01,
+              "ty_px360_per_frame": 0.07,
+              "rot_deg_per_s": 1.47,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.019,
+                0.007,
+                0.093
+              ],
+              "mean_inlier": 0.85,
+              "valid_frac": 1.0,
+              "camera_applied": true,
+              "L_ref_end": 0.035,
+              "k_depth_ratio": 1.098,
+              "rot_end_deg": 1.373,
+              "X_end_pctW": -0.13,
+              "Y_end_pctH": 0.48,
+              "scale_applied": true
+            },
+            "SHOT-023": {
+              "scale_pct_per_s_ALL": 2.24,
+              "scale_pct_per_s_TOP": 1.52,
+              "scale_pct_per_s_BOT": 2.93,
+              "tx_px360_per_frame": -0.054,
+              "ty_px360_per_frame": 0.045,
+              "rot_deg_per_s": -0.06,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.008,
+                0.009,
+                0.002
+              ],
+              "mean_inlier": 0.9,
+              "valid_frac": 1.0,
+              "camera_applied": true,
+              "L_ref_end": 0.0568,
+              "k_depth_ratio": 1.464,
+              "rot_end_deg": -0.148,
+              "X_end_pctW": -1.14,
+              "Y_end_pctH": 0.56,
+              "scale_applied": true
+            },
+            "SHOT-024": {
+              "scale_pct_per_s_ALL": 8.75,
+              "scale_pct_per_s_TOP": 6.89,
+              "scale_pct_per_s_BOT": 13.42,
+              "tx_px360_per_frame": 0.379,
+              "ty_px360_per_frame": 0.164,
+              "rot_deg_per_s": -2.42,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.048,
+                0.035,
+                0.005
+              ],
+              "mean_inlier": 0.8,
+              "valid_frac": 1.0,
+              "camera_applied": false,
+              "L_ref_end": 0.3003,
+              "k_depth_ratio": 2.812,
+              "rot_end_deg": -8.291,
+              "X_end_pctW": 13.62,
+              "Y_end_pctH": 2.25,
+              "scale_applied": false
+            },
+            "SHOT-025": {
+              "scale_pct_per_s_ALL": 3.33,
+              "scale_pct_per_s_TOP": 0.4,
+              "scale_pct_per_s_BOT": 4.81,
+              "tx_px360_per_frame": 0.007,
+              "ty_px360_per_frame": 0.18,
+              "rot_deg_per_s": 0.11,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.016,
+                0.012,
+                0.004
+              ],
+              "mean_inlier": 0.95,
+              "valid_frac": 1.0,
+              "camera_applied": true,
+              "L_ref_end": 0.0495,
+              "k_depth_ratio": 8.583,
+              "rot_end_deg": 0.152,
+              "X_end_pctW": 0.09,
+              "Y_end_pctH": 1.29,
+              "scale_applied": false
+            },
+            "SHOT-026": {
+              "scale_pct_per_s_ALL": -0.32,
+              "scale_pct_per_s_TOP": 0.01,
+              "scale_pct_per_s_BOT": -0.71,
+              "tx_px360_per_frame": -0.065,
+              "ty_px360_per_frame": 0.904,
+              "rot_deg_per_s": 0.09,
+              "highfreq_jitter_px_tx_ty_rot_deg": [
+                0.565,
+                0.249,
+                0.049
+              ],
+              "mean_inlier": 0.65,
+              "valid_frac": 0.674,
+              "camera_applied": true,
+              "L_ref_end": 0.0012,
+              "k_depth_ratio": 2.705,
+              "rot_end_deg": -0.78,
+              "X_end_pctW": 0.3,
+              "Y_end_pctH": 17.84,
+              "scale_applied": true
+            }
+          },
+          "confidence": "measured",
+          "unit": "px@360x640 / kare, %/s, derece/s"
+        },
+        "estimator": {
+          "value": "Farneback akış + 8px ızgara doku-ağırlıklı IRLS(Tukey) benzerlik; kadro maskesi dışarıda",
+          "confidence": "measured"
+        },
+        "application_rule": {
+          "value": "geçerli kare oranı>=0.6 ve inlier>=0.7; boşluk<=30 kare doğrusal doldurma; öteleme/dönme yalnız ölçek uygulandıysa ya da |L_ref|<0.06; güçlü dolly'de dönme eğilimi çıkarılır",
+          "confidence": "inferred_low"
+        },
+        "scale_mapping": {
+          "value": "kapalı çevrim derinlik oranı k (CAM-INF-ITER5-002)",
+          "confidence": "inferred_low"
+        },
+        "path_file": {
+          "value": "reconstruction/threejs/measured_motion.json (camera[f] = {S, rot, dx, dy})",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CAM-RULE-001"
+      ],
+      "constraints": [
+        "unreliable sahnelerde iter4 modeli korunur (CAM-SHOT-xxx)"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/cam_path.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/build_measured_motion.py"
+        },
+        {
+          "source": "tool",
+          "ref": "validation/iter5_camera_fidelity.json",
+          "note": "render yolu ile referans yolu artım korelasyonu"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-PARX-001",
+      "type": "parallax",
+      "function": "Katman paralaksı: üst(uzak)/alt(yakın) bant ölçek hızı oranı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "top_vs_bottom_scale_pct_per_s": {
+          "value": {
+            "SHOT-001": [
+              6.16,
+              5.1
+            ],
+            "SHOT-002": [
+              4.28,
+              4.27
+            ],
+            "SHOT-003": [
+              -2.68,
+              13.61
+            ],
+            "SHOT-004": [
+              1.85,
+              2.64
+            ],
+            "SHOT-005": [
+              1.25,
+              2.97
+            ],
+            "SHOT-006": [
+              -0.2,
+              13.08
+            ],
+            "SHOT-007": [
+              0.99,
+              2.69
+            ],
+            "SHOT-008": [
+              0.76,
+              2.46
+            ],
+            "SHOT-009": [
+              2.19,
+              5.12
+            ],
+            "SHOT-010": [
+              13.57,
+              8.45
+            ],
+            "SHOT-011": [
+              -4.51,
+              16.85
+            ],
+            "SHOT-012": [
+              2.79,
+              31.67
+            ],
+            "SHOT-013": [
+              4.27,
+              4.94
+            ],
+            "SHOT-014": [
+              1.54,
+              5.33
+            ],
+            "SHOT-015": [
+              -0.83,
+              3.84
+            ],
+            "SHOT-016": [
+              1.72,
+              8.18
+            ],
+            "SHOT-017": [
+              2.02,
+              4.31
+            ],
+            "SHOT-018": [
+              1.72,
+              4.06
+            ],
+            "SHOT-019": [
+              1.2,
+              2.27
+            ],
+            "SHOT-020": [
+              1.62,
+              2.68
+            ],
+            "SHOT-021": [
+              1.22,
+              3.09
+            ],
+            "SHOT-022": [
+              0.76,
+              3.4
+            ],
+            "SHOT-023": [
+              1.52,
+              2.93
+            ],
+            "SHOT-024": [
+              6.89,
+              13.42
+            ],
+            "SHOT-025": [
+              0.4,
+              4.81
+            ],
+            "SHOT-026": [
+              0.01,
+              -0.71
+            ]
+          },
+          "confidence": "measured",
+          "unit": "%/s [üst, alt]"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CAM-PATH-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/cam_path.py"
+        },
+        {
+          "source": "tool",
+          "ref": "validation/iter5_camera_parallax.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-SHKE-001",
+      "type": "shake",
+      "function": "SHOT-008 başlangıç deprem sarsıntısı (ölçülen, işaret değiştiren, sönen öteleme)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "velocity_rms_px360_by_window": {
+          "value": {
+            "409-413": 2.2,
+            "414-418": 0.85,
+            "419-423": 0.4,
+            "424-431": 0.08
+          },
+          "confidence": "measured",
+          "unit": "px/kare"
+        },
+        "sign_alternation": {
+          "value": "her karede",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CAM-PATH-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 409,
+        "end_frame": 431
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/cam_path.py"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000411.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CAM-ROLL-001",
+      "type": "roll",
+      "function": "SHOT-022 roll salınımı",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "peak_deg": {
+          "value": 5.5,
+          "confidence": "measured",
+          "unit": "derece",
+          "range": [
+            5.0,
+            6.0
+          ]
+        },
+        "frames": {
+          "value": "tepe k1288; k1261 başlangıç 0°, k1304 +1.4°",
+          "confidence": "measured"
+        },
+        "independent_check": {
+          "value": "ORB+RANSAC: k1270 -1.1, k1279 2.2, k1288 5.5, k1297 4.7, k1304 1.6",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CAM-PATH-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1260,
+        "end_frame": 1304
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/cam_path.py"
+        }
+      ],
+      "confidence": "measured"
     }
   ]
 }

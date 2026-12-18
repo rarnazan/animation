@@ -1,2 +1,21 @@
-{"_note": "Iterasyon 4 hareket grubu bayraklari (ablasyon icin). R.overrides.groups (render.mjs --override) bunlari ezer.",
- "groups": {"lip": true, "idle": false, "cyc": true, "chin": true, "step": true, "push": true, "lean": true, "bal": true, "expr": false}}
+{
+ "_note": "Iterasyon 4-5 hareket grubu bayraklari (ablasyon icin). R.overrides.groups (render.mjs --override) bunlari ezer. it5: cam (olculen kamera yolu; alt bayraklar camS olcek, camT oteleme, camR donme), chm (olculen karakter egrileri), rain (olculen yagmur), flash (olculen simsek isik egrisi).",
+ "groups": {
+  "lip": true,
+  "idle": false,
+  "cyc": true,
+  "chin": true,
+  "step": true,
+  "push": true,
+  "lean": true,
+  "bal": true,
+  "expr": false,
+  "cam": true,
+  "camS": true,
+  "camT": true,
+  "camR": true,
+  "chm": true,
+  "rain": true,
+  "flash": true
+ }
+}

@@ -1,6 +1,6 @@
 {
   "agent": "ENVIRONMENT",
-  "version": 2,
+  "version": 3,
   "status": "in_progress",
   "source_video": "input/reference.mp4",
   "summary": {
@@ -520,6 +520,61 @@
         }
       ],
       "confidence": "measured"
+    },
+    {
+      "id": "ENV-OBS-ITER5-001",
+      "statement": "Yağmur (SHOT-011/012): her karede bağımsız yeniden dağılan çizgiler (ardışık maske faz korelasyonu tepe 0.062/0.033 ≈ k+7 tabanı 0.017/0.018), eksen 106.8°/106.9° (görüntü y aşağı: üstten sağa-aşağı sola '/'), eksen otokorelasyon yarı-sönüm 25/29 px (çizgi uzunluğu ≈ 50-58 px), dik yarı-sönüm 2 px (kalınlık ≈ 2-3 px), yoğunluk ≈ 770 çizgi/Mpx, çizgi artı parlaklığı +35/+59 gri. iter2-iter4 yağmuru ters yönlüydü (sağa-aşağı), 170 çizgi, 1 px.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/rain_meas.py",
+          "note": "validation/iter5_rain_measure.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/rain_acf.py"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000621.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-OBS-ITER5-002",
+      "statement": "SHOT-011 şimşek: kare parlaklığı (90x160 gri ort.) 15 kare medyanından +%20 (k627-628), -%5, +%10 (k635-636) sapıyor; yüksek frekans std 5.1 (tüm diğer sahneler <=0.8).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/build_measured_motion.py",
+          "note": "flash_info"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000627.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-OBS-ITER5-003",
+      "statement": "Kendiliğinden hareket eden ortam öğeleri (ısı haritası montajı ve kare incelemesi): SHOT-002 vinç kancası + kaldırılan plaka; SHOT-003 halatlarla yükselen plakalar ve vinç kancası (ortam enerjisi 10.6 / ham 16.0); SHOT-009 esnek maket sallanması + vantilatör; SHOT-010 yıl tabelaları kayması; SHOT-013 SAPMA sayacı ve küre salınımı; SHOT-014/015 kement halatı; SHOT-016 savrulan yaprak/şemsiye; SHOT-023 fatura; SHOT-011/012 yağmur. Şimşek yalnız SHOT-011, ağaç devrilmesi SHOT-012. Dalgalanan bayrak, bulut kayması, tabela yanıp sönmesi gibi başka öğe ölçüm/inceleme ile GÖRÜLMEDİ (bulut kayması SHOT-006/011'de küçük enerjiyle ayırt edilemedi).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/heat_montage.py"
+        },
+        {
+          "source": "tool",
+          "ref": "validation/iter5_energy_budget.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000180.png"
+        }
+      ],
+      "confidence": "observed"
     }
   ],
   "inferences": [
@@ -625,6 +680,14 @@
         "ENV-OBS-016"
       ],
       "confidence": "inferred_low"
+    },
+    {
+      "id": "ENV-INF-ITER5-001",
+      "statement": "Yağmur kare-bağımsız rastgele dağılım olduğundan çizgi KONUMLARI birebir taklit edilemez; ölçülen istatistik (yön, uzunluk, kalınlık, yoğunluk, parlaklık) uygulanır. Zamansal uyum yağmurun kendisinden değil, kameranın/şimşeğin ölçülen eğrilerinden gelir.",
+      "based_on": [
+        "ENV-OBS-ITER5-001"
+      ],
+      "confidence": "inferred_high"
     }
   ],
   "unknowns": [
@@ -672,6 +735,11 @@
       "parameter": "Gerçek karakter-küre ölçek oranı (dünya uzayı)",
       "reason": "Ekran-uzayı oran perspektif içeriyor; kamera mesafesi bilinmiyor.",
       "how_to_resolve": "CAMERA DNA FOV + zemin temas noktaları ile ters projeksiyon."
+    },
+    {
+      "parameter": "[it5] Yükselen plakalar, vinç kancası, maket/kement salınımı, yaprak/şemsiye hareketleri (SHOT-002/003/014/015/016)",
+      "reason": "Enerjisi ölçüldü (ENV-MOVE-001) ama render proxy sahnesinde karşılık gelen geometri/kompozisyon yok (SHOT-003 proxy tepeden bakan farklı kadraj); yörünge eğrisi (konum-zaman) ölçülmedi.",
+      "how_to_resolve": "Plaka/kanca takibi (kare kare konum) + proxy geometrisini referans kadrajla eşleştirme."
     }
   ],
   "components": [
@@ -4654,6 +4722,294 @@
         }
       ],
       "confidence": "measured"
+    },
+    {
+      "id": "ENV-RAIN-001",
+      "type": "particles",
+      "function": "SHOT-011/012 çizgi yağmuru (ekran uzayı, kare başı yeniden dağılım)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "angle_deg": {
+          "value": {
+            "SHOT-011": 106.83,
+            "SHOT-012": 106.93
+          },
+          "confidence": "measured",
+          "unit": "derece (görüntü y aşağı)"
+        },
+        "length_px": {
+          "value": {
+            "SHOT-011": 54,
+            "SHOT-012": 64
+          },
+          "confidence": "measured",
+          "unit": "px@720x1280",
+          "range": [
+            47,
+            66
+          ]
+        },
+        "width_px": {
+          "value": 2.2,
+          "confidence": "measured",
+          "unit": "px"
+        },
+        "count_per_frame": {
+          "value": {
+            "SHOT-011": 1850,
+            "SHOT-012": 1250
+          },
+          "confidence": "inferred_low",
+          "unit": "çizgi",
+          "note": "render ölçümüyle (rain_calib.sh: kapsama/çizgi sayısı/kontrast) referans istatistiğine kalibre edildi"
+        },
+        "alpha": {
+          "value": {
+            "SHOT-011": 0.6,
+            "SHOT-012": 0.36
+          },
+          "confidence": "inferred_low",
+          "note": "kontrast kalibrasyonu: 011 +32 vs ref +30-35; 012 +52.6 vs ref +52"
+        },
+        "per_frame_redistribution": {
+          "value": true,
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-004",
+        "ENV-LOC-005"
+      ],
+      "constraints": [
+        "çizgi sayısı/alfa render kalibrasyonudur (inferred_low); referans maskesi arka plan dokusundan kirlenir"
+      ],
+      "time_range": {
+        "start_frame": 605,
+        "end_frame": 709
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/rain_meas.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/rain_acf.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/rain_calib.sh"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-FLSH-001",
+      "type": "light_flash",
+      "function": "SHOT-011 şimşek parlaklık eğrisi (ölçülen kare parlaklığı / 15 kare medyan - 1)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "per_frame_ratio": {
+          "value": "reconstruction/threejs/measured_motion.json flash[f]",
+          "confidence": "measured"
+        },
+        "stats": {
+          "value": {
+            "SHOT-011": {
+              "hf_std_luma": 5.12,
+              "max_ratio": 0.197,
+              "min_ratio": -0.05,
+              "frames": [
+                605,
+                652
+              ]
+            }
+          },
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-LOC-004"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 605,
+        "end_frame": 652
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/build_measured_motion.py"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000627.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "ENV-MOVE-001",
+      "type": "env_motion_inventory",
+      "function": "Ortamın kendiliğinden hareket eden öğeleri ve ölçülen enerjileri (ısı haritası kutularında)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "energy_in_boxes": {
+          "value": {
+            "SHOT-002": 2.37,
+            "SHOT-003": 10.58,
+            "SHOT-009": 1.41,
+            "SHOT-010": 4.18,
+            "SHOT-013": 0.73,
+            "SHOT-014": 3.52,
+            "SHOT-015": 2.08,
+            "SHOT-016": 1.04,
+            "SHOT-023": 0.85
+          },
+          "confidence": "measured",
+          "unit": "ort. |Δgri| (180x320, tüm kareye bölünmüş)"
+        },
+        "boxes": {
+          "value": {
+            "SHOT-002": [
+              {
+                "box_xyxy_frac": [
+                  0.05,
+                  0.0,
+                  0.95,
+                  0.5
+                ],
+                "item": "vinç kancası + kaldırılan plaka (kare 93-149 görsel)"
+              }
+            ],
+            "SHOT-003": [
+              {
+                "box_xyxy_frac": [
+                  0.0,
+                  0.0,
+                  1.0,
+                  0.7
+                ],
+                "item": "halatlarla yükselen plakalar + halat (kare 150-209 görsel)"
+              }
+            ],
+            "SHOT-009": [
+              {
+                "box_xyxy_frac": [
+                  0.3,
+                  0.3,
+                  0.7,
+                  0.8
+                ],
+                "item": "esnek maket sallanması"
+              },
+              {
+                "box_xyxy_frac": [
+                  0.72,
+                  0.5,
+                  0.97,
+                  0.78
+                ],
+                "item": "vantilatör"
+              }
+            ],
+            "SHOT-010": [
+              {
+                "box_xyxy_frac": [
+                  0.0,
+                  0.08,
+                  1.0,
+                  0.36
+                ],
+                "item": "yıl tabelaları kayması"
+              }
+            ],
+            "SHOT-013": [
+              {
+                "box_xyxy_frac": [
+                  0.15,
+                  0.1,
+                  0.75,
+                  0.3
+                ],
+                "item": "SAPMA sayacı"
+              }
+            ],
+            "SHOT-014": [
+              {
+                "box_xyxy_frac": [
+                  0.05,
+                  0.1,
+                  0.95,
+                  0.5
+                ],
+                "item": "kement halatı"
+              }
+            ],
+            "SHOT-015": [
+              {
+                "box_xyxy_frac": [
+                  0.05,
+                  0.1,
+                  0.95,
+                  0.5
+                ],
+                "item": "kement halatı"
+              }
+            ],
+            "SHOT-016": [
+              {
+                "box_xyxy_frac": [
+                  0.2,
+                  0.5,
+                  1.0,
+                  1.0
+                ],
+                "item": "yaprak/şemsiye"
+              }
+            ],
+            "SHOT-023": [
+              {
+                "box_xyxy_frac": [
+                  0.55,
+                  0.42,
+                  0.9,
+                  0.7
+                ],
+                "item": "fatura"
+              }
+            ]
+          },
+          "confidence": "observed",
+          "note": "kutular gözle seçildi"
+        },
+        "applied": {
+          "value": "yalnız yağmur (011/012) ve şimşek (011); diğerleri uygulanmadı (ENV unknowns)",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "ENV-RAIN-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "validation/iter5_energy_budget.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/heat_montage.py"
+        }
+      ],
+      "confidence": "observed"
     }
   ]
 }

@@ -1,5 +1,5 @@
 {
- "iteration": 4,
+ "iteration": 5,
  "deviations": [
   {
    "id": "DEV-001",
@@ -342,6 +342,156 @@
       0.8078,
       0.8056
      ]
+    },
+    "iteration_5": {
+     "iteration": 5,
+     "baseline_iter4": {
+      "compare_py": {
+       "ssim_ffmpeg_all": 0.453076,
+       "ssim_gray_mean": 0.2932,
+       "psnr_ffmpeg_avg_db": 13.454565,
+       "palette_distance_rgb": 28.71,
+       "motion_energy_correlation": 0.8056
+      },
+      "bg": 0.333,
+      "char": 0.227,
+      "moving_px": 0.248,
+      "temporal_r_full": 0.274,
+      "temporal_r_bg": 0.176,
+      "temporal_r_char": 0.256
+     },
+     "final_iter5": {
+      "compare_py": {
+       "ssim_ffmpeg_all": 0.450018,
+       "ssim_gray_mean": 0.2939,
+       "psnr_ffmpeg_avg_db": 13.461748,
+       "palette_distance_rgb": 29.06,
+       "motion_energy_correlation": 0.8995
+      },
+      "bg": 0.534,
+      "char": 0.472,
+      "moving_px": 0.533,
+      "temporal_r_full": 0.489,
+      "temporal_r_bg": 0.498,
+      "temporal_r_char": 0.441
+     },
+     "motion_ratio_py": {
+      "baseline": {
+       "bg_ratio": 0.328,
+       "char_ratio": 0.224,
+       "movpx_ratio": 0.245
+      },
+      "final": {
+       "bg_ratio": 0.532,
+       "char_ratio": 0.472,
+       "movpx_ratio": 0.531
+      }
+     },
+     "ablation": {
+      "cam": {
+       "ssim_ffmpeg": 0.0007,
+       "ssim_gray": 0.0009,
+       "bg_ratio": 0.104,
+       "char_ratio": 0.08,
+       "movpx_ratio": 0.097,
+       "temporal_r_full": 0.119,
+       "motion_corr_compare_py": 0.0493
+      },
+      "chm": {
+       "ssim_ffmpeg": 0.0,
+       "ssim_gray": 0.0,
+       "bg_ratio": 0.002,
+       "char_ratio": 0.042,
+       "movpx_ratio": 0.023,
+       "temporal_r_full": 0.005,
+       "motion_corr_compare_py": 0.0001
+      },
+      "env(rain+flash)": {
+       "ssim_ffmpeg": -0.0038,
+       "ssim_gray": -0.0002,
+       "bg_ratio": 0.096,
+       "char_ratio": 0.115,
+       "movpx_ratio": 0.157,
+       "temporal_r_full": 0.046,
+       "motion_corr_compare_py": 0.0479
+      }
+     },
+     "env_split": {
+      "none": {
+       "SHOT-011": {
+        "ssim_gray": 0.0878,
+        "motion_ratio": 0.086,
+        "motion_corr": -0.108
+       },
+       "SHOT-012": {
+        "ssim_gray": 0.2013,
+        "motion_ratio": 0.394,
+        "motion_corr": -0.138
+       }
+      },
+      "rain": {
+       "SHOT-011": {
+        "ssim_gray": 0.0817,
+        "motion_ratio": 0.83,
+        "motion_corr": 0.115
+       },
+       "SHOT-012": {
+        "ssim_gray": 0.1975,
+        "motion_ratio": 0.793,
+        "motion_corr": 0.038
+       }
+      },
+      "flash": {
+       "SHOT-011": {
+        "ssim_gray": 0.0881,
+        "motion_ratio": 0.219,
+        "motion_corr": 0.926
+       },
+       "SHOT-012": {
+        "ssim_gray": 0.2013,
+        "motion_ratio": 0.394,
+        "motion_corr": -0.138
+       }
+      },
+      "both": {
+       "SHOT-011": {
+        "ssim_gray": 0.0825,
+        "motion_ratio": 0.874,
+        "motion_corr": 0.932
+       },
+       "SHOT-012": {
+        "ssim_gray": 0.1975,
+        "motion_ratio": 0.793,
+        "motion_corr": 0.038
+       }
+      }
+     },
+     "energy_budget_percent": {
+      "cam": 13.0,
+      "par": 8.4,
+      "char": 20.4,
+      "rain": 14.2,
+      "env": 13.2,
+      "unx": 29.6
+     },
+     "camera_fidelity_corr_tx_ty_a_b": {
+      "corr_increments_tx_ty_a_b_iter4": [
+       0.059,
+       0.206,
+       0.155,
+       -0.046
+      ],
+      "corr_increments_tx_ty_a_b_iter5": [
+       0.716,
+       0.661,
+       0.724,
+       0.733
+      ]
+     },
+     "char_fidelity_corr": {
+      "iter4": 0.172,
+      "iter5": 0.656
+     }
     }
    },
    "root_cause": "Yeniden üretim kapsamı: yalnız ölçülmüş sayısal eğrilere sahip hareketler uygulandı (salınım, tahta, tırmanış fazı); rig, jest, idle döngü (MOT-IDLE-001/MOT-CYC-001), dudak (MOT-LIP-001), 3D kamera parallaksı ve parçacıklar not_reproduced (manifest). compare.py korelasyonu kesim darbeleri nedeniyle iyimser.",
@@ -369,7 +519,8 @@
     "side_by_side/m2.jpg (f680-f1000)"
    ],
    "iteration3_note": "Three.js dolly'si gerçek kamera ötelemesi (paralaks) üretiyor: kesimsiz korelasyon arttı, enerji oranı yalnız 0.26 -> 0.27; shot başına medyan korelasyon 0.223 -> 0.209 düştü. Rig/jest/idle/dudak yok; durum open.",
-   "iteration4_note": "Karakter hareketleri DNA'dan uygulandı (lip, cyc+chin, step, push, lean, bal; idle ve expr bayrakla KAPALI). Sahne içi hareket enerjisi oranı 0.27 -> 0.28 (kesim hariç korelasyon 0.511 -> 0.499); hedefe uzak. Hareketli karelerde (526) oran 0.384 -> 0.428 (none vs all-idle'sız yaklaşık). Zamanlama pencereleri: STEP korelasyon 0.402->0.906, PUSH 0.256->0.927, CYC 0.207->0.535 (ablasyon), LEAN/BAL 0.539->0.671; LIP penceresi korelasyonu iyileşmedi."
+   "iteration4_note": "Karakter hareketleri DNA'dan uygulandı (lip, cyc+chin, step, push, lean, bal; idle ve expr bayrakla KAPALI). Sahne içi hareket enerjisi oranı 0.27 -> 0.28 (kesim hariç korelasyon 0.511 -> 0.499); hedefe uzak. Hareketli karelerde (526) oran 0.384 -> 0.428 (none vs all-idle'sız yaklaşık). Zamanlama pencereleri: STEP korelasyon 0.402->0.906, PUSH 0.256->0.927, CYC 0.207->0.535 (ablasyon), LEAN/BAL 0.539->0.671; LIP penceresi korelasyonu iyileşmedi.",
+   "iteration5_note": "Ölçüm odaklı iterasyon: enerji bütçesi (kamera %13.0, paralaks %8.4, karakter %20.4, yağmur %14.2, listeli ortam %13.2, açıklanamayan %29.6). Oranlar (çıktı/ref): arka plan 0.33->0.53, karakter bandı 0.22->0.47, hareketli piksel 0.24->0.53; sahne içi enerji eğrisi korelasyonu 0.27->0.49. Hâlâ referansın yarısı: SHOT-003/010/013-015 (kamera ölçülemedi, plaka/küre), karakter titremesi (desen bilinmiyor). DEV-002 açık."
   },
   {
    "id": "DEV-003",
@@ -502,7 +653,8 @@
     "validation/iter2_measurements.json#DEV-003"
    ],
    "iteration2_fix_applied": "Uygulandı: build_params.py CHR-EXPR-001..009 öğe sözlüğü + EVT-STATE/transkript/mimic çizelgesi, render.py draw_char ifade öğeleri (göz/kaş/ağız/ter). SONUÇ: yüz kırpma SSIM iyileşti (0.212->0.230) fakat genel ssim_gray_mean 0.2380 -> 0.2357 DÜŞTÜ (regresyon) => düzeltme GERİ ALINDI (params expressions.enabled=False; kod bayrak arkasında duruyor). Nedeni: ifade öğeleri (kaş, dişli ağız) referansla piksel hizalı değil, global SSIM'de ceza.",
-   "iteration4_note": "İfadeler Three.js'de yeniden denendi (tam render açık/kapalı): kapalı bırakıldı."
+   "iteration4_note": "İfadeler Three.js'de yeniden denendi (tam render açık/kapalı): kapalı bırakıldı.",
+   "iteration5_note": "iter5'te değiştirilmedi (ifade kapalı)."
   },
   {
    "id": "DEV-015",
@@ -2311,7 +2463,189 @@
      "note": "pencere ölçümü"
     }
    ]
+  },
+  {
+   "id": "DEV-018",
+   "area": "yağmur çizgileri vs genel SSIM (iter5 değiş tokuşu)",
+   "deviation": "Ölçülen yoğun yağmur (011/012) ve şimşek hareket enerjisini/uyumu artırdı ama rastgele konumlu çizgiler yapısal benzerliği düşürüyor: ffmpeg SSIM -0.0038, gri SSIM -0.0002 (tüm videoda); 011/012'de rain gri SSIM -0.006/-0.004, flash +0.0003. Bayrak AÇIK bırakıldı (düşüş <%1, hareket şikâyeti birincil); motion_config.json groups.rain=false ile kapatılabilir.",
+   "measurement": {
+    "iteration_5": {
+     "iteration": 5,
+     "baseline_iter4": {
+      "compare_py": {
+       "ssim_ffmpeg_all": 0.453076,
+       "ssim_gray_mean": 0.2932,
+       "psnr_ffmpeg_avg_db": 13.454565,
+       "palette_distance_rgb": 28.71,
+       "motion_energy_correlation": 0.8056
+      },
+      "bg": 0.333,
+      "char": 0.227,
+      "moving_px": 0.248,
+      "temporal_r_full": 0.274,
+      "temporal_r_bg": 0.176,
+      "temporal_r_char": 0.256
+     },
+     "final_iter5": {
+      "compare_py": {
+       "ssim_ffmpeg_all": 0.450018,
+       "ssim_gray_mean": 0.2939,
+       "psnr_ffmpeg_avg_db": 13.461748,
+       "palette_distance_rgb": 29.06,
+       "motion_energy_correlation": 0.8995
+      },
+      "bg": 0.534,
+      "char": 0.472,
+      "moving_px": 0.533,
+      "temporal_r_full": 0.489,
+      "temporal_r_bg": 0.498,
+      "temporal_r_char": 0.441
+     },
+     "motion_ratio_py": {
+      "baseline": {
+       "bg_ratio": 0.328,
+       "char_ratio": 0.224,
+       "movpx_ratio": 0.245
+      },
+      "final": {
+       "bg_ratio": 0.532,
+       "char_ratio": 0.472,
+       "movpx_ratio": 0.531
+      }
+     },
+     "ablation": {
+      "cam": {
+       "ssim_ffmpeg": 0.0007,
+       "ssim_gray": 0.0009,
+       "bg_ratio": 0.104,
+       "char_ratio": 0.08,
+       "movpx_ratio": 0.097,
+       "temporal_r_full": 0.119,
+       "motion_corr_compare_py": 0.0493
+      },
+      "chm": {
+       "ssim_ffmpeg": 0.0,
+       "ssim_gray": 0.0,
+       "bg_ratio": 0.002,
+       "char_ratio": 0.042,
+       "movpx_ratio": 0.023,
+       "temporal_r_full": 0.005,
+       "motion_corr_compare_py": 0.0001
+      },
+      "env(rain+flash)": {
+       "ssim_ffmpeg": -0.0038,
+       "ssim_gray": -0.0002,
+       "bg_ratio": 0.096,
+       "char_ratio": 0.115,
+       "movpx_ratio": 0.157,
+       "temporal_r_full": 0.046,
+       "motion_corr_compare_py": 0.0479
+      }
+     },
+     "env_split": {
+      "none": {
+       "SHOT-011": {
+        "ssim_gray": 0.0878,
+        "motion_ratio": 0.086,
+        "motion_corr": -0.108
+       },
+       "SHOT-012": {
+        "ssim_gray": 0.2013,
+        "motion_ratio": 0.394,
+        "motion_corr": -0.138
+       }
+      },
+      "rain": {
+       "SHOT-011": {
+        "ssim_gray": 0.0817,
+        "motion_ratio": 0.83,
+        "motion_corr": 0.115
+       },
+       "SHOT-012": {
+        "ssim_gray": 0.1975,
+        "motion_ratio": 0.793,
+        "motion_corr": 0.038
+       }
+      },
+      "flash": {
+       "SHOT-011": {
+        "ssim_gray": 0.0881,
+        "motion_ratio": 0.219,
+        "motion_corr": 0.926
+       },
+       "SHOT-012": {
+        "ssim_gray": 0.2013,
+        "motion_ratio": 0.394,
+        "motion_corr": -0.138
+       }
+      },
+      "both": {
+       "SHOT-011": {
+        "ssim_gray": 0.0825,
+        "motion_ratio": 0.874,
+        "motion_corr": 0.932
+       },
+       "SHOT-012": {
+        "ssim_gray": 0.1975,
+        "motion_ratio": 0.793,
+        "motion_corr": 0.038
+       }
+      }
+     },
+     "energy_budget_percent": {
+      "cam": 13.0,
+      "par": 8.4,
+      "char": 20.4,
+      "rain": 14.2,
+      "env": 13.2,
+      "unx": 29.6
+     },
+     "camera_fidelity_corr_tx_ty_a_b": {
+      "corr_increments_tx_ty_a_b_iter4": [
+       0.059,
+       0.206,
+       0.155,
+       -0.046
+      ],
+      "corr_increments_tx_ty_a_b_iter5": [
+       0.716,
+       0.661,
+       0.724,
+       0.733
+      ]
+     },
+     "char_fidelity_corr": {
+      "iter4": 0.172,
+      "iter5": 0.656
+     }
+    }
+   },
+   "root_cause": "yağmur kare-bağımsız rastgele (faz korelasyonu tabanda); konumlar taklit edilemez, yalnız istatistik uygulanır",
+   "affected_module": "ENV-RAIN-001",
+   "affected_components": [
+    "MOT-CYC-001",
+    "MOT-IDLE-001",
+    "MOT-LIP-001",
+    "MOT-POP-001",
+    "PRC-PAR-001"
+   ],
+   "fix": "2D araçlarla kısmen düzeltilebilir: idle nefes/sallanma döngüsü (MOT-CYC-001), basit kol jestleri ve ağız flap'i (MOT-LIP-001, ses RMS'ine bağlı), ifade swap'ları; yağmur/yaprak gibi parçacıklar. 3D parallaks ve gerçek rig düzeltilemez.",
+   "status": "open",
+   "severity_rank": 2,
+   "fixability": "partially_fixable",
+   "dna_root_cause": "no",
+   "graph_check_seeds": [
+    "MOT-IDLE-001",
+    "MOT-CYC-001",
+    "MOT-LIP-001",
+    "MOT-POP-001"
+   ],
+   "evidence": [
+    "validation/val_measurements.json#motion_energy",
+    "side_by_side/m2.jpg (f680-f1000)"
+   ],
+   "correction": "yok (konumlar ölçülemez); karar kullanıcıya"
   }
  ],
- "note": "Sırama: önem sırası (severity_rank). fixability: fixable_with_current_tools | partially_fixable | tool_limit. dna_root_cause: yes (DNA parametresi yanlış/eksik ölçülmüş) | partial | possible | no. affected_components = graph_check --affected çıktısı (tohum bileşenler dahil). | Iterasyon 2: DEV-009/004/010 fixed, DEV-005 open (kısmi iyileşme), DEV-003 regressed (geri alındı); ölçümler validation/iter2_measurements.json. Diğer sapmalara dokunulmadı. | Iterasyon 3 (Three.js 2.5D): DEV-001 wont_fix -> open (partially_fixable; 3D ortam üretildi, gri SSIM arttı, ffmpeg SSIM/PSNR/palet iyileşmedi); DEV-011 regressed (prop_crop ölçümü); DEV-002/005/008'e iterasyon 3 ölçümleri eklendi (durum değişmedi); yeni DEV-015 (yerel yapı/palet, 3D ayrıntı) ve DEV-016 (ışık yönü/gölge eğimi). Diğerlerine dokunulmadı. Ölçümler: validation/iter3_measurements.json, iter3_color_check.json, iter3_light_direction.json, iter3_prop_crop.json, iter3_trials.json. severity_rank yeni kayıtlar araya girdiği için 1..N yeniden numaralandı (göreli sıra korundu). | Iterasyon 4: karakter hareketleri (DEV-002/012 kısmi), DEV-003 ifade yeniden denendi (kapalı), yeni DEV-017."
+ "note": "Sırama: önem sırası (severity_rank). fixability: fixable_with_current_tools | partially_fixable | tool_limit. dna_root_cause: yes (DNA parametresi yanlış/eksik ölçülmüş) | partial | possible | no. affected_components = graph_check --affected çıktısı (tohum bileşenler dahil). | Iterasyon 2: DEV-009/004/010 fixed, DEV-005 open (kısmi iyileşme), DEV-003 regressed (geri alındı); ölçümler validation/iter2_measurements.json. Diğer sapmalara dokunulmadı. | Iterasyon 3 (Three.js 2.5D): DEV-001 wont_fix -> open (partially_fixable; 3D ortam üretildi, gri SSIM arttı, ffmpeg SSIM/PSNR/palet iyileşmedi); DEV-011 regressed (prop_crop ölçümü); DEV-002/005/008'e iterasyon 3 ölçümleri eklendi (durum değişmedi); yeni DEV-015 (yerel yapı/palet, 3D ayrıntı) ve DEV-016 (ışık yönü/gölge eğimi). Diğerlerine dokunulmadı. Ölçümler: validation/iter3_measurements.json, iter3_color_check.json, iter3_light_direction.json, iter3_prop_crop.json, iter3_trials.json. severity_rank yeni kayıtlar araya girdiği için 1..N yeniden numaralandı (göreli sıra korundu). | Iterasyon 4: karakter hareketleri (DEV-002/012 kısmi), DEV-003 ifade yeniden denendi (kapalı), yeni DEV-017. | it5: DEV-002 yalnız ölçüme göre açık; DEV-018 eklendi."
 }

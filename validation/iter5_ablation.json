@@ -1,0 +1,174 @@
+{
+ "note": "leave-one-out tam render (1665 kare): no_cam = cam grubu kapalı (ölçülen kamera yolu), no_chm = ölçülen karakter eğrileri kapalı, no_env = yağmur+şimşek kapalı; diğer her şey açık. iter4_final: iterasyon 4 çıktısı (hepsi yok). Zamansal korelasyon = sahne içi kare-kare enerji eğrisi Pearson (analysis/scripts/iter5/temporal_corr.py).",
+ "configs": {
+  "iter4_final": {
+   "compare_py": {
+    "ssim_ffmpeg_all": 0.453076,
+    "psnr_ffmpeg_avg_db": 13.454565,
+    "ssim_gray_mean": 0.2932,
+    "motion_energy_correlation": 0.8056,
+    "palette_distance_rgb": 28.71
+   },
+   "eval": {
+    "ssim_gray_mean": 0.2932,
+    "bg_ratio": 0.3326,
+    "char_ratio": 0.2266,
+    "movpx_ratio": 0.2484,
+    "temporal_r_full": 0.2741,
+    "temporal_r_bg": 0.1762,
+    "temporal_r_char": 0.2558
+   }
+  },
+  "iter5_final": {
+   "compare_py": {
+    "ssim_ffmpeg_all": 0.450018,
+    "psnr_ffmpeg_avg_db": 13.461748,
+    "ssim_gray_mean": 0.2939,
+    "motion_energy_correlation": 0.8995,
+    "palette_distance_rgb": 29.06
+   },
+   "eval": {
+    "ssim_gray_mean": 0.2939,
+    "bg_ratio": 0.5343,
+    "char_ratio": 0.4722,
+    "movpx_ratio": 0.5326,
+    "temporal_r_full": 0.4885,
+    "temporal_r_bg": 0.4976,
+    "temporal_r_char": 0.4408
+   }
+  },
+  "no_cam": {
+   "compare_py": {
+    "ssim_ffmpeg_all": 0.449335,
+    "psnr_ffmpeg_avg_db": 13.442491,
+    "ssim_gray_mean": 0.293,
+    "motion_energy_correlation": 0.8502,
+    "palette_distance_rgb": 28.81
+   },
+   "eval": {
+    "ssim_gray_mean": 0.293,
+    "bg_ratio": 0.4304,
+    "char_ratio": 0.3922,
+    "movpx_ratio": 0.4358,
+    "temporal_r_full": 0.3691,
+    "temporal_r_bg": 0.2372,
+    "temporal_r_char": 0.3551
+   }
+  },
+  "no_chm": {
+   "compare_py": {
+    "ssim_ffmpeg_all": 0.449978,
+    "psnr_ffmpeg_avg_db": 13.461641,
+    "ssim_gray_mean": 0.2939,
+    "motion_energy_correlation": 0.8994,
+    "palette_distance_rgb": 28.94
+   },
+   "eval": {
+    "ssim_gray_mean": 0.2939,
+    "bg_ratio": 0.5328,
+    "char_ratio": 0.4302,
+    "movpx_ratio": 0.5096,
+    "temporal_r_full": 0.4833,
+    "temporal_r_bg": 0.5003,
+    "temporal_r_char": 0.4191
+   }
+  },
+  "no_env": {
+   "compare_py": {
+    "ssim_ffmpeg_all": 0.45382,
+    "psnr_ffmpeg_avg_db": 13.474343,
+    "ssim_gray_mean": 0.2942,
+    "motion_energy_correlation": 0.8516,
+    "palette_distance_rgb": 28.19
+   },
+   "eval": {
+    "ssim_gray_mean": 0.2942,
+    "bg_ratio": 0.4379,
+    "char_ratio": 0.3571,
+    "movpx_ratio": 0.3757,
+    "temporal_r_full": 0.4423,
+    "temporal_r_bg": 0.438,
+    "temporal_r_char": 0.4094
+   }
+  }
+ },
+ "env_split_shot011_012": {
+  "none": {
+   "SHOT-011": {
+    "ssim_gray": 0.0878,
+    "motion_ratio": 0.086,
+    "motion_corr": -0.108
+   },
+   "SHOT-012": {
+    "ssim_gray": 0.2013,
+    "motion_ratio": 0.394,
+    "motion_corr": -0.138
+   }
+  },
+  "rain": {
+   "SHOT-011": {
+    "ssim_gray": 0.0817,
+    "motion_ratio": 0.83,
+    "motion_corr": 0.115
+   },
+   "SHOT-012": {
+    "ssim_gray": 0.1975,
+    "motion_ratio": 0.793,
+    "motion_corr": 0.038
+   }
+  },
+  "flash": {
+   "SHOT-011": {
+    "ssim_gray": 0.0881,
+    "motion_ratio": 0.219,
+    "motion_corr": 0.926
+   },
+   "SHOT-012": {
+    "ssim_gray": 0.2013,
+    "motion_ratio": 0.394,
+    "motion_corr": -0.138
+   }
+  },
+  "both": {
+   "SHOT-011": {
+    "ssim_gray": 0.0825,
+    "motion_ratio": 0.874,
+    "motion_corr": 0.932
+   },
+   "SHOT-012": {
+    "ssim_gray": 0.1975,
+    "motion_ratio": 0.793,
+    "motion_corr": 0.038
+   }
+  }
+ },
+ "group_contribution_vs_all_on": {
+  "cam": {
+   "ssim_ffmpeg": 0.0007,
+   "ssim_gray": 0.0009,
+   "bg_ratio": 0.104,
+   "char_ratio": 0.08,
+   "movpx_ratio": 0.097,
+   "temporal_r_full": 0.119,
+   "motion_corr_compare_py": 0.0493
+  },
+  "chm": {
+   "ssim_ffmpeg": 0.0,
+   "ssim_gray": 0.0,
+   "bg_ratio": 0.002,
+   "char_ratio": 0.042,
+   "movpx_ratio": 0.023,
+   "temporal_r_full": 0.005,
+   "motion_corr_compare_py": 0.0001
+  },
+  "env(rain+flash)": {
+   "ssim_ffmpeg": -0.0038,
+   "ssim_gray": -0.0002,
+   "bg_ratio": 0.096,
+   "char_ratio": 0.115,
+   "movpx_ratio": 0.157,
+   "temporal_r_full": 0.046,
+   "motion_corr_compare_py": 0.0479
+  }
+ }
+}

@@ -4,7 +4,7 @@ Bu repo tek bir referans videonun tersine mühendislik **sonuçlarını** içeri
 Sonuçları üreten motor (araçlar, şemalar, agent tanımları):
 https://github.com/rarnazan/tersinem-hendislik
 
-> Durum: **FAZ 6 iterasyon 4 tamam: karakter hareketleri Three.js renderer'a eklendi (tahtaya çıkış, itme, eğilme, yürüyüş zamanlaması referansla hizalandı; genel metrikler değişmedi)**.
+> Durum: **FAZ 6 iterasyon 5 tamam: kamera yolu, karakter eğrileri, yağmur ve şimşek eklendi; hareket oranı arka plan 0,33→0,53, karakter 0,22→0,47**.
 > Referans video ve çıkarılan kareler bu repoda yoktur.
 
 ## Referans
@@ -20,13 +20,13 @@ https://github.com/rarnazan/tersinem-hendislik
 | Dosya | Durum | Bileşen | Gözlem | Çıkarım | Bilinmeyen |
 |---|---|---|---|---|---|
 | `dna/audio_dna.json` | complete | 8 | 15 | 7 | 6 |
-| `dna/camera_dna.json` | in_progress | 36 | 17 | 10 | 8 |
-| `dna/character_dna.json` | complete | 20 | 18 | 9 | 8 |
+| `dna/camera_dna.json` | in_progress | 40 | 21 | 13 | 10 |
+| `dna/character_dna.json` | complete | 21 | 19 | 10 | 9 |
 | `dna/editing_dna.json` | complete | 16 | 24 | 8 | 8 |
-| `dna/environment_dna.json` | in_progress | 62 | 21 | 10 | 9 |
+| `dna/environment_dna.json` | in_progress | 65 | 24 | 11 | 10 |
 | `dna/event_dna.json` | complete | 54 | 10 | 6 | 7 |
 | `dna/lighting_dna.json` | complete | 14 | 13 | 7 | 7 |
-| `dna/motion_dna.json` | complete | 16 | 20 | 11 | 9 |
+| `dna/motion_dna.json` | complete | 19 | 23 | 12 | 10 |
 | `dna/narrative_dna.json` | complete | 26 | 12 | 7 | 6 |
 | `dna/physics_dna.json` | complete | 14 | 19 | 14 | 12 |
 | `dna/process_dna.json` | complete | 17 | 10 | 9 | 8 |
@@ -53,21 +53,28 @@ Her iki video da 720x1280, 30 fps, 55.5 sn ve sessizdir. Görüntüler DNA param
 
 | Dosya | İterasyon | Renderer |
 |---|---|---|
-| `output/render_three_silent.mp4` | 4 | Three.js 0.187.0, headless Chromium (SwiftShader WebGL2): 3D ortam ve ışık, kameraya bakan 2D karakter kartları, DNA'dan karakter hareketleri (kollar, bacaklar, eğilme, itme, tahtaya çıkış, ağız) |
+| `output/render_three_silent.mp4` | 5 | Three.js 0.187.0, headless Chromium (SwiftShader WebGL2): 3D ortam ve ışık, kameraya bakan 2D karakter kartları, karakter eylemleri, ölçülen kamera yolu, ölçülen karakter eğrileri, yağmur ve şimşek |
 | `output/render_silent.mp4` | 2 | Python + Pillow: düz 2.5D taslak |
 
-(İterasyon 3'ün karakter hareketsiz Three.js videosu git geçmişinde: commit `8d4264f`.)
+(Önceki Three.js sürümleri git geçmişinde: iterasyon 3 `8d4264f`, iterasyon 4 `723ddab`.)
 Three.js renderer'ın kodu `reconstruction/threejs/` altında (`npm install` sonra `node render.mjs`).
 
 Ölçümler (`tools/compare.py`, referansa karşı):
 
-| Ölçüm | İter. 2 | İter. 3 | İter. 4 |
-|---|---|---|---|
-| SSIM (gri) | 0.238 | 0.293 | 0.293 |
-| SSIM (ffmpeg) | 0.455 | 0.453 | 0.453 |
-| PSNR | 14.27 dB | 13.45 dB | 13.45 dB |
-| Renk paleti mesafesi (düşük daha iyi) | 25.43 | 28.97 | 28.71 |
-| Hareket enerjisi korelasyonu | 0.780 | 0.808 | 0.806 |
-| Sahne içi hareket oranı (kesimler hariç) | – | 0.27 | 0.28 |
+| Ölçüm | İter. 2 | İter. 3 | İter. 4 | İter. 5 |
+|---|---|---|---|---|
+| SSIM (gri) | 0.238 | 0.293 | 0.293 | 0.294 |
+| SSIM (ffmpeg) | 0.455 | 0.453 | 0.453 | 0.450 |
+| PSNR | 14.27 dB | 13.45 dB | 13.45 dB | 13.46 dB |
+| Renk paleti mesafesi (düşük daha iyi) | 25.43 | 28.97 | 28.71 | 29.06 |
+| Hareket enerjisi korelasyonu | 0.780 | 0.808 | 0.806 | 0.900 |
 
-İterasyon 4, genel metrikleri değiştirmedi; kazanç hareket zamanlamasında: ilgili pencerelerde referansla hareket enerjisi korelasyonu tahtaya çıkış 0.40→0.91, itme 0.26→0.93, parmak ucu yürüyüş 0.21→0.54, eğilme 0.54→0.67. Ağız hareketi zamanlaması referansla örtüşmüyor (DEV-017). Yüz ifadeleri genel benzerliği düşürdüğü için kapalı (DEV-003). Ayrıntılar: `validation/validation_report.json`, `validation/deviations.json`.
+Hareket oranları (çıktı / referans, kaba ölçüm: `analysis/scripts/iter5/motion_ratio.py`, 180x320 gri kare farkı):
+
+| | İter. 4 | İter. 5 |
+|---|---|---|
+| Arka plan | 0.33 | 0.53 |
+| Karakter bölgesi | 0.22 | 0.47 |
+| Hareketli piksel | 0.25 | 0.53 |
+
+Video hâlâ referansın hareketinin yaklaşık yarısında. Referansın hareket enerjisinin ~%30'u açıklanamıyor (doku titremesi, sıkıştırma gürültüsü, 3B gölgelendirme değişimi). Yağmurun hareket oranına katkısı gri SSIM'i hafif düşürüyor (DEV-018). Ayrıntılar: `validation/iter5_energy_budget.json`, `validation/iter5_ablation.json`, `validation/deviations.json`.

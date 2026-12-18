@@ -175,7 +175,15 @@ export function makeCharPainter(P, W, H) {
         o.push = { arm: m.push.arm, t: m.push.arm_t, target: [pu + (m.push.patron_head_shift_W * W || 0) + bwp * 0.5 + 0.3 * hu, 0] };
         o.push.target[1] = fy - CH.muhendis.leg_length_HU * hu - CH.muhendis.body_visible_height_HU * hu * (1 - 0.32) + 0.3 * hu;
       }
-      drawChar(g, role, cx, fy, hu, o);
+      // --- iterasyon 5: ölçülen karakter eğrileri (st.chm[role] = [dx(W), dy(H), dönme°, ölçek, merkez px]; kamera telafili, >~1 Hz bant, iter4 eylem pencerelerinde kapalı)
+      let hu2 = hu;
+      if (G.chm && st.chm && st.chm[role]) {
+        const [dxW, dyH, rotd, ds, cc] = st.chm[role], Sc = (G.cam && G.camS && st.cam2 && st.cam2.S != null) ? st.cam2.S : st.S, th = rotd * Math.PI / 180;
+        let ddx = dxW * W / Sc, ddy = dyH * H / Sc;
+        if (cc && th) { const ccx = (cc[0] - W / 2) / Sc + W / 2, ccy = (cc[1] - H / 2) / Sc + H / 2; ddx += -th * (fy - ccy); ddy += th * (cx - ccx); } // merkezde ölçülen dönme -> ayak pivotu
+        cx += ddx; fy += ddy; o.lean = (o.lean || 0) + rotd; hu2 = hu * (1 + ds);
+      }
+      drawChar(g, role, cx, fy, hu2, o);
     });
     return L;
   }

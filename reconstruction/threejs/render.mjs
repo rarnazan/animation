@@ -58,7 +58,7 @@ if (!pngDir) {
 const t0 = Date.now();
 const shotLog = [];
 for (const [i, f] of frames.entries()) {
-  const url = await page.evaluate((f) => R.renderFrame(f), f);
+  const url = await page.evaluate(([f, mk]) => mk ? R.renderMask(f) : R.renderFrame(f), [f, args.includes('--mask')]);
   const buf = Buffer.from(url.slice(url.indexOf(',') + 1), 'base64');
   if (pngDir) fs.writeFileSync(path.join(pngDir, `t_${String(f).padStart(6, '0')}.png`), buf);
   else if (!ff.stdin.write(buf)) await new Promise(r => ff.stdin.once('drain', r));

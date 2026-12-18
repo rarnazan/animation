@@ -1,0 +1,323 @@
+{
+ "method": "Kamera yolu sadakati: referans ve (iter4 / iter5) render ayn\u0131 kestirimciyle (cam_path.py) \u00f6l\u00e7\u00fcl\u00fcr; uygulanan sahnelerde kare ba\u015f\u0131 art\u0131mlar\u0131n (tx,ty,a,b) Pearson korelasyonu ve sahne sonu k\u00fcm\u00fclatif \u00f6l\u00e7ek.\nGirdi: ITER5_CACHE/{ref,it4,it5}_cam_path.npz, validation/iter5_measured_motion_summary.json. \u00c7\u0131kt\u0131: validation/iter5_camera_fidelity.json",
+ "summary_mean_corr_over_applied_shots": {
+  "corr_increments_tx_ty_a_b_iter4": [
+   0.059,
+   0.206,
+   0.155,
+   -0.046
+  ],
+  "corr_increments_tx_ty_a_b_iter5": [
+   0.716,
+   0.661,
+   0.724,
+   0.733
+  ]
+ },
+ "per_shot": {
+  "SHOT-002": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    -0.16,
+    0.22,
+    0.05,
+    -0.12
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.32,
+    0.7,
+    0.83,
+    0.57
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    6.79,
+    4.81,
+    6.3
+   ]
+  },
+  "SHOT-004": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    -0.25,
+    0.35,
+    0.42,
+    -0.21
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.97,
+    0.81,
+    0.8,
+    0.72
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    5.85,
+    8.31,
+    5.42
+   ]
+  },
+  "SHOT-005": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    -0.26,
+    0.32,
+    -0.03,
+    -0.05
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.61,
+    0.7,
+    0.8,
+    0.55
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    3.62,
+    4.01,
+    2.9
+   ]
+  },
+  "SHOT-007": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    1.0,
+    1.0,
+    0.31,
+    -0.38
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.13,
+    0.17,
+    0.26,
+    -0.13
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    2.05,
+    0.82,
+    1.57
+   ]
+  },
+  "SHOT-008": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    0.88,
+    0.66,
+    -0.33,
+    -0.1
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.2,
+    0.37,
+    -0.05,
+    0.87
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    1.74,
+    0.69,
+    0.67
+   ]
+  },
+  "SHOT-009": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    -0.18,
+    0.17,
+    0.1,
+    -0.03
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.75,
+    0.35,
+    0.79,
+    1.0
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    10.13,
+    7.22,
+    9.28
+   ]
+  },
+  "SHOT-016": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    -0.18,
+    0.46,
+    0.6,
+    0.01
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.5,
+    0.95,
+    0.84,
+    0.74
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    8.63,
+    6.26,
+    8.31
+   ]
+  },
+  "SHOT-017": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    0.36,
+    0.3,
+    0.07,
+    0.15
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.96,
+    0.78,
+    0.75,
+    0.93
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    8.7,
+    8.62,
+    8.25
+   ]
+  },
+  "SHOT-018": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    0.15,
+    -0.21,
+    0.53,
+    -0.19
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.99,
+    0.38,
+    0.97,
+    1.0
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    5.57,
+    5.97,
+    5.64
+   ]
+  },
+  "SHOT-019": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    -0.13,
+    0.17,
+    0.22,
+    0.09
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.84,
+    0.79,
+    0.86,
+    0.88
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    3.47,
+    3.05,
+    3.42
+   ]
+  },
+  "SHOT-020": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    -0.14,
+    -0.52,
+    -0.27,
+    -0.05
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.98,
+    0.78,
+    0.89,
+    0.81
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    3.32,
+    3.93,
+    2.96
+   ]
+  },
+  "SHOT-021": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    0.04,
+    0.03,
+    0.18,
+    0.06
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.81,
+    0.69,
+    0.86,
+    0.9
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    3.1,
+    3.26,
+    2.87
+   ]
+  },
+  "SHOT-022": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    -0.12,
+    0.09,
+    0.22,
+    0.01
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.97,
+    0.83,
+    0.97,
+    1.0
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    3.44,
+    3.37,
+    3.46
+   ]
+  },
+  "SHOT-023": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    -0.08,
+    0.3,
+    0.2,
+    0.08
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.96,
+    0.86,
+    0.83,
+    0.84
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    5.68,
+    6.64,
+    5.04
+   ]
+  },
+  "SHOT-025": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    -0.04,
+    0.05,
+    0.09,
+    0.08
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.5,
+    0.41,
+    0.26,
+    0.26
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    4.95,
+    0.64,
+    1.31
+   ]
+  },
+  "SHOT-026": {
+   "corr_increments_tx_ty_a_b_iter4": [
+    0.06,
+    -0.1,
+    0.12,
+    -0.09
+   ],
+   "corr_increments_tx_ty_a_b_iter5": [
+    0.96,
+    1.0,
+    0.92,
+    0.79
+   ],
+   "cum_scale_pct_ref_iter4_iter5": [
+    -1.48,
+    3.56,
+    -6.52
+   ]
+  }
+ }
+}

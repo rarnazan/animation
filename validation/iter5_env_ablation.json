@@ -1,0 +1,53 @@
+{
+ "method": "env_ablate.sh \u00e7\u0131kt\u0131s\u0131: DIR/{none,rain,flash,both}/t_XXXXXX.png (k603-709) -> sahne ba\u015f\u0131 gri SSIM (160 px), hareket enerjisi oran\u0131, enerji-e\u011frisi korelasyonu. \u00c7\u0131kt\u0131: validation/iter5_env_ablation.json",
+ "configs": {
+  "none": {
+   "SHOT-011": {
+    "ssim_gray": 0.0878,
+    "motion_ratio": 0.086,
+    "motion_corr": -0.108
+   },
+   "SHOT-012": {
+    "ssim_gray": 0.2013,
+    "motion_ratio": 0.394,
+    "motion_corr": -0.138
+   }
+  },
+  "rain": {
+   "SHOT-011": {
+    "ssim_gray": 0.0817,
+    "motion_ratio": 0.83,
+    "motion_corr": 0.115
+   },
+   "SHOT-012": {
+    "ssim_gray": 0.1975,
+    "motion_ratio": 0.793,
+    "motion_corr": 0.038
+   }
+  },
+  "flash": {
+   "SHOT-011": {
+    "ssim_gray": 0.0881,
+    "motion_ratio": 0.219,
+    "motion_corr": 0.926
+   },
+   "SHOT-012": {
+    "ssim_gray": 0.2013,
+    "motion_ratio": 0.394,
+    "motion_corr": -0.138
+   }
+  },
+  "both": {
+   "SHOT-011": {
+    "ssim_gray": 0.0825,
+    "motion_ratio": 0.874,
+    "motion_corr": 0.932
+   },
+   "SHOT-012": {
+    "ssim_gray": 0.1975,
+    "motion_ratio": 0.793,
+    "motion_corr": 0.038
+   }
+  }
+ }
+}

@@ -1,2768 +1,3615 @@
 {
- "agent": "MOTION",
- "version": 1,
- "status": "complete",
- "source_video": "input/reference.mp4",
- "summary": {
-  "animation_on": "ones (karakter pozları); ağız şekilleri 1-3 kare tutuluyor",
-  "camera_vs_character": "Kamera: her shot doğrusal dolly-in ~4.35 %/s, easing yok. Karakter/nesne: kendi easing'li yerel tween'ler. Tüm konumlar statik referansa göre ve ölçeğe bölünerek kamerasız verildi.",
-  "key_finding": "Küre SHOT-013→015 kesimleri boyunca faz-sürekli, sönümsüz sinüs (P≈88.4 kare≈2.95 s); SAPMA sayacı topun yer değiştirmesine bağlı (r=0.993), 34→100 cm 38 karede ease-in-out.",
-  "motions_measured": [
-   "sayaç",
-   "küre salınımı",
-   "esnek maket salınımı",
-   "maket bükülmesi",
-   "tahtaya çıkış",
-   "itme",
-   "tahta eğimi",
-   "karşı eğilme",
-   "yıl tabelası kayması",
-   "yürüyüş döngüsü",
-   "idle",
-   "lip-flap",
-   "altyazı pop"
+  "agent": "MOTION",
+  "version": 2,
+  "status": "complete",
+  "source_video": "input/reference.mp4",
+  "summary": {
+    "animation_on": "ones (karakter pozları); ağız şekilleri 1-3 kare tutuluyor",
+    "camera_vs_character": "Kamera: her shot doğrusal dolly-in ~4.35 %/s, easing yok. Karakter/nesne: kendi easing'li yerel tween'ler. Tüm konumlar statik referansa göre ve ölçeğe bölünerek kamerasız verildi.",
+    "key_finding": "Küre SHOT-013→015 kesimleri boyunca faz-sürekli, sönümsüz sinüs (P≈88.4 kare≈2.95 s); SAPMA sayacı topun yer değiştirmesine bağlı (r=0.993), 34→100 cm 38 karede ease-in-out.",
+    "motions_measured": [
+      "sayaç",
+      "küre salınımı",
+      "esnek maket salınımı",
+      "maket bükülmesi",
+      "tahtaya çıkış",
+      "itme",
+      "tahta eğimi",
+      "karşı eğilme",
+      "yıl tabelası kayması",
+      "yürüyüş döngüsü",
+      "idle",
+      "lip-flap",
+      "altyazı pop"
+    ],
+    "idle": "yok (<%1 HU)",
+    "lip_sync": "fonem senkronu yok; alıntı repliklerinde ~10/s flap",
+    "measurement_note": "Ölçüm betikleri ve veriler analysis/scripts/mot/ (track.py NCC+ölçek takipçisi, fit_osc.py, board.py, maket.py, sway09.py, strip_shift.py, mouth.py, lipsync.py, cappop.py, gen_dna.py). Kareler ffmpeg ile tam çözünürlük (720x1280, tüm 1665 kare) scratch klasörüne çekildi; betiklerdeki D yolu yeniden ayarlanmalı."
+  },
+  "scope": [
+    "Başlangıç koordinatları",
+    "Bitiş koordinatları",
+    "Hareket yönü",
+    "Hareket yörüngesi",
+    "Hız",
+    "İvme",
+    "Açısal hız",
+    "Eklem rotasyonları",
+    "Ağırlık merkezi",
+    "Easing eğrileri",
+    "Anticipation",
+    "Follow through",
+    "Overlapping action",
+    "Hareket döngüleri",
+    "Hareketler arası geçiş"
   ],
-  "idle": "yok (<%1 HU)",
-  "lip_sync": "fonem senkronu yok; alıntı repliklerinde ~10/s flap",
-  "measurement_note": "Ölçüm betikleri ve veriler analysis/scripts/mot/ (track.py NCC+ölçek takipçisi, fit_osc.py, board.py, maket.py, sway09.py, strip_shift.py, mouth.py, lipsync.py, cappop.py, gen_dna.py). Kareler ffmpeg ile tam çözünürlük (720x1280, tüm 1665 kare) scratch klasörüne çekildi; betiklerdeki D yolu yeniden ayarlanmalı."
- },
- "scope": [
-  "Başlangıç koordinatları",
-  "Bitiş koordinatları",
-  "Hareket yönü",
-  "Hareket yörüngesi",
-  "Hız",
-  "İvme",
-  "Açısal hız",
-  "Eklem rotasyonları",
-  "Ağırlık merkezi",
-  "Easing eğrileri",
-  "Anticipation",
-  "Follow through",
-  "Overlapping action",
-  "Hareket döngüleri",
-  "Hareketler arası geçiş"
- ],
- "observations": [
-  {
-   "id": "MOT-OBS-001",
-   "statement": "Animasyon 'on ones': motion_energy unique_frame_ratio 0.9994, holds=[]; efektif animasyon fps 29.98. Karakter ağız şekilleri ise 1-3 kare tutuluyor (SHOT-020/023 açık-kapalı koşu medyanı 2 kare).",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/motion_energy.json",
-     "note": "unique_frame_ratio, holds"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/lipsync.json",
-     "note": "open_closed_run_median_frames"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-002",
-   "statement": "SAPMA sayacı her kare okundu (k710-776): 34 cm sabit k710-716, k717=35 ilk artış, k746=91 renk sarı→kırmızı, k754=100 ve k776 sonuna kadar 100. Kare başına artış 1→2-3 (k727-745)→1 (k747-753).",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/counter_values.json",
-     "note": "kare kare değer"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000711.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000747.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000753.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-003",
-   "statement": "Sayaç eğrisi (k716-754, 38 kare) cubic-bezier(0.5, 0.3, 0.5, 0.7) rmse 0.009; ease-in-out preset rmse 0.0381, linear 0.0481.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/counter_fit.json",
-     "note": "tools/fit_easing.py çıktısı"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-004",
-   "statement": "660 TON küresi SHOT-013/014/015'te yatay salınıyor ('TON' yazısı NCC takibi, statik tabela/zemin yazısına göre ve ölçeğe bölünerek kamera dolly'si çıkarıldı). Uç noktalar (parabol tepe): [716.3, 758.5, 800.7, 846.7, 893.1] (max, min, max, min, max). Yarım periyotlar 42.2, 42.3, 46.0, 46.4 kare; global periyot ≈ 88.4 kare (2.95 s).",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s13_ball.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s14_ball.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s15_ball.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000708.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000756.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000801.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-005",
-   "statement": "Shot bazlı sinüs uydurma (fit_osc.py): SHOT-013 P=87.5 kare, A=0.1503 kare gen., r2=0.999; SHOT-014 P=97.5, A=0.2539, r2=0.9994; SHOT-015 P=92.5, A=0.2295, r2=0.9998. Sönüm parametresi her shot'ta ≈0 veya hafif negatif (genlik azalmıyor).",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s13_ball_fit.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s14_ball_fit.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s15_ball_fit.json"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-006",
-   "statement": "Top yarım salınımı (k716→758) easing: cubic-bezier(0.5, 0.1, 0.6, 0.9) rmse 0.0102 (ease-in-out preset 0.0319) — sinüs yarım dalgası.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s13_half_fit.json"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-007",
-   "statement": "Sayaç ilerlemesi ile topun yer değiştirmesi k716-754 arasında Pearson r=0.9928; ortalama ilerleme farkı 0.073. Sayaç 100'e k754'te, top dip noktasına k758.5'te varıyor.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/counter_vs_ball.json"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-008",
-   "statement": "motion_energy, SHOT-013 ve SHOT-014 içinde top hızıyla r=0.93/0.95 korelasyonlu (sahnedeki hareket enerjisinin baskın kaynağı top). SHOT-015'te r=0.03; oradaki k846 tepe patron yüz değişimi (k843-849).",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/motion_energy.json",
-     "note": "energy dizisi"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s15_ball.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000846.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-009",
-   "statement": "SHOT-009 esnek (yeşil çizgili) maket salınıyor: eğim tepe değerleri +10.4° (k450), -16.7° (k474), +15.7° (k496); sönümlü sinüs uydurma P=47.5 kare (1.583 s), başlangıç genliği 10.285°, büyüme λ=-0.009/kare (negatif = genlik büyüyor), r2=0.9954. Hareket k440 civarı başlıyor.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s09_sway.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s09_sway_fit.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000450.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000474.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000498.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-010",
-   "statement": "SHOT-019 maketi: kule tepe x'i 0.633'te sabit (k1104-1136), k1137-1150 arasında 0.729'a eğiliyor (sağa), k1160'a kadar tutuyor, sonra yavaş geri dönüyor (k1168 0.710). Turuncu top mutlak x≈0.632-0.638 sabit kalıyor; kule eksenine göre ofseti +0.012 → -0.048. Eğilme easing cubic-bezier(0.6, 0.5, 0.3, 1.1) rmse 0.0129 (ease-out/ease).",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s19_maket.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s19_bend_fit.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001134.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001149.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-011",
-   "statement": "SHOT-017 (denge tahtası, iki kişi): patron k975-995 tahtaya çıkıyor — kafa x 0.239→0.320, y 0.443→0.378 (ease-out, rmse 0.009). k996-1035 tahta açısı -3…+1° (yatay), patron dik. Mühendisin sol kolu k1024-1029 bükük, k1030-1031 uzanıyor, k1032-1039 patronun sağ yanına temas; geri çekme (wind-up) görülmüyor. Tahta açısı k1036 +1.5° → k1046 +10.7° (sağ uç aşağı); patron kafası k1035-1046 0.306→0.274 sola kayıyor; mühendis gövde merkezi k1040-1046 0.69→0.80 sağa (itme sonrası geri adım).",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s17_board.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s17_lean.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s17_step_fit.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001029.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001035.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001044.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-012",
-   "statement": "SHOT-018 (patron tek, denge tahtası): tahta açısı k1047 +13.5° → tepe +24.3° (k1061) → k1097 +3.3° (sönüyor, tekrar karşı yöne geçmiyor). Yükselme easing cubic-bezier(0.6, 0.5, 0.1, 0.7) (ease-out, rmse 0.0244); iniş cubic-bezier(0.5, 0.1, 0.5, 0.7) (ease-in-out, rmse 0.0129). Patron eğilmesi (kafa−tahta merkezi vektörünün düşeyle açısı) -1.3° → -0.4° (k1053, ters yöne küçük kıpırdama) → -7.1° (k1069-1071) → -3.5…-4.2° (k1092-1103); tahta eğimine zıt yönde.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s18_board.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s18_lean.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s18_lean_fit.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001059.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001071.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001098.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-013",
-   "statement": "Board sahnesinde (SHOT-017/018) küre 'TON' yazısı yalnızca dolly kaynaklı yavaş kayma gösteriyor (SHOT-017 x 0.600→0.615; SHOT-018 0.632→0.667→0.656); SHOT-013-015'teki ±0.2 genlikli salınım yok.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s17_ton.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s18_ton.json"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-014",
-   "statement": "SHOT-010 yıl tabelaları (direkli, zemine basan çipler) sağdan sola sabit hızla kayıyor: ortalama -11.62 px/kare (σ 0.37) = -0.0161 kare gen./kare = -0.484 kare gen./s; k505-511'de 6→11 px rampa, k600-604'te 11→7 px yavaşlama; toplam -1139 px (1.58 kare genişliği). Easing: linear rmse 0.0084. Aynı karelerde küre/korkuluk bandı ≈0 px/kare (toplam -37 px), zemin bandı -12…-21 px/kare.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s10_chips.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s10_rail.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s10_floor.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s10_chips_fit.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000504.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000600.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-015",
-   "statement": "SHOT-010 patron parmak ucu yürüyüşü ekran merkezinde kalıyor (kafa x trend 0.0044/s); kafa y'de periyodik tek-karelik çökme tepeleri k521, 529, 537, 544, 552, 560, 568, 576, 583, 591, 599 (≈7.8 kare aralık = 3.85 adım/s), genlik ≈0.010 kare yüksekliği. Bacaklar sırayla değişiyor.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s10_head.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000519.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000528.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-016",
-   "statement": "Konuşan karakterlerde kafa konumu (dolly trendi çıkarılmış) artık std: SHOT-020 0.0041, SHOT-023 0.0075, SHOT-005 0.0047 kafa genişliği (y); x için 0.0044/0.0018/0.0039. Yani <%1 kafa genişliği; ölçülebilir idle salınım yok.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/lipsync.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001320.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001200.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-017",
-   "statement": "Ağız açıklığı vekili (yüz alt bölgesi koyu piksel oranı) ses RMS ile: SHOT-023 en iyi r=0.332 (gecikme -3 kare), SHOT-020 r=0.37 (gecikme +5). Alıntı repliklerinde ağız değişimi 10.0–10.8 /s; ağız şekilleri 1-3 kare tutuluyor (k1310-1312 açık, k1328-1332 açık, k1353 açık). SHOT-026'da r=-0.125 (kamera hareketi + gülümseme ifadesi).",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/lipsync.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s23_mouth.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s20_mouth.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001311.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001332.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-018",
-   "statement": "Altyazı pop: 104 kelimede değişim karesinden itibaren genişlik/nihai oranı medyan [1.089, 1.033, 1.025, 1.0, 1.0], p75 [1.16, 1.11, 1.058, 1.008, 1.0]; yükseklik medyan [1.04, 1.027, 1.013, 1.0, 1.0]. Kare 3'te 1.0'a oturuyor. p75 eğrisi cubic-bezier(0.6, 0.7, 0.9, 1.3) rmse 0.004 (ease-out preset 0.041).",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/cappop.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/cappop_fit_p75.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/cappop_fit_med.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000102.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-019",
-   "statement": "motion_energy kesim dışı tepeleri hareketlerle eşleşiyor: k200-206 disk istifleme (SHOT-003), k409 deprem sarsıntısı (SHOT-007), k627/630 şimşek (SHOT-011), k690-707 ağaç devrilmesi (SHOT-012), k846 patron yüz değişimi (SHOT-015), k1620-1658 final korku yüzü + kamera geri çekilmesi (SHOT-026). Diğer 25 tepe kesim karesi.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/motion_energy.json",
-     "note": "peaks"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/shots.json"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OBS-020",
-   "statement": "Mühendis (beyaz baretli) yüzü için beyaz-blob ağız ölçümü güvenilmez: baret de beyaz, SHOT-019'da kareler %91 değişmez, SHOT-005 r=0.09.",
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s19_mouth.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s05_mouth.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000300.png"
-    }
-   ],
-   "confidence": "measured"
-  }
- ],
- "inferences": [
-  {
-   "id": "MOT-INF-001",
-   "statement": "Kamera ve karakter hareketi ayrı katmanlar: kamera her shot'ta sabit hızlı doğrusal dolly-in (CAM-RULE-001, ~4.35 %/s, easing yok); karakter/nesne hareketleri bunun üstüne eklenen, kendi easing'i olan yerel animasyonlar (sayaç ease-in-out, top sinüs, tahta ease-out/ease-in-out, maket ease-out). Bu DNA'daki tüm konumlar statik referansa göre ve ölçeğe bölünerek kamera etkisi çıkarılmış değerlerdir.",
-   "based_on": [
-    "MOT-OBS-004",
-    "MOT-OBS-010",
-    "MOT-OBS-012",
-    "CAM-RULE-001"
-   ],
-   "confidence": "inferred_high"
-  },
-  {
-   "id": "MOT-INF-002",
-   "statement": "Sayaç değeri bağımsız bir tween değil, topun yer değiştirmesine bağlı bir sürücü (r=0.993): 34→100 cm, topun tepe→dip yarım salınımının ilk ~38 karesine eşlenmiş, 100'de kenetleniyor (clamp).",
-   "based_on": [
-    "MOT-OBS-002",
-    "MOT-OBS-007"
-   ],
-   "alternatives": [
-    "Ayrı ease-in-out tween (bezier ≈ 0.5,0.3,0.5,0.7) elle top salınımına hizalanmış"
-   ],
-   "confidence": "inferred_low"
-  },
-  {
-   "id": "MOT-INF-003",
-   "statement": "Küre salınımı SHOT-013→014→015 kesimleri boyunca faz-sürekli tek bir sinüs (yarım periyotlar 42-46 kare; global P≈88.4 kare ≈ 2.95 s); kesimler salınımı sıfırlamıyor. Genlik azalmıyor → sönümsüz (ya da gözlem penceresinde ölçülemeyecek kadar az sönümlü) döngüsel animasyon.",
-   "based_on": [
-    "MOT-OBS-004",
-    "MOT-OBS-005",
-    "MOT-OBS-006"
-   ],
-   "confidence": "inferred_high"
-  },
-  {
-   "id": "MOT-INF-004",
-   "statement": "Denge tahtası: itme anticipation'sız (geri çekme yok), kol direkt uzanıp temas ediyor (k1030-1039). Tahtanın eğilmesi temasın ~4-6 kare ardından başlıyor (k1036); patron eğilmesi tahta tepe açısından ~9 kare sonra tepe yapıyor (k1061 → k1070) → overlapping action/follow-through. Mühendisin itme sonrası sağa geri çekilmesi (k1040-1046) follow-through. Patronun k1053 çevresindeki ~0.9°lik ters kıpırdaması küçük bir anticipation olabilir.",
-   "based_on": [
-    "MOT-OBS-011",
-    "MOT-OBS-012"
-   ],
-   "alternatives": [
-    "k1053 kıpırdaması segmentasyon gürültüsü (±1°) olabilir"
-   ],
-   "confidence": "inferred_low"
-  },
-  {
-   "id": "MOT-INF-005",
-   "statement": "Patronun 'öbür yana yatma'sı tahta eğimine zıt (counter-lean) ve tahta sönümlenirken kalıcı ~-4° ofsette kalıyor; tahta tek tepe yapıp sönümlü dönüyor (overshoot yok) — ease-out yükselme + ease-in-out dönüş, yaylı fizik değil keyframe.",
-   "based_on": [
-    "MOT-OBS-012"
-   ],
-   "confidence": "inferred_low"
-  },
-  {
-   "id": "MOT-INF-006",
-   "statement": "SHOT-019 maketi bir 'pose-to-pose' bükülme: kule ~13 karede ease-out ile sağa eğilip tutuyor, top dünyada sabit kalıyor (kule onun etrafında hareket ediyor) → 'kule sağa, o sola' mesajı göreli hareketle veriliyor, salınım yok.",
-   "based_on": [
-    "MOT-OBS-010"
-   ],
-   "confidence": "inferred_high"
-  },
-  {
-   "id": "MOT-INF-007",
-   "statement": "SHOT-009 esnek maket büyüyen genlikli sinüs (P≈1.58 s, ~1.5 döngü, genlik 10°→16°): 'rüzgârda gemi gibi sallanır' vurgusu için genlik kasıtlı büyütülüyor; patronun yüzünün yeşile dönmesi (k474) ikinci (−16.7°) tepeyle çakışıyor.",
-   "based_on": [
-    "MOT-OBS-009"
-   ],
-   "confidence": "inferred_low"
-  },
-  {
-   "id": "MOT-INF-008",
-   "statement": "SHOT-010 yıl tabelalarının kayması bir 2D grafik animasyonu değil, sahnedeki direkli tabelaların kayan ön plan/zemin katmanı ile birlikte hareketi; küre/korkuluk sabit, patron yerinde yürüyor → 'treadmill' benzeri kayan ön plan + sabit arka plan; hareket doğrusal (sabit hız) ve kısa giriş/çıkış rampalı.",
-   "based_on": [
-    "MOT-OBS-014",
-    "MOT-OBS-015"
-   ],
-   "alternatives": [
-    "Küre etrafında orbit yapan kamera (pivot küre derinliğinde) — ön plan kayar, pivot derinliği sabit görünür",
-    "Tabelalar ayrı 2D overlay katmanı (direk tabanlarının zeminle aynı hızda kayması bunu zayıflatıyor)"
-   ],
-   "confidence": "inferred_low"
-  },
-  {
-   "id": "MOT-INF-009",
-   "statement": "Lip-sync fonem düzeyinde değil: anlatıcı dış ses (3. şahıs) olduğundan ağız çoğu shot'ta konuşmaya bağlı değil; alıntı repliklerinde (SHOT-020, SHOT-023) ağız rastgele/döngüsel şekil değiştirme ('flap', ~10/s, 1-3 kare tutuş) ile animasyonlanmış; ses zarfıyla korelasyon zayıf (r≤0.37) ve gecikme tutarsız (-3 vs +5 kare).",
-   "based_on": [
-    "MOT-OBS-017",
-    "MOT-OBS-001"
-   ],
-   "confidence": "inferred_low"
-  },
-  {
-   "id": "MOT-INF-010",
-   "statement": "Idle hareket yok: konuşan karakterlerin kafası/gövdesi kamera dışı salınım göstermiyor (<%1 HU); canlılık hissi yalnız kamera dolly'si, yüz swap'ları ve kol jestleriyle veriliyor.",
-   "based_on": [
-    "MOT-OBS-016",
-    "CAM-RULE-001"
-   ],
-   "confidence": "inferred_high"
-  },
-  {
-   "id": "MOT-INF-011",
-   "statement": "Altyazı pop: lineer ölçek ≈1.09 (medyan)–1.16 (p75) → 1.0, 3 karede ease-out; EDT-CAPPOP-001'in alan oranı 1.30 (lineer ≈1.14) ile tutarlı. Opaklık geçişi yok.",
-   "based_on": [
-    "MOT-OBS-018",
-    "EDT-CAPPOP-001"
-   ],
-   "confidence": "inferred_high"
-  }
- ],
- "unknowns": [
-  {
-   "parameter": "Küre salınımının sönüm oranı (ζ)",
-   "reason": "Gözlem penceresi ~2 periyot ve üç farklı kamera kadrajına bölünmüş; genlik birimleri shot'lar arası karşılaştırılamıyor, shot içi sönüm ≈0.",
-   "how_to_resolve": "Tek kadrajda >3 periyot gösteren bir sahne yok; reconstruction'da ζ=0 varsayılan (hypothesis) olarak işaretlenmeli."
-  },
-  {
-   "parameter": "Küre salınımının dünya birimlerinde genliği (m)",
-   "reason": "Kadraj ölçeği bilinmiyor; sayaç 100 cm diyor ama bu anlatı değeri.",
-   "how_to_resolve": "Kürenin ekran çapı ile genlik oranı: SHOT-013'te genlik ≈0.18 kare gen. / küre çapı ≈0.75 kare gen. — çap birimine çevirip environment_dna ölçeğiyle eşleştir."
-  },
-  {
-   "parameter": "SHOT-001 kürenin sallanma (sallanıyor) hareketi",
-   "reason": "Hızlı dolly (15 %/s) ve düşük açı nedeniyle bu oturumda ölçülmedi.",
-   "how_to_resolve": "track.py ile 660 TON yazısını k0-92 takip et, dolly ölçeğini CAM-DOLLY-001 ile çıkar."
-  },
-  {
-   "parameter": "Eklem rotasyonları (omuz/dirsek/diz açıları)",
-   "reason": "Çubuk uzuvlar 0.08 HU kalınlıkta, spline kollar; numpy segmentasyonla açı güvenilir çıkmıyor.",
-   "how_to_resolve": "Anahtar karelerde (k1030-1046 itme, k243-270 kâğıt sallama, k777-825 kement) elle 3 nokta işaretleme veya iskelet uydurma."
-  },
-  {
-   "parameter": "Ağırlık merkezi (COM) yörüngesi",
-   "reason": "Gövde segmentasyonu (mor PCA) kol/yaka ile kirleniyor; eksen açısı ±4° gürültülü.",
-   "how_to_resolve": "Gövde+kafa maskesi alan-ağırlıklı merkez, tahta temas noktasına göre; daha temiz renk maskesi."
-  },
-  {
-   "parameter": "Mühendis ağız lip-sync'i",
-   "reason": "Beyaz baret yüz blobuyla birleşiyor (MOT-OBS-020).",
-   "how_to_resolve": "Baret maskesini (üst %35) dışlayan yüz kırpması ile mouth.py tekrar çalıştır (SHOT-005, 019, 021)."
-  },
-  {
-   "parameter": "Kement dönüşü (SHOT-014) açısal hızı, kâğıt sallama (SHOT-004), kol kaldırma (SHOT-001) eğrileri",
-   "reason": "Bu oturumda ölçülmedi; ince çizgi nesneler NCC ile takip edilemiyor.",
-   "how_to_resolve": "Kement halkası merkezinin kare kare elle/renk maskesiyle takibi; periyot için FFT."
-  },
-  {
-   "parameter": "SHOT-010 tabela kaymasının mekanizması (katman kaydırma vs. orbit kamera)",
-   "reason": "Küre/korkuluk ≈ sabit, zemin ve tabelalar kayıyor; iki model de açıklıyor.",
-   "how_to_resolve": "Zemin çizgilerinin yakınlaşma noktası değişiyor mu ölç (orbit → değişir, düz kaydırma → değişmez)."
-  },
-  {
-   "parameter": "Ağaç devrilmesi (SHOT-012) ve deprem sarsıntısı (SHOT-007) eğrileri",
-   "reason": "Bu oturumda ölçülmedi.",
-   "how_to_resolve": "track.py ile ağaç tepesi / gri maket üst parçası takibi, fit_easing."
-  }
- ],
- "components": [
-  {
-   "id": "MOT-RULE-001",
-   "type": "animation_rate",
-   "function": "Tüm hareketlerin örnekleme kuralı: on ones (her kare yeni poz); ağız şekilleri 1-3 kare tutulur",
-   "initial_state": "n/a",
-   "final_state": "n/a",
-   "parameters": {
-    "animation_on": {
-     "value": "ones",
-     "confidence": "measured"
-    },
-    "unique_frame_ratio": {
-     "value": 0.9994,
-     "confidence": "measured"
-    },
-    "holds": {
-     "value": 0,
-     "confidence": "measured",
-     "unit": "adet"
-    },
-    "mouth_hold_frames": {
-     "value": 2,
-     "confidence": "measured",
-     "unit": "kare (medyan)",
-     "range": [
-      1,
-      3
-     ]
-    }
-   },
-   "trigger": null,
-   "dependencies": [],
-   "constraints": [
-    "Kamera dolly ayrı katman: CAM-RULE-001"
-   ],
-   "time_range": {
-    "start_frame": 0,
-    "end_frame": 1664,
-    "start_s": 0.0,
-    "end_s": 55.467
-   },
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/motion_energy.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/lipsync.json"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-SEP-001",
-   "type": "camera_character_separation",
-   "function": "Kamera hareketini karakter/nesne hareketinden ayırma kuralı",
-   "initial_state": "ekran-uzayı konum = kamera(dolly ölçeği, merkez) ∘ nesne dünya konumu",
-   "final_state": "nesne yerel animasyonu",
-   "parameters": {
-    "camera_layer": {
-     "value": "doğrusal dolly-in ~4.35 %/s, easing yok (CAM-RULE-001)",
-     "confidence": "measured",
-     "curve": "linear"
-    },
-    "character_layer": {
-     "value": "yerel tween'ler: ease-in-out / ease-out / sinüs",
-     "confidence": "measured"
-    },
-    "compensation_method": {
-     "value": "x_rel = (x_nesne - x_statik_ref) / ölçek_statik_ref (track.py NCC + ölçek arama)",
-     "confidence": "measured"
-    }
-   },
-   "trigger": null,
-   "dependencies": [
-    "CAM-RULE-001"
-   ],
-   "constraints": [
-    "SHOT-009/010/015/018 kamera ölçümü güvenilmez (camera_dna); bu shot'larda statik referans bandı kullanıldı"
-   ],
-   "time_range": null,
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/track.py"
-    },
-    {
-     "source": "component",
-     "ref": "CAM-RULE-001"
-    }
-   ],
-   "confidence": "inferred_high"
-  },
-  {
-   "id": "MOT-CNT-001",
-   "type": "counter_value_curve",
-   "function": "SAPMA sayacının 34→100 cm sayma eğrisi",
-   "initial_state": {
-    "value_cm": 34,
-    "color": "sarı",
-    "frame": 716
-   },
-   "final_state": {
-    "value_cm": 100,
-    "color": "kırmızı",
-    "frame": 754
-   },
-   "parameters": {
-    "start_value": {
-     "value": 34,
-     "confidence": "measured",
-     "unit": "cm"
-    },
-    "end_value": {
-     "value": 100,
-     "confidence": "measured",
-     "unit": "cm"
-    },
-    "hold_before": {
-     "value": 7,
-     "confidence": "measured",
-     "unit": "kare",
-     "range": [
-      710,
-      716
-     ]
-    },
-    "duration": {
-     "value": 38,
-     "confidence": "measured",
-     "unit": "kare",
-     "range": [
-      716,
-      754
-     ]
-    },
-    "easing": {
-     "value": [
-      0.5,
-      0.3,
-      0.5,
-      0.7
-     ],
-     "confidence": "measured",
-     "curve": "cubic-bezier(0.5,0.3,0.5,0.7)"
-    },
-    "peak_rate": {
-     "value": 3,
-     "confidence": "measured",
-     "unit": "cm/kare",
-     "range": [
-      2,
-      3
-     ]
-    },
-    "color_switch_frame": {
-     "value": 746,
-     "confidence": "measured",
-     "unit": "kare"
-    },
-    "color_switch_value": {
-     "value": 91,
-     "confidence": "measured",
-     "unit": "cm"
-    },
-    "samples": {
-     "value": [
-      {
-       "frame": 710,
-       "value": 34
-      },
-      {
-       "frame": 713,
-       "value": 34
-      },
-      {
-       "frame": 716,
-       "value": 34
-      },
-      {
-       "frame": 719,
-       "value": 37
-      },
-      {
-       "frame": 722,
-       "value": 40
-      },
-      {
-       "frame": 725,
-       "value": 45
-      },
-      {
-       "frame": 728,
-       "value": 51
-      },
-      {
-       "frame": 731,
-       "value": 58
-      },
-      {
-       "frame": 734,
-       "value": 65
-      },
-      {
-       "frame": 737,
-       "value": 72
-      },
-      {
-       "frame": 740,
-       "value": 79
-      },
-      {
-       "frame": 743,
-       "value": 85
-      },
-      {
-       "frame": 746,
-       "value": 91
-      },
-      {
-       "frame": 749,
-       "value": 95
-      },
-      {
-       "frame": 752,
-       "value": 98
-      },
-      {
-       "frame": 754,
-       "value": 100
-      },
-      {
-       "frame": 755,
-       "value": 100
-      },
-      {
-       "frame": 758,
-       "value": 100
-      },
-      {
-       "frame": 761,
-       "value": 100
-      },
-      {
-       "frame": 764,
-       "value": 100
-      },
-      {
-       "frame": 767,
-       "value": 100
-      },
-      {
-       "frame": 770,
-       "value": 100
-      },
-      {
-       "frame": 773,
-       "value": 100
-      },
-      {
-       "frame": 776,
-       "value": 100
-      }
-     ],
-     "confidence": "measured",
-     "unit": "[kare, cm]"
-    },
-    "driver": {
-     "value": "top yer değiştirmesi (r=0.993)",
-     "confidence": "inferred_low"
-    }
-   },
-   "trigger": "anlatı 'Yukarıda top tam 1 metre savruluyor' + MOT-OSC-001 tepe (k716)",
-   "dependencies": [
-    "MOT-OSC-001",
-    "EDT-GFX-003"
-   ],
-   "constraints": [
-    "Değer 100'de kenetlenir (k754-776)"
-   ],
-   "time_range": {
-    "start_frame": 710,
-    "end_frame": 776,
-    "start_s": 23.667,
-    "end_s": 25.867
-   },
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/counter_values.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/counter_fit.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000711.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000747.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OSC-001",
-   "type": "pendulum_oscillation",
-   "function": "660 tonluk sönümleyici kürenin yatay salınımı (SHOT-013→015, kesimler boyunca faz-sürekli)",
-   "initial_state": {
-    "phase": "sağ tepe",
-    "frame": 716
-   },
-   "final_state": {
-    "phase": "sağ tepe",
-    "frame": 893
-   },
-   "parameters": {
-    "model": {
-     "value": "x(t)=c + A·cos(2π(t−t0)/P), sönümsüz",
-     "confidence": "measured",
-     "curve": "sine"
-    },
-    "period_global": {
-     "value": 88.4,
-     "confidence": "measured",
-     "unit": "kare",
-     "range": [
-      84.4,
-      92.8
-     ]
-    },
-    "period_s": {
-     "value": 2.947,
-     "confidence": "measured",
-     "unit": "s"
-    },
-    "extrema_frames": {
-     "value": [
-      716.3,
-      758.5,
-      800.7,
-      846.7,
-      893.1
-     ],
-     "confidence": "measured",
-     "unit": "kare"
-    },
-    "amplitude_shot013": {
-     "value": 0.1503,
-     "confidence": "measured",
-     "unit": "kare genişliği (k710 ölçeğinde)"
-    },
-    "amplitude_shot014": {
-     "value": 0.2539,
-     "confidence": "measured",
-     "unit": "kare genişliği"
-    },
-    "amplitude_shot015": {
-     "value": 0.2295,
-     "confidence": "measured",
-     "unit": "kare genişliği"
-    },
-    "fit_r2": {
-     "value": [
-      0.999,
-      0.9994,
-      0.9998
-     ],
-     "confidence": "measured"
-    },
-    "damping_zeta": {
-     "value": 0.0,
-     "confidence": "hypothesis",
-     "range": [
-      0.0,
-      0.01
-     ]
-    },
-    "half_swing_easing": {
-     "value": [
-      0.5,
-      0.1,
-      0.6,
-      0.9
-     ],
-     "confidence": "measured",
-     "curve": "cubic-bezier(0.5,0.1,0.6,0.9)"
-    },
-    "peak_speed_shot013": {
-     "value": 0.0135,
-     "confidence": "measured",
-     "unit": "kare gen./kare (k737-745)"
-    },
-    "vertical_motion": {
-     "value": "yok (|Δy| < 0.01)",
-     "confidence": "measured"
-    },
-    "samples_shot013": {
-     "value": [
-      {
-       "frame": 710,
-       "value": 0.1389
-      },
-      {
-       "frame": 716,
-       "value": 0.1368
-      },
-      {
-       "frame": 722,
-       "value": 0.1199
-      },
-      {
-       "frame": 728,
-       "value": 0.0792
-      },
-      {
-       "frame": 734,
-       "value": 0.0186
-      },
-      {
-       "frame": 740,
-       "value": -0.0598
-      },
-      {
-       "frame": 746,
-       "value": -0.1395
-      },
-      {
-       "frame": 752,
-       "value": -0.1925
-      },
-      {
-       "frame": 758,
-       "value": -0.2125
-      },
-      {
-       "frame": 764,
-       "value": -0.198
-      },
-      {
-       "frame": 770,
-       "value": -0.1524
-      },
-      {
-       "frame": 776,
-       "value": -0.0811
-      }
-     ],
-     "confidence": "measured",
-     "unit": "x_rel (tabelaya göre)"
-    },
-    "samples_shot014": {
-     "value": [
-      {
-       "frame": 777,
-       "value": 0.0
-      },
-      {
-       "frame": 783,
-       "value": 0.0912
-      },
-      {
-       "frame": 789,
-       "value": 0.1727
-      },
-      {
-       "frame": 795,
-       "value": 0.2285
-      },
-      {
-       "frame": 801,
-       "value": 0.2414
-      },
-      {
-       "frame": 807,
-       "value": 0.2254
-      },
-      {
-       "frame": 813,
-       "value": 0.1699
-      },
-      {
-       "frame": 819,
-       "value": 0.0865
-      },
-      {
-       "frame": 825,
-       "value": -0.0115
-      }
-     ],
-     "confidence": "measured",
-     "unit": "x_rel (zemin yazısına göre)"
-    },
-    "samples_shot015": {
-     "value": [
-      {
-       "frame": 830,
-       "value": -0.0691
-      },
-      {
-       "frame": 836,
-       "value": -0.1432
-      },
-      {
-       "frame": 842,
-       "value": -0.1904
-      },
-      {
-       "frame": 848,
-       "value": -0.1978
-      },
-      {
-       "frame": 854,
-       "value": -0.175
-      },
-      {
-       "frame": 860,
-       "value": -0.1122
-      },
-      {
-       "frame": 866,
-       "value": -0.0273
-      },
-      {
-       "frame": 872,
-       "value": 0.0715
-      },
-      {
-       "frame": 878,
-       "value": 0.1603
-      },
-      {
-       "frame": 884,
-       "value": 0.2315
-      },
-      {
-       "frame": 890,
-       "value": 0.2674
-      },
-      {
-       "frame": 896,
-       "value": 0.2674
-      }
-     ],
-     "confidence": "measured",
-     "unit": "x_rel (zemin yazısına göre)"
-    }
-   },
-   "trigger": "anlatı 'tayfun bastırıyor' (SHOT-011) sonrası",
-   "dependencies": [
-    "MOT-SEP-001"
-   ],
-   "constraints": [
-    "Kesimlerde faz korunur",
-    "Board sahnesinde (SHOT-017/018) salınım yok"
-   ],
-   "time_range": {
-    "start_frame": 710,
-    "end_frame": 898,
-    "start_s": 23.667,
-    "end_s": 29.933
-   },
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s13_ball.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s13_ball_fit.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s14_ball_fit.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s15_ball_fit.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000714.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000756.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-OSC-002",
-   "type": "model_sway_growing",
-   "function": "SHOT-009 esnek kule maketinin büyüyen genlikli salınımı",
-   "initial_state": {
-    "tilt_deg": 0,
-    "frame": 440
-   },
-   "final_state": {
-    "tilt_deg": 13.2,
-    "frame": 502
-   },
-   "parameters": {
-    "period": {
-     "value": 47.5,
-     "confidence": "measured",
-     "unit": "kare"
-    },
-    "period_s": {
-     "value": 1.583,
-     "confidence": "measured",
-     "unit": "s"
-    },
-    "amplitude_start": {
-     "value": 10.285,
-     "confidence": "measured",
-     "unit": "°"
-    },
-    "growth_rate": {
-     "value": 0.009,
-     "confidence": "measured",
-     "unit": "1/kare (pozitif = büyüme)"
-    },
-    "peaks": {
-     "value": [
-      [
-       450,
-       10.4
+  "observations": [
+    {
+      "id": "MOT-OBS-001",
+      "statement": "Animasyon 'on ones': motion_energy unique_frame_ratio 0.9994, holds=[]; efektif animasyon fps 29.98. Karakter ağız şekilleri ise 1-3 kare tutuluyor (SHOT-020/023 açık-kapalı koşu medyanı 2 kare).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "unique_frame_ratio, holds"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/lipsync.json",
+          "note": "open_closed_run_median_frames"
+        }
       ],
-      [
-       474,
-       -16.7
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-002",
+      "statement": "SAPMA sayacı her kare okundu (k710-776): 34 cm sabit k710-716, k717=35 ilk artış, k746=91 renk sarı→kırmızı, k754=100 ve k776 sonuna kadar 100. Kare başına artış 1→2-3 (k727-745)→1 (k747-753).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/counter_values.json",
+          "note": "kare kare değer"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000711.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000747.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000753.png"
+        }
       ],
-      [
-       496,
-       15.7
-      ]
-     ],
-     "confidence": "measured",
-     "unit": "[kare, °]"
+      "confidence": "measured"
     },
-    "pivot": {
-     "value": "taban (taban x ±0.02 sabit)",
-     "confidence": "measured"
+    {
+      "id": "MOT-OBS-003",
+      "statement": "Sayaç eğrisi (k716-754, 38 kare) cubic-bezier(0.5, 0.3, 0.5, 0.7) rmse 0.009; ease-in-out preset rmse 0.0381, linear 0.0481.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/counter_fit.json",
+          "note": "tools/fit_easing.py çıktısı"
+        }
+      ],
+      "confidence": "measured"
     },
-    "samples": {
-     "value": [
-      {
-       "frame": 440,
-       "value": 0.34,
-       "top_x": 0.4831
-      },
-      {
-       "frame": 444,
-       "value": 5.59,
-       "top_x": 0.5144
-      },
-      {
-       "frame": 448,
-       "value": 9.38,
-       "top_x": 0.5604
-      },
-      {
-       "frame": 452,
-       "value": 10.26,
-       "top_x": 0.5625
-      },
-      {
-       "frame": 456,
-       "value": 5.72,
-       "top_x": 0.5271
-      },
-      {
-       "frame": 460,
-       "value": 1.15,
-       "top_x": 0.475
-      },
-      {
-       "frame": 464,
-       "value": -5.19,
-       "top_x": 0.4301
-      },
-      {
-       "frame": 468,
-       "value": -11.33,
-       "top_x": 0.3819
-      },
-      {
-       "frame": 472,
-       "value": -14.98,
-       "top_x": 0.3639
-      },
-      {
-       "frame": 476,
-       "value": -15.87,
-       "top_x": 0.3688
-      },
-      {
-       "frame": 480,
-       "value": -11.78,
-       "top_x": 0.3931
-      },
-      {
-       "frame": 484,
-       "value": -3.41,
-       "top_x": 0.4382
-      },
-      {
-       "frame": 488,
-       "value": 2.44,
-       "top_x": 0.4993
-      },
-      {
-       "frame": 492,
-       "value": 9.99,
-       "top_x": 0.5449
-      },
-      {
-       "frame": 496,
-       "value": 15.69,
-       "top_x": 0.5771
-      },
-      {
-       "frame": 500,
-       "value": 14.71,
-       "top_x": 0.5799
-      }
-     ],
-     "confidence": "measured",
-     "unit": "° (+ = üst sağa)"
+    {
+      "id": "MOT-OBS-004",
+      "statement": "660 TON küresi SHOT-013/014/015'te yatay salınıyor ('TON' yazısı NCC takibi, statik tabela/zemin yazısına göre ve ölçeğe bölünerek kamera dolly'si çıkarıldı). Uç noktalar (parabol tepe): [716.3, 758.5, 800.7, 846.7, 893.1] (max, min, max, min, max). Yarım periyotlar 42.2, 42.3, 46.0, 46.4 kare; global periyot ≈ 88.4 kare (2.95 s).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s13_ball.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s14_ball.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s15_ball.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000708.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000756.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000801.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-005",
+      "statement": "Shot bazlı sinüs uydurma (fit_osc.py): SHOT-013 P=87.5 kare, A=0.1503 kare gen., r2=0.999; SHOT-014 P=97.5, A=0.2539, r2=0.9994; SHOT-015 P=92.5, A=0.2295, r2=0.9998. Sönüm parametresi her shot'ta ≈0 veya hafif negatif (genlik azalmıyor).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s13_ball_fit.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s14_ball_fit.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s15_ball_fit.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-006",
+      "statement": "Top yarım salınımı (k716→758) easing: cubic-bezier(0.5, 0.1, 0.6, 0.9) rmse 0.0102 (ease-in-out preset 0.0319) — sinüs yarım dalgası.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s13_half_fit.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-007",
+      "statement": "Sayaç ilerlemesi ile topun yer değiştirmesi k716-754 arasında Pearson r=0.9928; ortalama ilerleme farkı 0.073. Sayaç 100'e k754'te, top dip noktasına k758.5'te varıyor.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/counter_vs_ball.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-008",
+      "statement": "motion_energy, SHOT-013 ve SHOT-014 içinde top hızıyla r=0.93/0.95 korelasyonlu (sahnedeki hareket enerjisinin baskın kaynağı top). SHOT-015'te r=0.03; oradaki k846 tepe patron yüz değişimi (k843-849).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "energy dizisi"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s15_ball.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000846.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-009",
+      "statement": "SHOT-009 esnek (yeşil çizgili) maket salınıyor: eğim tepe değerleri +10.4° (k450), -16.7° (k474), +15.7° (k496); sönümlü sinüs uydurma P=47.5 kare (1.583 s), başlangıç genliği 10.285°, büyüme λ=-0.009/kare (negatif = genlik büyüyor), r2=0.9954. Hareket k440 civarı başlıyor.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s09_sway.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s09_sway_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000450.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000474.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000498.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-010",
+      "statement": "SHOT-019 maketi: kule tepe x'i 0.633'te sabit (k1104-1136), k1137-1150 arasında 0.729'a eğiliyor (sağa), k1160'a kadar tutuyor, sonra yavaş geri dönüyor (k1168 0.710). Turuncu top mutlak x≈0.632-0.638 sabit kalıyor; kule eksenine göre ofseti +0.012 → -0.048. Eğilme easing cubic-bezier(0.6, 0.5, 0.3, 1.1) rmse 0.0129 (ease-out/ease).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s19_maket.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s19_bend_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001134.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001149.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-011",
+      "statement": "SHOT-017 (denge tahtası, iki kişi): patron k975-995 tahtaya çıkıyor — kafa x 0.239→0.320, y 0.443→0.378 (ease-out, rmse 0.009). k996-1035 tahta açısı -3…+1° (yatay), patron dik. Mühendisin sol kolu k1024-1029 bükük, k1030-1031 uzanıyor, k1032-1039 patronun sağ yanına temas; geri çekme (wind-up) görülmüyor. Tahta açısı k1036 +1.5° → k1046 +10.7° (sağ uç aşağı); patron kafası k1035-1046 0.306→0.274 sola kayıyor; mühendis gövde merkezi k1040-1046 0.69→0.80 sağa (itme sonrası geri adım).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s17_board.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s17_lean.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s17_step_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001029.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001035.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001044.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-012",
+      "statement": "SHOT-018 (patron tek, denge tahtası): tahta açısı k1047 +13.5° → tepe +24.3° (k1061) → k1097 +3.3° (sönüyor, tekrar karşı yöne geçmiyor). Yükselme easing cubic-bezier(0.6, 0.5, 0.1, 0.7) (ease-out, rmse 0.0244); iniş cubic-bezier(0.5, 0.1, 0.5, 0.7) (ease-in-out, rmse 0.0129). Patron eğilmesi (kafa−tahta merkezi vektörünün düşeyle açısı) -1.3° → -0.4° (k1053, ters yöne küçük kıpırdama) → -7.1° (k1069-1071) → -3.5…-4.2° (k1092-1103); tahta eğimine zıt yönde.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s18_board.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s18_lean.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s18_lean_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001059.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001071.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001098.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-013",
+      "statement": "Board sahnesinde (SHOT-017/018) küre 'TON' yazısı yalnızca dolly kaynaklı yavaş kayma gösteriyor (SHOT-017 x 0.600→0.615; SHOT-018 0.632→0.667→0.656); SHOT-013-015'teki ±0.2 genlikli salınım yok.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s17_ton.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s18_ton.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-014",
+      "statement": "SHOT-010 yıl tabelaları (direkli, zemine basan çipler) sağdan sola sabit hızla kayıyor: ortalama -11.62 px/kare (σ 0.37) = -0.0161 kare gen./kare = -0.484 kare gen./s; k505-511'de 6→11 px rampa, k600-604'te 11→7 px yavaşlama; toplam -1139 px (1.58 kare genişliği). Easing: linear rmse 0.0084. Aynı karelerde küre/korkuluk bandı ≈0 px/kare (toplam -37 px), zemin bandı -12…-21 px/kare.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s10_chips.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s10_rail.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s10_floor.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s10_chips_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000504.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000600.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-015",
+      "statement": "SHOT-010 patron parmak ucu yürüyüşü ekran merkezinde kalıyor (kafa x trend 0.0044/s); kafa y'de periyodik tek-karelik çökme tepeleri k521, 529, 537, 544, 552, 560, 568, 576, 583, 591, 599 (≈7.8 kare aralık = 3.85 adım/s), genlik ≈0.010 kare yüksekliği. Bacaklar sırayla değişiyor.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s10_head.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000519.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000528.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-016",
+      "statement": "Konuşan karakterlerde kafa konumu (dolly trendi çıkarılmış) artık std: SHOT-020 0.0041, SHOT-023 0.0075, SHOT-005 0.0047 kafa genişliği (y); x için 0.0044/0.0018/0.0039. Yani <%1 kafa genişliği; ölçülebilir idle salınım yok.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/lipsync.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001320.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001200.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-017",
+      "statement": "Ağız açıklığı vekili (yüz alt bölgesi koyu piksel oranı) ses RMS ile: SHOT-023 en iyi r=0.332 (gecikme -3 kare), SHOT-020 r=0.37 (gecikme +5). Alıntı repliklerinde ağız değişimi 10.0–10.8 /s; ağız şekilleri 1-3 kare tutuluyor (k1310-1312 açık, k1328-1332 açık, k1353 açık). SHOT-026'da r=-0.125 (kamera hareketi + gülümseme ifadesi).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/lipsync.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s23_mouth.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s20_mouth.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001311.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001332.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-018",
+      "statement": "Altyazı pop: 104 kelimede değişim karesinden itibaren genişlik/nihai oranı medyan [1.089, 1.033, 1.025, 1.0, 1.0], p75 [1.16, 1.11, 1.058, 1.008, 1.0]; yükseklik medyan [1.04, 1.027, 1.013, 1.0, 1.0]. Kare 3'te 1.0'a oturuyor. p75 eğrisi cubic-bezier(0.6, 0.7, 0.9, 1.3) rmse 0.004 (ease-out preset 0.041).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/cappop.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/cappop_fit_p75.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/cappop_fit_med.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000102.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-019",
+      "statement": "motion_energy kesim dışı tepeleri hareketlerle eşleşiyor: k200-206 disk istifleme (SHOT-003), k409 deprem sarsıntısı (SHOT-007), k627/630 şimşek (SHOT-011), k690-707 ağaç devrilmesi (SHOT-012), k846 patron yüz değişimi (SHOT-015), k1620-1658 final korku yüzü + kamera geri çekilmesi (SHOT-026). Diğer 25 tepe kesim karesi.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json",
+          "note": "peaks"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/shots.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-020",
+      "statement": "Mühendis (beyaz baretli) yüzü için beyaz-blob ağız ölçümü güvenilmez: baret de beyaz, SHOT-019'da kareler %91 değişmez, SHOT-005 r=0.09.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s19_mouth.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s05_mouth.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000300.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-ITER5-001",
+      "statement": "Enerji bütçesi (referans, kare ağırlıklı ort. |Δgri|=8.26): kamera (tek benzerlik dönüşümü) %13.0, paralaks %8.4, karakter %20.4, yağmur %14.2, listelenen ortam hareketi %13.2, açıklanamayan %29.6 (doku titremesi, sıkıştırma gürültüsü ~1.5 taban, 3B gölgelendirme değişimi).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/energy_budget.py"
+        },
+        {
+          "source": "tool",
+          "ref": "validation/iter5_energy_budget.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-ITER5-002",
+      "statement": "Referansta tam tekrar kare yok (tüm sahne içi karelerde tam-kare |Δ|>=0.35): on ones (MOT-RULE-001) doğrulandı. Karakter maskesi enerjisi sahneler arası medyan 4-10; poz değişim sıçraması 0-5/s (SHOT-017 5.1, SHOT-002 3.9, SHOT-016 3.5).",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/char_stats.py"
+        },
+        {
+          "source": "tool",
+          "ref": "validation/iter5_char_stats.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OBS-ITER5-003",
+      "statement": "Karakterlerin rijit olmayan artık akış rms'i (çizgi titremesi / ifade-poz değişimi göstergesi) referansta 0.4-1.5 px@360 (statik sahnelerde 0.5-1.0), iter4 renderında 0.1-0.4: karakter çizgileri referansta sürekli kare başı değişiyor. Kafa-göreli rijit hareket çoğu sahnede <=0.1 px/kare (yalnız SHOT-004, 009, 017, 022, 026'da 0.3-0.9): kafa sallanması açıklayıcı değil.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/char_stats.py"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/cam_path.py",
+          "note": "ref_char.npy kafa alanı"
+        }
+      ],
+      "confidence": "measured"
     }
-   },
-   "trigger": "anlatı 'esnek yapsan rüzgârda...'",
-   "dependencies": [
-    "MOT-SEP-001"
-   ],
-   "constraints": [
-    "Üst bantta yeşilleşen yüz ölçümü k474 civarı hafif kirletebilir"
-   ],
-   "time_range": {
-    "start_frame": 440,
-    "end_frame": 503,
-    "start_s": 14.667,
-    "end_s": 16.767
-   },
-   "evidence": [
+  ],
+  "inferences": [
     {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s09_sway.json"
+      "id": "MOT-INF-001",
+      "statement": "Kamera ve karakter hareketi ayrı katmanlar: kamera her shot'ta sabit hızlı doğrusal dolly-in (CAM-RULE-001, ~4.35 %/s, easing yok); karakter/nesne hareketleri bunun üstüne eklenen, kendi easing'i olan yerel animasyonlar (sayaç ease-in-out, top sinüs, tahta ease-out/ease-in-out, maket ease-out). Bu DNA'daki tüm konumlar statik referansa göre ve ölçeğe bölünerek kamera etkisi çıkarılmış değerlerdir.",
+      "based_on": [
+        "MOT-OBS-004",
+        "MOT-OBS-010",
+        "MOT-OBS-012",
+        "CAM-RULE-001"
+      ],
+      "confidence": "inferred_high"
     },
     {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s09_sway_fit.json"
+      "id": "MOT-INF-002",
+      "statement": "Sayaç değeri bağımsız bir tween değil, topun yer değiştirmesine bağlı bir sürücü (r=0.993): 34→100 cm, topun tepe→dip yarım salınımının ilk ~38 karesine eşlenmiş, 100'de kenetleniyor (clamp).",
+      "based_on": [
+        "MOT-OBS-002",
+        "MOT-OBS-007"
+      ],
+      "alternatives": [
+        "Ayrı ease-in-out tween (bezier ≈ 0.5,0.3,0.5,0.7) elle top salınımına hizalanmış"
+      ],
+      "confidence": "inferred_low"
     },
     {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000474.png"
+      "id": "MOT-INF-003",
+      "statement": "Küre salınımı SHOT-013→014→015 kesimleri boyunca faz-sürekli tek bir sinüs (yarım periyotlar 42-46 kare; global P≈88.4 kare ≈ 2.95 s); kesimler salınımı sıfırlamıyor. Genlik azalmıyor → sönümsüz (ya da gözlem penceresinde ölçülemeyecek kadar az sönümlü) döngüsel animasyon.",
+      "based_on": [
+        "MOT-OBS-004",
+        "MOT-OBS-005",
+        "MOT-OBS-006"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "MOT-INF-004",
+      "statement": "Denge tahtası: itme anticipation'sız (geri çekme yok), kol direkt uzanıp temas ediyor (k1030-1039). Tahtanın eğilmesi temasın ~4-6 kare ardından başlıyor (k1036); patron eğilmesi tahta tepe açısından ~9 kare sonra tepe yapıyor (k1061 → k1070) → overlapping action/follow-through. Mühendisin itme sonrası sağa geri çekilmesi (k1040-1046) follow-through. Patronun k1053 çevresindeki ~0.9°lik ters kıpırdaması küçük bir anticipation olabilir.",
+      "based_on": [
+        "MOT-OBS-011",
+        "MOT-OBS-012"
+      ],
+      "alternatives": [
+        "k1053 kıpırdaması segmentasyon gürültüsü (±1°) olabilir"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "MOT-INF-005",
+      "statement": "Patronun 'öbür yana yatma'sı tahta eğimine zıt (counter-lean) ve tahta sönümlenirken kalıcı ~-4° ofsette kalıyor; tahta tek tepe yapıp sönümlü dönüyor (overshoot yok) — ease-out yükselme + ease-in-out dönüş, yaylı fizik değil keyframe.",
+      "based_on": [
+        "MOT-OBS-012"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "MOT-INF-006",
+      "statement": "SHOT-019 maketi bir 'pose-to-pose' bükülme: kule ~13 karede ease-out ile sağa eğilip tutuyor, top dünyada sabit kalıyor (kule onun etrafında hareket ediyor) → 'kule sağa, o sola' mesajı göreli hareketle veriliyor, salınım yok.",
+      "based_on": [
+        "MOT-OBS-010"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "MOT-INF-007",
+      "statement": "SHOT-009 esnek maket büyüyen genlikli sinüs (P≈1.58 s, ~1.5 döngü, genlik 10°→16°): 'rüzgârda gemi gibi sallanır' vurgusu için genlik kasıtlı büyütülüyor; patronun yüzünün yeşile dönmesi (k474) ikinci (−16.7°) tepeyle çakışıyor.",
+      "based_on": [
+        "MOT-OBS-009"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "MOT-INF-008",
+      "statement": "SHOT-010 yıl tabelalarının kayması bir 2D grafik animasyonu değil, sahnedeki direkli tabelaların kayan ön plan/zemin katmanı ile birlikte hareketi; küre/korkuluk sabit, patron yerinde yürüyor → 'treadmill' benzeri kayan ön plan + sabit arka plan; hareket doğrusal (sabit hız) ve kısa giriş/çıkış rampalı.",
+      "based_on": [
+        "MOT-OBS-014",
+        "MOT-OBS-015"
+      ],
+      "alternatives": [
+        "Küre etrafında orbit yapan kamera (pivot küre derinliğinde) — ön plan kayar, pivot derinliği sabit görünür",
+        "Tabelalar ayrı 2D overlay katmanı (direk tabanlarının zeminle aynı hızda kayması bunu zayıflatıyor)"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "MOT-INF-009",
+      "statement": "Lip-sync fonem düzeyinde değil: anlatıcı dış ses (3. şahıs) olduğundan ağız çoğu shot'ta konuşmaya bağlı değil; alıntı repliklerinde (SHOT-020, SHOT-023) ağız rastgele/döngüsel şekil değiştirme ('flap', ~10/s, 1-3 kare tutuş) ile animasyonlanmış; ses zarfıyla korelasyon zayıf (r≤0.37) ve gecikme tutarsız (-3 vs +5 kare).",
+      "based_on": [
+        "MOT-OBS-017",
+        "MOT-OBS-001"
+      ],
+      "confidence": "inferred_low"
+    },
+    {
+      "id": "MOT-INF-010",
+      "statement": "Idle hareket yok: konuşan karakterlerin kafası/gövdesi kamera dışı salınım göstermiyor (<%1 HU); canlılık hissi yalnız kamera dolly'si, yüz swap'ları ve kol jestleriyle veriliyor.",
+      "based_on": [
+        "MOT-OBS-016",
+        "CAM-RULE-001"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "MOT-INF-011",
+      "statement": "Altyazı pop: lineer ölçek ≈1.09 (medyan)–1.16 (p75) → 1.0, 3 karede ease-out; EDT-CAPPOP-001'in alan oranı 1.30 (lineer ≈1.14) ile tutarlı. Opaklık geçişi yok.",
+      "based_on": [
+        "MOT-OBS-018",
+        "EDT-CAPPOP-001"
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "MOT-INF-ITER5-001",
+      "statement": "Karakter bölgesi enerjisinin büyük kısmı ölçülen rijit/kafa hareketiyle açıklanamıyor; çizgi titremesi veya ifade/ağız/el değişimlerinin zamansal deseni (rastgele mi, çevrimli mi) kare gecikmeli fark analizinde çevrim göstermedi (L=1..8 enerji monoton artıyor), dolayısıyla kayıt/uygulama yalnız genlik düzeyinde yapılabilir.",
+      "based_on": [
+        "MOT-OBS-ITER5-002",
+        "MOT-OBS-ITER5-003"
+      ],
+      "confidence": "inferred_low"
     }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-BEND-001",
-   "type": "model_bend_pose",
-   "function": "SHOT-019 maket kulesinin sağa bükülmesi, topun yerinde kalması",
-   "initial_state": {
-    "tower_top_x": 0.633,
-    "ball_off_axis_x": 0.012
-   },
-   "final_state": {
-    "tower_top_x": 0.729,
-    "ball_off_axis_x": -0.048
-   },
-   "parameters": {
-    "start_frame": {
-     "value": 1137,
-     "confidence": "measured"
+  ],
+  "unknowns": [
+    {
+      "parameter": "Küre salınımının sönüm oranı (ζ)",
+      "reason": "Gözlem penceresi ~2 periyot ve üç farklı kamera kadrajına bölünmüş; genlik birimleri shot'lar arası karşılaştırılamıyor, shot içi sönüm ≈0.",
+      "how_to_resolve": "Tek kadrajda >3 periyot gösteren bir sahne yok; reconstruction'da ζ=0 varsayılan (hypothesis) olarak işaretlenmeli."
     },
-    "end_frame": {
-     "value": 1150,
-     "confidence": "measured"
+    {
+      "parameter": "Küre salınımının dünya birimlerinde genliği (m)",
+      "reason": "Kadraj ölçeği bilinmiyor; sayaç 100 cm diyor ama bu anlatı değeri.",
+      "how_to_resolve": "Kürenin ekran çapı ile genlik oranı: SHOT-013'te genlik ≈0.18 kare gen. / küre çapı ≈0.75 kare gen. — çap birimine çevirip environment_dna ölçeğiyle eşleştir."
     },
-    "hold_until": {
-     "value": 1160,
-     "confidence": "measured"
+    {
+      "parameter": "SHOT-001 kürenin sallanma (sallanıyor) hareketi",
+      "reason": "Hızlı dolly (15 %/s) ve düşük açı nedeniyle bu oturumda ölçülmedi.",
+      "how_to_resolve": "track.py ile 660 TON yazısını k0-92 takip et, dolly ölçeğini CAM-DOLLY-001 ile çıkar."
     },
-    "return": {
-     "value": "yavaş geri dönüş k1160-1169 (0.729→0.710)",
-     "confidence": "measured"
+    {
+      "parameter": "Eklem rotasyonları (omuz/dirsek/diz açıları)",
+      "reason": "Çubuk uzuvlar 0.08 HU kalınlıkta, spline kollar; numpy segmentasyonla açı güvenilir çıkmıyor.",
+      "how_to_resolve": "Anahtar karelerde (k1030-1046 itme, k243-270 kâğıt sallama, k777-825 kement) elle 3 nokta işaretleme veya iskelet uydurma."
     },
-    "easing": {
-     "value": [
-      0.6,
-      0.5,
-      0.3,
-      1.1
-     ],
-     "confidence": "measured",
-     "curve": "cubic-bezier(0.6,0.5,0.3,1.1)"
+    {
+      "parameter": "Ağırlık merkezi (COM) yörüngesi",
+      "reason": "Gövde segmentasyonu (mor PCA) kol/yaka ile kirleniyor; eksen açısı ±4° gürültülü.",
+      "how_to_resolve": "Gövde+kafa maskesi alan-ağırlıklı merkez, tahta temas noktasına göre; daha temiz renk maskesi."
     },
-    "ball_world_x": {
-     "value": 0.634,
-     "confidence": "measured",
-     "unit": "normalize",
-     "range": [
-      0.63,
-      0.638
-     ]
+    {
+      "parameter": "Mühendis ağız lip-sync'i",
+      "reason": "Beyaz baret yüz blobuyla birleşiyor (MOT-OBS-020).",
+      "how_to_resolve": "Baret maskesini (üst %35) dışlayan yüz kırpması ile mouth.py tekrar çalıştır (SHOT-005, 019, 021)."
     },
-    "samples": {
-     "value": [
-      {
-       "frame": 1130,
-       "value": 0.6309,
-       "ball_x": 0.6347,
-       "ball_off_axis_x": 0.0069
-      },
-      {
-       "frame": 1133,
-       "value": 0.6319,
-       "ball_x": 0.6362,
-       "ball_off_axis_x": 0.0046
-      },
-      {
-       "frame": 1136,
-       "value": 0.6332,
-       "ball_x": 0.6358,
-       "ball_off_axis_x": 0.0053
-      },
-      {
-       "frame": 1139,
-       "value": 0.652,
-       "ball_x": 0.6347,
-       "ball_off_axis_x": -0.0052
-      },
-      {
-       "frame": 1142,
-       "value": 0.6816,
-       "ball_x": 0.6321,
-       "ball_off_axis_x": -0.0229
-      },
-      {
-       "frame": 1145,
-       "value": 0.7179,
-       "ball_x": 0.6323,
-       "ball_off_axis_x": -0.0403
-      },
-      {
-       "frame": 1148,
-       "value": 0.7274,
-       "ball_x": 0.6336,
-       "ball_off_axis_x": -0.0447
-      },
-      {
-       "frame": 1151,
-       "value": 0.7284,
-       "ball_x": 0.6333,
-       "ball_off_axis_x": -0.0467
-      },
-      {
-       "frame": 1154,
-       "value": 0.7288,
-       "ball_x": 0.6334,
-       "ball_off_axis_x": -0.0466
-      },
-      {
-       "frame": 1157,
-       "value": 0.7289,
-       "ball_x": 0.6331,
-       "ball_off_axis_x": -0.0475
-      },
-      {
-       "frame": 1160,
-       "value": 0.7262,
-       "ball_x": 0.6325,
-       "ball_off_axis_x": -0.0477
-      },
-      {
-       "frame": 1163,
-       "value": 0.7192,
-       "ball_x": 0.6317,
-       "ball_off_axis_x": -0.0463
-      },
-      {
-       "frame": 1166,
-       "value": 0.7123,
-       "ball_x": 0.6314,
-       "ball_off_axis_x": -0.0444
-      },
-      {
-       "frame": 1169,
-       "value": 0.7099,
-       "ball_x": 0.6308,
-       "ball_off_axis_x": -0.0433
-      }
-     ],
-     "confidence": "measured"
+    {
+      "parameter": "Kement dönüşü (SHOT-014) açısal hızı, kâğıt sallama (SHOT-004), kol kaldırma (SHOT-001) eğrileri",
+      "reason": "Bu oturumda ölçülmedi; ince çizgi nesneler NCC ile takip edilemiyor.",
+      "how_to_resolve": "Kement halkası merkezinin kare kare elle/renk maskesiyle takibi; periyot için FFT."
+    },
+    {
+      "parameter": "SHOT-010 tabela kaymasının mekanizması (katman kaydırma vs. orbit kamera)",
+      "reason": "Küre/korkuluk ≈ sabit, zemin ve tabelalar kayıyor; iki model de açıklıyor.",
+      "how_to_resolve": "Zemin çizgilerinin yakınlaşma noktası değişiyor mu ölç (orbit → değişir, düz kaydırma → değişmez)."
+    },
+    {
+      "parameter": "Ağaç devrilmesi (SHOT-012) ve deprem sarsıntısı (SHOT-007) eğrileri",
+      "reason": "Bu oturumda ölçülmedi.",
+      "how_to_resolve": "track.py ile ağaç tepesi / gri maket üst parçası takibi, fit_easing."
+    },
+    {
+      "parameter": "[it5] Karakter çizgi titremesi (line boil) zamansal deseni",
+      "reason": "Genlik ölçüldü (MOT-BOIL-001) ama desen (periyot, rastgelelik, uzaysal korelasyon) ayrıştırılamadı; rastgele gürültü eklemek oranı sahte şişirir (CLAUDE.md O-2/O-7).",
+      "how_to_resolve": "Tek karakter kırpıntısında konturların köşe noktası bazlı izlenmesi (vektör kontur çıkarma) ve kare gecikmeli otokorelasyon."
     }
-   },
-   "trigger": "anlatı 'Kule sağa' (k1140 civarı)",
-   "dependencies": [
-    "MOT-SEP-001"
-   ],
-   "constraints": [],
-   "time_range": {
-    "start_frame": 1104,
-    "end_frame": 1169,
-    "start_s": 36.8,
-    "end_s": 38.967
-   },
-   "evidence": [
+  ],
+  "components": [
     {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s19_maket.json"
+      "id": "MOT-RULE-001",
+      "type": "animation_rate",
+      "function": "Tüm hareketlerin örnekleme kuralı: on ones (her kare yeni poz); ağız şekilleri 1-3 kare tutulur",
+      "initial_state": "n/a",
+      "final_state": "n/a",
+      "parameters": {
+        "animation_on": {
+          "value": "ones",
+          "confidence": "measured"
+        },
+        "unique_frame_ratio": {
+          "value": 0.9994,
+          "confidence": "measured"
+        },
+        "holds": {
+          "value": 0,
+          "confidence": "measured",
+          "unit": "adet"
+        },
+        "mouth_hold_frames": {
+          "value": 2,
+          "confidence": "measured",
+          "unit": "kare (medyan)",
+          "range": [
+            1,
+            3
+          ]
+        }
+      },
+      "trigger": null,
+      "dependencies": [],
+      "constraints": [
+        "Kamera dolly ayrı katman: CAM-RULE-001"
+      ],
+      "time_range": {
+        "start_frame": 0,
+        "end_frame": 1664,
+        "start_s": 0.0,
+        "end_s": 55.467
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/motion_energy.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/lipsync.json"
+        }
+      ],
+      "confidence": "measured"
     },
     {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s19_bend_fit.json"
+      "id": "MOT-SEP-001",
+      "type": "camera_character_separation",
+      "function": "Kamera hareketini karakter/nesne hareketinden ayırma kuralı",
+      "initial_state": "ekran-uzayı konum = kamera(dolly ölçeği, merkez) ∘ nesne dünya konumu",
+      "final_state": "nesne yerel animasyonu",
+      "parameters": {
+        "camera_layer": {
+          "value": "doğrusal dolly-in ~4.35 %/s, easing yok (CAM-RULE-001)",
+          "confidence": "measured",
+          "curve": "linear"
+        },
+        "character_layer": {
+          "value": "yerel tween'ler: ease-in-out / ease-out / sinüs",
+          "confidence": "measured"
+        },
+        "compensation_method": {
+          "value": "x_rel = (x_nesne - x_statik_ref) / ölçek_statik_ref (track.py NCC + ölçek arama)",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CAM-RULE-001"
+      ],
+      "constraints": [
+        "SHOT-009/010/015/018 kamera ölçümü güvenilmez (camera_dna); bu shot'larda statik referans bandı kullanıldı"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/track.py"
+        },
+        {
+          "source": "component",
+          "ref": "CAM-RULE-001"
+        }
+      ],
+      "confidence": "inferred_high"
     },
     {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001149.png"
+      "id": "MOT-CNT-001",
+      "type": "counter_value_curve",
+      "function": "SAPMA sayacının 34→100 cm sayma eğrisi",
+      "initial_state": {
+        "value_cm": 34,
+        "color": "sarı",
+        "frame": 716
+      },
+      "final_state": {
+        "value_cm": 100,
+        "color": "kırmızı",
+        "frame": 754
+      },
+      "parameters": {
+        "start_value": {
+          "value": 34,
+          "confidence": "measured",
+          "unit": "cm"
+        },
+        "end_value": {
+          "value": 100,
+          "confidence": "measured",
+          "unit": "cm"
+        },
+        "hold_before": {
+          "value": 7,
+          "confidence": "measured",
+          "unit": "kare",
+          "range": [
+            710,
+            716
+          ]
+        },
+        "duration": {
+          "value": 38,
+          "confidence": "measured",
+          "unit": "kare",
+          "range": [
+            716,
+            754
+          ]
+        },
+        "easing": {
+          "value": [
+            0.5,
+            0.3,
+            0.5,
+            0.7
+          ],
+          "confidence": "measured",
+          "curve": "cubic-bezier(0.5,0.3,0.5,0.7)"
+        },
+        "peak_rate": {
+          "value": 3,
+          "confidence": "measured",
+          "unit": "cm/kare",
+          "range": [
+            2,
+            3
+          ]
+        },
+        "color_switch_frame": {
+          "value": 746,
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "color_switch_value": {
+          "value": 91,
+          "confidence": "measured",
+          "unit": "cm"
+        },
+        "samples": {
+          "value": [
+            {
+              "frame": 710,
+              "value": 34
+            },
+            {
+              "frame": 713,
+              "value": 34
+            },
+            {
+              "frame": 716,
+              "value": 34
+            },
+            {
+              "frame": 719,
+              "value": 37
+            },
+            {
+              "frame": 722,
+              "value": 40
+            },
+            {
+              "frame": 725,
+              "value": 45
+            },
+            {
+              "frame": 728,
+              "value": 51
+            },
+            {
+              "frame": 731,
+              "value": 58
+            },
+            {
+              "frame": 734,
+              "value": 65
+            },
+            {
+              "frame": 737,
+              "value": 72
+            },
+            {
+              "frame": 740,
+              "value": 79
+            },
+            {
+              "frame": 743,
+              "value": 85
+            },
+            {
+              "frame": 746,
+              "value": 91
+            },
+            {
+              "frame": 749,
+              "value": 95
+            },
+            {
+              "frame": 752,
+              "value": 98
+            },
+            {
+              "frame": 754,
+              "value": 100
+            },
+            {
+              "frame": 755,
+              "value": 100
+            },
+            {
+              "frame": 758,
+              "value": 100
+            },
+            {
+              "frame": 761,
+              "value": 100
+            },
+            {
+              "frame": 764,
+              "value": 100
+            },
+            {
+              "frame": 767,
+              "value": 100
+            },
+            {
+              "frame": 770,
+              "value": 100
+            },
+            {
+              "frame": 773,
+              "value": 100
+            },
+            {
+              "frame": 776,
+              "value": 100
+            }
+          ],
+          "confidence": "measured",
+          "unit": "[kare, cm]"
+        },
+        "driver": {
+          "value": "top yer değiştirmesi (r=0.993)",
+          "confidence": "inferred_low"
+        }
+      },
+      "trigger": "anlatı 'Yukarıda top tam 1 metre savruluyor' + MOT-OSC-001 tepe (k716)",
+      "dependencies": [
+        "MOT-OSC-001",
+        "EDT-GFX-003"
+      ],
+      "constraints": [
+        "Değer 100'de kenetlenir (k754-776)"
+      ],
+      "time_range": {
+        "start_frame": 710,
+        "end_frame": 776,
+        "start_s": 23.667,
+        "end_s": 25.867
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/counter_values.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/counter_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000711.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000747.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OSC-001",
+      "type": "pendulum_oscillation",
+      "function": "660 tonluk sönümleyici kürenin yatay salınımı (SHOT-013→015, kesimler boyunca faz-sürekli)",
+      "initial_state": {
+        "phase": "sağ tepe",
+        "frame": 716
+      },
+      "final_state": {
+        "phase": "sağ tepe",
+        "frame": 893
+      },
+      "parameters": {
+        "model": {
+          "value": "x(t)=c + A·cos(2π(t−t0)/P), sönümsüz",
+          "confidence": "measured",
+          "curve": "sine"
+        },
+        "period_global": {
+          "value": 88.4,
+          "confidence": "measured",
+          "unit": "kare",
+          "range": [
+            84.4,
+            92.8
+          ]
+        },
+        "period_s": {
+          "value": 2.947,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "extrema_frames": {
+          "value": [
+            716.3,
+            758.5,
+            800.7,
+            846.7,
+            893.1
+          ],
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "amplitude_shot013": {
+          "value": 0.1503,
+          "confidence": "measured",
+          "unit": "kare genişliği (k710 ölçeğinde)"
+        },
+        "amplitude_shot014": {
+          "value": 0.2539,
+          "confidence": "measured",
+          "unit": "kare genişliği"
+        },
+        "amplitude_shot015": {
+          "value": 0.2295,
+          "confidence": "measured",
+          "unit": "kare genişliği"
+        },
+        "fit_r2": {
+          "value": [
+            0.999,
+            0.9994,
+            0.9998
+          ],
+          "confidence": "measured"
+        },
+        "damping_zeta": {
+          "value": 0.0,
+          "confidence": "hypothesis",
+          "range": [
+            0.0,
+            0.01
+          ]
+        },
+        "half_swing_easing": {
+          "value": [
+            0.5,
+            0.1,
+            0.6,
+            0.9
+          ],
+          "confidence": "measured",
+          "curve": "cubic-bezier(0.5,0.1,0.6,0.9)"
+        },
+        "peak_speed_shot013": {
+          "value": 0.0135,
+          "confidence": "measured",
+          "unit": "kare gen./kare (k737-745)"
+        },
+        "vertical_motion": {
+          "value": "yok (|Δy| < 0.01)",
+          "confidence": "measured"
+        },
+        "samples_shot013": {
+          "value": [
+            {
+              "frame": 710,
+              "value": 0.1389
+            },
+            {
+              "frame": 716,
+              "value": 0.1368
+            },
+            {
+              "frame": 722,
+              "value": 0.1199
+            },
+            {
+              "frame": 728,
+              "value": 0.0792
+            },
+            {
+              "frame": 734,
+              "value": 0.0186
+            },
+            {
+              "frame": 740,
+              "value": -0.0598
+            },
+            {
+              "frame": 746,
+              "value": -0.1395
+            },
+            {
+              "frame": 752,
+              "value": -0.1925
+            },
+            {
+              "frame": 758,
+              "value": -0.2125
+            },
+            {
+              "frame": 764,
+              "value": -0.198
+            },
+            {
+              "frame": 770,
+              "value": -0.1524
+            },
+            {
+              "frame": 776,
+              "value": -0.0811
+            }
+          ],
+          "confidence": "measured",
+          "unit": "x_rel (tabelaya göre)"
+        },
+        "samples_shot014": {
+          "value": [
+            {
+              "frame": 777,
+              "value": 0.0
+            },
+            {
+              "frame": 783,
+              "value": 0.0912
+            },
+            {
+              "frame": 789,
+              "value": 0.1727
+            },
+            {
+              "frame": 795,
+              "value": 0.2285
+            },
+            {
+              "frame": 801,
+              "value": 0.2414
+            },
+            {
+              "frame": 807,
+              "value": 0.2254
+            },
+            {
+              "frame": 813,
+              "value": 0.1699
+            },
+            {
+              "frame": 819,
+              "value": 0.0865
+            },
+            {
+              "frame": 825,
+              "value": -0.0115
+            }
+          ],
+          "confidence": "measured",
+          "unit": "x_rel (zemin yazısına göre)"
+        },
+        "samples_shot015": {
+          "value": [
+            {
+              "frame": 830,
+              "value": -0.0691
+            },
+            {
+              "frame": 836,
+              "value": -0.1432
+            },
+            {
+              "frame": 842,
+              "value": -0.1904
+            },
+            {
+              "frame": 848,
+              "value": -0.1978
+            },
+            {
+              "frame": 854,
+              "value": -0.175
+            },
+            {
+              "frame": 860,
+              "value": -0.1122
+            },
+            {
+              "frame": 866,
+              "value": -0.0273
+            },
+            {
+              "frame": 872,
+              "value": 0.0715
+            },
+            {
+              "frame": 878,
+              "value": 0.1603
+            },
+            {
+              "frame": 884,
+              "value": 0.2315
+            },
+            {
+              "frame": 890,
+              "value": 0.2674
+            },
+            {
+              "frame": 896,
+              "value": 0.2674
+            }
+          ],
+          "confidence": "measured",
+          "unit": "x_rel (zemin yazısına göre)"
+        }
+      },
+      "trigger": "anlatı 'tayfun bastırıyor' (SHOT-011) sonrası",
+      "dependencies": [
+        "MOT-SEP-001"
+      ],
+      "constraints": [
+        "Kesimlerde faz korunur",
+        "Board sahnesinde (SHOT-017/018) salınım yok"
+      ],
+      "time_range": {
+        "start_frame": 710,
+        "end_frame": 898,
+        "start_s": 23.667,
+        "end_s": 29.933
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s13_ball.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s13_ball_fit.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s14_ball_fit.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s15_ball_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000714.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000756.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-OSC-002",
+      "type": "model_sway_growing",
+      "function": "SHOT-009 esnek kule maketinin büyüyen genlikli salınımı",
+      "initial_state": {
+        "tilt_deg": 0,
+        "frame": 440
+      },
+      "final_state": {
+        "tilt_deg": 13.2,
+        "frame": 502
+      },
+      "parameters": {
+        "period": {
+          "value": 47.5,
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "period_s": {
+          "value": 1.583,
+          "confidence": "measured",
+          "unit": "s"
+        },
+        "amplitude_start": {
+          "value": 10.285,
+          "confidence": "measured",
+          "unit": "°"
+        },
+        "growth_rate": {
+          "value": 0.009,
+          "confidence": "measured",
+          "unit": "1/kare (pozitif = büyüme)"
+        },
+        "peaks": {
+          "value": [
+            [
+              450,
+              10.4
+            ],
+            [
+              474,
+              -16.7
+            ],
+            [
+              496,
+              15.7
+            ]
+          ],
+          "confidence": "measured",
+          "unit": "[kare, °]"
+        },
+        "pivot": {
+          "value": "taban (taban x ±0.02 sabit)",
+          "confidence": "measured"
+        },
+        "samples": {
+          "value": [
+            {
+              "frame": 440,
+              "value": 0.34,
+              "top_x": 0.4831
+            },
+            {
+              "frame": 444,
+              "value": 5.59,
+              "top_x": 0.5144
+            },
+            {
+              "frame": 448,
+              "value": 9.38,
+              "top_x": 0.5604
+            },
+            {
+              "frame": 452,
+              "value": 10.26,
+              "top_x": 0.5625
+            },
+            {
+              "frame": 456,
+              "value": 5.72,
+              "top_x": 0.5271
+            },
+            {
+              "frame": 460,
+              "value": 1.15,
+              "top_x": 0.475
+            },
+            {
+              "frame": 464,
+              "value": -5.19,
+              "top_x": 0.4301
+            },
+            {
+              "frame": 468,
+              "value": -11.33,
+              "top_x": 0.3819
+            },
+            {
+              "frame": 472,
+              "value": -14.98,
+              "top_x": 0.3639
+            },
+            {
+              "frame": 476,
+              "value": -15.87,
+              "top_x": 0.3688
+            },
+            {
+              "frame": 480,
+              "value": -11.78,
+              "top_x": 0.3931
+            },
+            {
+              "frame": 484,
+              "value": -3.41,
+              "top_x": 0.4382
+            },
+            {
+              "frame": 488,
+              "value": 2.44,
+              "top_x": 0.4993
+            },
+            {
+              "frame": 492,
+              "value": 9.99,
+              "top_x": 0.5449
+            },
+            {
+              "frame": 496,
+              "value": 15.69,
+              "top_x": 0.5771
+            },
+            {
+              "frame": 500,
+              "value": 14.71,
+              "top_x": 0.5799
+            }
+          ],
+          "confidence": "measured",
+          "unit": "° (+ = üst sağa)"
+        }
+      },
+      "trigger": "anlatı 'esnek yapsan rüzgârda...'",
+      "dependencies": [
+        "MOT-SEP-001"
+      ],
+      "constraints": [
+        "Üst bantta yeşilleşen yüz ölçümü k474 civarı hafif kirletebilir"
+      ],
+      "time_range": {
+        "start_frame": 440,
+        "end_frame": 503,
+        "start_s": 14.667,
+        "end_s": 16.767
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s09_sway.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s09_sway_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000474.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-BEND-001",
+      "type": "model_bend_pose",
+      "function": "SHOT-019 maket kulesinin sağa bükülmesi, topun yerinde kalması",
+      "initial_state": {
+        "tower_top_x": 0.633,
+        "ball_off_axis_x": 0.012
+      },
+      "final_state": {
+        "tower_top_x": 0.729,
+        "ball_off_axis_x": -0.048
+      },
+      "parameters": {
+        "start_frame": {
+          "value": 1137,
+          "confidence": "measured"
+        },
+        "end_frame": {
+          "value": 1150,
+          "confidence": "measured"
+        },
+        "hold_until": {
+          "value": 1160,
+          "confidence": "measured"
+        },
+        "return": {
+          "value": "yavaş geri dönüş k1160-1169 (0.729→0.710)",
+          "confidence": "measured"
+        },
+        "easing": {
+          "value": [
+            0.6,
+            0.5,
+            0.3,
+            1.1
+          ],
+          "confidence": "measured",
+          "curve": "cubic-bezier(0.6,0.5,0.3,1.1)"
+        },
+        "ball_world_x": {
+          "value": 0.634,
+          "confidence": "measured",
+          "unit": "normalize",
+          "range": [
+            0.63,
+            0.638
+          ]
+        },
+        "samples": {
+          "value": [
+            {
+              "frame": 1130,
+              "value": 0.6309,
+              "ball_x": 0.6347,
+              "ball_off_axis_x": 0.0069
+            },
+            {
+              "frame": 1133,
+              "value": 0.6319,
+              "ball_x": 0.6362,
+              "ball_off_axis_x": 0.0046
+            },
+            {
+              "frame": 1136,
+              "value": 0.6332,
+              "ball_x": 0.6358,
+              "ball_off_axis_x": 0.0053
+            },
+            {
+              "frame": 1139,
+              "value": 0.652,
+              "ball_x": 0.6347,
+              "ball_off_axis_x": -0.0052
+            },
+            {
+              "frame": 1142,
+              "value": 0.6816,
+              "ball_x": 0.6321,
+              "ball_off_axis_x": -0.0229
+            },
+            {
+              "frame": 1145,
+              "value": 0.7179,
+              "ball_x": 0.6323,
+              "ball_off_axis_x": -0.0403
+            },
+            {
+              "frame": 1148,
+              "value": 0.7274,
+              "ball_x": 0.6336,
+              "ball_off_axis_x": -0.0447
+            },
+            {
+              "frame": 1151,
+              "value": 0.7284,
+              "ball_x": 0.6333,
+              "ball_off_axis_x": -0.0467
+            },
+            {
+              "frame": 1154,
+              "value": 0.7288,
+              "ball_x": 0.6334,
+              "ball_off_axis_x": -0.0466
+            },
+            {
+              "frame": 1157,
+              "value": 0.7289,
+              "ball_x": 0.6331,
+              "ball_off_axis_x": -0.0475
+            },
+            {
+              "frame": 1160,
+              "value": 0.7262,
+              "ball_x": 0.6325,
+              "ball_off_axis_x": -0.0477
+            },
+            {
+              "frame": 1163,
+              "value": 0.7192,
+              "ball_x": 0.6317,
+              "ball_off_axis_x": -0.0463
+            },
+            {
+              "frame": 1166,
+              "value": 0.7123,
+              "ball_x": 0.6314,
+              "ball_off_axis_x": -0.0444
+            },
+            {
+              "frame": 1169,
+              "value": 0.7099,
+              "ball_x": 0.6308,
+              "ball_off_axis_x": -0.0433
+            }
+          ],
+          "confidence": "measured"
+        }
+      },
+      "trigger": "anlatı 'Kule sağa' (k1140 civarı)",
+      "dependencies": [
+        "MOT-SEP-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1104,
+        "end_frame": 1169,
+        "start_s": 36.8,
+        "end_s": 38.967
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s19_maket.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s19_bend_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001149.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-STEP-001",
+      "type": "step_onto_board",
+      "function": "Patronun denge tahtasına çıkışı (SHOT-017)",
+      "initial_state": {
+        "head": [
+          0.239,
+          0.443
+        ]
+      },
+      "final_state": {
+        "head": [
+          0.32,
+          0.378
+        ]
+      },
+      "parameters": {
+        "duration": {
+          "value": 20,
+          "confidence": "measured",
+          "unit": "kare",
+          "range": [
+            975,
+            995
+          ]
+        },
+        "easing": {
+          "value": [
+            0.2,
+            0.1,
+            0.6,
+            1.1
+          ],
+          "confidence": "measured",
+          "curve": "ease-out"
+        },
+        "samples": {
+          "value": [
+            {
+              "frame": 963,
+              "value": 0.2396,
+              "head_y": 0.443
+            },
+            {
+              "frame": 966,
+              "value": 0.2394,
+              "head_y": 0.443
+            },
+            {
+              "frame": 969,
+              "value": 0.2387,
+              "head_y": 0.4434
+            },
+            {
+              "frame": 972,
+              "value": 0.239,
+              "head_y": 0.4429
+            },
+            {
+              "frame": 975,
+              "value": 0.246,
+              "head_y": 0.4383
+            },
+            {
+              "frame": 978,
+              "value": 0.2589,
+              "head_y": 0.4302
+            },
+            {
+              "frame": 981,
+              "value": 0.2755,
+              "head_y": 0.4195
+            },
+            {
+              "frame": 984,
+              "value": 0.2906,
+              "head_y": 0.4071
+            },
+            {
+              "frame": 987,
+              "value": 0.3044,
+              "head_y": 0.3947
+            },
+            {
+              "frame": 990,
+              "value": 0.3147,
+              "head_y": 0.3853
+            },
+            {
+              "frame": 993,
+              "value": 0.3201,
+              "head_y": 0.3794
+            },
+            {
+              "frame": 996,
+              "value": 0.3193,
+              "head_y": 0.3777
+            }
+          ],
+          "confidence": "measured"
+        }
+      },
+      "trigger": "anlatı 'patronu denge tahtasına çıkarıp'",
+      "dependencies": [
+        "MOT-SEP-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 975,
+        "end_frame": 995,
+        "start_s": 32.5,
+        "end_s": 33.167
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s17_lean.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s17_step_fit.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-PUSH-001",
+      "type": "push_action",
+      "function": "Mühendisin patronu hafifçe itmesi (SHOT-017)",
+      "initial_state": "mühendis kolu bükük (k1024-1029)",
+      "final_state": "tahta +10.7°, mühendis sağa çekilmiş (k1046)",
+      "parameters": {
+        "arm_extend_frames": {
+          "value": [
+            1030,
+            1031
+          ],
+          "confidence": "observed",
+          "unit": "kare"
+        },
+        "contact_frames": {
+          "value": [
+            1032,
+            1039
+          ],
+          "confidence": "observed",
+          "unit": "kare"
+        },
+        "anticipation": {
+          "value": "yok (geri çekme gözlenmedi)",
+          "confidence": "observed"
+        },
+        "board_response_start": {
+          "value": 1036,
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "board_angle_at_cut": {
+          "value": 10.66,
+          "confidence": "measured",
+          "unit": "°"
+        },
+        "patron_head_shift": {
+          "value": -0.032,
+          "confidence": "measured",
+          "unit": "kare gen. (k1035-1046)"
+        },
+        "engineer_follow_through": {
+          "value": 0.11,
+          "confidence": "measured",
+          "unit": "kare gen. sağa (k1040-1046)"
+        },
+        "samples": {
+          "value": [
+            {
+              "frame": 1024,
+              "value": 0.77,
+              "eng_cx": 0.6917
+            },
+            {
+              "frame": 1026,
+              "value": 0.79,
+              "eng_cx": 0.6924
+            },
+            {
+              "frame": 1028,
+              "value": 1.63,
+              "eng_cx": 0.6946
+            },
+            {
+              "frame": 1030,
+              "value": 1.07,
+              "eng_cx": 0.6953
+            },
+            {
+              "frame": 1032,
+              "value": 0.38,
+              "eng_cx": 0.693
+            },
+            {
+              "frame": 1034,
+              "value": 0.84,
+              "eng_cx": 0.6883
+            },
+            {
+              "frame": 1036,
+              "value": 1.54,
+              "eng_cx": 0.6869
+            },
+            {
+              "frame": 1038,
+              "value": 2.92,
+              "eng_cx": 0.6891
+            },
+            {
+              "frame": 1040,
+              "value": 5.38,
+              "eng_cx": 0.6945
+            },
+            {
+              "frame": 1042,
+              "value": 7.25,
+              "eng_cx": 0.7287
+            },
+            {
+              "frame": 1044,
+              "value": 9.54,
+              "eng_cx": 0.7748
+            },
+            {
+              "frame": 1046,
+              "value": 10.66,
+              "eng_cx": 0.8038
+            }
+          ],
+          "confidence": "measured",
+          "unit": "°"
+        }
+      },
+      "trigger": "anlatı 'hafifçe itiyor' (k1031 'itiyor')",
+      "dependencies": [
+        "MOT-STEP-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1024,
+        "end_frame": 1046,
+        "start_s": 34.133,
+        "end_s": 34.867
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s17_board.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001029.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001035.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001044.png"
+        }
+      ],
+      "confidence": "observed"
+    },
+    {
+      "id": "MOT-BAL-001",
+      "type": "balance_board_tilt",
+      "function": "Denge tahtasının eğilip sönümlenmesi (SHOT-018)",
+      "initial_state": {
+        "angle_deg": 13.5,
+        "frame": 1047
+      },
+      "final_state": {
+        "angle_deg": 3.3,
+        "frame": 1097
+      },
+      "parameters": {
+        "peak_angle": {
+          "value": 24.3,
+          "confidence": "measured",
+          "unit": "°"
+        },
+        "peak_frame": {
+          "value": 1061,
+          "confidence": "measured"
+        },
+        "rise_easing": {
+          "value": [
+            0.6,
+            0.5,
+            0.1,
+            0.7
+          ],
+          "confidence": "measured",
+          "curve": "ease-out"
+        },
+        "fall_easing": {
+          "value": [
+            0.5,
+            0.1,
+            0.5,
+            0.7
+          ],
+          "confidence": "measured",
+          "curve": "ease-in-out"
+        },
+        "overshoot": {
+          "value": false,
+          "confidence": "measured"
+        },
+        "samples": {
+          "value": [
+            {
+              "frame": 1047,
+              "value": 13.49
+            },
+            {
+              "frame": 1050,
+              "value": 16.06
+            },
+            {
+              "frame": 1053,
+              "value": 20.54
+            },
+            {
+              "frame": 1056,
+              "value": 22.34
+            },
+            {
+              "frame": 1059,
+              "value": 24.08
+            },
+            {
+              "frame": 1062,
+              "value": 24.11
+            },
+            {
+              "frame": 1065,
+              "value": 23.23
+            },
+            {
+              "frame": 1068,
+              "value": 22.47
+            },
+            {
+              "frame": 1071,
+              "value": 21.07
+            },
+            {
+              "frame": 1074,
+              "value": 19.15
+            },
+            {
+              "frame": 1077,
+              "value": 16.94
+            },
+            {
+              "frame": 1080,
+              "value": 14.76
+            },
+            {
+              "frame": 1083,
+              "value": 11.75
+            },
+            {
+              "frame": 1086,
+              "value": 9.44
+            },
+            {
+              "frame": 1089,
+              "value": 7.13
+            },
+            {
+              "frame": 1092,
+              "value": 5.59
+            },
+            {
+              "frame": 1095,
+              "value": 3.71
+            },
+            {
+              "frame": 1098,
+              "value": 2.99
+            },
+            {
+              "frame": 1101,
+              "value": 3.48
+            }
+          ],
+          "confidence": "measured",
+          "unit": "° (+ = sağ uç aşağı)"
+        }
+      },
+      "trigger": "MOT-PUSH-001",
+      "dependencies": [
+        "MOT-PUSH-001"
+      ],
+      "constraints": [
+        "Kesim (k1047) boyunca açı sürekli: k1046 10.7° → k1047 13.5°"
+      ],
+      "time_range": {
+        "start_frame": 1047,
+        "end_frame": 1103,
+        "start_s": 34.9,
+        "end_s": 36.767
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s18_board.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001059.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-LEAN-001",
+      "type": "counter_lean",
+      "function": "Patronun tahtaya zıt yöne eğilmesi ('öbür yana yatıyor')",
+      "initial_state": {
+        "lean_deg": -1.3
+      },
+      "final_state": {
+        "lean_deg": -4.2
+      },
+      "parameters": {
+        "peak_lean": {
+          "value": -7.1,
+          "confidence": "measured",
+          "unit": "° (− = sola, tahta eğimine zıt)"
+        },
+        "peak_frame": {
+          "value": 1070,
+          "confidence": "measured"
+        },
+        "lag_after_board_peak": {
+          "value": 9,
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "anticipation": {
+          "value": "olası ~+0.9° ters kıpırdama k1053",
+          "confidence": "inferred_low"
+        },
+        "easing": {
+          "value": [
+            0.5,
+            -0.3,
+            0.6,
+            1.1
+          ],
+          "confidence": "measured",
+          "curve": "cubic-bezier(0.5,-0.3,0.6,1.1)"
+        },
+        "arms": {
+          "value": "kollar açık, dengelemek için yana",
+          "confidence": "observed"
+        },
+        "samples": {
+          "value": [
+            {
+              "frame": 1047,
+              "value": -1.31
+            },
+            {
+              "frame": 1050,
+              "value": -0.88
+            },
+            {
+              "frame": 1053,
+              "value": -0.43
+            },
+            {
+              "frame": 1056,
+              "value": -1.18
+            },
+            {
+              "frame": 1059,
+              "value": -2.51
+            },
+            {
+              "frame": 1062,
+              "value": -4.32
+            },
+            {
+              "frame": 1065,
+              "value": -6.03
+            },
+            {
+              "frame": 1068,
+              "value": -7.01
+            },
+            {
+              "frame": 1071,
+              "value": -7.08
+            },
+            {
+              "frame": 1074,
+              "value": -6.94
+            },
+            {
+              "frame": 1077,
+              "value": -6.66
+            },
+            {
+              "frame": 1080,
+              "value": -6.05
+            },
+            {
+              "frame": 1083,
+              "value": -5.05
+            },
+            {
+              "frame": 1086,
+              "value": -4.24
+            },
+            {
+              "frame": 1089,
+              "value": -3.56
+            },
+            {
+              "frame": 1092,
+              "value": -3.48
+            },
+            {
+              "frame": 1095,
+              "value": -3.73
+            },
+            {
+              "frame": 1098,
+              "value": -4.07
+            },
+            {
+              "frame": 1101,
+              "value": -4.21
+            }
+          ],
+          "confidence": "measured",
+          "unit": "°"
+        }
+      },
+      "trigger": "MOT-BAL-001",
+      "dependencies": [
+        "MOT-BAL-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 1047,
+        "end_frame": 1103,
+        "start_s": 34.9,
+        "end_s": 36.767
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s18_lean.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s18_lean_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001071.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-TRAJ-001",
+      "type": "year_chip_scroll",
+      "function": "SHOT-010 yıl tabelalarının sağdan sola kayması (2004→2015)",
+      "initial_state": {
+        "visible": [
+          "2004",
+          "2007"
+        ]
+      },
+      "final_state": {
+        "visible": [
+          "2013",
+          "2015"
+        ]
+      },
+      "parameters": {
+        "direction": {
+          "value": "sağdan sola (−x)",
+          "confidence": "measured"
+        },
+        "speed": {
+          "value": -11.62,
+          "confidence": "measured",
+          "unit": "px/kare @720",
+          "range": [
+            -12.03,
+            -11.16
+          ]
+        },
+        "speed_norm": {
+          "value": -0.484,
+          "confidence": "measured",
+          "unit": "kare gen./s"
+        },
+        "total_travel": {
+          "value": -1139,
+          "confidence": "measured",
+          "unit": "px @720"
+        },
+        "ramp_in": {
+          "value": [
+            505,
+            511
+          ],
+          "confidence": "measured",
+          "unit": "kare (6→11 px)"
+        },
+        "ramp_out": {
+          "value": [
+            600,
+            604
+          ],
+          "confidence": "measured",
+          "unit": "kare (11→7 px)"
+        },
+        "easing": {
+          "value": "linear",
+          "confidence": "measured",
+          "curve": "linear"
+        },
+        "background_band_speed": {
+          "value": -0.37,
+          "confidence": "measured",
+          "unit": "px/kare (küre/korkuluk)"
+        },
+        "samples": {
+          "value": [
+            {
+              "frame": 504,
+              "value": 0.0
+            },
+            {
+              "frame": 514,
+              "value": -97.1
+            },
+            {
+              "frame": 524,
+              "value": -214.2
+            },
+            {
+              "frame": 534,
+              "value": -331.2
+            },
+            {
+              "frame": 544,
+              "value": -447.8
+            },
+            {
+              "frame": 554,
+              "value": -564.0
+            },
+            {
+              "frame": 564,
+              "value": -681.5
+            },
+            {
+              "frame": 574,
+              "value": -797.2
+            },
+            {
+              "frame": 584,
+              "value": -913.6
+            },
+            {
+              "frame": 594,
+              "value": -1032.4
+            },
+            {
+              "frame": 604,
+              "value": -1138.8
+            }
+          ],
+          "confidence": "measured",
+          "unit": "kümülatif px"
+        }
+      },
+      "trigger": "anlatı 'Patron 11 yıl boyunca...'",
+      "dependencies": [
+        "EDT-GFX-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.133
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s10_chips.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s10_rail.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s10_chips_fit.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000504.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000570.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-CYC-001",
+      "type": "tiptoe_walk_cycle",
+      "function": "SHOT-010 patron parmak ucu yürüyüş döngüsü (yerinde)",
+      "initial_state": "el ağızda, sol bacak önde",
+      "final_state": "aynı döngü",
+      "parameters": {
+        "step_period": {
+          "value": 7.8,
+          "confidence": "measured",
+          "unit": "kare",
+          "range": [
+            7,
+            8
+          ]
+        },
+        "cadence": {
+          "value": 3.85,
+          "confidence": "measured",
+          "unit": "adım/s"
+        },
+        "head_dip_amplitude": {
+          "value": 0.01,
+          "confidence": "measured",
+          "unit": "kare yüksekliği"
+        },
+        "screen_drift": {
+          "value": 0.0044,
+          "confidence": "measured",
+          "unit": "kare gen./s"
+        },
+        "dip_frames": {
+          "value": [
+            521,
+            529,
+            537,
+            544,
+            552,
+            560,
+            568,
+            576,
+            583,
+            591,
+            599
+          ],
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "MOT-TRAJ-001"
+      ],
+      "constraints": [],
+      "time_range": {
+        "start_frame": 504,
+        "end_frame": 604,
+        "start_s": 16.8,
+        "end_s": 20.133
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s10_head.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000519.png"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_000528.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-IDLE-001",
+      "type": "talking_idle",
+      "function": "Konuşan karakter idle hareketi (kafa/gövde salınımı)",
+      "initial_state": "nötr duruş",
+      "final_state": "nötr duruş",
+      "parameters": {
+        "head_sway_std": {
+          "value": 0.005,
+          "confidence": "measured",
+          "unit": "kafa genişliği",
+          "range": [
+            0.002,
+            0.0075
+          ]
+        },
+        "idle_frequency": {
+          "value": "yok (tepe yok)",
+          "confidence": "measured"
+        },
+        "note": {
+          "value": "ölçülebilir idle yok; kafa kamera dışında sabit",
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "MOT-SEP-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/lipsync.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001320.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-LIP-001",
+      "type": "mouth_flap",
+      "function": "Alıntı repliklerinde ağız açma-kapama (lip-flap)",
+      "initial_state": "ağız kapalı",
+      "final_state": "ağız kapalı",
+      "parameters": {
+        "mouth_change_rate": {
+          "value": 10.4,
+          "confidence": "measured",
+          "unit": "1/s",
+          "range": [
+            10.0,
+            10.8
+          ]
+        },
+        "mouth_hold": {
+          "value": 2,
+          "confidence": "measured",
+          "unit": "kare (medyan)",
+          "range": [
+            1,
+            3
+          ]
+        },
+        "audio_corr": {
+          "value": [
+            0.332,
+            0.37
+          ],
+          "confidence": "measured",
+          "unit": "Pearson (SHOT-023, SHOT-020)"
+        },
+        "lag": {
+          "value": [
+            -3,
+            5
+          ],
+          "confidence": "measured",
+          "unit": "kare (tutarsız)"
+        },
+        "phoneme_sync": {
+          "value": false,
+          "confidence": "inferred_low"
+        },
+        "samples_shot023": {
+          "value": [
+            {
+              "frame": 1305,
+              "value": 0.2186
+            },
+            {
+              "frame": 1307,
+              "value": 0.2164
+            },
+            {
+              "frame": 1309,
+              "value": 0.1953
+            },
+            {
+              "frame": 1311,
+              "value": 0.4554
+            },
+            {
+              "frame": 1313,
+              "value": 0.2702
+            },
+            {
+              "frame": 1315,
+              "value": 0.2531
+            },
+            {
+              "frame": 1317,
+              "value": 0.1922
+            },
+            {
+              "frame": 1319,
+              "value": 0.1868
+            },
+            {
+              "frame": 1321,
+              "value": 0.3497
+            },
+            {
+              "frame": 1323,
+              "value": 0.3012
+            },
+            {
+              "frame": 1325,
+              "value": 0.4543
+            },
+            {
+              "frame": 1327,
+              "value": 0.2426
+            },
+            {
+              "frame": 1329,
+              "value": 0.442
+            },
+            {
+              "frame": 1331,
+              "value": 0.5179
+            },
+            {
+              "frame": 1333,
+              "value": 0.2625
+            },
+            {
+              "frame": 1335,
+              "value": 0.1972
+            },
+            {
+              "frame": 1337,
+              "value": 0.3388
+            },
+            {
+              "frame": 1339,
+              "value": 0.3061
+            },
+            {
+              "frame": 1341,
+              "value": 0.1842
+            },
+            {
+              "frame": 1343,
+              "value": 0.3457
+            },
+            {
+              "frame": 1345,
+              "value": 0.2585
+            },
+            {
+              "frame": 1347,
+              "value": 0.208
+            },
+            {
+              "frame": 1349,
+              "value": 0.1956
+            },
+            {
+              "frame": 1351,
+              "value": 0.2934
+            },
+            {
+              "frame": 1353,
+              "value": 0.4909
+            },
+            {
+              "frame": 1355,
+              "value": 0.2286
+            },
+            {
+              "frame": 1357,
+              "value": 0.4427
+            },
+            {
+              "frame": 1359,
+              "value": 0.3429
+            },
+            {
+              "frame": 1361,
+              "value": 0.259
+            },
+            {
+              "frame": 1363,
+              "value": 0.3468
+            },
+            {
+              "frame": 1365,
+              "value": 0.2045
+            },
+            {
+              "frame": 1367,
+              "value": 0.2998
+            },
+            {
+              "frame": 1369,
+              "value": 0.2765
+            },
+            {
+              "frame": 1371,
+              "value": 0.3794
+            },
+            {
+              "frame": 1373,
+              "value": 0.2481
+            },
+            {
+              "frame": 1375,
+              "value": 0.297
+            },
+            {
+              "frame": 1377,
+              "value": 0.2032
+            },
+            {
+              "frame": 1379,
+              "value": 0.1857
+            },
+            {
+              "frame": 1381,
+              "value": 0.1862
+            }
+          ],
+          "confidence": "measured",
+          "unit": "ağız koyu piksel oranı"
+        }
+      },
+      "trigger": "alıntı repliği aktif (kelime aralığı)",
+      "dependencies": [
+        "MOT-RULE-001"
+      ],
+      "constraints": [
+        "Anlatıcı (dış ses) cümlelerinde ağız konuşmaya bağlı değil"
+      ],
+      "time_range": {
+        "start_frame": 1170,
+        "end_frame": 1382,
+        "start_s": 39.0,
+        "end_s": 46.067
+      },
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/lipsync.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s23_mouth.json"
+        },
+        {
+          "source": "frame",
+          "ref": "analysis/frames/all/f_001311.png"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-POP-001",
+      "type": "caption_pop_scale",
+      "function": "Altyazı kelimesi giriş ölçek eğrisi",
+      "initial_state": {
+        "scale": 1.09
+      },
+      "final_state": {
+        "scale": 1.0
+      },
+      "parameters": {
+        "first_frame_scale_median": {
+          "value": 1.089,
+          "confidence": "measured"
+        },
+        "first_frame_scale_p75": {
+          "value": 1.16,
+          "confidence": "measured"
+        },
+        "duration": {
+          "value": 3,
+          "confidence": "measured",
+          "unit": "kare"
+        },
+        "curve_median": {
+          "value": [
+            1.089,
+            1.033,
+            1.025,
+            1.0,
+            1.0
+          ],
+          "confidence": "measured",
+          "unit": "ölçek/kare"
+        },
+        "curve_p75": {
+          "value": [
+            1.16,
+            1.11,
+            1.058,
+            1.008,
+            1.0
+          ],
+          "confidence": "measured",
+          "unit": "ölçek/kare"
+        },
+        "easing": {
+          "value": [
+            0.6,
+            0.7,
+            0.9,
+            1.3
+          ],
+          "confidence": "measured",
+          "curve": "ease-out"
+        },
+        "opacity": {
+          "value": "fade yok",
+          "confidence": "observed"
+        }
+      },
+      "trigger": "kelime start_s − ~2 kare (EDT-CAPTIME-001)",
+      "dependencies": [
+        "EDT-CAPPOP-001",
+        "EDT-CAPTIME-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/cappop.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/cappop_fit_p75.json"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-TRANS-001",
+      "type": "motion_across_cuts",
+      "function": "Hareketlerin kesimler arası geçişi",
+      "initial_state": "shot sonu poz",
+      "final_state": "sonraki shot başlangıç pozu",
+      "parameters": {
+        "ball_phase_continuity": {
+          "value": true,
+          "confidence": "measured"
+        },
+        "board_angle_continuity": {
+          "value": "k1046 10.7° → k1047 13.5° (yeni açıdan devam)",
+          "confidence": "measured"
+        },
+        "counter_continuity": {
+          "value": "sayaç sadece SHOT-013'te",
+          "confidence": "observed"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "MOT-OSC-001",
+        "MOT-BAL-001"
+      ],
+      "constraints": [
+        "Kesim hareketi sıfırlamaz; aksiyon shot'lar arasında süreklidir (match on action)"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s14_ball.json"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/mot/data/s18_board.json"
+        }
+      ],
+      "confidence": "inferred_high"
+    },
+    {
+      "id": "MOT-CHRC-001",
+      "type": "character_rigid_curves",
+      "function": "Rol başına ölçülen rijit hareket eğrileri (kamera çıkarılmış; kümülatif konum, 31 kare hareketli ortalama çıkarılmış band; iter4 eylem pencerelerinde kapalı)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "per_shot_per_role_std": {
+          "value": {
+            "SHOT-001": {
+              "patron": {
+                "valid_frac": 0.989,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.652,
+                "hp_std_dy_pctH": 0.15,
+                "hp_std_rot_deg": 0.475,
+                "hp_std_scale_pct": 0.49
+              }
+            },
+            "SHOT-002": {
+              "muhendis": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.07,
+                "hp_std_dy_pctH": 0.031,
+                "hp_std_rot_deg": 0.056,
+                "hp_std_scale_pct": 0.138
+              }
+            },
+            "SHOT-004": {
+              "patron": {
+                "valid_frac": 0.851,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.078,
+                "hp_std_dy_pctH": 0.027,
+                "hp_std_rot_deg": 0.046,
+                "hp_std_scale_pct": 0.167
+              },
+              "muhendis": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.037,
+                "hp_std_dy_pctH": 0.018,
+                "hp_std_rot_deg": 0.024,
+                "hp_std_scale_pct": 0.071
+              }
+            },
+            "SHOT-005": {
+              "muhendis": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.031,
+                "hp_std_dy_pctH": 0.032,
+                "hp_std_rot_deg": 0.027,
+                "hp_std_scale_pct": 0.182
+              }
+            },
+            "SHOT-007": {
+              "muhendis": {
+                "valid_frac": 0.963,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.026,
+                "hp_std_dy_pctH": 0.027,
+                "hp_std_rot_deg": 0.043,
+                "hp_std_scale_pct": 0.103
+              }
+            },
+            "SHOT-008": {
+              "muhendis": {
+                "valid_frac": 0.909,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.029,
+                "hp_std_dy_pctH": 0.033,
+                "hp_std_rot_deg": 0.075,
+                "hp_std_scale_pct": 0.107
+              }
+            },
+            "SHOT-009": {
+              "patron": {
+                "valid_frac": 0.662,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.666,
+                "hp_std_dy_pctH": 0.039,
+                "hp_std_rot_deg": 1.089,
+                "hp_std_scale_pct": 0.369
+              }
+            },
+            "SHOT-010": {
+              "patron": {
+                "valid_frac": 0.46,
+                "gate_open_frac": 0.0,
+                "hp_std_dx_pctW": 0.0,
+                "hp_std_dy_pctH": 0.0,
+                "hp_std_rot_deg": 0.0,
+                "hp_std_scale_pct": 0.0
+              }
+            },
+            "SHOT-013": {
+              "patron": {
+                "valid_frac": 0.955,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.886,
+                "hp_std_dy_pctH": 0.045,
+                "hp_std_rot_deg": 0.127,
+                "hp_std_scale_pct": 0.148
+              }
+            },
+            "SHOT-014": {
+              "isci": {
+                "valid_frac": 0.923,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.988,
+                "hp_std_dy_pctH": 0.056,
+                "hp_std_rot_deg": 0.348,
+                "hp_std_scale_pct": 0.133
+              },
+              "patron": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.984,
+                "hp_std_dy_pctH": 0.057,
+                "hp_std_rot_deg": 0.329,
+                "hp_std_scale_pct": 0.15
+              }
+            },
+            "SHOT-015": {
+              "patron": {
+                "valid_frac": 0.779,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.742,
+                "hp_std_dy_pctH": 0.044,
+                "hp_std_rot_deg": 0.397,
+                "hp_std_scale_pct": 0.162
+              },
+              "muhendis": {
+                "valid_frac": 0.721,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.728,
+                "hp_std_dy_pctH": 0.063,
+                "hp_std_rot_deg": 0.393,
+                "hp_std_scale_pct": 0.174
+              },
+              "isci": {
+                "valid_frac": 0.559,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.359,
+                "hp_std_dy_pctH": 0.099,
+                "hp_std_rot_deg": 0.162,
+                "hp_std_scale_pct": 0.308
+              }
+            },
+            "SHOT-016": {
+              "turist_teal": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.016,
+                "hp_std_dy_pctH": 0.023,
+                "hp_std_rot_deg": 0.047,
+                "hp_std_scale_pct": 0.209
+              },
+              "turist_green": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.017,
+                "hp_std_dy_pctH": 0.028,
+                "hp_std_rot_deg": 0.088,
+                "hp_std_scale_pct": 0.369
+              }
+            },
+            "SHOT-017": {
+              "patron": {
+                "valid_frac": 0.738,
+                "gate_open_frac": 0.0,
+                "hp_std_dx_pctW": 0.0,
+                "hp_std_dy_pctH": 0.0,
+                "hp_std_rot_deg": 0.0,
+                "hp_std_scale_pct": 0.0
+              },
+              "muhendis": {
+                "valid_frac": 0.869,
+                "gate_open_frac": 0.729,
+                "hp_std_dx_pctW": 0.033,
+                "hp_std_dy_pctH": 0.026,
+                "hp_std_rot_deg": 0.017,
+                "hp_std_scale_pct": 0.053
+              }
+            },
+            "SHOT-018": {
+              "patron": {
+                "valid_frac": 0.929,
+                "gate_open_frac": 0.0,
+                "hp_std_dx_pctW": 0.0,
+                "hp_std_dy_pctH": 0.0,
+                "hp_std_rot_deg": 0.0,
+                "hp_std_scale_pct": 0.0
+              }
+            },
+            "SHOT-019": {
+              "muhendis": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.143,
+                "hp_std_dy_pctH": 0.038,
+                "hp_std_rot_deg": 0.313,
+                "hp_std_scale_pct": 0.162
+              }
+            },
+            "SHOT-020": {
+              "patron": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.013,
+                "hp_std_dy_pctH": 0.035,
+                "hp_std_rot_deg": 0.036,
+                "hp_std_scale_pct": 0.137
+              }
+            },
+            "SHOT-021": {
+              "muhendis": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.072,
+                "hp_std_dy_pctH": 0.038,
+                "hp_std_rot_deg": 0.131,
+                "hp_std_scale_pct": 0.168
+              }
+            },
+            "SHOT-022": {
+              "turist_teal": {
+                "valid_frac": 0.864,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.467,
+                "hp_std_dy_pctH": 0.041,
+                "hp_std_rot_deg": 0.586,
+                "hp_std_scale_pct": 0.179
+              },
+              "turist_pink": {
+                "valid_frac": 0.773,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.394,
+                "hp_std_dy_pctH": 0.04,
+                "hp_std_rot_deg": 0.752,
+                "hp_std_scale_pct": 0.242
+              },
+              "turist_green": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.572,
+                "hp_std_dy_pctH": 0.043,
+                "hp_std_rot_deg": 1.481,
+                "hp_std_scale_pct": 0.288
+              },
+              "turist_orange": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.947,
+                "hp_std_dy_pctH": 0.029,
+                "hp_std_rot_deg": 2.094,
+                "hp_std_scale_pct": 0.427
+              }
+            },
+            "SHOT-023": {
+              "patron": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.02,
+                "hp_std_dy_pctH": 0.027,
+                "hp_std_rot_deg": 0.063,
+                "hp_std_scale_pct": 0.076
+              }
+            },
+            "SHOT-024": {
+              "patron": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.068,
+                "hp_std_dy_pctH": 0.023,
+                "hp_std_rot_deg": 0.065,
+                "hp_std_scale_pct": 0.405
+              },
+              "turist_yellow": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.153,
+                "hp_std_dy_pctH": 0.026,
+                "hp_std_rot_deg": 0.128,
+                "hp_std_scale_pct": 0.37
+              },
+              "turist_teal": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.216,
+                "hp_std_dy_pctH": 0.034,
+                "hp_std_rot_deg": 0.136,
+                "hp_std_scale_pct": 0.278
+              }
+            },
+            "SHOT-025": {
+              "turist_teal": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.011,
+                "hp_std_dy_pctH": 0.029,
+                "hp_std_rot_deg": 0.043,
+                "hp_std_scale_pct": 0.126
+              },
+              "turist_yellow": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.012,
+                "hp_std_dy_pctH": 0.041,
+                "hp_std_rot_deg": 0.023,
+                "hp_std_scale_pct": 0.178
+              },
+              "turist_pink": {
+                "valid_frac": 1.0,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.014,
+                "hp_std_dy_pctH": 0.039,
+                "hp_std_rot_deg": 0.081,
+                "hp_std_scale_pct": 0.11
+              }
+            },
+            "SHOT-026": {
+              "patron": {
+                "valid_frac": 0.814,
+                "gate_open_frac": 1.0,
+                "hp_std_dx_pctW": 0.515,
+                "hp_std_dy_pctH": 0.035,
+                "hp_std_rot_deg": 0.168,
+                "hp_std_scale_pct": 0.123
+              }
+            }
+          },
+          "confidence": "measured",
+          "unit": "dx %W, dy %H, rot derece, ölçek %"
+        },
+        "band": {
+          "value": ">~1 Hz (31 kare MA çıkarılmış)",
+          "confidence": "inferred_low"
+        },
+        "common_mode_vs_per_role": {
+          "value": "rol başına (render maskesi etiketli) ayrı ölçüm",
+          "confidence": "measured"
+        },
+        "gate": {
+          "value": "MOT-CYC/STEP/PUSH/LEAN/CHIN pencerelerinde 0 (çakışmasız)",
+          "confidence": "inferred_low"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "MOT-SEP-001",
+        "CAM-PATH-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/cam_path.py",
+          "note": "ref_char.npy"
+        },
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/build_measured_motion.py"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-ENRG-001",
+      "type": "energy_budget",
+      "function": "Referans hareket enerjisi bütçesi (kamera / paralaks / karakter / yağmur / listelenen ortam / açıklanamayan)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "overall_percent": {
+          "value": {
+            "cam": 13.0,
+            "par": 8.4,
+            "char": 20.4,
+            "rain": 14.2,
+            "env": 13.2,
+            "unx": 29.6
+          },
+          "confidence": "measured",
+          "unit": "% ham enerji"
+        },
+        "overall_mean_abs_diff": {
+          "value": {
+            "raw": 8.259105682373047,
+            "cam": 1.0759007930755615,
+            "par": 0.6952505111694336,
+            "char": 1.683406949043274,
+            "rain": 1.175027847290039,
+            "env": 1.0861939191818237,
+            "unx": 2.448406457901001
+          },
+          "confidence": "measured"
+        },
+        "per_shot": {
+          "value": {
+            "SHOT-001": {
+              "raw": 7.01,
+              "cam": 0.53,
+              "par": 1.44,
+              "char": 1.74,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 2.76
+            },
+            "SHOT-002": {
+              "raw": 5.06,
+              "cam": 0.23,
+              "par": 0.12,
+              "char": 0.84,
+              "rain": 0.0,
+              "env": 2.37,
+              "unx": 1.64
+            },
+            "SHOT-003": {
+              "raw": 16.04,
+              "cam": 3.02,
+              "par": 1.55,
+              "char": 0.0,
+              "rain": 0.0,
+              "env": 10.58,
+              "unx": 0.94
+            },
+            "SHOT-004": {
+              "raw": 4.2,
+              "cam": 0.1,
+              "par": 0.04,
+              "char": 2.06,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 2.13
+            },
+            "SHOT-005": {
+              "raw": 2.81,
+              "cam": 0.02,
+              "par": 0.06,
+              "char": 0.93,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 1.79
+            },
+            "SHOT-006": {
+              "raw": 3.85,
+              "cam": 1.44,
+              "par": 0.58,
+              "char": 0.0,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 1.83
+            },
+            "SHOT-007": {
+              "raw": 4.03,
+              "cam": 0.36,
+              "par": 0.23,
+              "char": 0.84,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 2.6
+            },
+            "SHOT-008": {
+              "raw": 8.52,
+              "cam": 2.84,
+              "par": 0.48,
+              "char": 1.47,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 3.78
+            },
+            "SHOT-009": {
+              "raw": 8.93,
+              "cam": 2.74,
+              "par": 0.08,
+              "char": 2.0,
+              "rain": 0.0,
+              "env": 1.41,
+              "unx": 2.66
+            },
+            "SHOT-010": {
+              "raw": 11.7,
+              "cam": -1.16,
+              "par": 1.14,
+              "char": 3.05,
+              "rain": 0.0,
+              "env": 4.18,
+              "unx": 4.39
+            },
+            "SHOT-011": {
+              "raw": 18.25,
+              "cam": 2.04,
+              "par": 0.38,
+              "char": 0.0,
+              "rain": 16.12,
+              "env": 0.0,
+              "unx": 0.0
+            },
+            "SHOT-012": {
+              "raw": 22.81,
+              "cam": -0.62,
+              "par": 2.37,
+              "char": 0.0,
+              "rain": 21.1,
+              "env": 0.0,
+              "unx": 0.0
+            },
+            "SHOT-013": {
+              "raw": 8.68,
+              "cam": 0.13,
+              "par": 1.57,
+              "char": 2.15,
+              "rain": 0.0,
+              "env": 0.73,
+              "unx": 4.32
+            },
+            "SHOT-014": {
+              "raw": 9.52,
+              "cam": -2.08,
+              "par": 1.27,
+              "char": 4.38,
+              "rain": 0.0,
+              "env": 3.52,
+              "unx": 1.49
+            },
+            "SHOT-015": {
+              "raw": 10.27,
+              "cam": -0.3,
+              "par": 1.28,
+              "char": 4.82,
+              "rain": 0.0,
+              "env": 2.08,
+              "unx": 1.73
+            },
+            "SHOT-016": {
+              "raw": 8.85,
+              "cam": 3.26,
+              "par": 0.42,
+              "char": 0.67,
+              "rain": 0.0,
+              "env": 1.04,
+              "unx": 3.44
+            },
+            "SHOT-017": {
+              "raw": 4.49,
+              "cam": 0.07,
+              "par": 0.14,
+              "char": 2.17,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 2.09
+            },
+            "SHOT-018": {
+              "raw": 5.93,
+              "cam": 0.95,
+              "par": 0.08,
+              "char": 1.76,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 3.1
+            },
+            "SHOT-019": {
+              "raw": 2.05,
+              "cam": -0.08,
+              "par": 0.03,
+              "char": 0.6,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 1.48
+            },
+            "SHOT-020": {
+              "raw": 2.22,
+              "cam": -0.03,
+              "par": 0.05,
+              "char": 0.7,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 1.49
+            },
+            "SHOT-021": {
+              "raw": 3.04,
+              "cam": 0.06,
+              "par": 0.04,
+              "char": 0.82,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 2.14
+            },
+            "SHOT-022": {
+              "raw": 7.38,
+              "cam": 2.75,
+              "par": 0.01,
+              "char": 2.58,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 2.0
+            },
+            "SHOT-023": {
+              "raw": 3.55,
+              "cam": -0.03,
+              "par": 0.03,
+              "char": 1.19,
+              "rain": 0.0,
+              "env": 0.85,
+              "unx": 1.55
+            },
+            "SHOT-024": {
+              "raw": 10.75,
+              "cam": 2.71,
+              "par": 0.84,
+              "char": 2.0,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 4.73
+            },
+            "SHOT-025": {
+              "raw": 2.8,
+              "cam": 0.04,
+              "par": 0.1,
+              "char": 2.86,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 0.52
+            },
+            "SHOT-026": {
+              "raw": 12.07,
+              "cam": 5.38,
+              "par": 1.43,
+              "char": 1.36,
+              "rain": 0.0,
+              "env": 0.0,
+              "unx": 3.68
+            }
+          },
+          "confidence": "measured"
+        },
+        "caveats": {
+          "value": [
+            "kamera_global yalnız tek benzerlik dönüşümünün açıkladığı alt sınırdır; kalan kamera etkisi paralaks satırında",
+            "paralaks = 8 bant telafisiyle ek azalma (yalnız karakter dışı); 3B derinlik etkisi + yerel hareket ayrıştırılamaz",
+            "karakter maskesi OUTPUT renderının kadro silueti (iter4 kamerası) 25 px genişletilmiş; referans kadrosu birebir aynı yerde değil",
+            "ortam kutuları gözle seçildi, içlerindeki enerji ölçüldü; kutu dışı kalan ortam hareketi 'açıklanamayan'a düşer"
+          ],
+          "confidence": "measured"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "CAM-PATH-001",
+        "ENV-MOVE-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/energy_budget.py"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "MOT-BOIL-001",
+      "type": "line_boil",
+      "function": "Karakter rijit olmayan kare-başı değişim genliği (çizgi titremesi/ifade-poz): UYGULANMADI",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "nonrigid_resid_rms_px360": {
+          "value": {
+            "SHOT-001": [
+              0.775,
+              0.228
+            ],
+            "SHOT-002": [
+              0.373,
+              0.397
+            ],
+            "SHOT-004": [
+              0.981,
+              0.211
+            ],
+            "SHOT-005": [
+              0.994,
+              0.202
+            ],
+            "SHOT-007": [
+              0.553,
+              0.344
+            ],
+            "SHOT-008": [
+              0.705,
+              0.31
+            ],
+            "SHOT-009": [
+              1.01,
+              0.55
+            ],
+            "SHOT-010": [
+              2.293,
+              1.505
+            ],
+            "SHOT-013": [
+              1.007,
+              0.317
+            ],
+            "SHOT-014": [
+              1.172,
+              0.419
+            ],
+            "SHOT-015": [
+              1.91,
+              0.401
+            ],
+            "SHOT-016": [
+              0.436,
+              0.176
+            ],
+            "SHOT-017": [
+              0.916,
+              0.765
+            ],
+            "SHOT-018": [
+              1.059,
+              0.992
+            ],
+            "SHOT-019": [
+              0.682,
+              0.079
+            ],
+            "SHOT-020": [
+              0.464,
+              0.253
+            ],
+            "SHOT-021": [
+              1.191,
+              0.215
+            ],
+            "SHOT-022": [
+              0.688,
+              0.255
+            ],
+            "SHOT-023": [
+              1.495,
+              0.232
+            ],
+            "SHOT-024": [
+              0.694,
+              0.196
+            ],
+            "SHOT-025": [
+              0.561,
+              0.192
+            ],
+            "SHOT-026": [
+              1.038,
+              0.277
+            ]
+          },
+          "confidence": "measured",
+          "unit": "px@360x640 [referans, iter4 render]"
+        },
+        "pattern": {
+          "value": "bilinmiyor",
+          "confidence": "hypothesis"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "MOT-RULE-001"
+      ],
+      "constraints": [
+        "uygulanmadı: desen bilinmiyor, rastgele gürültü sahtekârlık olurdu"
+      ],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/char_stats.py"
+        }
+      ],
+      "confidence": "measured"
     }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-STEP-001",
-   "type": "step_onto_board",
-   "function": "Patronun denge tahtasına çıkışı (SHOT-017)",
-   "initial_state": {
-    "head": [
-     0.239,
-     0.443
-    ]
-   },
-   "final_state": {
-    "head": [
-     0.32,
-     0.378
-    ]
-   },
-   "parameters": {
-    "duration": {
-     "value": 20,
-     "confidence": "measured",
-     "unit": "kare",
-     "range": [
-      975,
-      995
-     ]
-    },
-    "easing": {
-     "value": [
-      0.2,
-      0.1,
-      0.6,
-      1.1
-     ],
-     "confidence": "measured",
-     "curve": "ease-out"
-    },
-    "samples": {
-     "value": [
-      {
-       "frame": 963,
-       "value": 0.2396,
-       "head_y": 0.443
-      },
-      {
-       "frame": 966,
-       "value": 0.2394,
-       "head_y": 0.443
-      },
-      {
-       "frame": 969,
-       "value": 0.2387,
-       "head_y": 0.4434
-      },
-      {
-       "frame": 972,
-       "value": 0.239,
-       "head_y": 0.4429
-      },
-      {
-       "frame": 975,
-       "value": 0.246,
-       "head_y": 0.4383
-      },
-      {
-       "frame": 978,
-       "value": 0.2589,
-       "head_y": 0.4302
-      },
-      {
-       "frame": 981,
-       "value": 0.2755,
-       "head_y": 0.4195
-      },
-      {
-       "frame": 984,
-       "value": 0.2906,
-       "head_y": 0.4071
-      },
-      {
-       "frame": 987,
-       "value": 0.3044,
-       "head_y": 0.3947
-      },
-      {
-       "frame": 990,
-       "value": 0.3147,
-       "head_y": 0.3853
-      },
-      {
-       "frame": 993,
-       "value": 0.3201,
-       "head_y": 0.3794
-      },
-      {
-       "frame": 996,
-       "value": 0.3193,
-       "head_y": 0.3777
-      }
-     ],
-     "confidence": "measured"
-    }
-   },
-   "trigger": "anlatı 'patronu denge tahtasına çıkarıp'",
-   "dependencies": [
-    "MOT-SEP-001"
-   ],
-   "constraints": [],
-   "time_range": {
-    "start_frame": 975,
-    "end_frame": 995,
-    "start_s": 32.5,
-    "end_s": 33.167
-   },
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s17_lean.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s17_step_fit.json"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-PUSH-001",
-   "type": "push_action",
-   "function": "Mühendisin patronu hafifçe itmesi (SHOT-017)",
-   "initial_state": "mühendis kolu bükük (k1024-1029)",
-   "final_state": "tahta +10.7°, mühendis sağa çekilmiş (k1046)",
-   "parameters": {
-    "arm_extend_frames": {
-     "value": [
-      1030,
-      1031
-     ],
-     "confidence": "observed",
-     "unit": "kare"
-    },
-    "contact_frames": {
-     "value": [
-      1032,
-      1039
-     ],
-     "confidence": "observed",
-     "unit": "kare"
-    },
-    "anticipation": {
-     "value": "yok (geri çekme gözlenmedi)",
-     "confidence": "observed"
-    },
-    "board_response_start": {
-     "value": 1036,
-     "confidence": "measured",
-     "unit": "kare"
-    },
-    "board_angle_at_cut": {
-     "value": 10.66,
-     "confidence": "measured",
-     "unit": "°"
-    },
-    "patron_head_shift": {
-     "value": -0.032,
-     "confidence": "measured",
-     "unit": "kare gen. (k1035-1046)"
-    },
-    "engineer_follow_through": {
-     "value": 0.11,
-     "confidence": "measured",
-     "unit": "kare gen. sağa (k1040-1046)"
-    },
-    "samples": {
-     "value": [
-      {
-       "frame": 1024,
-       "value": 0.77,
-       "eng_cx": 0.6917
-      },
-      {
-       "frame": 1026,
-       "value": 0.79,
-       "eng_cx": 0.6924
-      },
-      {
-       "frame": 1028,
-       "value": 1.63,
-       "eng_cx": 0.6946
-      },
-      {
-       "frame": 1030,
-       "value": 1.07,
-       "eng_cx": 0.6953
-      },
-      {
-       "frame": 1032,
-       "value": 0.38,
-       "eng_cx": 0.693
-      },
-      {
-       "frame": 1034,
-       "value": 0.84,
-       "eng_cx": 0.6883
-      },
-      {
-       "frame": 1036,
-       "value": 1.54,
-       "eng_cx": 0.6869
-      },
-      {
-       "frame": 1038,
-       "value": 2.92,
-       "eng_cx": 0.6891
-      },
-      {
-       "frame": 1040,
-       "value": 5.38,
-       "eng_cx": 0.6945
-      },
-      {
-       "frame": 1042,
-       "value": 7.25,
-       "eng_cx": 0.7287
-      },
-      {
-       "frame": 1044,
-       "value": 9.54,
-       "eng_cx": 0.7748
-      },
-      {
-       "frame": 1046,
-       "value": 10.66,
-       "eng_cx": 0.8038
-      }
-     ],
-     "confidence": "measured",
-     "unit": "°"
-    }
-   },
-   "trigger": "anlatı 'hafifçe itiyor' (k1031 'itiyor')",
-   "dependencies": [
-    "MOT-STEP-001"
-   ],
-   "constraints": [],
-   "time_range": {
-    "start_frame": 1024,
-    "end_frame": 1046,
-    "start_s": 34.133,
-    "end_s": 34.867
-   },
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s17_board.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001029.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001035.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001044.png"
-    }
-   ],
-   "confidence": "observed"
-  },
-  {
-   "id": "MOT-BAL-001",
-   "type": "balance_board_tilt",
-   "function": "Denge tahtasının eğilip sönümlenmesi (SHOT-018)",
-   "initial_state": {
-    "angle_deg": 13.5,
-    "frame": 1047
-   },
-   "final_state": {
-    "angle_deg": 3.3,
-    "frame": 1097
-   },
-   "parameters": {
-    "peak_angle": {
-     "value": 24.3,
-     "confidence": "measured",
-     "unit": "°"
-    },
-    "peak_frame": {
-     "value": 1061,
-     "confidence": "measured"
-    },
-    "rise_easing": {
-     "value": [
-      0.6,
-      0.5,
-      0.1,
-      0.7
-     ],
-     "confidence": "measured",
-     "curve": "ease-out"
-    },
-    "fall_easing": {
-     "value": [
-      0.5,
-      0.1,
-      0.5,
-      0.7
-     ],
-     "confidence": "measured",
-     "curve": "ease-in-out"
-    },
-    "overshoot": {
-     "value": false,
-     "confidence": "measured"
-    },
-    "samples": {
-     "value": [
-      {
-       "frame": 1047,
-       "value": 13.49
-      },
-      {
-       "frame": 1050,
-       "value": 16.06
-      },
-      {
-       "frame": 1053,
-       "value": 20.54
-      },
-      {
-       "frame": 1056,
-       "value": 22.34
-      },
-      {
-       "frame": 1059,
-       "value": 24.08
-      },
-      {
-       "frame": 1062,
-       "value": 24.11
-      },
-      {
-       "frame": 1065,
-       "value": 23.23
-      },
-      {
-       "frame": 1068,
-       "value": 22.47
-      },
-      {
-       "frame": 1071,
-       "value": 21.07
-      },
-      {
-       "frame": 1074,
-       "value": 19.15
-      },
-      {
-       "frame": 1077,
-       "value": 16.94
-      },
-      {
-       "frame": 1080,
-       "value": 14.76
-      },
-      {
-       "frame": 1083,
-       "value": 11.75
-      },
-      {
-       "frame": 1086,
-       "value": 9.44
-      },
-      {
-       "frame": 1089,
-       "value": 7.13
-      },
-      {
-       "frame": 1092,
-       "value": 5.59
-      },
-      {
-       "frame": 1095,
-       "value": 3.71
-      },
-      {
-       "frame": 1098,
-       "value": 2.99
-      },
-      {
-       "frame": 1101,
-       "value": 3.48
-      }
-     ],
-     "confidence": "measured",
-     "unit": "° (+ = sağ uç aşağı)"
-    }
-   },
-   "trigger": "MOT-PUSH-001",
-   "dependencies": [
-    "MOT-PUSH-001"
-   ],
-   "constraints": [
-    "Kesim (k1047) boyunca açı sürekli: k1046 10.7° → k1047 13.5°"
-   ],
-   "time_range": {
-    "start_frame": 1047,
-    "end_frame": 1103,
-    "start_s": 34.9,
-    "end_s": 36.767
-   },
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s18_board.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001059.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-LEAN-001",
-   "type": "counter_lean",
-   "function": "Patronun tahtaya zıt yöne eğilmesi ('öbür yana yatıyor')",
-   "initial_state": {
-    "lean_deg": -1.3
-   },
-   "final_state": {
-    "lean_deg": -4.2
-   },
-   "parameters": {
-    "peak_lean": {
-     "value": -7.1,
-     "confidence": "measured",
-     "unit": "° (− = sola, tahta eğimine zıt)"
-    },
-    "peak_frame": {
-     "value": 1070,
-     "confidence": "measured"
-    },
-    "lag_after_board_peak": {
-     "value": 9,
-     "confidence": "measured",
-     "unit": "kare"
-    },
-    "anticipation": {
-     "value": "olası ~+0.9° ters kıpırdama k1053",
-     "confidence": "inferred_low"
-    },
-    "easing": {
-     "value": [
-      0.5,
-      -0.3,
-      0.6,
-      1.1
-     ],
-     "confidence": "measured",
-     "curve": "cubic-bezier(0.5,-0.3,0.6,1.1)"
-    },
-    "arms": {
-     "value": "kollar açık, dengelemek için yana",
-     "confidence": "observed"
-    },
-    "samples": {
-     "value": [
-      {
-       "frame": 1047,
-       "value": -1.31
-      },
-      {
-       "frame": 1050,
-       "value": -0.88
-      },
-      {
-       "frame": 1053,
-       "value": -0.43
-      },
-      {
-       "frame": 1056,
-       "value": -1.18
-      },
-      {
-       "frame": 1059,
-       "value": -2.51
-      },
-      {
-       "frame": 1062,
-       "value": -4.32
-      },
-      {
-       "frame": 1065,
-       "value": -6.03
-      },
-      {
-       "frame": 1068,
-       "value": -7.01
-      },
-      {
-       "frame": 1071,
-       "value": -7.08
-      },
-      {
-       "frame": 1074,
-       "value": -6.94
-      },
-      {
-       "frame": 1077,
-       "value": -6.66
-      },
-      {
-       "frame": 1080,
-       "value": -6.05
-      },
-      {
-       "frame": 1083,
-       "value": -5.05
-      },
-      {
-       "frame": 1086,
-       "value": -4.24
-      },
-      {
-       "frame": 1089,
-       "value": -3.56
-      },
-      {
-       "frame": 1092,
-       "value": -3.48
-      },
-      {
-       "frame": 1095,
-       "value": -3.73
-      },
-      {
-       "frame": 1098,
-       "value": -4.07
-      },
-      {
-       "frame": 1101,
-       "value": -4.21
-      }
-     ],
-     "confidence": "measured",
-     "unit": "°"
-    }
-   },
-   "trigger": "MOT-BAL-001",
-   "dependencies": [
-    "MOT-BAL-001"
-   ],
-   "constraints": [],
-   "time_range": {
-    "start_frame": 1047,
-    "end_frame": 1103,
-    "start_s": 34.9,
-    "end_s": 36.767
-   },
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s18_lean.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s18_lean_fit.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001071.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-TRAJ-001",
-   "type": "year_chip_scroll",
-   "function": "SHOT-010 yıl tabelalarının sağdan sola kayması (2004→2015)",
-   "initial_state": {
-    "visible": [
-     "2004",
-     "2007"
-    ]
-   },
-   "final_state": {
-    "visible": [
-     "2013",
-     "2015"
-    ]
-   },
-   "parameters": {
-    "direction": {
-     "value": "sağdan sola (−x)",
-     "confidence": "measured"
-    },
-    "speed": {
-     "value": -11.62,
-     "confidence": "measured",
-     "unit": "px/kare @720",
-     "range": [
-      -12.03,
-      -11.16
-     ]
-    },
-    "speed_norm": {
-     "value": -0.484,
-     "confidence": "measured",
-     "unit": "kare gen./s"
-    },
-    "total_travel": {
-     "value": -1139,
-     "confidence": "measured",
-     "unit": "px @720"
-    },
-    "ramp_in": {
-     "value": [
-      505,
-      511
-     ],
-     "confidence": "measured",
-     "unit": "kare (6→11 px)"
-    },
-    "ramp_out": {
-     "value": [
-      600,
-      604
-     ],
-     "confidence": "measured",
-     "unit": "kare (11→7 px)"
-    },
-    "easing": {
-     "value": "linear",
-     "confidence": "measured",
-     "curve": "linear"
-    },
-    "background_band_speed": {
-     "value": -0.37,
-     "confidence": "measured",
-     "unit": "px/kare (küre/korkuluk)"
-    },
-    "samples": {
-     "value": [
-      {
-       "frame": 504,
-       "value": 0.0
-      },
-      {
-       "frame": 514,
-       "value": -97.1
-      },
-      {
-       "frame": 524,
-       "value": -214.2
-      },
-      {
-       "frame": 534,
-       "value": -331.2
-      },
-      {
-       "frame": 544,
-       "value": -447.8
-      },
-      {
-       "frame": 554,
-       "value": -564.0
-      },
-      {
-       "frame": 564,
-       "value": -681.5
-      },
-      {
-       "frame": 574,
-       "value": -797.2
-      },
-      {
-       "frame": 584,
-       "value": -913.6
-      },
-      {
-       "frame": 594,
-       "value": -1032.4
-      },
-      {
-       "frame": 604,
-       "value": -1138.8
-      }
-     ],
-     "confidence": "measured",
-     "unit": "kümülatif px"
-    }
-   },
-   "trigger": "anlatı 'Patron 11 yıl boyunca...'",
-   "dependencies": [
-    "EDT-GFX-001"
-   ],
-   "constraints": [],
-   "time_range": {
-    "start_frame": 504,
-    "end_frame": 604,
-    "start_s": 16.8,
-    "end_s": 20.133
-   },
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s10_chips.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s10_rail.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s10_chips_fit.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000504.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000570.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-CYC-001",
-   "type": "tiptoe_walk_cycle",
-   "function": "SHOT-010 patron parmak ucu yürüyüş döngüsü (yerinde)",
-   "initial_state": "el ağızda, sol bacak önde",
-   "final_state": "aynı döngü",
-   "parameters": {
-    "step_period": {
-     "value": 7.8,
-     "confidence": "measured",
-     "unit": "kare",
-     "range": [
-      7,
-      8
-     ]
-    },
-    "cadence": {
-     "value": 3.85,
-     "confidence": "measured",
-     "unit": "adım/s"
-    },
-    "head_dip_amplitude": {
-     "value": 0.01,
-     "confidence": "measured",
-     "unit": "kare yüksekliği"
-    },
-    "screen_drift": {
-     "value": 0.0044,
-     "confidence": "measured",
-     "unit": "kare gen./s"
-    },
-    "dip_frames": {
-     "value": [
-      521,
-      529,
-      537,
-      544,
-      552,
-      560,
-      568,
-      576,
-      583,
-      591,
-      599
-     ],
-     "confidence": "measured"
-    }
-   },
-   "trigger": null,
-   "dependencies": [
-    "MOT-TRAJ-001"
-   ],
-   "constraints": [],
-   "time_range": {
-    "start_frame": 504,
-    "end_frame": 604,
-    "start_s": 16.8,
-    "end_s": 20.133
-   },
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s10_head.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000519.png"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_000528.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-IDLE-001",
-   "type": "talking_idle",
-   "function": "Konuşan karakter idle hareketi (kafa/gövde salınımı)",
-   "initial_state": "nötr duruş",
-   "final_state": "nötr duruş",
-   "parameters": {
-    "head_sway_std": {
-     "value": 0.005,
-     "confidence": "measured",
-     "unit": "kafa genişliği",
-     "range": [
-      0.002,
-      0.0075
-     ]
-    },
-    "idle_frequency": {
-     "value": "yok (tepe yok)",
-     "confidence": "measured"
-    },
-    "note": {
-     "value": "ölçülebilir idle yok; kafa kamera dışında sabit",
-     "confidence": "measured"
-    }
-   },
-   "trigger": null,
-   "dependencies": [
-    "MOT-SEP-001"
-   ],
-   "constraints": [],
-   "time_range": null,
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/lipsync.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001320.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-LIP-001",
-   "type": "mouth_flap",
-   "function": "Alıntı repliklerinde ağız açma-kapama (lip-flap)",
-   "initial_state": "ağız kapalı",
-   "final_state": "ağız kapalı",
-   "parameters": {
-    "mouth_change_rate": {
-     "value": 10.4,
-     "confidence": "measured",
-     "unit": "1/s",
-     "range": [
-      10.0,
-      10.8
-     ]
-    },
-    "mouth_hold": {
-     "value": 2,
-     "confidence": "measured",
-     "unit": "kare (medyan)",
-     "range": [
-      1,
-      3
-     ]
-    },
-    "audio_corr": {
-     "value": [
-      0.332,
-      0.37
-     ],
-     "confidence": "measured",
-     "unit": "Pearson (SHOT-023, SHOT-020)"
-    },
-    "lag": {
-     "value": [
-      -3,
-      5
-     ],
-     "confidence": "measured",
-     "unit": "kare (tutarsız)"
-    },
-    "phoneme_sync": {
-     "value": false,
-     "confidence": "inferred_low"
-    },
-    "samples_shot023": {
-     "value": [
-      {
-       "frame": 1305,
-       "value": 0.2186
-      },
-      {
-       "frame": 1307,
-       "value": 0.2164
-      },
-      {
-       "frame": 1309,
-       "value": 0.1953
-      },
-      {
-       "frame": 1311,
-       "value": 0.4554
-      },
-      {
-       "frame": 1313,
-       "value": 0.2702
-      },
-      {
-       "frame": 1315,
-       "value": 0.2531
-      },
-      {
-       "frame": 1317,
-       "value": 0.1922
-      },
-      {
-       "frame": 1319,
-       "value": 0.1868
-      },
-      {
-       "frame": 1321,
-       "value": 0.3497
-      },
-      {
-       "frame": 1323,
-       "value": 0.3012
-      },
-      {
-       "frame": 1325,
-       "value": 0.4543
-      },
-      {
-       "frame": 1327,
-       "value": 0.2426
-      },
-      {
-       "frame": 1329,
-       "value": 0.442
-      },
-      {
-       "frame": 1331,
-       "value": 0.5179
-      },
-      {
-       "frame": 1333,
-       "value": 0.2625
-      },
-      {
-       "frame": 1335,
-       "value": 0.1972
-      },
-      {
-       "frame": 1337,
-       "value": 0.3388
-      },
-      {
-       "frame": 1339,
-       "value": 0.3061
-      },
-      {
-       "frame": 1341,
-       "value": 0.1842
-      },
-      {
-       "frame": 1343,
-       "value": 0.3457
-      },
-      {
-       "frame": 1345,
-       "value": 0.2585
-      },
-      {
-       "frame": 1347,
-       "value": 0.208
-      },
-      {
-       "frame": 1349,
-       "value": 0.1956
-      },
-      {
-       "frame": 1351,
-       "value": 0.2934
-      },
-      {
-       "frame": 1353,
-       "value": 0.4909
-      },
-      {
-       "frame": 1355,
-       "value": 0.2286
-      },
-      {
-       "frame": 1357,
-       "value": 0.4427
-      },
-      {
-       "frame": 1359,
-       "value": 0.3429
-      },
-      {
-       "frame": 1361,
-       "value": 0.259
-      },
-      {
-       "frame": 1363,
-       "value": 0.3468
-      },
-      {
-       "frame": 1365,
-       "value": 0.2045
-      },
-      {
-       "frame": 1367,
-       "value": 0.2998
-      },
-      {
-       "frame": 1369,
-       "value": 0.2765
-      },
-      {
-       "frame": 1371,
-       "value": 0.3794
-      },
-      {
-       "frame": 1373,
-       "value": 0.2481
-      },
-      {
-       "frame": 1375,
-       "value": 0.297
-      },
-      {
-       "frame": 1377,
-       "value": 0.2032
-      },
-      {
-       "frame": 1379,
-       "value": 0.1857
-      },
-      {
-       "frame": 1381,
-       "value": 0.1862
-      }
-     ],
-     "confidence": "measured",
-     "unit": "ağız koyu piksel oranı"
-    }
-   },
-   "trigger": "alıntı repliği aktif (kelime aralığı)",
-   "dependencies": [
-    "MOT-RULE-001"
-   ],
-   "constraints": [
-    "Anlatıcı (dış ses) cümlelerinde ağız konuşmaya bağlı değil"
-   ],
-   "time_range": {
-    "start_frame": 1170,
-    "end_frame": 1382,
-    "start_s": 39.0,
-    "end_s": 46.067
-   },
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/lipsync.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s23_mouth.json"
-    },
-    {
-     "source": "frame",
-     "ref": "analysis/frames/all/f_001311.png"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-POP-001",
-   "type": "caption_pop_scale",
-   "function": "Altyazı kelimesi giriş ölçek eğrisi",
-   "initial_state": {
-    "scale": 1.09
-   },
-   "final_state": {
-    "scale": 1.0
-   },
-   "parameters": {
-    "first_frame_scale_median": {
-     "value": 1.089,
-     "confidence": "measured"
-    },
-    "first_frame_scale_p75": {
-     "value": 1.16,
-     "confidence": "measured"
-    },
-    "duration": {
-     "value": 3,
-     "confidence": "measured",
-     "unit": "kare"
-    },
-    "curve_median": {
-     "value": [
-      1.089,
-      1.033,
-      1.025,
-      1.0,
-      1.0
-     ],
-     "confidence": "measured",
-     "unit": "ölçek/kare"
-    },
-    "curve_p75": {
-     "value": [
-      1.16,
-      1.11,
-      1.058,
-      1.008,
-      1.0
-     ],
-     "confidence": "measured",
-     "unit": "ölçek/kare"
-    },
-    "easing": {
-     "value": [
-      0.6,
-      0.7,
-      0.9,
-      1.3
-     ],
-     "confidence": "measured",
-     "curve": "ease-out"
-    },
-    "opacity": {
-     "value": "fade yok",
-     "confidence": "observed"
-    }
-   },
-   "trigger": "kelime start_s − ~2 kare (EDT-CAPTIME-001)",
-   "dependencies": [
-    "EDT-CAPPOP-001",
-    "EDT-CAPTIME-001"
-   ],
-   "constraints": [],
-   "time_range": null,
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/cappop.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/cappop_fit_p75.json"
-    }
-   ],
-   "confidence": "measured"
-  },
-  {
-   "id": "MOT-TRANS-001",
-   "type": "motion_across_cuts",
-   "function": "Hareketlerin kesimler arası geçişi",
-   "initial_state": "shot sonu poz",
-   "final_state": "sonraki shot başlangıç pozu",
-   "parameters": {
-    "ball_phase_continuity": {
-     "value": true,
-     "confidence": "measured"
-    },
-    "board_angle_continuity": {
-     "value": "k1046 10.7° → k1047 13.5° (yeni açıdan devam)",
-     "confidence": "measured"
-    },
-    "counter_continuity": {
-     "value": "sayaç sadece SHOT-013'te",
-     "confidence": "observed"
-    }
-   },
-   "trigger": null,
-   "dependencies": [
-    "MOT-OSC-001",
-    "MOT-BAL-001"
-   ],
-   "constraints": [
-    "Kesim hareketi sıfırlamaz; aksiyon shot'lar arasında süreklidir (match on action)"
-   ],
-   "time_range": null,
-   "evidence": [
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s14_ball.json"
-    },
-    {
-     "source": "tool",
-     "ref": "analysis/scripts/mot/data/s18_board.json"
-    }
-   ],
-   "confidence": "inferred_high"
-  }
- ]
+  ]
 }

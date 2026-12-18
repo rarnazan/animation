@@ -1,6 +1,6 @@
 {
  "agent": "RECONSTRUCTION",
- "version": 4,
+ "version": 5,
  "status": "complete",
  "source_video": "input/reference.mp4",
  "goal": "Mekanizma düzeyinde yeniden üretim, iterasyon 3: Three.js ile 2.5D. Ortam (mekân, set, prop) DNA geometrisinden gerçek 3D mesh (PBR-benzeri MeshStandardMaterial, yönlü ana ışık + PCF gölge haritası, hemisfer ortam ışığı, sis, emisif pratik ışıklar); karakterler kameraya bakan, ışıksız 2D kartlar (CHR-RENDER-001/STY-STRUCT-001 hipotezi); ön plan prop'ları karakterleri derinlik testiyle örter (ENV-LAYER-001/002). Zamanlama, kesimler, dolly, sarsıntı, top salınımı, sayaç, altyazı, küre ekran konumları params.json + mechanism_library formüllerinden okunur (yeniden türetilmedi). Referansın 3D varlıkları birebir değil: proxy geometri/doku; ışık yönü/yoğunluğu ve FOV hypothesis.",
@@ -79,7 +79,10 @@
   "ffmpeg mux (referans ses kopyası) -> output/render_three.mp4",
   "reconstruction/threejs/motion_timeline.py (export_timeline.py içe aktarır) -> timeline.json frames[].mot (MOT-*/CHR-* DNA parametreleri)",
   "reconstruction/threejs/motion_config.json (grup bayrakları) + chars.js (rig/hareket çizimi) + scene.js (tahta açısı MOT-BAL/PUSH)",
-  "analysis/scripts/iter4/{run_ablation.sh,measure.py,face_ssim.py,update_records.py}"
+  "analysis/scripts/iter4/{run_ablation.sh,measure.py,face_ssim.py,update_records.py}",
+  "analysis/scripts/iter5/{cam_path,energy_budget,char_stats,rain_meas,rain_acf,build_measured_motion}.py -> reconstruction/threejs/measured_motion.json (+ validation/iter5_rain_params.json)",
+  "reconstruction/threejs/export_timeline.py: frames[].cam2/chm/flash + timeline.rain; scene.js makeCamera (ölçek/öteleme/roll), drawRain, flash kazancı; chars.js ölçülen rol eğrileri",
+  "analysis/scripts/iter5/{eval_video,temporal_corr,motion_ratio,camera_fidelity,char_fidelity,env_ablate,update_dna,update_records}.py"
  ],
  "params": "reconstruction/scenes/params.json",
  "mechanism_code_execution": "render.py MEC-CAM-001, MEC-OSC-001, MEC-REA-001, MEC-TLP-001, MEC-FXS-001, MEC-OSC-002, MEC-CAP-001 formula.code alanlarını intelligence/mechanism_library.json'dan doğrudan exec eder; build_params.py MEC-EDT-001 ve MEC-CAP-001'i.",
@@ -5989,8 +5992,8 @@
    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   "frames": 1665,
-  "render_seconds": 323.4,
-  "sec_per_frame": 0.194,
+  "render_seconds": 411.6,
+  "sec_per_frame": 0.247,
   "outputs": {
    "silent": "output/render_three_silent.mp4",
    "with_reference_audio": "output/render_three.mp4"
@@ -6002,14 +6005,14 @@
   "tool": "tools/compare.py",
   "file": "validation/metrics.json",
   "note": "ölçüm; yorum/puanlama validation agent'ta",
-  "ssim_ffmpeg_all": 0.453076,
-  "psnr_ffmpeg_avg_db": 13.454565,
-  "ssim_gray_mean": 0.2932,
+  "ssim_ffmpeg_all": 0.450018,
+  "psnr_ffmpeg_avg_db": 13.461748,
+  "ssim_gray_mean": 0.2939,
   "cuts_matched": "24/24",
-  "motion_energy_correlation": 0.8056,
-  "palette_distance_rgb": 28.71
+  "motion_energy_correlation": 0.8995,
+  "palette_distance_rgb": 29.06
  },
- "iteration": 4,
+ "iteration": 5,
  "renderer": {
   "primary": "three.js 0.187.0 (WebGL2, Playwright Chromium headless shell, ANGLE/SwiftShader yazılım GPU)",
   "webgl": {
@@ -6393,11 +6396,7 @@
   "known_render_bug_fixed_in_iteration": "R1-R4: FG örtme çalışmıyordu (derinlik, depthTest kapalı tam-ekran geçişte gl_FragDepth ile yazılmak isteniyordu; GL bu durumda derinlik tamponunu güncellemez). R5: FG örtücüler katman 1'de yalnız-derinlik geçişi.",
   "trials": "validation/iter3_trials.json"
  },
- "previous_iteration_output": {
-  "video": "output/render.mp4",
-  "video_silent": "output/render_silent.mp4",
-  "renderer": "Pillow (reconstruction/scenes/render.py)"
- },
+ "previous_iteration_output": "output/render_three_iter4.mp4 (+ _silent)",
  "schema_check": {
   "schema": "schemas/atomic_component.schema.json",
   "components": 25,
@@ -6840,6 +6839,260 @@
    "validation/iter4_ablation.json",
    "validation/iter4_face_ssim.json",
    "validation/side_by_side/iter4_m1.jpg"
+  ]
+ },
+ "motion_iter5": {
+  "iteration": 5,
+  "flags": {
+   "lip": true,
+   "idle": false,
+   "cyc": true,
+   "chin": true,
+   "step": true,
+   "push": true,
+   "lean": true,
+   "bal": true,
+   "expr": false,
+   "cam": true,
+   "camS": true,
+   "camT": true,
+   "camR": true,
+   "chm": true,
+   "rain": true,
+   "flash": true
+  },
+  "measured": {
+   "iteration": 5,
+   "baseline_iter4": {
+    "compare_py": {
+     "ssim_ffmpeg_all": 0.453076,
+     "ssim_gray_mean": 0.2932,
+     "psnr_ffmpeg_avg_db": 13.454565,
+     "palette_distance_rgb": 28.71,
+     "motion_energy_correlation": 0.8056
+    },
+    "bg": 0.333,
+    "char": 0.227,
+    "moving_px": 0.248,
+    "temporal_r_full": 0.274,
+    "temporal_r_bg": 0.176,
+    "temporal_r_char": 0.256
+   },
+   "final_iter5": {
+    "compare_py": {
+     "ssim_ffmpeg_all": 0.450018,
+     "ssim_gray_mean": 0.2939,
+     "psnr_ffmpeg_avg_db": 13.461748,
+     "palette_distance_rgb": 29.06,
+     "motion_energy_correlation": 0.8995
+    },
+    "bg": 0.534,
+    "char": 0.472,
+    "moving_px": 0.533,
+    "temporal_r_full": 0.489,
+    "temporal_r_bg": 0.498,
+    "temporal_r_char": 0.441
+   },
+   "motion_ratio_py": {
+    "baseline": {
+     "bg_ratio": 0.328,
+     "char_ratio": 0.224,
+     "movpx_ratio": 0.245
+    },
+    "final": {
+     "bg_ratio": 0.532,
+     "char_ratio": 0.472,
+     "movpx_ratio": 0.531
+    }
+   },
+   "ablation": {
+    "cam": {
+     "ssim_ffmpeg": 0.0007,
+     "ssim_gray": 0.0009,
+     "bg_ratio": 0.104,
+     "char_ratio": 0.08,
+     "movpx_ratio": 0.097,
+     "temporal_r_full": 0.119,
+     "motion_corr_compare_py": 0.0493
+    },
+    "chm": {
+     "ssim_ffmpeg": 0.0,
+     "ssim_gray": 0.0,
+     "bg_ratio": 0.002,
+     "char_ratio": 0.042,
+     "movpx_ratio": 0.023,
+     "temporal_r_full": 0.005,
+     "motion_corr_compare_py": 0.0001
+    },
+    "env(rain+flash)": {
+     "ssim_ffmpeg": -0.0038,
+     "ssim_gray": -0.0002,
+     "bg_ratio": 0.096,
+     "char_ratio": 0.115,
+     "movpx_ratio": 0.157,
+     "temporal_r_full": 0.046,
+     "motion_corr_compare_py": 0.0479
+    }
+   },
+   "env_split": {
+    "none": {
+     "SHOT-011": {
+      "ssim_gray": 0.0878,
+      "motion_ratio": 0.086,
+      "motion_corr": -0.108
+     },
+     "SHOT-012": {
+      "ssim_gray": 0.2013,
+      "motion_ratio": 0.394,
+      "motion_corr": -0.138
+     }
+    },
+    "rain": {
+     "SHOT-011": {
+      "ssim_gray": 0.0817,
+      "motion_ratio": 0.83,
+      "motion_corr": 0.115
+     },
+     "SHOT-012": {
+      "ssim_gray": 0.1975,
+      "motion_ratio": 0.793,
+      "motion_corr": 0.038
+     }
+    },
+    "flash": {
+     "SHOT-011": {
+      "ssim_gray": 0.0881,
+      "motion_ratio": 0.219,
+      "motion_corr": 0.926
+     },
+     "SHOT-012": {
+      "ssim_gray": 0.2013,
+      "motion_ratio": 0.394,
+      "motion_corr": -0.138
+     }
+    },
+    "both": {
+     "SHOT-011": {
+      "ssim_gray": 0.0825,
+      "motion_ratio": 0.874,
+      "motion_corr": 0.932
+     },
+     "SHOT-012": {
+      "ssim_gray": 0.1975,
+      "motion_ratio": 0.793,
+      "motion_corr": 0.038
+     }
+    }
+   },
+   "energy_budget_percent": {
+    "cam": 13.0,
+    "par": 8.4,
+    "char": 20.4,
+    "rain": 14.2,
+    "env": 13.2,
+    "unx": 29.6
+   },
+   "camera_fidelity_corr_tx_ty_a_b": {
+    "corr_increments_tx_ty_a_b_iter4": [
+     0.059,
+     0.206,
+     0.155,
+     -0.046
+    ],
+    "corr_increments_tx_ty_a_b_iter5": [
+     0.716,
+     0.661,
+     0.724,
+     0.733
+    ]
+   },
+   "char_fidelity_corr": {
+    "iter4": 0.172,
+    "iter5": 0.656
+   }
+  },
+  "produced": [
+   {
+    "id": "CAM-PATH-001",
+    "how": "ölçülen kamera yolu: ölçek (kapalı çevrim k), öteleme, roll",
+    "shots_applied": [
+     "SHOT-002",
+     "SHOT-004",
+     "SHOT-005",
+     "SHOT-007",
+     "SHOT-008",
+     "SHOT-009",
+     "SHOT-016",
+     "SHOT-017",
+     "SHOT-018",
+     "SHOT-019",
+     "SHOT-020",
+     "SHOT-021",
+     "SHOT-022",
+     "SHOT-023",
+     "SHOT-025",
+     "SHOT-026"
+    ],
+    "shots_scale_applied": [
+     "SHOT-002",
+     "SHOT-004",
+     "SHOT-005",
+     "SHOT-007",
+     "SHOT-009",
+     "SHOT-016",
+     "SHOT-017",
+     "SHOT-018",
+     "SHOT-019",
+     "SHOT-020",
+     "SHOT-021",
+     "SHOT-022",
+     "SHOT-023",
+     "SHOT-026"
+    ],
+    "flag": "cam/camS/camT/camR",
+    "confidence": "measured (ölçek eşlemesi inferred_low)"
+   },
+   {
+    "id": "MOT-CHRC-001",
+    "how": "rol başına ölçülen rijit karakter eğrileri (>~1 Hz), iter4 eylem pencerelerinde kapalı",
+    "flag": "chm",
+    "confidence": "measured; common-mode değil rol başına"
+   },
+   {
+    "id": "ENV-RAIN-001",
+    "how": "ekran uzayı çizgi yağmuru: ölçülen yön 106.8°, uzunluk 54/64 px, kalınlık 2.2 px; sayı/alfa render ölçümüyle kalibre",
+    "flag": "rain",
+    "confidence": "measured + inferred_low (sayı/alfa)"
+   },
+   {
+    "id": "ENV-FLSH-001",
+    "how": "SHOT-011 şimşek: ölçülen kare parlaklığı eğrisi pozlama kazancı",
+    "flag": "flash",
+    "confidence": "measured"
+   }
+  ],
+  "hypotheses_added": [
+   "cam ölçek eşlemesi: k derinlik oranı iter4 renderından (inferred_low)",
+   "yağmur çizgi sayısı/alfa render kalibrasyonu (inferred_low)",
+   "karakter eğrisi band sınırı 31 kare (inferred_low)"
+  ],
+  "not_applied_measured": [
+   {
+    "item": "Karakter çizgi titremesi (MOT-BOIL-001)",
+    "reason": "genlik ölçüldü, desen bilinmiyor; rastgele gürültü sahte enerji olurdu"
+   },
+   {
+    "item": "Kamera yolu SHOT-001/003/010/011/012/013/014/015",
+    "reason": "baskın hareketli nesne/yağmur: kestirim güvenilmez (inlier/geçerlilik eşiği)"
+   },
+   {
+    "item": "Kamera SHOT-006/024/025 ölçek ve ölçeğe bağlı öteleme/dönme",
+    "reason": "render proxy derinlik düzeni referanstan çok farklı (k>3 / Sc>1.4); SHOT-024'te yalnız öteleme+dönme denenince palet/SSIM bozuldu"
+   },
+   {
+    "item": "Yükselen plakalar/kanca (SHOT-002/003), kement, yaprak/şemsiye, maket (ortam enerjisi ölçüldü)",
+    "reason": "yörünge eğrisi ölçülmedi, proxy kadrajı referansla eşleşmiyor"
+   }
   ]
  }
 }

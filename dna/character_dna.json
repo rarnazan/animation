@@ -1,6 +1,6 @@
 {
   "agent": "CHARACTER",
-  "version": 1,
+  "version": 2,
   "status": "complete",
   "source_video": "input/reference.mp4",
   "summary": {
@@ -489,6 +489,21 @@
         }
       ],
       "confidence": "measured"
+    },
+    {
+      "id": "CHR-OBS-ITER5-001",
+      "statement": "Karakter çizgi/konum titremesi: statik sahnelerde bile (SHOT-005/019/020/021/023) karakter maskesinde kare başı enerji 4-10; rijit olmayan artık akış 0.5-1.5 px@360. Ölçülen rijit hareket (konum/roll/ölçek, rol başına) uygulandı (MOT-CHRC-001); geri kalan titreme genliği DNA'da, deseni bilinmiyor.",
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "analysis/scripts/iter5/char_stats.py"
+        },
+        {
+          "source": "tool",
+          "ref": "validation/iter5_char_stats.json"
+        }
+      ],
+      "confidence": "measured"
     }
   ],
   "inferences": [
@@ -587,6 +602,14 @@
         "CHR-OBS-014"
       ],
       "confidence": "inferred_low"
+    },
+    {
+      "id": "CHR-INF-ITER5-001",
+      "statement": "Karakterler referansta kameradan bağımsız küçük rijit sapma gösteriyor (SHOT-001/004/009/022/026'da hız std 0.5-1.2 px/kare@360); iter4 yalnız eylem pencerelerini (%31) kapsıyordu.",
+      "based_on": [
+        "CHR-OBS-ITER5-001"
+      ],
+      "confidence": "inferred_high"
     }
   ],
   "unknowns": [
@@ -629,6 +652,11 @@
       "parameter": "Kontur kalınlığının değişken taraflılığı (sol kalın) karakter dönüşünde korunuyor mu",
       "reason": "SHOT-018 eğilmesinde kontur ölçülmedi; f1343'te sağ kontur saç bölgesinde kesiliyor.",
       "how_to_resolve": "f1047 ve f1095'te kafa çevresi radyal kontur ölçümü yap (STY-OBS-007 yöntemi)."
+    },
+    {
+      "parameter": "[it5] Karakter çizgi titremesi deseni ve genliği dağılımı",
+      "reason": "Genlik ölçüldü, kaynak (kontur köşe titremesi / ifade-poz / sıkıştırma) ayrıştırılamadı.",
+      "how_to_resolve": "Vektör kontur çıkarma ve köşe noktası izleme."
     }
   ],
   "components": [
@@ -1877,6 +1905,38 @@
         {
           "source": "frame",
           "ref": "input/reference.mp4@frame321"
+        }
+      ],
+      "confidence": "measured"
+    },
+    {
+      "id": "CHR-JIT-001",
+      "type": "jitter",
+      "function": "Karakter rijit hareket eğrileri (MOT-CHRC-001'e bağlı) ve ölçülen rijit olmayan titreme genliği (MOT-BOIL-001)",
+      "initial_state": null,
+      "final_state": null,
+      "parameters": {
+        "rigid_curves_applied": {
+          "value": true,
+          "confidence": "measured"
+        },
+        "boil_applied": {
+          "value": false,
+          "confidence": "measured",
+          "note": "desen bilinmiyor"
+        }
+      },
+      "trigger": null,
+      "dependencies": [
+        "MOT-CHRC-001",
+        "MOT-BOIL-001"
+      ],
+      "constraints": [],
+      "time_range": null,
+      "evidence": [
+        {
+          "source": "tool",
+          "ref": "validation/iter5_char_stats.json"
         }
       ],
       "confidence": "measured"

@@ -540,7 +540,7 @@ function applyState(S, st, f) {
   const G = R.groups();
   if (d.board) d.board.rotation.z = -((G.bal && st.mot && st.mot.bal != null) ? st.mot.bal : (st.board || 0)) * Math.PI / 180; // MOT-BAL-001/MOT-PUSH-001 ölçülen açı
   if (d.tree) d.tree.rotation.z = (st.tree_ang || 0) * Math.PI / 180;
-  if (d.rainLines) {
+  if (d.rainLines && !(R.groups().rain && R.TL.rain && R.TL.rain[S.shot.source_shots[0]])) {
     const rr = rng(10000 + f), a = d.rainLines.geometry.attributes.position.array, n = a.length / 6;
     for (let i = 0; i < n; i++) {
       const D = 2 + rr() * 30, u = -0.2 + rr() * 1.3, v = -0.1 + rr() * 1.1;
@@ -561,10 +561,14 @@ function makeCamera(S, st, withCam) {
   const cam = new THREE.PerspectiveCamera(CFG.vfov_deg.value, W / H, 0.02, 20000);
   cam.rotation.x = S.pitch;
   // dolly (MEC-CAM-001, CAM-INF-002 paralaks): referans derinlikte ölçek S olacak şekilde ileri öteleme
-  const Sc = withCam ? st.S : 1;
+  // İterasyon 5: st.cam2 (ölçülen yol; analysis/scripts/iter5/build_measured_motion.py) varsa ölçek (camS), öteleme (camT) ve dönme (camR) onunla değişir
+  const G = R.groups(), c2 = (withCam && G.cam) ? st.cam2 : null;
+  let Sc = withCam ? st.S : 1, dx = st.dx, dy = st.dy, rz = 0;
+  if (c2) { if (G.camS && c2.S != null) Sc = c2.S; if (G.camT) { dx = c2.dx; dy = c2.dy; } if (G.camR) rz = c2.rot; }
   const dz = S.Dref * (1 - 1 / Sc);
   cam.position.copy(new THREE.Vector3(0, 0, -dz).applyEuler(cam.rotation));
-  if (withCam && (st.dx || st.dy)) cam.setViewOffset(W, H, -st.dx * W, -st.dy * H, W, H); // sarsıntı (MEC-FXS-001)
+  if (rz) cam.rotateZ(rz);
+  if (withCam && (dx || dy)) cam.setViewOffset(W, H, -dx * W, -dy * H, W, H); // sarsıntı (MEC-FXS-001) / ölçülen öteleme
   cam.updateMatrixWorld(true); cam.updateProjectionMatrix();
   return cam;
 }
@@ -635,6 +639,17 @@ function disposeScene(S) {
   if (S.scene.background && S.scene.background.isTexture) S.scene.background.dispose();
 }
 
+// İterasyon 5: yağmur çizgileri ekran uzayında (rain_meas.py/rain_acf.py ölçümü: her karede bağımsız yeniden dağılım, ölçülen yön/uzunluk/kalınlık/yoğunluk)
+function drawRain(g, rp, f) {
+  const rr = rng(77000 + f), W = R.W, H = R.H, th = rp.angle_deg * Math.PI / 180, ux = Math.cos(th), uy = Math.sin(th);
+  g.save(); g.lineCap = 'round'; g.strokeStyle = `rgba(${rp.color[0]},${rp.color[1]},${rp.color[2]},${rp.alpha})`;
+  g.lineWidth = rp.width_px; g.beginPath();
+  for (let i = 0; i < rp.count; i++) {
+    const L = rp.len_px * (1 - rp.len_jitter + 2 * rp.len_jitter * rr()), x = -0.2 * W + 1.4 * W * rr(), y = -0.1 * H + 1.2 * H * rr();
+    g.moveTo(x, y); g.lineTo(x + ux * L, y + uy * L);
+  }
+  g.stroke(); g.restore();
+}
 R.groups = () => Object.assign({}, R.MC.groups, (R.overrides || {}).groups || {});
 R.renderFrame = function (f, opts = {}) {
   const st = R.TL.frames[f];
@@ -646,9 +661,11 @@ R.renderFrame = function (f, opts = {}) {
   const S = R.cur;
   applyState(S, st, f);
   const cam = makeCamera(S, st, true);
-  renderTo(S, cam, S.gain);
+  const Gf = R.groups(), fl = (Gf.flash && st.flash) ? 1 + st.flash : 1; // ölçülen şimşek ışık eğrisi (referans parlaklık)
+  renderTo(S, cam, S.gain.map(x => x * fl));
   const g = R.og;
   g.drawImage(R.renderer.domElement, 0, 0);
+  if (S.dyn.rain && Gf.rain && R.TL.rain && R.TL.rain[S.shot.source_shots[0]]) drawRain(g, R.TL.rain[S.shot.source_shots[0]], f); // ölçülen yağmur çizgileri (ekran uzayı)
   if (st.cap) { // MEC-CAP-001 ekran-uzayı altyazı
     const CP = R.P.captions, [txt, s] = st.cap;
     g.font = font(R.TL.caption_font_px * s); g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -656,5 +673,25 @@ R.renderFrame = function (f, opts = {}) {
     g.strokeText(txt, CP.center_x_ratio * R.W, CP.center_y_ratio * R.H); g.fillText(txt, CP.center_x_ratio * R.W, CP.center_y_ratio * R.H);
   }
   return opts.raw ? null : R.out.toDataURL('image/png');
+};
+// İterasyon 5 (ölçüm yardımcısı): karakter kartının rol etiketli gri siluet maskesi (rol i -> gri (i+1)*40; kamera dâhil), analiz için; çıktı videosunu etkilemez.
+R.renderMask = function (f) {
+  const st = R.TL.frames[f];
+  if (st.si !== R.shotIdx) { if (R.cur) disposeScene(R.cur); R.cur = buildShot(st.si); R.shotIdx = st.si; R.cur.gain = [1, 1, 1]; }
+  const S = R.cur; applyState(S, st, f);
+  const mk = () => { const c = document.createElement('canvas'); c.width = R.W; c.height = R.H; return c; };
+  const acc = mk(), tmp = mk(), ag = acc.getContext('2d'), tg = tmp.getContext('2d'), G = R.groups();
+  S.shot.cast.forEach((role, i) => {
+    R.painter.paint(R.cg, S.shot, st, r => r === role, G);
+    tg.globalCompositeOperation = 'source-over'; tg.clearRect(0, 0, R.W, R.H); tg.drawImage(R.charCanvas, 0, 0);
+    tg.globalCompositeOperation = 'source-in'; const v = (i + 1) * 40; tg.fillStyle = `rgb(${v},${v},${v})`; tg.fillRect(0, 0, R.W, R.H);
+    ag.drawImage(tmp, 0, 0);
+  });
+  R.cg.clearRect(0, 0, R.W, R.H); R.cg.drawImage(acc, 0, 0); R.cgF.clearRect(0, 0, R.W, R.H);
+  S.cardTex.needsUpdate = true; if (S.cardTexF) S.cardTexF.needsUpdate = true;
+  const cam = makeCamera(S, st, true), r = R.renderer;
+  r.setRenderTarget(null); r.setClearColor(0x000000, 1); r.clear(true, true, true); r.render(S.cs, cam);
+  R.og.fillStyle = '#000'; R.og.fillRect(0, 0, R.W, R.H); R.og.drawImage(r.domElement, 0, 0);
+  return R.out.toDataURL('image/png');
 };
 R.shotInfo = () => R.cur ? { si: R.shotIdx, gain: R.cur.gain, exposure: R.cur.exposure, rawGain: R.cur.rawGain, Dc: R.cur.Dc, Dref: R.cur.Dref, Dsph: R.cur.Dsph, yFloor: R.cur.yFloor } : null;

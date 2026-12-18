@@ -1,0 +1,97 @@
+{
+ "method": "Karakter rijit hareket sadakati: rol ba\u015f\u0131na kare ba\u015f\u0131 art\u0131mlar\u0131n (kamera \u00e7\u0131kar\u0131lm\u0131\u015f tx, ty, d\u00f6nme) referansla Pearson korelasyonu, iter4 vs iter5 render (ayn\u0131 kestirimci, ayn\u0131 rol maskesi).\nNot: maske iter4 render\u0131ndan \u00fcretildi; iter5 render konumlar\u0131 birka\u00e7 px farkl\u0131 olabilir (maske 15 px geni\u015fletilmi\u015f). \u00c7\u0131kt\u0131: validation/iter5_char_fidelity.json",
+ "mean_corr_tx_ty_rot_over_roles_shots": {
+  "iter4": 0.172,
+  "iter5": 0.656
+ },
+ "per_shot": {
+  "SHOT-001": {
+   "iter4": 0.033,
+   "iter5": 0.794
+  },
+  "SHOT-002": {
+   "iter4": 0.097,
+   "iter5": 0.917
+  },
+  "SHOT-004": {
+   "iter4": -0.049,
+   "iter5": 0.501
+  },
+  "SHOT-005": {
+   "iter4": -0.103,
+   "iter5": 0.781
+  },
+  "SHOT-007": {
+   "iter4": 0.133,
+   "iter5": 0.93
+  },
+  "SHOT-008": {
+   "iter4": 0.211,
+   "iter5": 0.673
+  },
+  "SHOT-009": {
+   "iter4": 0.083,
+   "iter5": 0.426
+  },
+  "SHOT-010": {
+   "iter4": 0.417,
+   "iter5": 0.416
+  },
+  "SHOT-013": {
+   "iter4": 0.465,
+   "iter5": 0.515
+  },
+  "SHOT-014": {
+   "iter4": 0.772,
+   "iter5": 0.808
+  },
+  "SHOT-015": {
+   "iter4": 0.313,
+   "iter5": 0.366
+  },
+  "SHOT-016": {
+   "iter4": 0.245,
+   "iter5": 0.382
+  },
+  "SHOT-017": {
+   "iter4": 0.37,
+   "iter5": 0.489
+  },
+  "SHOT-018": {
+   "iter4": 0.794,
+   "iter5": 0.869
+  },
+  "SHOT-019": {
+   "iter4": -0.091,
+   "iter5": 0.902
+  },
+  "SHOT-020": {
+   "iter4": -0.216,
+   "iter5": 0.842
+  },
+  "SHOT-021": {
+   "iter4": 0.27,
+   "iter5": 0.959
+  },
+  "SHOT-022": {
+   "iter4": -0.044,
+   "iter5": 0.786
+  },
+  "SHOT-023": {
+   "iter4": -0.038,
+   "iter5": 0.83
+  },
+  "SHOT-024": {
+   "iter4": 0.036,
+   "iter5": 0.375
+  },
+  "SHOT-025": {
+   "iter4": 0.091,
+   "iter5": 0.393
+  },
+  "SHOT-026": {
+   "iter4": -0.016,
+   "iter5": 0.476
+  }
+ }
+}

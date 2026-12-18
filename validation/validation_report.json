@@ -1,7 +1,7 @@
 {
- "version": 4,
+ "version": 5,
  "status": "complete",
- "iteration": 4,
+ "iteration": 5,
  "metrics_file": "validation/metrics.json",
  "measurements_file": "validation/val_measurements.json (iter1-2) + validation/iter3_measurements.json (iter3)",
  "deviations_file": "validation/deviations.json",
@@ -1724,8 +1724,23 @@
    "within_shot_motion_energy_ratio": 0.28,
    "within_shot_motion_corr_excl_cuts": 0.499,
    "note": "iterasyon 4: karakter hareketleri; genel metrikler pratikte değişmedi, sahne içi hareket oranı 0.27->0.28, pencere korelasyonları STEP/PUSH/CYC/LEAN belirgin arttı, kesim hariç korelasyon 0.511->0.499 (hafif düştü); kaynak: tools/compare.py + analysis/scripts/iter4/measure.py"
+  },
+  {
+   "iteration": 5,
+   "ssim_ffmpeg_all": 0.450018,
+   "ssim_gray_mean": 0.2939,
+   "psnr_db": 13.461748,
+   "palette_distance_rgb": 29.06,
+   "motion_energy_corr": 0.8995,
+   "cuts_matched": "24/24",
+   "renderer": "three.js 0.187.0",
+   "motion_ratio_bg": 0.532,
+   "motion_ratio_char": 0.472,
+   "motion_ratio_moving_px": 0.531,
+   "temporal_r_within_shot": 0.489,
+   "note": "iterasyon 5: ölçülen kamera yolu + rol eğrileri + yağmur/şimşek; kaynak: tools/compare.py + analysis/scripts/iter5/*"
   }
  ],
  "stop_recommended": false,
- "stop_reason": "iterasyon 4/5: gri SSIM değişimi -0.034% (< %1); iter3 artışı %23. İki ardışık <%1 koşulu henüz sağlanmadı. Hareket pencere ölçümleri iyileşti, sahne içi hareket oranı 0.27 -> 0.28."
+ "stop_reason": "iterasyon 5/5 (limit): gri SSIM 0.2932->0.2939, ffmpeg SSIM 0.453076->0.450018 (<%1 değişim); hareket oranları ve zamansal uyum belirgin arttı (bkz. history)."
 }

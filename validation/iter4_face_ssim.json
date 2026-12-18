@@ -1,0 +1,26 @@
+{
+ "generator": "analysis/scripts/iter4/face_ssim.py",
+ "confidence": "measured (kutu yakla\u015f\u0131k)",
+ "results": {
+  "iter3": {
+   "face_ssim_mean": 0.0728,
+   "n": 728,
+   "face_ssim_lip_window_1170_1382": 0.1314
+  },
+  "iter4_final": {
+   "face_ssim_mean": 0.0672,
+   "n": 728,
+   "face_ssim_lip_window_1170_1382": 0.1295
+  },
+  "exprON_idleON": {
+   "face_ssim_mean": 0.0557,
+   "n": 728,
+   "face_ssim_lip_window_1170_1382": 0.115
+  },
+  "exprOFF_idleON": {
+   "face_ssim_mean": 0.0673,
+   "n": 728,
+   "face_ssim_lip_window_1170_1382": 0.1296
+  }
+ }
+}

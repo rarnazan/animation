@@ -15,9 +15,9 @@
       1280
     ]
   },
-  "ssim_ffmpeg_all": 0.453067,
-  "psnr_ffmpeg_avg_db": 13.454109,
-  "ssim_gray_mean": 0.2933,
+  "ssim_ffmpeg_all": 0.453076,
+  "psnr_ffmpeg_avg_db": 13.454565,
+  "ssim_gray_mean": 0.2932,
   "ssim_gray_worst_frames": [
     {
       "frame": 134,
@@ -79,7 +79,7 @@
     },
     {
       "id": "SHOT-005",
-      "ssim_gray": 0.2297
+      "ssim_gray": 0.2289
     },
     {
       "id": "SHOT-006",
@@ -95,7 +95,7 @@
     },
     {
       "id": "SHOT-010",
-      "ssim_gray": 0.4872
+      "ssim_gray": 0.4848
     },
     {
       "id": "SHOT-011",
@@ -111,23 +111,23 @@
     },
     {
       "id": "SHOT-014",
-      "ssim_gray": 0.4403
+      "ssim_gray": 0.4402
     },
     {
       "id": "SHOT-015",
-      "ssim_gray": 0.4198
+      "ssim_gray": 0.4197
     },
     {
       "id": "SHOT-016",
-      "ssim_gray": 0.3729
+      "ssim_gray": 0.3728
     },
     {
       "id": "SHOT-017",
-      "ssim_gray": 0.3964
+      "ssim_gray": 0.4005
     },
     {
       "id": "SHOT-018",
-      "ssim_gray": 0.3804
+      "ssim_gray": 0.3785
     },
     {
       "id": "SHOT-019",
@@ -135,11 +135,11 @@
     },
     {
       "id": "SHOT-020",
-      "ssim_gray": 0.5097
+      "ssim_gray": 0.5091
     },
     {
       "id": "SHOT-021",
-      "ssim_gray": 0.4775
+      "ssim_gray": 0.4761
     },
     {
       "id": "SHOT-022",
@@ -147,7 +147,7 @@
     },
     {
       "id": "SHOT-023",
-      "ssim_gray": 0.4129
+      "ssim_gray": 0.4125
     },
     {
       "id": "SHOT-024",
@@ -155,11 +155,11 @@
     },
     {
       "id": "SHOT-025",
-      "ssim_gray": 0.1063
+      "ssim_gray": 0.1066
     },
     {
       "id": "SHOT-026",
-      "ssim_gray": 0.2329
+      "ssim_gray": 0.2327
     }
   ],
   "cuts": {
@@ -246,13 +246,13 @@
       0
     ]
   },
-  "motion_energy_correlation": 0.8078,
+  "motion_energy_correlation": 0.8056,
   "motion_energy_best_lag": {
-    "correlation": 0.8078,
+    "correlation": 0.8056,
     "lag_frames": 0,
     "note": "pozitif lag = çıktı referanstan geç"
   },
-  "palette_distance_rgb": 28.97,
+  "palette_distance_rgb": 28.71,
   "history": [
     {
       "ssim_ffmpeg_all": 0.451413,
@@ -271,7 +271,31 @@
       "ssim_gray_mean": 0.238,
       "motion_energy_correlation": 0.7797,
       "palette_distance_rgb": 25.43
+    },
+    {
+      "ssim_ffmpeg_all": 0.453067,
+      "ssim_gray_mean": 0.2933,
+      "motion_energy_correlation": 0.8078,
+      "palette_distance_rgb": 28.97
+    },
+    {
+      "ssim_ffmpeg_all": 0.452638,
+      "ssim_gray_mean": 0.2913,
+      "motion_energy_correlation": 0.8017,
+      "palette_distance_rgb": 28.42
+    },
+    {
+      "ssim_ffmpeg_all": 0.453128,
+      "ssim_gray_mean": 0.2933,
+      "motion_energy_correlation": 0.8021,
+      "palette_distance_rgb": 28.71
+    },
+    {
+      "ssim_ffmpeg_all": 0.453095,
+      "ssim_gray_mean": 0.2933,
+      "motion_energy_correlation": 0.8056,
+      "palette_distance_rgb": 28.72
     }
   ],
-  "improvement_ssim_pct": 23.235
+  "improvement_ssim_pct": -0.034
 }

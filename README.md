@@ -4,7 +4,7 @@ Bu repo tek bir referans videonun tersine mühendislik **sonuçlarını** içeri
 Sonuçları üreten motor (araçlar, şemalar, agent tanımları):
 https://github.com/rarnazan/tersinem-hendislik
 
-> Durum: **FAZ 6 iterasyon 3 tamam: yeniden üretim Three.js 2.5D'ye taşındı (gri SSIM 0.238→0.293; ffmpeg SSIM, PSNR ve palet biraz kötüleşti)**.
+> Durum: **FAZ 6 iterasyon 4 tamam: karakter hareketleri Three.js renderer'a eklendi (tahtaya çıkış, itme, eğilme, yürüyüş zamanlaması referansla hizalandı; genel metrikler değişmedi)**.
 > Referans video ve çıkarılan kareler bu repoda yoktur.
 
 ## Referans
@@ -53,19 +53,21 @@ Her iki video da 720x1280, 30 fps, 55.5 sn ve sessizdir. Görüntüler DNA param
 
 | Dosya | İterasyon | Renderer |
 |---|---|---|
-| `output/render_three_silent.mp4` | 3 | Three.js 0.187.0, headless Chromium (SwiftShader WebGL2): 3D ortam ve ışık, kameraya bakan 2D karakter kartları |
+| `output/render_three_silent.mp4` | 4 | Three.js 0.187.0, headless Chromium (SwiftShader WebGL2): 3D ortam ve ışık, kameraya bakan 2D karakter kartları, DNA'dan karakter hareketleri (kollar, bacaklar, eğilme, itme, tahtaya çıkış, ağız) |
 | `output/render_silent.mp4` | 2 | Python + Pillow: düz 2.5D taslak |
 
+(İterasyon 3'ün karakter hareketsiz Three.js videosu git geçmişinde: commit `8d4264f`.)
 Three.js renderer'ın kodu `reconstruction/threejs/` altında (`npm install` sonra `node render.mjs`).
 
 Ölçümler (`tools/compare.py`, referansa karşı):
 
-| Ölçüm | İterasyon 2 | İterasyon 3 |
-|---|---|---|
-| SSIM (gri) | 0.238 | 0.293 |
-| SSIM (ffmpeg) | 0.455 | 0.453 |
-| PSNR | 14.27 dB | 13.45 dB |
-| Renk paleti mesafesi (düşük daha iyi) | 25.43 | 28.97 |
-| Hareket enerjisi korelasyonu | 0.780 | 0.808 |
+| Ölçüm | İter. 2 | İter. 3 | İter. 4 |
+|---|---|---|---|
+| SSIM (gri) | 0.238 | 0.293 | 0.293 |
+| SSIM (ffmpeg) | 0.455 | 0.453 | 0.453 |
+| PSNR | 14.27 dB | 13.45 dB | 13.45 dB |
+| Renk paleti mesafesi (düşük daha iyi) | 25.43 | 28.97 | 28.71 |
+| Hareket enerjisi korelasyonu | 0.780 | 0.808 | 0.806 |
+| Sahne içi hareket oranı (kesimler hariç) | – | 0.27 | 0.28 |
 
-Genel görüntü düzeni referansa yaklaştı (25 sahnenin 22'sinde gri SSIM arttı). Ancak 3D ayrıntı referansla hizalı olmadığı için ffmpeg SSIM, PSNR ve palet biraz geriledi (DEV-015). Ayrıntılar: `validation/validation_report.json`, `validation/deviations.json`.
+İterasyon 4, genel metrikleri değiştirmedi; kazanç hareket zamanlamasında: ilgili pencerelerde referansla hareket enerjisi korelasyonu tahtaya çıkış 0.40→0.91, itme 0.26→0.93, parmak ucu yürüyüş 0.21→0.54, eğilme 0.54→0.67. Ağız hareketi zamanlaması referansla örtüşmüyor (DEV-017). Yüz ifadeleri genel benzerliği düşürdüğü için kapalı (DEV-003). Ayrıntılar: `validation/validation_report.json`, `validation/deviations.json`.

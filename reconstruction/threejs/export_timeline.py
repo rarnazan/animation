@@ -11,6 +11,7 @@ import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "scenes"))
 import render as R  # noqa: E402  (main() korumalı; içe aktarmak render başlatmaz)
+import motion_timeline as MT  # noqa: E402  (iterasyon 4: MOT-*/CHR-* karakter hareketleri)
 
 P = R.P
 NF, W, H, FPS = R.NF, R.W, R.H, R.FPS
@@ -60,9 +61,10 @@ def frame_state(si, s, f):
     if s["proxy_kind"] == "exterior_rain_street":
         tf = P["props"]["tree_fall_frame"]
         o["tree_ang"] = 0.0 if f < tf - 8 else min(80.0, (f - (tf - 8)) * 8.0)
-    # ifade çizelgesi (params.expressions; enabled=false ise boş)
+    # ifade çizelgesi (params.expressions). İterasyon 4: her zaman yazılır; açma/kapama motion_config.json
+    # groups.expr bayrağıyla chars.js'de yapılır (ablasyon için tek timeline). params.enabled yalnız Pillow hattını etkiler.
     ex = {}
-    if R.EXPR.get("enabled", True):
+    if True:
         for grp, roles in (("patron", ["patron"]), ("muhendis", ["muhendis"]), ("turist", [r for r in s["cast"] if r.startswith("turist")])):
             cur = None
             for a_, b_, ex_id, _src in R.EXPR["schedule"][grp]:
@@ -72,6 +74,9 @@ def frame_state(si, s, f):
                 for r in roles:
                     ex[r] = R.EXPR["features"][cur]
     o["expr"] = ex
+    m = MT.motion_state(s, f)
+    if m:
+        o["mot"] = m
     # altyazı (MEC-CAP-001)
     c = R.cap_at[f]
     if c:
@@ -88,7 +93,7 @@ def main():
     assert all(shot_of)
     frames = [frame_state(*shot_of[f], f) for f in range(NF)]
     out = {"generator": "reconstruction/threejs/export_timeline.py",
-           "inputs": ["reconstruction/scenes/params.json", "intelligence/mechanism_library.json", "reconstruction/scenes/render.py (durum fonksiyonları)"],
+           "inputs": ["dna/motion_dna.json", "dna/character_dna.json", "analysis/transcript.json", "reconstruction/scenes/params.json", "intelligence/mechanism_library.json", "reconstruction/scenes/render.py (durum fonksiyonları)"],
            "video": P["video"], "chip_total_px": R.hair_at(TLPP["f_end"])["chip_offset_px"],
            "caption_font_px": R.CAP_SIZE, "caption_stroke_px": R.CAP_STROKE, "font_file": R.FONT_BOLD,
            "frames": frames}

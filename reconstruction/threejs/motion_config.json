@@ -1,0 +1,2 @@
+{"_note": "Iterasyon 4 hareket grubu bayraklari (ablasyon icin). R.overrides.groups (render.mjs --override) bunlari ezer.",
+ "groups": {"lip": true, "idle": false, "cyc": true, "chin": true, "step": true, "push": true, "lean": true, "bal": true, "expr": false}}

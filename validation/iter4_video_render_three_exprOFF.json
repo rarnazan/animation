@@ -1,0 +1,44 @@
+{
+ "frames": 1664,
+ "ssim_gray": 0.2934,
+ "pairs": 1616,
+ "motion_ratio": 0.289,
+ "motion_corr": 0.482,
+ "windows": {
+  "MOT-STEP-001": {
+   "n": 21,
+   "ratio": 0.647,
+   "corr": 0.906,
+   "ref_peak_frame": 978,
+   "out_peak_frame": 978
+  },
+  "MOT-PUSH-001": {
+   "n": 23,
+   "ratio": 0.775,
+   "corr": 0.927,
+   "ref_peak_frame": 1043,
+   "out_peak_frame": 1043
+  },
+  "MOT-LIP-001": {
+   "n": 205,
+   "ratio": 0.317,
+   "corr": -0.326,
+   "ref_peak_frame": 1278,
+   "out_peak_frame": 1197
+  },
+  "MOT-CYC-001": {
+   "n": 99,
+   "ratio": 0.389,
+   "corr": 0.535,
+   "ref_peak_frame": 521,
+   "out_peak_frame": 577
+  },
+  "MOT-LEAN/BAL-001": {
+   "n": 55,
+   "ratio": 0.321,
+   "corr": 0.671,
+   "ref_peak_frame": 1058,
+   "out_peak_frame": 1056
+  }
+ }
+}

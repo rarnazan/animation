@@ -15,8 +15,8 @@ function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = (a + 0x6D2B7
 const U = (r, a, b) => a + (b - a) * r();
 
 R.init = async function () {
-  const [P, TL, CFG] = await Promise.all(['params.json', 'timeline.json', 'scene_config.json'].map(u => fetch(u).then(r => r.json())));
-  Object.assign(R, { P, TL, CFG });
+  const [P, TL, CFG, MC] = await Promise.all(['params.json', 'timeline.json', 'scene_config.json', 'motion_config.json'].map(u => fetch(u).then(r => r.json())));
+  Object.assign(R, { P, TL, CFG, MC });
   const W = P.video.width, H = P.video.height;
   R.W = W; R.H = H;
   const ff = new FontFace('InterXB', 'url(/font/caption.otf)');
@@ -537,7 +537,8 @@ function applyState(S, st, f) {
     const b = d.broken;
     if (st.broken) { b.obj.rotation.z = -70 * Math.PI / 180; b.obj.position.set(b.pv.x + b.dx, b.pv.y - b.dy, b.pv.z); } else { b.obj.rotation.z = 0; b.obj.position.copy(b.pv); }
   }
-  if (d.board) d.board.rotation.z = -(st.board || 0) * Math.PI / 180;
+  const G = R.groups();
+  if (d.board) d.board.rotation.z = -((G.bal && st.mot && st.mot.bal != null) ? st.mot.bal : (st.board || 0)) * Math.PI / 180; // MOT-BAL-001/MOT-PUSH-001 ölçülen açı
   if (d.tree) d.tree.rotation.z = (st.tree_ang || 0) * Math.PI / 180;
   if (d.rainLines) {
     const rr = rng(10000 + f), a = d.rainLines.geometry.attributes.position.array, n = a.length / 6;
@@ -549,9 +550,9 @@ function applyState(S, st, f) {
     d.rainLines.geometry.attributes.position.needsUpdate = true;
   }
   if (S.cardF) {
-    R.painter.paint(R.cg, S.shot, st, r => !S.isFront(r));
-    R.painter.paint(R.cgF, S.shot, st, S.isFront); S.cardTexF.needsUpdate = true;
-  } else R.painter.paint(R.cg, S.shot, st);
+    R.painter.paint(R.cg, S.shot, st, r => !S.isFront(r), G);
+    R.painter.paint(R.cgF, S.shot, st, S.isFront, G); S.cardTexF.needsUpdate = true;
+  } else R.painter.paint(R.cg, S.shot, st, null, G);
   S.cardTex.needsUpdate = true;
 }
 
@@ -634,6 +635,7 @@ function disposeScene(S) {
   if (S.scene.background && S.scene.background.isTexture) S.scene.background.dispose();
 }
 
+R.groups = () => Object.assign({}, R.MC.groups, (R.overrides || {}).groups || {});
 R.renderFrame = function (f, opts = {}) {
   const st = R.TL.frames[f];
   if (st.si !== R.shotIdx) {

@@ -1,6 +1,6 @@
 {
  "agent": "RECONSTRUCTION",
- "version": 3,
+ "version": 4,
  "status": "complete",
  "source_video": "input/reference.mp4",
  "goal": "Mekanizma düzeyinde yeniden üretim, iterasyon 3: Three.js ile 2.5D. Ortam (mekân, set, prop) DNA geometrisinden gerçek 3D mesh (PBR-benzeri MeshStandardMaterial, yönlü ana ışık + PCF gölge haritası, hemisfer ortam ışığı, sis, emisif pratik ışıklar); karakterler kameraya bakan, ışıksız 2D kartlar (CHR-RENDER-001/STY-STRUCT-001 hipotezi); ön plan prop'ları karakterleri derinlik testiyle örter (ENV-LAYER-001/002). Zamanlama, kesimler, dolly, sarsıntı, top salınımı, sayaç, altyazı, küre ekran konumları params.json + mechanism_library formüllerinden okunur (yeniden türetilmedi). Referansın 3D varlıkları birebir değil: proxy geometri/doku; ışık yönü/yoğunluğu ve FOV hypothesis.",
@@ -77,7 +77,9 @@
   "reconstruction/threejs/build_scene_config.py -> scene_config.json (DNA'dan 3D'ye özgü parametreler; her değer value/confidence/source)",
   "reconstruction/threejs/render.mjs -> index.html + scene.js + chars.js (Three.js) -> kare başına PNG -> ffmpeg libx264 -> output/render_three_silent.mp4",
   "ffmpeg mux (referans ses kopyası) -> output/render_three.mp4",
-  "analysis/scripts/iter3/update_records.py -> bu dosya"
+  "reconstruction/threejs/motion_timeline.py (export_timeline.py içe aktarır) -> timeline.json frames[].mot (MOT-*/CHR-* DNA parametreleri)",
+  "reconstruction/threejs/motion_config.json (grup bayrakları) + chars.js (rig/hareket çizimi) + scene.js (tahta açısı MOT-BAL/PUSH)",
+  "analysis/scripts/iter4/{run_ablation.sh,measure.py,face_ssim.py,update_records.py}"
  ],
  "params": "reconstruction/scenes/params.json",
  "mechanism_code_execution": "render.py MEC-CAM-001, MEC-OSC-001, MEC-REA-001, MEC-TLP-001, MEC-FXS-001, MEC-OSC-002, MEC-CAP-001 formula.code alanlarını intelligence/mechanism_library.json'dan doğrudan exec eder; build_params.py MEC-EDT-001 ve MEC-CAP-001'i.",
@@ -5860,14 +5862,6 @@
    "reason": "çizim varlığı yok; CHR-TMPL-001 şablonundan geometrik proxy (sabit nötr yüz, kol pozları basit)"
   },
   {
-   "item": "Karakter rig/eylem animasyonu (jestler, MOT-BEND-001 maket bükülmesi, MOT-STEP-001 tahtaya çıkış, MOT-PUSH-001 itme kolu)",
-   "reason": "rig yok; yalnız ölçülmüş sayısal eğrisi olan hareketler (tahta/eğilme, salınım, yürüyüş fazı, maket sallanması) uygulandı"
-  },
-  {
-   "item": "Dudak hareketi (MOT-LIP-001)",
-   "reason": "fonem senkronu yok, generic flap bile uygulanmadı"
-  },
-  {
    "item": "Seslendirme ve müzik/SFX",
    "reason": "TTS/müzik aracı yok (sox yok); output/render.mp4'teki ses REFERANSTAN kopyalandı, yeniden üretilmedi"
   },
@@ -5894,6 +5888,14 @@
   {
    "item": "Karakterler arası derinlik farkı (CHR-OBS-012: SHOT-024 dolly'sinde turist x1.86, levha x1.94, patron x1.70)",
    "reason": "tüm roller tek kart derinliğinde (Dc); yalnız FG örtme sırası rol bazında (SHOT-024 turistler önde)"
+  },
+  {
+   "item": "Gerçek rig/IK, maket bükülmesi (MOT-BEND-001), jest hareketleri, göz kırpma (DNA'da yok)",
+   "reason": "yalnız asgari 2D kart rig'i; DNA'da ölçülmeyen hareket eklenmedi"
+  },
+  {
+   "item": "Dudak fonem senkronu",
+   "reason": "MOT-LIP-001 phoneme_sync=false; flap kelime aralığında, ses RMS korelasyonu 0.33-0.37 ölçülen düzeyde"
   }
  ],
  "unknowns": [
@@ -5987,8 +5989,8 @@
    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
   "frames": 1665,
-  "render_seconds": 320.7,
-  "sec_per_frame": 0.193,
+  "render_seconds": 323.4,
+  "sec_per_frame": 0.194,
   "outputs": {
    "silent": "output/render_three_silent.mp4",
    "with_reference_audio": "output/render_three.mp4"
@@ -6000,14 +6002,14 @@
   "tool": "tools/compare.py",
   "file": "validation/metrics.json",
   "note": "ölçüm; yorum/puanlama validation agent'ta",
-  "ssim_ffmpeg_all": 0.453067,
-  "psnr_ffmpeg_avg_db": 13.454109,
-  "ssim_gray_mean": 0.2933,
+  "ssim_ffmpeg_all": 0.453076,
+  "psnr_ffmpeg_avg_db": 13.454565,
+  "ssim_gray_mean": 0.2932,
   "cuts_matched": "24/24",
-  "motion_energy_correlation": 0.8078,
-  "palette_distance_rgb": 28.97
+  "motion_energy_correlation": 0.8056,
+  "palette_distance_rgb": 28.71
  },
- "iteration": 3,
+ "iteration": 4,
  "renderer": {
   "primary": "three.js 0.187.0 (WebGL2, Playwright Chromium headless shell, ANGLE/SwiftShader yazılım GPU)",
   "webgl": {
@@ -6400,5 +6402,444 @@
   "schema": "schemas/atomic_component.schema.json",
   "components": 25,
   "errors": 0
+ },
+ "motion": {
+  "iteration": 4,
+  "generator": "reconstruction/threejs/motion_timeline.py",
+  "flags": "reconstruction/threejs/motion_config.json (R.overrides.groups ile ezilir)",
+  "flags_final": {
+   "lip": true,
+   "idle": false,
+   "cyc": true,
+   "chin": true,
+   "step": true,
+   "push": true,
+   "lean": true,
+   "bal": true,
+   "expr": false
+  },
+  "produced": [
+   {
+    "id": "MOT-LIP-001",
+    "how": "konuşan karakterde kelime damgalarına göre açık/kapalı ağız, 10.4 değişim/s (2-3 kare tutuş)",
+    "flag": "lip",
+    "on": true
+   },
+   {
+    "id": "MOT-IDLE-001",
+    "how": "kafa/gövde gürültü salınımı std 0.005 kafa genişliği",
+    "flag": "idle",
+    "on": false,
+    "why_off": "DNA'ya göre 'ölçülebilir idle yok' (ölçüm gürültü tabanı); alt-piksel kaymalar kenar kırpışması üretip enerjiyi yapay şişiriyor ve hareket korelasyonunu düşürüyor (ablasyon)"
+   },
+   {
+    "id": "MOT-CYC-001",
+    "how": "SHOT-010 parmak ucu yürüyüş: dip karelerinde baş çökmesi, bacak salınımı, ekran kayması",
+    "flag": "cyc",
+    "on": true
+   },
+   {
+    "id": "CHR-EXPR-009",
+    "how": "SHOT-010 patron elini çenede (ekranda sol kol)",
+    "flag": "chin",
+    "on": true
+   },
+   {
+    "id": "MOT-STEP-001",
+    "how": "k975-995 ölçülen kafa x/y yörüngesi + ayak kaldırma",
+    "flag": "step",
+    "on": true
+   },
+   {
+    "id": "MOT-PUSH-001",
+    "how": "mühendis kolu (bükük/uzanma/temas/çekilme k1030-1046), mühendis takibi, patron kayması -0.032 W",
+    "flag": "push",
+    "on": true
+   },
+   {
+    "id": "MOT-LEAN-001",
+    "how": "ölçülen eğilme eğrisi (zıt yön, kollar açık)",
+    "flag": "lean",
+    "on": true
+   },
+   {
+    "id": "MOT-BAL-001",
+    "how": "ölçülen tahta açısı (SHOT-018) + MOT-PUSH-001 tahta açısı (SHOT-017)",
+    "flag": "bal",
+    "on": true
+   },
+   {
+    "id": "MOT-RULE-001",
+    "how": "on ones: her karede yeni poz; ağız tutuşu 2-3 kare",
+    "on": true
+   },
+   {
+    "id": "MOT-TRANS-001",
+    "how": "tahta açısı kesim sürekliliği ölçülen örneklerle (k1046 10.7 -> k1047 13.5)",
+    "on": true
+   },
+   {
+    "id": "CHR-RIG-001/CHR-CONS-001",
+    "how": "canvas 2D kart içinde bacak/kol/kafa hiyerarşisi (gövde sert, yüz hep önden, kafa gövdeye kilitli); gerçek kemik/IK yok",
+    "on": true
+   },
+   {
+    "id": "CHR-EXPR-001..009",
+    "how": "ifade çizelgesi",
+    "flag": "expr",
+    "on": false,
+    "why_off": "açık/kapalı ölçümü: gri SSIM -0.002, yüz SSIM (yaklaşık) 0.0673 -> 0.0557, ffmpeg SSIM/PSNR hafif düşüş; palet +0.29 iyileşme. DEV-003 açık."
+   }
+  ],
+  "hypotheses": {
+   "idle_noise": {
+    "value": "3 kare kutu filtreli tohumlu gauss gürültü, std = MOT-IDLE-001.head_sway_std",
+    "confidence": "hypothesis",
+    "why": "MOT-IDLE-001 idle_frequency 'yok (tepe yok)' -> periyodik değil; düzgünleştirme penceresi ölçülmedi"
+   },
+   "idle_scope": {
+    "value": "yalnız konuşan karakter, kendi replik kelime aralıklarında, kadrodaysa",
+    "confidence": "hypothesis"
+   },
+   "lip_open_shape": {
+    "value": "açık oval ağız (ifadenin ağzı yerine; gülümseme ifadesinde küçük açık ağız, CHR-EXPR-004)",
+    "confidence": "hypothesis"
+   },
+   "lip_hold_pattern": {
+    "value": "faz = (f-f_kelime)*rate/FPS; durum = floor(faz)%2 -> 2-3 kare tutuş, ortalama FPS/rate",
+    "confidence": "hypothesis",
+    "why": "MOT-LIP-001 rate 10.4/s ve hold medyan 2 [1,3] birlikte; dizilim ölçülmedi"
+   },
+   "lip_speaker_map": {
+    "value": "AUD-OBS-014 replikleri; konuşan atama anlatıcı tanıtımı + kare bağlamı (narrative_dna 'alıntı replik ataması yalnızca bağlam ve kareye dayanıyor'); 'Biri soruyor' -> kadronun ilk turisti",
+    "confidence": "inferred_low"
+   },
+   "lip_outside_measured_range": {
+    "value": "MOT-LIP-001 ölçüm aralığı k1170-1382; aynı kural diğer replik aralıklarına da uygulandı",
+    "confidence": "inferred_low"
+   },
+   "cyc_dip_shape": {
+    "value": "dip karesinde tam, ±1 karede yarım (üçgen)",
+    "confidence": "hypothesis"
+   },
+   "cyc_leg_swing": {
+    "value": "iki dip arası salınan ayak ileri, tepe kaldırma 0.10 HU (sin), ayak açıklığı ±0.15 HU; parmak ucu = topuk kalkık ayak noktası",
+    "confidence": "hypothesis"
+   },
+   "cyc_extrapolate": {
+    "value": "dip_frames dışında (504-520, 600-604) step_period ile dış değerleme",
+    "confidence": "hypothesis"
+   },
+   "step_legs": {
+    "value": "k975-985 ön (sağ) ayak, k985-995 arka ayak 0.25 HU kalkar (sin)",
+    "confidence": "hypothesis"
+   },
+   "push_arm_targets": {
+    "value": "bükük: el omuz önünde 0.3 HU; uzanma/temas: el patron gövdesinin sağ kenarında omuz+0.3 HU; k1040-1046 dinlenmeye dönüş",
+    "confidence": "hypothesis"
+   },
+   "push_patron_shift_easing": {
+    "value": "patron kafa kayması (-0.032 W, k1035-1046) MOT-PUSH-001 tahta açısı örnekleriyle normalize edilerek zamanlanır",
+    "confidence": "hypothesis"
+   },
+   "board_pre_push": {
+    "value": "k962-1023 tahta 0° (MOT-OBS-011 '-3…+1° yatay')",
+    "confidence": "inferred_low"
+   },
+   "lean_pivot": {
+    "value": "eğilme ayak/tahta temas noktası etrafında (ölçüm kafa−tahta merkezi vektörü); CHR-RIG-001 kalça pivotu inferred_low",
+    "confidence": "hypothesis"
+   },
+   "chin_hand_side": {
+    "value": "karakterin sağ eli (ekranda sol kol) çenede, diğer kol yana-aşağı (k521-529 kareleri)",
+    "confidence": "observed"
+   }
+  },
+  "measured": {
+   "iter3": {
+    "compare_py": {
+     "ssim_ffmpeg_all": 0.453067,
+     "ssim_gray_mean": 0.2933,
+     "psnr_db": 13.454109,
+     "palette_distance_rgb": 28.97,
+     "motion_energy_corr": 0.8078
+    },
+    "video": {
+     "within_shot_motion_energy_ratio": 0.27,
+     "within_shot_motion_corr_excl_cuts": 0.511,
+     "ssim_gray_160": 0.2934,
+     "windows": {
+      "MOT-STEP-001": {
+       "n": 21,
+       "ratio": 0.256,
+       "corr": 0.402,
+       "ref_peak_frame": 978,
+       "out_peak_frame": 978
+      },
+      "MOT-PUSH-001": {
+       "n": 23,
+       "ratio": 0.267,
+       "corr": 0.256,
+       "ref_peak_frame": 1043,
+       "out_peak_frame": 1046
+      },
+      "MOT-LIP-001": {
+       "n": 205,
+       "ratio": 0.215,
+       "corr": -0.063,
+       "ref_peak_frame": 1278,
+       "out_peak_frame": 1197
+      },
+      "MOT-CYC-001": {
+       "n": 99,
+       "ratio": 0.388,
+       "corr": 0.209,
+       "ref_peak_frame": 521,
+       "out_peak_frame": 578
+      },
+      "MOT-LEAN/BAL-001": {
+       "n": 55,
+       "ratio": 0.28,
+       "corr": 0.543,
+       "ref_peak_frame": 1058,
+       "out_peak_frame": 1056
+      }
+     }
+    }
+   },
+   "iter4_final": {
+    "compare_py": {
+     "ssim_ffmpeg_all": 0.453076,
+     "ssim_gray_mean": 0.2932,
+     "psnr_db": 13.454565,
+     "palette_distance_rgb": 28.71,
+     "motion_energy_corr": 0.8056
+    },
+    "video": {
+     "within_shot_motion_energy_ratio": 0.28,
+     "within_shot_motion_corr_excl_cuts": 0.499,
+     "ssim_gray_160": 0.2933,
+     "windows": {
+      "MOT-STEP-001": {
+       "n": 21,
+       "ratio": 0.647,
+       "corr": 0.906,
+       "ref_peak_frame": 978,
+       "out_peak_frame": 978
+      },
+      "MOT-PUSH-001": {
+       "n": 23,
+       "ratio": 0.775,
+       "corr": 0.927,
+       "ref_peak_frame": 1043,
+       "out_peak_frame": 1043
+      },
+      "MOT-LIP-001": {
+       "n": 205,
+       "ratio": 0.227,
+       "corr": -0.104,
+       "ref_peak_frame": 1278,
+       "out_peak_frame": 1197
+      },
+      "MOT-CYC-001": {
+       "n": 99,
+       "ratio": 0.391,
+       "corr": 0.536,
+       "ref_peak_frame": 521,
+       "out_peak_frame": 577
+      },
+      "MOT-LEAN/BAL-001": {
+       "n": 55,
+       "ratio": 0.321,
+       "corr": 0.671,
+       "ref_peak_frame": 1058,
+       "out_peak_frame": 1056
+      }
+     }
+    }
+   },
+   "expr_on_idle_on": {
+    "compare_py": {
+     "ssim_ffmpeg_all": 0.452638,
+     "ssim_gray_mean": 0.2913,
+     "psnr_db": 13.443612,
+     "palette_distance_rgb": 28.42,
+     "motion_energy_corr": 0.8017
+    },
+    "video": {
+     "within_shot_motion_energy_ratio": 0.293,
+     "within_shot_motion_corr_excl_cuts": 0.479,
+     "ssim_gray_160": 0.2914,
+     "windows": {
+      "MOT-STEP-001": {
+       "n": 21,
+       "ratio": 0.693,
+       "corr": 0.905,
+       "ref_peak_frame": 978,
+       "out_peak_frame": 978
+      },
+      "MOT-PUSH-001": {
+       "n": 23,
+       "ratio": 0.809,
+       "corr": 0.925,
+       "ref_peak_frame": 1043,
+       "out_peak_frame": 1043
+      },
+      "MOT-LIP-001": {
+       "n": 205,
+       "ratio": 0.324,
+       "corr": -0.323,
+       "ref_peak_frame": 1278,
+       "out_peak_frame": 1197
+      },
+      "MOT-CYC-001": {
+       "n": 99,
+       "ratio": 0.395,
+       "corr": 0.53,
+       "ref_peak_frame": 521,
+       "out_peak_frame": 577
+      },
+      "MOT-LEAN/BAL-001": {
+       "n": 55,
+       "ratio": 0.331,
+       "corr": 0.697,
+       "ref_peak_frame": 1058,
+       "out_peak_frame": 1056
+      }
+     }
+    }
+   },
+   "expr_off_idle_on": {
+    "compare_py": {
+     "ssim_ffmpeg_all": 0.453128,
+     "ssim_gray_mean": 0.2933,
+     "psnr_db": 13.455362,
+     "palette_distance_rgb": 28.71,
+     "motion_energy_corr": 0.8021
+    },
+    "video": {
+     "within_shot_motion_energy_ratio": 0.289,
+     "within_shot_motion_corr_excl_cuts": 0.482,
+     "ssim_gray_160": 0.2934,
+     "windows": {
+      "MOT-STEP-001": {
+       "n": 21,
+       "ratio": 0.647,
+       "corr": 0.906,
+       "ref_peak_frame": 978,
+       "out_peak_frame": 978
+      },
+      "MOT-PUSH-001": {
+       "n": 23,
+       "ratio": 0.775,
+       "corr": 0.927,
+       "ref_peak_frame": 1043,
+       "out_peak_frame": 1043
+      },
+      "MOT-LIP-001": {
+       "n": 205,
+       "ratio": 0.317,
+       "corr": -0.326,
+       "ref_peak_frame": 1278,
+       "out_peak_frame": 1197
+      },
+      "MOT-CYC-001": {
+       "n": 99,
+       "ratio": 0.389,
+       "corr": 0.535,
+       "ref_peak_frame": 521,
+       "out_peak_frame": 577
+      },
+      "MOT-LEAN/BAL-001": {
+       "n": 55,
+       "ratio": 0.321,
+       "corr": 0.671,
+       "ref_peak_frame": 1058,
+       "out_peak_frame": 1056
+      }
+     }
+    }
+   },
+   "ablation_motion_frames": {
+    "all": {
+     "ssim_gray": 0.4003,
+     "motion_ratio": 0.466,
+     "motion_corr": 0.827
+    },
+    "no_bal": {
+     "ssim_gray": 0.4003,
+     "motion_ratio": 0.467,
+     "motion_corr": 0.825
+    },
+    "no_cyc": {
+     "ssim_gray": 0.4005,
+     "motion_ratio": 0.466,
+     "motion_corr": 0.824
+    },
+    "no_idle": {
+     "ssim_gray": 0.4003,
+     "motion_ratio": 0.428,
+     "motion_corr": 0.849
+    },
+    "no_lean": {
+     "ssim_gray": 0.4005,
+     "motion_ratio": 0.463,
+     "motion_corr": 0.823
+    },
+    "no_lip": {
+     "ssim_gray": 0.4007,
+     "motion_ratio": 0.461,
+     "motion_corr": 0.831
+    },
+    "no_push": {
+     "ssim_gray": 0.4003,
+     "motion_ratio": 0.446,
+     "motion_corr": 0.839
+    },
+    "no_step": {
+     "ssim_gray": 0.3996,
+     "motion_ratio": 0.453,
+     "motion_corr": 0.828
+    },
+    "none": {
+     "ssim_gray": 0.4004,
+     "motion_ratio": 0.384,
+     "motion_corr": 0.871
+    }
+   },
+   "ablation_note": "yalnız hareketli kareler (timeline mot!=null + önceki kare, 526 kare), ifade kapalı, leave-one-out; none = tüm hareket grupları kapalı. idle bu ablasyonda AÇIK idi (sonra kapatıldı).",
+   "face_ssim_approx": {
+    "iter3": {
+     "face_ssim_mean": 0.0728,
+     "n": 728,
+     "face_ssim_lip_window_1170_1382": 0.1314
+    },
+    "iter4_final": {
+     "face_ssim_mean": 0.0672,
+     "n": 728,
+     "face_ssim_lip_window_1170_1382": 0.1295
+    },
+    "exprON_idleON": {
+     "face_ssim_mean": 0.0557,
+     "n": 728,
+     "face_ssim_lip_window_1170_1382": 0.115
+    },
+    "exprOFF_idleON": {
+     "face_ssim_mean": 0.0673,
+     "n": 728,
+     "face_ssim_lip_window_1170_1382": 0.1296
+    }
+   }
+  },
+  "files": [
+   "reconstruction/threejs/motion_timeline.py",
+   "reconstruction/threejs/motion_config.json",
+   "reconstruction/threejs/chars.js",
+   "reconstruction/threejs/scene.js",
+   "reconstruction/threejs/chars_iter3.js.bak (iter3 yedeği)",
+   "validation/iter4_ablation.json",
+   "validation/iter4_face_ssim.json",
+   "validation/side_by_side/iter4_m1.jpg"
+  ]
  }
 }

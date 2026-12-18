@@ -42,19 +42,34 @@ export function makeCharPainter(P, W, H) {
     const R = (pts) => rot(pts, lean, piv);
     const leg = spec.leg_length_HU * HU, bw = spec.body_width_HU * HU, bh = spec.body_visible_height_HU * HU;
     const limb = T.limb_thickness_HU * HU;
-    let body_top = feet_y - leg - bh, bob = 0, lift = [0, 0];
+    let body_top = feet_y - leg - bh, bob = 0, lift = [0, 0], fdx = [0, 0];
     if (o.walk != null) { const s = Math.sin(2 * Math.PI * o.walk); lift = [Math.max(0, s) * 0.12 * HU, Math.max(0, -s) * 0.12 * HU]; bob = Math.abs(s) * 0.05 * HU; }
+    if (o.cyc) { // MOT-CYC-001 parmak ucu yürüyüş (bacak salınımı/kaldırma HYP.cyc_leg_swing: hypothesis)
+      const sw = o.cyc.lead % 2, u = o.cyc.u, lf = 0.10 * Math.sin(Math.PI * u) * HU;
+      lift = [0, 0]; lift[sw] = lf; fdx = [0, 0]; fdx[sw] = (-0.15 + 0.30 * u) * HU; fdx[1 - sw] = (0.15 - 0.30 * u) * HU;
+    }
+    if (o.step) { lift = [o.step.lift[1] * 0.25 * HU, o.step.lift[0] * 0.25 * HU]; } // MOT-STEP-001: [arka, ön] (HYP.step_legs)
     body_top -= bob;
     [-0.22, 0.22].forEach((sx, i) => {
-      const a = R([[cx + sx * bw, feet_y - leg - bob]])[0], b = R([[cx + sx * bw * 1.2, feet_y - lift[i]]])[0];
+      const a = R([[cx + sx * bw, feet_y - leg - bob]])[0], b = R([[cx + sx * bw * 1.2 + fdx[i], feet_y - lift[i]]])[0];
       stick(g, a, b, limb); dot(g, b, limb * 1.1);
     });
     const sh_y = body_top + bh * 0.32;
+    let late = null;
+    const _hh = T.head_aspect_h_over_w * HU, _hcy = body_top - _hh * 0.38;
     for (const sgn of [-1, 1]) {
       let a = [cx + sgn * bw * 0.45, sh_y], b;
+      const rest = [cx + sgn * (bw * 0.5 + 0.28 * HU), sh_y + T.arm_length_HU * HU * 0.85];
       if (o.arms_up) b = [cx + sgn * bw * 0.75, body_top - 0.75 * HU];
-      else b = [cx + sgn * (bw * 0.5 + 0.28 * HU), sh_y + T.arm_length_HU * HU * 0.85];
-      [a, b] = R([a, b]); stick(g, a, b, limb); dot(g, b, T.hand_diameter_HU * HU / 2);
+      else if (o.arms_out) b = [cx + sgn * (bw * 0.5 + 0.75 * HU), sh_y - 0.05 * HU]; // MOT-LEAN-001: kollar açık
+      else if (o.chin && sgn < 0) b = [cx - 0.2 * HU, _hcy + _hh * 0.5 + 0.03 * HU]; // CHR-EXPR-009: el çenede (ekranda sol kol)
+      else if (o.push && sgn < 0) { // MOT-PUSH-001 mühendisin itme kolu (HYP.push_arm_targets)
+        const bent = [a[0] - 0.15 * HU, sh_y + 0.3 * HU], tg = o.push.target, t = o.push.t, lerp = (p, q, w) => [p[0] + (q[0] - p[0]) * w, p[1] + (q[1] - p[1]) * w];
+        b = o.push.arm === 'bent' ? bent : o.push.arm === 'extend' ? lerp(bent, tg, t) : o.push.arm === 'contact' ? tg : lerp(tg, rest, t);
+      } else b = rest;
+      [a, b] = R([a, b]);
+      if (o.chin && sgn < 0) { late = [a, b]; continue; } // çene kolu yüz çizildikten sonra (gövde/kafa üstüne)
+      stick(g, a, b, limb); dot(g, b, T.hand_diameter_HU * HU / 2);
     }
     const body = pill(cx, body_top, bw, bh);
     shape(g, R(body), hx(spec.body_dark), k);
@@ -96,7 +111,7 @@ export function makeCharPainter(P, W, H) {
       }
       dot(g, R([[cx + sgn * 0.3 * HU, ey + 0.16 * HU]])[0], 0.06 * HU, T.cheek_hex);
     }
-    const my = hcy + 0.25 * hh, mk = ex.mouth;
+    const my = hcy + 0.25 * hh, mk = o.lip === 1 ? 'open_oval' : ex.mouth; // MOT-LIP-001: açık durum (HYP.lip_open_shape)
     if (mk === 'line') line(g, R([[cx - 0.09 * HU, my], [cx + 0.09 * HU, my]]), '#000', lw);
     else if (['smile', 'wide_smile', 'frown', 'frown_small'].includes(mk)) {
       const wd = { smile: 0.11, wide_smile: 0.17, frown: 0.10, frown_small: 0.06 }[mk];
@@ -106,6 +121,7 @@ export function makeCharPainter(P, W, H) {
     } else if (mk === 'open_oval') { poly(g, R(ell(cx, my + 0.02 * HU, 0.09 * HU, 0.10 * HU, 24)), 'rgb(60,15,30)', '#000', 1); poly(g, R(ell(cx, my + 0.07 * HU, 0.055 * HU, 0.04 * HU, 16)), 'rgb(235,120,130)'); }
     else if (mk === 'small_O') poly(g, R(ell(cx, my + 0.01 * HU, 0.045 * HU, 0.055 * HU, 18)), 'rgb(60,15,30)', '#000', 1);
     if (role === 'patron') { const mc = o.hair ? hx(o.hair) : [31, 25, 46]; for (const sgn of [-1, 1]) dot(g, R([[cx + sgn * 0.08 * HU, hcy + 0.17 * hh]])[0], 0.06 * HU, css(mc)); }
+    if (late) { stick(g, late[0], late[1], limb); dot(g, late[1], T.hand_diameter_HU * HU / 2); }
   }
 
   // place_cast portu: CAM-SHOT kadrajı -> karakter x, ayak y, HU (ölçülen kafa genişliği varsa ondan)
@@ -131,7 +147,7 @@ export function makeCharPainter(P, W, H) {
     return { xs, HU, feet, occluded };
   }
 
-  function paint(g, shot, st, sel) { // sel: isteğe bağlı rol süzgeci (ön/arka kart ayrımı; yerleşim tüm kadroyla aynı)
+  function paint(g, shot, st, sel, G = {}) { // sel: isteğe bağlı rol süzgeci (ön/arka kart ayrımı; yerleşim tüm kadroyla aynı)
     g.clearRect(0, 0, W, H);
     const L = layout(shot);
     if (!L) return null;
@@ -139,10 +155,27 @@ export function makeCharPainter(P, W, H) {
     shot.cast.forEach((role, i) => {
       if (sel && !sel(role)) return;
       const hu = L.HU * (role.startsWith('turist') && n >= 3 && !shot.framing.head_w_frac_H_predolly ? 0.85 : 1);
-      const o = { expr: (st.expr || {})[role] };
+      const o = { expr: G.expr ? (st.expr || {})[role] : undefined };
       if (role === 'patron') { o.hair = st.hair; o.green = !!st.patron_green; o.lean = st.lean || 0; o.walk = st.walk; o.arms_up = src === 'SHOT-001'; }
       if (role.startsWith('turist')) o.green = !!st.tourist_green;
-      drawChar(g, role, L.xs[i], L.feet, hu, o);
+      // --- iterasyon 4: MOT-*/CHR-RIG-001 hareketleri (st.mot; her grup G bayrağıyla açılır/kapanır) ---
+      const m = st.mot || {}; let cx = L.xs[i], fy = L.feet;
+      if (G.lip && m.lip && m.lip[role] != null) o.lip = m.lip[role];
+      if (G.idle && m.idle && m.idle[role]) { cx += m.idle[role][0] * hu; fy += m.idle[role][1] * hu; }
+      if (role === 'patron') {
+        if (G.cyc && m.cyc) { o.cyc = m.cyc; o.walk = null; fy += m.cyc.dip_H * H; cx += m.cyc.drift_W * W; }
+        if (G.chin && m.chin) o.chin = true;
+        if (G.step && m.step) { o.step = m.step; cx += m.step.dx_W * W; fy += m.step.dy_H * H; }
+        if (G.push && m.push) cx += m.push.patron_head_shift_W * W;
+        if (G.lean && m.lean) { o.lean = m.lean.patron; o.arms_out = !!m.lean.arms_out; }
+      }
+      if (role === 'muhendis' && G.push && m.push) {
+        cx += m.push.eng_dx_W * W;
+        const pi = shot.cast.indexOf('patron'), pu = L.xs[pi], bwp = CH.patron.body_width_HU * hu;
+        o.push = { arm: m.push.arm, t: m.push.arm_t, target: [pu + (m.push.patron_head_shift_W * W || 0) + bwp * 0.5 + 0.3 * hu, 0] };
+        o.push.target[1] = fy - CH.muhendis.leg_length_HU * hu - CH.muhendis.body_visible_height_HU * hu * (1 - 0.32) + 0.3 * hu;
+      }
+      drawChar(g, role, cx, fy, hu, o);
     });
     return L;
   }

@@ -1,0 +1,2929 @@
+{
+ "generator": "analysis/scripts/iter3/prop_crop.py",
+ "confidence": "measured",
+ "summary": {
+  "reference_sign_frames_found": 60,
+  "reference_sign_frames_at_edge": 32,
+  "reference_plate_frames_found": 58,
+  "reference_plate_frames_at_edge": 1,
+  "iter2_sign_frames_found": 60,
+  "iter2_sign_frames_at_edge": 50,
+  "iter2_plate_frames_found": 60,
+  "iter2_plate_frames_at_edge": 12,
+  "iter3_sign_frames_found": 19,
+  "iter3_sign_frames_at_edge": 0,
+  "iter3_plate_frames_found": 60,
+  "iter3_plate_frames_at_edge": 35,
+  "n_frames": 60,
+  "iter2_any_cropped": true,
+  "iter3_all_inside": false,
+  "method": "360x640, her 4. kare; tabela: R>150,G<90,B<100 (y 0.10-0.42H, sol yarı); plaka: RGB>225 (y>=0.72H); bbox %1-99 yüzdelik; kenar <=1 px"
+ },
+ "frames": [
+  {
+   "frame": 1383,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     93,
+     167,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": null,
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     21,
+     195,
+     115,
+     239
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     17,
+     516,
+     126,
+     572
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     17,
+     510,
+     126,
+     572
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1387,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     92,
+     161,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": null,
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     16,
+     191,
+     113,
+     237
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     13,
+     529,
+     120,
+     542
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     10,
+     523,
+     124,
+     581
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1391,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     90,
+     163,
+     262
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     138,
+     469,
+     221,
+     490
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     12,
+     188,
+     111,
+     234
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     7,
+     527,
+     122,
+     587
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     4,
+     525,
+     122,
+     591
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1395,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     93,
+     166,
+     262
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     138,
+     469,
+     221,
+     490
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     7,
+     184,
+     109,
+     232
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     3,
+     544,
+     120,
+     555
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     0,
+     539,
+     120,
+     602
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1399,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     92,
+     167,
+     262
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     138,
+     469,
+     221,
+     490
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     2,
+     180,
+     107,
+     229
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     8,
+     552,
+     119,
+     575
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     0,
+     541,
+     118,
+     613
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1403,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     34,
+     90,
+     168,
+     262
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     126,
+     469,
+     232,
+     486
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     0,
+     175,
+     105,
+     227
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     0,
+     547,
+     118,
+     611
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     0,
+     556,
+     115,
+     625
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1407,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     34,
+     88,
+     168,
+     263
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     126,
+     469,
+     232,
+     486
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     0,
+     171,
+     103,
+     224
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     5,
+     553,
+     116,
+     620
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     566,
+     113,
+     637
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1411,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     34,
+     93,
+     166,
+     262
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     126,
+     469,
+     232,
+     486
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1415,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     34,
+     87,
+     162,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     126,
+     469,
+     232,
+     486
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1419,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     85,
+     161,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     147,
+     470,
+     212,
+     491
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1423,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     82,
+     162,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     151,
+     471,
+     208,
+     490
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1427,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     81,
+     169,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     126,
+     468,
+     233,
+     491
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1431,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     80,
+     171,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     129,
+     469,
+     229,
+     490
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1435,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     81,
+     169,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     152,
+     467,
+     207,
+     492
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1439,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     35,
+     81,
+     164,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     157,
+     469,
+     203,
+     491
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1443,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     34,
+     80,
+     166,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     157,
+     469,
+     203,
+     491
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1447,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     34,
+     78,
+     171,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     135,
+     467,
+     225,
+     491
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1451,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     32,
+     76,
+     162,
+     262
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     140,
+     469,
+     219,
+     490
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1455,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     31,
+     76,
+     166,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     140,
+     469,
+     219,
+     490
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1459,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     29,
+     76,
+     165,
+     260
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     142,
+     467,
+     219,
+     487
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1463,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     28,
+     77,
+     167,
+     262
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     146,
+     469,
+     214,
+     486
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1467,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     25,
+     77,
+     166,
+     260
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     146,
+     469,
+     214,
+     486
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1471,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     23,
+     77,
+     164,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     147,
+     467,
+     212,
+     487
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1475,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     20,
+     75,
+     160,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     151,
+     469,
+     208,
+     486
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1479,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     18,
+     76,
+     160,
+     261
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     140,
+     470,
+     219,
+     490
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1483,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     15,
+     77,
+     161,
+     262
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     140,
+     470,
+     218,
+     490
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1487,
+   "shot": "SHOT-024",
+   "reference": {
+    "sign_bbox": [
+     12,
+     77,
+     160,
+     262
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     140,
+     470,
+     218,
+     490
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     169,
+     102,
+     222
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     566,
+     114,
+     581
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     1,
+     571,
+     111,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1535,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     109,
+     178,
+     232
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     58,
+     493,
+     278,
+     570
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     4,
+     112,
+     110,
+     201
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     76,
+     527,
+     219,
+     617
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     76,
+     530,
+     218,
+     611
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1539,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     109,
+     178,
+     227
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     58,
+     493,
+     282,
+     571
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     4,
+     112,
+     110,
+     201
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     76,
+     528,
+     219,
+     618
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     7,
+     100,
+     111,
+     209
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     75,
+     531,
+     219,
+     612
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1543,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     108,
+     178,
+     230
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     58,
+     493,
+     284,
+     569
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     3,
+     111,
+     110,
+     200
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     75,
+     529,
+     219,
+     619
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     75,
+     532,
+     219,
+     613
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1547,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     110,
+     178,
+     226
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     58,
+     494,
+     284,
+     576
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     3,
+     110,
+     110,
+     200
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     75,
+     529,
+     219,
+     620
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     75,
+     532,
+     219,
+     615
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1551,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     109,
+     178,
+     232
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     57,
+     495,
+     286,
+     576
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     2,
+     110,
+     109,
+     200
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     75,
+     530,
+     219,
+     621
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     5,
+     98,
+     102,
+     220
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     74,
+     533,
+     219,
+     616
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1555,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     106,
+     178,
+     231
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     58,
+     496,
+     287,
+     579
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     109,
+     109,
+     199
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     74,
+     531,
+     219,
+     622
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     74,
+     534,
+     219,
+     617
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1559,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     105,
+     178,
+     231
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     58,
+     497,
+     288,
+     579
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     108,
+     109,
+     199
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     74,
+     531,
+     219,
+     623
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     6,
+     207,
+     110,
+     207
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     73,
+     535,
+     219,
+     618
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1563,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     107,
+     178,
+     231
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     56,
+     499,
+     289,
+     582
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     108,
+     109,
+     199
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     74,
+     532,
+     220,
+     624
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     4,
+     128,
+     116,
+     207
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     73,
+     536,
+     220,
+     619
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1567,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     106,
+     178,
+     231
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     56,
+     500,
+     290,
+     584
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     107,
+     108,
+     198
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     73,
+     533,
+     220,
+     625
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     72,
+     537,
+     220,
+     620
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1571,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     105,
+     178,
+     231
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     57,
+     501,
+     291,
+     584
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     106,
+     108,
+     198
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     73,
+     533,
+     220,
+     625
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     6,
+     105,
+     115,
+     206
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     72,
+     537,
+     220,
+     621
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1575,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     107,
+     178,
+     234
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     57,
+     503,
+     292,
+     587
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     106,
+     108,
+     198
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     73,
+     534,
+     220,
+     626
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     72,
+     538,
+     220,
+     623
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1579,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     104,
+     178,
+     234
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     55,
+     504,
+     291,
+     589
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     105,
+     108,
+     197
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     72,
+     535,
+     220,
+     627
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     7,
+     84,
+     115,
+     205
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     71,
+     539,
+     220,
+     625
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1583,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     103,
+     178,
+     232
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     55,
+     505,
+     287,
+     589
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     104,
+     108,
+     197
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     72,
+     535,
+     220,
+     628
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     7,
+     113,
+     115,
+     205
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     71,
+     540,
+     220,
+     626
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1587,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     102,
+     178,
+     230
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     54,
+     507,
+     294,
+     591
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     104,
+     108,
+     196
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     72,
+     536,
+     220,
+     629
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     70,
+     541,
+     221,
+     627
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1591,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     99,
+     178,
+     231
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     54,
+     508,
+     292,
+     588
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     103,
+     107,
+     196
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     71,
+     537,
+     220,
+     630
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     6,
+     102,
+     112,
+     207
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     70,
+     542,
+     221,
+     628
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1595,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     98,
+     178,
+     230
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     60,
+     509,
+     296,
+     596
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     102,
+     107,
+     196
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     71,
+     537,
+     220,
+     631
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     69,
+     543,
+     221,
+     629
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1599,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     98,
+     178,
+     230
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     57,
+     511,
+     297,
+     599
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     102,
+     107,
+     195
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     71,
+     538,
+     221,
+     632
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     9,
+     78,
+     114,
+     203
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     69,
+     544,
+     221,
+     630
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1603,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     105,
+     178,
+     231
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     54,
+     515,
+     297,
+     603
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     101,
+     106,
+     195
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     70,
+     539,
+     221,
+     633
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     7,
+     79,
+     114,
+     203
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     69,
+     544,
+     221,
+     631
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1607,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     107,
+     178,
+     237
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     56,
+     520,
+     299,
+     607
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     100,
+     106,
+     194
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     70,
+     539,
+     221,
+     634
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     68,
+     545,
+     221,
+     632
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1611,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     120,
+     178,
+     244
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     56,
+     526,
+     299,
+     613
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     100,
+     106,
+     194
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     70,
+     540,
+     221,
+     635
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     9,
+     96,
+     113,
+     202
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     68,
+     546,
+     222,
+     634
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1615,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     123,
+     178,
+     252
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     56,
+     533,
+     295,
+     620
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     99,
+     106,
+     194
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     69,
+     541,
+     221,
+     636
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     67,
+     547,
+     222,
+     636
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1619,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     131,
+     178,
+     257
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     56,
+     539,
+     297,
+     629
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     98,
+     106,
+     193
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     69,
+     541,
+     221,
+     637
+    ],
+    "plate_at_edge": false
+   },
+   "iter3": {
+    "sign_bbox": [
+     11,
+     92,
+     113,
+     201
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     67,
+     548,
+     222,
+     637
+    ],
+    "plate_at_edge": false
+   }
+  },
+  {
+   "frame": 1623,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     137,
+     178,
+     261
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     56,
+     546,
+     295,
+     635
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     98,
+     106,
+     193
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     69,
+     542,
+     221,
+     638
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": [
+     10,
+     64,
+     112,
+     201
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     66,
+     549,
+     222,
+     638
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1627,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     145,
+     178,
+     249
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     56,
+     552,
+     302,
+     637
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     97,
+     105,
+     193
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     68,
+     543,
+     222,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     66,
+     550,
+     222,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1631,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     153,
+     178,
+     248
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     56,
+     559,
+     301,
+     628
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     96,
+     105,
+     192
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     68,
+     543,
+     222,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": [
+     12,
+     93,
+     112,
+     200
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     65,
+     551,
+     222,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1635,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     137,
+     178,
+     242
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     56,
+     565,
+     300,
+     630
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     96,
+     105,
+     192
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     67,
+     544,
+     222,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     65,
+     552,
+     223,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1639,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     148,
+     178,
+     247
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     57,
+     572,
+     299,
+     628
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     95,
+     104,
+     191
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     67,
+     545,
+     222,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": [
+     4,
+     94,
+     109,
+     214
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     64,
+     553,
+     223,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1643,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     175,
+     178,
+     253
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     55,
+     464,
+     299,
+     622
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     1,
+     94,
+     104,
+     191
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     67,
+     545,
+     222,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     64,
+     553,
+     223,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1647,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     178,
+     178,
+     260
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     55,
+     462,
+     299,
+     627
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     0,
+     94,
+     104,
+     191
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     66,
+     546,
+     222,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": [
+     5,
+     74,
+     109,
+     217
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     63,
+     554,
+     223,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1651,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     190,
+     178,
+     266
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     14,
+     460,
+     299,
+     636
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     0,
+     93,
+     104,
+     190
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     66,
+     547,
+     222,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": [
+     16,
+     85,
+     111,
+     198
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     63,
+     555,
+     223,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1655,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     199,
+     178,
+     267
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     10,
+     461,
+     299,
+     633
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     0,
+     92,
+     104,
+     190
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     66,
+     547,
+     222,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": [
+     108,
+     77,
+     111,
+     185
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     62,
+     556,
+     223,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1659,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     1,
+     209,
+     178,
+     267
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     12,
+     467,
+     299,
+     634
+    ],
+    "plate_at_edge": false
+   },
+   "iter2": {
+    "sign_bbox": [
+     0,
+     91,
+     103,
+     189
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     65,
+     548,
+     223,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": [
+     6,
+     92,
+     109,
+     197
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     62,
+     557,
+     224,
+     639
+    ],
+    "plate_at_edge": true
+   }
+  },
+  {
+   "frame": 1663,
+   "shot": "SHOT-026",
+   "reference": {
+    "sign_bbox": [
+     2,
+     215,
+     178,
+     267
+    ],
+    "sign_at_edge": false,
+    "plate_bbox": [
+     7,
+     460,
+     299,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter2": {
+    "sign_bbox": [
+     0,
+     91,
+     103,
+     189
+    ],
+    "sign_at_edge": true,
+    "plate_bbox": [
+     65,
+     549,
+     223,
+     639
+    ],
+    "plate_at_edge": true
+   },
+   "iter3": {
+    "sign_bbox": null,
+    "sign_at_edge": false,
+    "plate_bbox": [
+     61,
+     558,
+     224,
+     638
+    ],
+    "plate_at_edge": true
+   }
+  }
+ ]
+}

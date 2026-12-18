@@ -1,10 +1,10 @@
 {
- "iteration": 2,
+ "iteration": 3,
  "deviations": [
   {
    "id": "DEV-001",
    "area": "görsel stil / ortam / materyal",
-   "deviation": "3D PBR-benzeri ortam, doku, cast shadow, AO, atmosfer, parçacık (yağmur, yaprak, şimşek) ve prop detayları yok; ortam düz renk/gradyan + 2D silüet proxy.",
+   "deviation": "İterasyon 3: ortam artık Three.js ile gerçek 3D (mesh, PBR-benzeri materyal, yönlü ışık + gölge haritası, hemisfer ortam, sis, emisif pratikler). Kalan: proxy geometri/doku referans varlıklarıyla birebir değil (halat/piston/vinç ayrıntısı, şehir modeli), AO/IBL/parçacık/şimşek yok; 3D ayrıntı referansla faz uyumsuz olduğundan yerel yapı metrikleri (ffmpeg SSIM, PSNR) iyileşmedi.",
    "measurement": {
     "reference": "3D render (referans)",
     "output": "2D proxy",
@@ -16,9 +16,49 @@
      "per_shot_ssim_median": 0.2096,
      "shots_ssim_below_0.10": 7
     },
-    "tool": "python3 tools/compare.py (validation/metrics.json)"
+    "tool": "python3 tools/compare.py (validation/metrics.json)",
+    "iteration_3": {
+     "before_iter2": {
+      "ssim_ffmpeg_all": 0.454637,
+      "ssim_gray_mean": 0.238,
+      "psnr_db": 14.266299,
+      "palette_distance_rgb": 25.43,
+      "motion_energy_corr": 0.7797
+     },
+     "after_iter3": {
+      "ssim_ffmpeg_all": 0.453067,
+      "ssim_gray_mean": 0.2933,
+      "psnr_db": 13.454109,
+      "palette_distance_rgb": 28.97,
+      "motion_energy_corr": 0.8078
+     },
+     "tool": "tools/compare.py (validation/metrics.json; iter2: validation/metrics_iter2.json)",
+     "per_shot": {
+      "tool": "analysis/scripts/iter3/per_shot_compare.py (validation/iter3_measurements.json)",
+      "shots_improved_ssim_gray": 22,
+      "shots_worse_ssim_gray": 3,
+      "shots_ssim_ffmpeg_up": 15,
+      "shots_ssim_ffmpeg_down": 10,
+      "ssim_ffmpeg_down_shots": [
+       "SHOT-002",
+       "SHOT-007",
+       "SHOT-009",
+       "SHOT-012",
+       "SHOT-026",
+       "SHOT-024",
+       "SHOT-001",
+       "SHOT-004",
+       "SHOT-016",
+       "SHOT-005"
+      ],
+      "psnr_mean": {
+       "iter2": 14.495,
+       "iter3": 13.674
+      }
+     }
+    }
    },
-   "root_cause": "Araç sınırı: Blender/3D motor/PBR/parçacık aracı yok (reconstruction/available_tools.json; manifest not_reproduced[0,1,6]). DNA doğru (STY-STRUCT-001 env_3d + toon karakter kartı hibriti); hata DNA'da değil.",
+   "root_cause": "İterasyon 3'te araç sınırı kalktı (three.js + Chromium/SwiftShader WebGL2, reconstruction/available_tools.json). Kalan sapmanın nedeni: (a) proxy 3D geometri/doku referans varlıklarının konum ve fazıyla hizalı değil (yerel SSIM/PSNR cezası), (b) kamera FOV/pozu ve ışık yön/yoğunluğu DNA'da ölçülmemiş (CAM-PERSP-001 fov null, LGT unknowns) ve hypothesis, (c) AO/IBL/parçacık uygulanmadı. DNA yapısı (STY-STRUCT-001 env_3d + toon kart) ölçümle çelişmedi.",
    "affected_module": "dna/style_dna.json",
    "affected_components": [
     "CAM-RULE-003",
@@ -154,19 +194,24 @@
     "STY-STRUCT-001",
     "STY-TYPO-002"
    ],
-   "fix": "Mevcut araçlarla kapanamaz (3D sahne/PBR yok). Yalnız yan etkiler hafifletilebilir (bkz. DEV-008 doygunluk/kontrast, DEV-002 hareket). 3D motor (Blender) eklenirse yeniden üretim gerekir.",
-   "status": "wont_fix",
+   "fix": "Kısmen yapıldı (iterasyon 3). Sonraki: shot başına kamera pozu/FOV kestirimi (CAMERA), ışık yönünün ölçümle DNA'ya yazılması (DEV-016), kafes/halat/piston geometrisinin referans karelerinden yerleşimi, IBL/AO denemesi; her adım compare.py ile ölçülerek.",
+   "status": "open",
    "severity_rank": 1,
-   "fixability": "tool_limit",
-   "dna_root_cause": "no",
+   "fixability": "partially_fixable",
+   "dna_root_cause": "partial",
    "graph_check_seeds": [
     "STY-STRUCT-001"
    ],
    "evidence": [
     "validation/metrics.json: ssim_gray_mean 0.2171, ssim_ffmpeg_all 0.4514, PSNR 13.95 dB, palette_distance_rgb 29.07",
     "shot başına SSIM medyan 0.210, 7/25 shot < 0.10 (SHOT-025 0.011, SHOT-011 0.039, SHOT-024 0.070)",
-    "side_by_side/m1.jpg..m4.jpg (kare çiftleri)"
-   ]
+    "side_by_side/m1.jpg..m4.jpg (kare çiftleri)",
+    "validation/metrics.json (iter3) vs validation/metrics_iter2.json",
+    "validation/iter3_measurements.json",
+    "validation/iter3_trials.json",
+    "validation/side_by_side/iter3_m1.jpg, iter3_m2.jpg"
+   ],
+   "iteration3_fix_applied": "reconstruction/threejs (three.js 0.187.0): DNA mekân/prop geometrisi 3D, MeshStandardMaterial, DirectionalLight + PCF gölge, HemisphereLight, Fog, emisif dokular, FG örtme; karakterler ışıksız kart."
   },
   {
    "id": "DEV-002",
@@ -187,7 +232,26 @@
      "shots_with_ratio_lt_0.5": 20,
      "metrics_json_corr": 0.7783
     },
-    "tool": "analysis/scripts/val/me_compare.py (|Δgri| 180x320) ; tools/compare.py (corr 0.7783)"
+    "tool": "analysis/scripts/val/me_compare.py (|Δgri| 180x320) ; tools/compare.py (corr 0.7783)",
+    "iteration_3": {
+     "tool": "analysis/scripts/iter3/per_shot_compare.py (|Δgri| shot içi, kesim kareleri hariç)",
+     "within_shot_motion_energy_ratio": {
+      "iter2": 0.26,
+      "iter3": 0.27
+     },
+     "within_shot_motion_corr_excl_cuts": {
+      "iter2": 0.3949,
+      "iter3": 0.5114
+     },
+     "median_per_shot_motion_corr": {
+      "iter2": 0.223,
+      "iter3": 0.209
+     },
+     "compare_py_corr": [
+      0.7797,
+      0.8078
+     ]
+    }
    },
    "root_cause": "Yeniden üretim kapsamı: yalnız ölçülmüş sayısal eğrilere sahip hareketler uygulandı (salınım, tahta, tırmanış fazı); rig, jest, idle döngü (MOT-IDLE-001/MOT-CYC-001), dudak (MOT-LIP-001), 3D kamera parallaksı ve parçacıklar not_reproduced (manifest). compare.py korelasyonu kesim darbeleri nedeniyle iyimser.",
    "affected_module": "dna/motion_dna.json",
@@ -212,7 +276,8 @@
    "evidence": [
     "validation/val_measurements.json#motion_energy",
     "side_by_side/m2.jpg (f680-f1000)"
-   ]
+   ],
+   "iteration3_note": "Three.js dolly'si gerçek kamera ötelemesi (paralaks) üretiyor: kesimsiz korelasyon arttı, enerji oranı yalnız 0.26 -> 0.27; shot başına medyan korelasyon 0.223 -> 0.209 düştü. Rig/jest/idle/dudak yok; durum open."
   },
   {
    "id": "DEV-003",
@@ -314,6 +379,222 @@
     "validation/iter2_measurements.json#DEV-003"
    ],
    "iteration2_fix_applied": "Uygulandı: build_params.py CHR-EXPR-001..009 öğe sözlüğü + EVT-STATE/transkript/mimic çizelgesi, render.py draw_char ifade öğeleri (göz/kaş/ağız/ter). SONUÇ: yüz kırpma SSIM iyileşti (0.212->0.230) fakat genel ssim_gray_mean 0.2380 -> 0.2357 DÜŞTÜ (regresyon) => düzeltme GERİ ALINDI (params expressions.enabled=False; kod bayrak arkasında duruyor). Nedeni: ifade öğeleri (kaş, dişli ağız) referansla piksel hizalı değil, global SSIM'de ceza."
+  },
+  {
+   "id": "DEV-015",
+   "area": "görsel stil / yerel yapı ve renk (3D ayrıntı)",
+   "deviation": "Three.js render'da genel gri SSIM arttı ama yerel yapı metrikleri iyileşmedi: ffmpeg SSIM ve PSNR iter2'nin altında, palet mesafesi kötüleşti. ffmpeg SSIM düşen shotlar: SHOT-002, SHOT-007, SHOT-009, SHOT-012, SHOT-026, SHOT-024, SHOT-001, SHOT-004, SHOT-016, SHOT-005 (çatı, yağmurlu sokak, gişe, gündüz sokak); iç mekânlarda yükseldi.",
+   "measurement": {
+    "reference": "input/reference.mp4",
+    "output": "output/render_three.mp4",
+    "delta": {
+     "ssim_ffmpeg_all": [
+      0.454637,
+      0.453067
+     ],
+     "psnr_db": [
+      14.266299,
+      13.454109
+     ],
+     "palette_distance_rgb": [
+      25.43,
+      28.97
+     ],
+     "shots_ssim_ffmpeg_down": 10,
+     "shots_ssim_ffmpeg_up": 15
+    },
+    "tool": "tools/compare.py + analysis/scripts/iter3/per_shot_compare.py"
+   },
+   "root_cause": "3D proxy ayrıntısı (kafes kirişleri, korkuluk, plaka olukları, zemin gölgelendirmesi) referansın ayrıntısıyla konum/faz olarak hizalı değil: 8x8 blok SSIM ve piksel MSE hizasız kontrastı cezalandırıyor (iter2 düz renkli proxy ortalamaya yakın kalıyordu). Kamera FOV/pozu ve materyal parametreleri ölçülmemiş (CAM-PERSP-001 fov null, STY-SHADE-002 roughness_metalness null). Palet: soluk altın (R kırpılması) ve gri-mavi (kazanç sınırı).",
+   "affected_module": "dna/style_dna.json",
+   "fix": "Shot başına kamera pozu/FOV kestirimi ve kafes/korkuluk yerleşiminin referans karelerinden ölçümü; altın için ton eşleme/kırpma kontrolü (sRGB hedefte vurgu sıkıştırma); mavi kazanç sınırının ışık rengiyle giderilmesi. Her değişiklik compare.py ile ölçülmeli.",
+   "status": "open",
+   "severity_rank": 4,
+   "fixability": "fixable_with_current_tools",
+   "dna_root_cause": "partial",
+   "graph_check_seeds": [
+    "STY-SHADE-002",
+    "CAM-PERSP-001"
+   ],
+   "evidence": [
+    "validation/metrics.json",
+    "validation/metrics_iter2.json",
+    "validation/iter3_measurements.json",
+    "validation/iter3_trials.json"
+   ],
+   "affected_components": [
+    "CAM-DOLLY-001",
+    "CAM-DOLLY-002",
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
+    "CAM-SHOT-002",
+    "CAM-SHOT-003",
+    "CAM-SHOT-004",
+    "CAM-SHOT-005",
+    "CAM-SHOT-006",
+    "CAM-SHOT-007",
+    "CAM-SHOT-008",
+    "CAM-SHOT-011",
+    "CAM-SHOT-012",
+    "CAM-SHOT-013",
+    "CAM-SHOT-014",
+    "CAM-SHOT-017",
+    "CAM-SHOT-019",
+    "CAM-SHOT-020",
+    "CAM-SHOT-021",
+    "CAM-SHOT-022",
+    "CAM-SHOT-023",
+    "CAM-SHOT-025",
+    "CAM-SHOT-026",
+    "CAM-TILT-001",
+    "CHR-CAST-003",
+    "CHR-EXPR-001",
+    "CHR-EXPR-002",
+    "CHR-EXPR-003",
+    "CHR-EXPR-004",
+    "CHR-EXPR-005",
+    "CHR-EXPR-006",
+    "CHR-EXPR-007",
+    "CHR-EXPR-008",
+    "CHR-EXPR-009",
+    "CHR-VAR-001",
+    "EDT-CONT-001",
+    "EDT-COVER-001",
+    "EDT-END-001",
+    "EDT-FX-001",
+    "EDT-GFX-001",
+    "EDT-GFX-002",
+    "EDT-GFX-003",
+    "ENV-PROP-004",
+    "ENV-PROP-005",
+    "ENV-PROP-006",
+    "ENV-PROP-007",
+    "ENV-PROP-008",
+    "ENV-PROP-009",
+    "ENV-PROP-010",
+    "ENV-PROP-011",
+    "ENV-PROP-012",
+    "ENV-PROP-013",
+    "ENV-PROP-014",
+    "ENV-PROP-015",
+    "ENV-PROP-017",
+    "ENV-PROP-018",
+    "ENV-PROP-019",
+    "ENV-PROP-020",
+    "ENV-SCALE-001",
+    "ENV-SET-001",
+    "ENV-SET-002",
+    "ENV-SPH-002",
+    "ENV-SPH-003",
+    "ENV-SPH-004",
+    "ENV-SPH-005",
+    "ENV-SPH-006",
+    "ENV-SPH-007",
+    "ENV-SPH-011",
+    "ENV-SPH-012",
+    "ENV-SPH-013",
+    "ENV-SPH-014",
+    "ENV-SPH-017",
+    "ENV-SPH-019",
+    "ENV-SPH-020",
+    "ENV-SPH-021",
+    "ENV-SPH-022",
+    "ENV-SPH-023",
+    "ENV-SPH-025",
+    "ENV-SPH-026",
+    "EVT-CAUSE-001",
+    "EVT-EVENT-002",
+    "EVT-EVENT-003",
+    "EVT-EVENT-004",
+    "EVT-EVENT-005",
+    "EVT-EVENT-006",
+    "EVT-EVENT-007",
+    "EVT-EVENT-008",
+    "EVT-EVENT-009",
+    "EVT-EVENT-010",
+    "EVT-EVENT-011",
+    "EVT-EVENT-012",
+    "EVT-EVENT-013",
+    "EVT-EVENT-014",
+    "EVT-EVENT-015",
+    "EVT-EVENT-016",
+    "EVT-EVENT-017",
+    "EVT-EVENT-018",
+    "EVT-EVENT-019",
+    "EVT-EVENT-020",
+    "EVT-EVENT-021",
+    "EVT-STATE-002",
+    "EVT-STATE-003",
+    "EVT-STATE-004",
+    "EVT-STATE-005",
+    "EVT-STATE-006",
+    "EVT-STATE-007",
+    "EVT-STATE-008",
+    "EVT-STATE-009",
+    "EVT-STATE-010",
+    "EVT-STATE-011",
+    "EVT-STATE-012",
+    "EVT-STATE-013",
+    "EVT-TRIG-001",
+    "EVT-TRIG-002",
+    "EVT-TRIG-003",
+    "EVT-TRIG-004",
+    "EVT-TRIG-005",
+    "EVT-TRIG-006",
+    "EVT-TRIG-007",
+    "EVT-TRIG-008",
+    "EVT-TRIG-009",
+    "LGT-AMB-001",
+    "LGT-EXP-004",
+    "LGT-EXP-005",
+    "LGT-EXP-006",
+    "LGT-EXP-007",
+    "LGT-EXP-008",
+    "LGT-GRADE-001",
+    "LGT-GRADE-002",
+    "LGT-KEY-001",
+    "LGT-PRAC-001",
+    "MOT-BAL-001",
+    "MOT-BEND-001",
+    "MOT-CNT-001",
+    "MOT-CYC-001",
+    "MOT-IDLE-001",
+    "MOT-LEAN-001",
+    "MOT-LIP-001",
+    "MOT-OSC-001",
+    "MOT-OSC-002",
+    "MOT-PUSH-001",
+    "MOT-SEP-001",
+    "MOT-STEP-001",
+    "MOT-TRAJ-001",
+    "MOT-TRANS-001",
+    "PHY-BAL-001",
+    "PHY-CHAIN-001",
+    "PHY-CNT-001",
+    "PHY-COMF-001",
+    "PHY-FLEX-001",
+    "PHY-FRAC-001",
+    "PHY-GRAV-001",
+    "PHY-PART-001",
+    "PHY-PHASE-001",
+    "PHY-SCALE-001",
+    "PHY-SHAKE-001",
+    "PHY-SWAY-001",
+    "PHY-TMD-001",
+    "PHY-WIND-001",
+    "PRC-PAR-001",
+    "PRC-RULE-001",
+    "PRC-SM-001",
+    "PRC-SM-002",
+    "PRC-SM-003",
+    "PRC-SM-004",
+    "PRC-SM-005",
+    "PRC-SM-006",
+    "STY-SHADE-002",
+    "STY-TYPO-002",
+    "TIM-CUT-002",
+    "TIM-TRANS-001"
+   ]
   },
   {
    "id": "DEV-004",
@@ -556,7 +837,7 @@
    ],
    "fix": "camera_dna CAM-SHOT-001..026'ya shot başına ölçülmüş kafa genişliği (head_w_frac_W, orta kare) ekle (char_ratio.py yöntemi tüm shotlara genişletilir); place_cast HU'yu bu değerden türet, kırpılmış (feet_clipped) shotlarda tam-boy varsayımını kaldır. Mevcut araçlarla yapılabilir.",
    "status": "fixed",
-   "severity_rank": 4,
+   "severity_rank": 5,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "yes",
    "graph_check_seeds": [
@@ -607,6 +888,111 @@
       "SHOT-022_sphere_area_ref": 0.0388
      },
      "tool": "analysis/scripts/iter2/sphere_fit.py eval (125 kare, %10-90) + analysis/scripts/val/obj_pos.py"
+    },
+    "iteration_3": {
+     "sphere_ab_SHOT_013": {
+      "tool": "analysis/scripts/iter3/sphere_ab.py",
+      "frames": "711..776 her 3. (22 kare)",
+      "fallback_params": {
+       "gold_iou": 0.18,
+       "ssim_gray": 0.1027
+      },
+      "measured_ENV_SPH_013": {
+       "gold_iou": 0.1575,
+       "ssim_gray": 0.1259
+      },
+      "decision": "ölçüm karışık (IoU düşüyor, gri SSIM artıyor); iter2 kararı (geometry_applied=false, IoU'ya dayalı) korundu"
+     },
+     "gold_area_per_shot": {
+      "tool": "analysis/scripts/iter3/light_dir.py (validation/iter3_light_direction.json, altın maske alanı, satır kırpması düzeltilmiş)",
+      "values": {
+       "SHOT-001": [
+        0.367,
+        0.376
+       ],
+       "SHOT-002": [
+        0.338,
+        0.457
+       ],
+       "SHOT-003": [
+        0.269,
+        0.133
+       ],
+       "SHOT-004": [
+        0.367,
+        0.406
+       ],
+       "SHOT-005": [
+        0.431,
+        0.489
+       ],
+       "SHOT-007": [
+        0.388,
+        0.46
+       ],
+       "SHOT-009": [
+        0.387,
+        0.487
+       ],
+       "SHOT-010": [
+        0.316,
+        0.311
+       ],
+       "SHOT-013": [
+        0.266,
+        0.294
+       ],
+       "SHOT-014": [
+        0.289,
+        0.331
+       ],
+       "SHOT-015": [
+        0.295,
+        0.269
+       ],
+       "SHOT-017": [
+        0.338,
+        0.296
+       ],
+       "SHOT-018": [
+        0.367,
+        0.348
+       ],
+       "SHOT-019": [
+        0.257,
+        0.287
+       ],
+       "SHOT-020": [
+        0.388,
+        0.373
+       ],
+       "SHOT-021": [
+        0.257,
+        0.299
+       ],
+       "SHOT-022": [
+        0.042,
+        null
+       ],
+       "SHOT-023": [
+        0.38,
+        0.376
+       ],
+       "SHOT-024": [
+        0.287,
+        0.267
+       ],
+       "SHOT-025": [
+        0.044,
+        null
+       ],
+       "SHOT-026": [
+        0.337,
+        0.384
+       ]
+      }
+     },
+     "note": "küre ekran konumları params.json'dan (ENV-SPH-NNN; geometry_applied=false olanlar fallback). 3D'de SHOT-013 için ölçülmüş geometri denendi: IoU düştü, gri SSIM arttı (karışık) -> iter2 kararı korundu."
     }
    },
    "root_cause": "Kısmen DNA eksikliği: manifest unknowns \"küre shot başına konum/çap\" hiç ölçülmedi, render sabit düzen varsayıyor; ayrıca LOC_KIND eşlemesi (ENV-LOC-002 -> interior_observatory = her zaman küre) SHOT-022 gibi küresiz alt setleri ayırt etmiyor (ENV-SET/sub_set tanımı yok).",
@@ -789,7 +1175,7 @@
    ],
    "fix": "ENVIRONMENT agent: shot başına küre bbox/çap (segmentasyon), SHOT-022/025 için küresiz alt set tanımı; build_params.py'da shot başına sphere_bbox kullan. Mevcut araçlarla yapılabilir (3D detay hariç).",
    "status": "open",
-   "severity_rank": 5,
+   "severity_rank": 6,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "yes",
    "graph_check_seeds": [
@@ -839,7 +1225,7 @@
    ],
    "fix": "Rakamları yazıyla aç ve kart sürelerini eşit bölerek (ses kelime sınırı için transkript zamanı gerekirse transcribe.py word-level) ayır; font boyutunu ~1.17x artır (x-height ~0.0234 H, DNA aralığında); kontur+gölge ofseti referans karelerinden ölç.",
    "status": "open",
-   "severity_rank": 6,
+   "severity_rank": 7,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "partial",
    "graph_check_seeds": [
@@ -1044,7 +1430,7 @@
    ],
    "fix": "SHOT-001/024 için push-then-return eğrisi (4 nokta) DNA'ya yaz, MEC-CAM-001'e parçalı doğrusal eğri desteği; güvenilir olmayan shotlarda faz korelasyonu yerine öznitelik takibi (arka plan prop'ları) ile yeniden ölç, taban hızı yalnız ölçümü olmayanlarda ve işaretli kullan.",
    "status": "open",
-   "severity_rank": 7,
+   "severity_rank": 8,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "partial",
    "graph_check_seeds": [
@@ -1080,7 +1466,29 @@
      "ref_sat_mean": 0.5774,
      "out_sat_mean": 0.535
     },
-    "tool": "analysis/scripts/val/light_color.py (180x320 RGB, shot başına ort., kesim ±2 kare hariç)"
+    "tool": "analysis/scripts/val/light_color.py (180x320 RGB, shot başına ort., kesim ±2 kare hariç)",
+    "iteration_3": {
+     "tool": "analysis/scripts/iter3/color_check.py (90x160, shot ortalamaları; validation/iter3_color_check.json)",
+     "sat_mean": {
+      "ref": 0.567,
+      "iter2": 0.527,
+      "iter3": 0.547
+     },
+     "blue_frac_mean": {
+      "ref": 0.386,
+      "iter2": 0.377,
+      "iter3": 0.371
+     },
+     "gold_frac_mean": {
+      "ref": 0.316,
+      "iter2": 0.327,
+      "iter3": 0.32
+     },
+     "palette_distance_rgb": [
+      25.43,
+      28.97
+     ]
+    }
    },
    "root_cause": "MEC-LGT-001/LGT-GRADE yalnız shot ortalama RGB'sine derecelendirme yapıyor (hedef ölçülmüş; bu yüzden luma eşleşmesi kısmen tautolojik); ışık-gölge, vinyet, parlama, gradyan kontrastı yok; kazanç kıskacı [0.7,1.4] SHOT-011'de yetersiz kalmış olabilir (çıkarım, test edilmedi).",
    "affected_module": "dna/lighting_dna.json",
@@ -1094,7 +1502,7 @@
    ],
    "fix": "Shot başına kontrast (S-eğrisi) ve doygunluk kazancını compare ölçümünden kalibre et (2D araçlarla yapılabilir); kazanç kıskacını SHOT-011/022 için gevşet. Gerçek ışık/gölge (3D) düzeltilemez (DEV-001).",
    "status": "open",
-   "severity_rank": 8,
+   "severity_rank": 9,
    "fixability": "partially_fixable",
    "dna_root_cause": "no",
    "graph_check_seeds": [
@@ -1103,7 +1511,8 @@
    ],
    "evidence": [
     "validation/val_measurements.json#light_color"
-   ]
+   ],
+   "iteration3_note": "Gerçek ışık/gölge eklendi. Doygunluk ortalaması ref 0.567 / iter2 0.527 / iter3 0.547 (referansa yaklaştı); palet mesafesi 25.43 -> 28.97 (kötüleşti; tanı: soluk altın = 8-bit hedefte R kanalı kırpılması + kazanç, gri-mavi = mavi kazanç 1.4 sınırı). Işık yönü/eğimi ayrı kayıt: DEV-016. Durum open."
   },
   {
    "id": "DEV-009",
@@ -1161,7 +1570,7 @@
    ],
    "fix": "PHY-SHAKE-001: amp_frame_width ≈ 0.0100 (1.8/180), tau ≈ 1.2-1.5 kare (3 karede söner), iki eksen (dx,dy, benzer genlik) olarak güncelle; MEC-FXS-001 parametrelerini yeniden türet; yalnız kare 408-411 yeniden doğrulanır.",
    "status": "fixed",
-   "severity_rank": 9,
+   "severity_rank": 10,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "yes",
    "graph_check_seeds": [
@@ -1174,6 +1583,62 @@
     "dna/physics_dna.json#PHY-SHAKE-001 (iterasyon 2 evidence), PHY-OBS-019"
    ],
    "iteration2_fix_applied": "PHY-SHAKE-001 yeniden ölçüldü (genlik 4.19 -> dx -1.80/dy +1.66 px@180, sönüm 11 kare -> tau 1.73, tek eksen -> dx+dy; physics_dna v2); MEC-FXS-001 parametreleri + formül varsayılanları güncellendi; render dy ekseni eklendi."
+  },
+  {
+   "id": "DEV-016",
+   "area": "renk ve ışık (ışık yönü / gölgelendirme eğimi)",
+   "deviation": "Küre (altın maske) gölgelendirme eğimi referanstan güçlü ve üstten: corr(y,luma) çatı/iç mekân ref 0.018/-0.039, render -0.278/-0.263; corr(x,luma) ref -0.128/-0.147, render -0.439/-0.47. Ayrıca LGT-KEY-001 metni ('arka-sağ-üst') ölçülen yaygın gölge yönüyle (sol parlak) çelişiyor; render yönü ölçümle seçildi.",
+   "measurement": {
+    "reference": {
+     "rooftop_LGT-KEY-001": {
+      "corr_x_mean": -0.128,
+      "corr_y_mean": 0.018,
+      "n_right_brighter": 0,
+      "n": 6
+     },
+     "interior": {
+      "corr_x_mean": -0.147,
+      "corr_y_mean": -0.039,
+      "n_right_brighter": 2,
+      "n": 15
+     }
+    },
+    "output": {
+     "rooftop_LGT-KEY-001": {
+      "corr_x_mean": -0.439,
+      "corr_y_mean": -0.278,
+      "n_right_brighter": 0,
+      "n": 6
+     },
+     "interior": {
+      "corr_x_mean": -0.47,
+      "corr_y_mean": -0.263,
+      "n_right_brighter": 0,
+      "n": 13
+     }
+    },
+    "delta": "yukarıda; corr_x<0 = sol parlak, corr_y<0 = üst parlak",
+    "tool": "analysis/scripts/iter3/light_dir.py (validation/iter3_light_direction.json)"
+   },
+   "root_cause": "LGT-KEY-001.direction_screen inferred_low ve speküler gözleme dayalı; açı/yoğunluk ölçülmemiş (shadow_angle_deg null). İç mekân ana ışık yönü DNA'da yok. Render yönü/yoğunluğu hypothesis; referans altın yüzeyi daha düz (güçlü ortam/dolgu ışığı) görünüyor.",
+   "affected_module": "dna/lighting_dna.json",
+   "fix": "LIGHTING agent: yaygın gölge eğimi + speküler konumu + zemin gölge yönünü ölçüp LGT-KEY-001 yönünü güncellesin; iç mekân için ayrı ana ışık bileşeni; render'da dolgu/ortam oranı ölçülen eğime göre ayarlanmalı.",
+   "status": "open",
+   "severity_rank": 11,
+   "fixability": "fixable_with_current_tools",
+   "dna_root_cause": "yes",
+   "graph_check_seeds": [
+    "LGT-KEY-001",
+    "LGT-AMB-001"
+   ],
+   "evidence": [
+    "validation/iter3_light_direction.json",
+    "reconstruction/threejs/scene_config.json#key_light"
+   ],
+   "affected_components": [
+    "LGT-AMB-001",
+    "LGT-KEY-001"
+   ]
   },
   {
    "id": "DEV-010",
@@ -1280,7 +1745,7 @@
    ],
    "fix": "MEC-OSC-001.counter_from_x: x_start = tepe konumu (max(xs), k716.3) al veya sayacı doğrudan MOT-CNT-001 cubic-bezier'iyle (hold 710-716, süre 38) sür; render.py counter_vals yeniden üret. Yalnız SHOT-013 etkilenir.",
    "status": "fixed",
-   "severity_rank": 10,
+   "severity_rank": 12,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "no",
    "graph_check_seeds": [
@@ -1302,7 +1767,26 @@
     "reference": "tabela/plaka tam görünür (f1420,f1530,f1662)",
     "output": "kırpık",
     "delta": "sayısal ölçülmedi (gözlem)",
-    "tool": "montaj gözlemi side_by_side/m3.jpg f1440, m4.jpg f1530/f1662"
+    "tool": "montaj gözlemi side_by_side/m3.jpg f1440, m4.jpg f1530/f1662",
+    "iteration_3": {
+     "reference_sign_frames_found": 60,
+     "reference_sign_frames_at_edge": 32,
+     "reference_plate_frames_found": 58,
+     "reference_plate_frames_at_edge": 1,
+     "iter2_sign_frames_found": 60,
+     "iter2_sign_frames_at_edge": 50,
+     "iter2_plate_frames_found": 60,
+     "iter2_plate_frames_at_edge": 12,
+     "iter3_sign_frames_found": 19,
+     "iter3_sign_frames_at_edge": 0,
+     "iter3_plate_frames_found": 60,
+     "iter3_plate_frames_at_edge": 35,
+     "n_frames": 60,
+     "iter2_any_cropped": true,
+     "iter3_all_inside": false,
+     "method": "360x640, her 4. kare; tabela: R>150,G<90,B<100 (y 0.10-0.42H, sol yarı); plaka: RGB>225 (y>=0.72H); bbox %1-99 yüzdelik; kenar <=1 px",
+     "tool": "analysis/scripts/iter3/prop_crop.py (validation/iter3_prop_crop.json)"
+    }
    },
    "root_cause": "ENV-PROP-016/018 konumları shot başı normalleştirilmiş bbox olarak tek kez alınmış; render kamera ölçeğini sahneye uygularken bbox merkez pivotuyla büyüyor (sign_bbox_026 solda 0.05); DNA bbox'ları dolly sonu durumunu temsil etmiyor.",
    "affected_module": "dna/environment_dna.json",
@@ -1325,8 +1809,8 @@
     "PRC-SM-006"
    ],
    "fix": "SHOT-024..026 için prop bbox'larını shot ortası karede yeniden ölç ve dolly pivotuna göre ters ölçekle; ya da prop'ları kamera katmanı dışında kadraj bbox'ında tut.",
-   "status": "open",
-   "severity_rank": 11,
+   "status": "regressed",
+   "severity_rank": 13,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "partial",
    "graph_check_seeds": [
@@ -1336,7 +1820,8 @@
    "evidence": [
     "side_by_side/m3.jpg",
     "side_by_side/m4.jpg"
-   ]
+   ],
+   "iteration3_note": "Plaka kadraj kenarında: referans 1/60, iter2 12/60, iter3 35/60 kare (SHOT-024/026, her 4. kare). Neden: Three.js dolly'si gerçek kamera ötelemesi; plaka FG derinliğinde (0.788·Dc, hypothesis) karakter düzleminden hızlı büyüyüp aşağı/sola kayıyor; SHOT-024 plaka bbox'ı DNA ölçümü değil render.py varsayılanı. Tabela maskesi iter3'te ışık/derecelendirme renk kayması yüzünden yalnız 19/60 karede bulundu: tabela için iddia yok (referans tabela da SHOT-026'da sol kenarda: 32/60)."
   },
   {
    "id": "DEV-012",
@@ -1393,7 +1878,7 @@
    ],
    "fix": "MOT-LEAN-001 eğrisini referans gövde eğiminden doğrudan ölç (başka yöntem: baş merkezi x kaydırması) ve formülü kalibre et; basit 2D itme/adım/bükülme proxy'leri (kol açısı, gövde eğimi) eklenebilir. Gerçek rig/bükülen maket 3D gerektirir (wont_fix o kısım).",
    "status": "open",
-   "severity_rank": 12,
+   "severity_rank": 14,
    "fixability": "partially_fixable",
    "dna_root_cause": "possible",
    "graph_check_seeds": [
@@ -1434,7 +1919,7 @@
    ],
    "fix": "CHR-CAST-001'e saç kapağı yüksekliği (HU) ekle (referans yüz-blob/baş oranından ölç), render draw_char güncelle.",
    "status": "open",
-   "severity_rank": 13,
+   "severity_rank": 15,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "yes",
    "graph_check_seeds": [
@@ -1549,7 +2034,7 @@
    ],
    "fix": "MOT-OSC-001 periyodunu tüm shotlardaki tepe konumlarına (ref) birlikte uydur, genliği render'la aynı maske yöntemiyle kalibre et (render yönteminin ref ile eşitlendiği genlik).",
    "status": "open",
-   "severity_rank": 14,
+   "severity_rank": 16,
    "fixability": "fixable_with_current_tools",
    "dna_root_cause": "possible",
    "graph_check_seeds": [
@@ -1560,5 +2045,5 @@
    ]
   }
  ],
- "note": "Sırama: önem sırası (severity_rank). fixability: fixable_with_current_tools | partially_fixable | tool_limit. dna_root_cause: yes (DNA parametresi yanlış/eksik ölçülmüş) | partial | possible | no. affected_components = graph_check --affected çıktısı (tohum bileşenler dahil). | Iterasyon 2: DEV-009/004/010 fixed, DEV-005 open (kısmi iyileşme), DEV-003 regressed (geri alındı); ölçümler validation/iter2_measurements.json. Diğer sapmalara dokunulmadı."
+ "note": "Sırama: önem sırası (severity_rank). fixability: fixable_with_current_tools | partially_fixable | tool_limit. dna_root_cause: yes (DNA parametresi yanlış/eksik ölçülmüş) | partial | possible | no. affected_components = graph_check --affected çıktısı (tohum bileşenler dahil). | Iterasyon 2: DEV-009/004/010 fixed, DEV-005 open (kısmi iyileşme), DEV-003 regressed (geri alındı); ölçümler validation/iter2_measurements.json. Diğer sapmalara dokunulmadı. | Iterasyon 3 (Three.js 2.5D): DEV-001 wont_fix -> open (partially_fixable; 3D ortam üretildi, gri SSIM arttı, ffmpeg SSIM/PSNR/palet iyileşmedi); DEV-011 regressed (prop_crop ölçümü); DEV-002/005/008'e iterasyon 3 ölçümleri eklendi (durum değişmedi); yeni DEV-015 (yerel yapı/palet, 3D ayrıntı) ve DEV-016 (ışık yönü/gölge eğimi). Diğerlerine dokunulmadı. Ölçümler: validation/iter3_measurements.json, iter3_color_check.json, iter3_light_direction.json, iter3_prop_crop.json, iter3_trials.json. severity_rank yeni kayıtlar araya girdiği için 1..N yeniden numaralandı (göreli sıra korundu)."
 }

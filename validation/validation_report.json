@@ -1,41 +1,43 @@
 {
- "version": 2,
+ "version": 3,
  "status": "complete",
- "iteration": 2,
+ "iteration": 3,
  "metrics_file": "validation/metrics.json",
- "measurements_file": "validation/val_measurements.json",
+ "measurements_file": "validation/val_measurements.json (iter1-2) + validation/iter3_measurements.json (iter3)",
  "deviations_file": "validation/deviations.json",
  "summary": {
-  "overall": "Mekanizma düzeyinde yeniden üretim: zamanlama/kurgu/altyazı/sayısal hareket eğrileri referansa yakın; görsel benzerlik düşük (3D ortam yok).",
+  "overall": "İterasyon 3: Three.js 2.5D render (3D ortam + ışıksız karakter kartı). Zamanlama/kurgu/altyazı/sayısal hareket eğrileri iter2 ile aynı kaynaktan. Genel gri SSIM 0.238 -> 0.2933, ffmpeg SSIM 0.454637 -> 0.453067, PSNR 14.27 -> 13.45 dB, palet 25.43 -> 28.97: büyük ölçekli parlaklık düzeni yaklaştı, yerel yapı/piksel/palet metrikleri iyileşmedi.",
   "measured_scores": {
-   "ssim_ffmpeg_all": 0.454637,
-   "ssim_gray_mean": 0.238,
-   "psnr_db": 14.266299,
-   "palette_distance_rgb": 25.43,
+   "ssim_ffmpeg_all": 0.453067,
+   "ssim_gray_mean": 0.2933,
+   "psnr_db": 13.454109,
+   "palette_distance_rgb": 28.97,
    "cuts_matched": "24/24 (render kesimleri referanstan alındığı için girdi eşleşmesi)",
-   "motion_energy_corr": 0.7797,
-   "motion_energy_corr_excluding_cuts": 0.3479
+   "motion_energy_corr": 0.8078,
+   "motion_energy_corr_excluding_cuts": 0.5114,
+   "within_shot_motion_energy_ratio": 0.27
   },
   "note": "Bileşik/ağırlıklı benzerlik puanı üretilmedi (O-7); yalnız araç çıktıları yukarıda.",
-  "deviation_count": 14,
+  "deviation_count": 16,
   "by_status": {
-   "open": 9,
-   "wont_fix": 1,
    "fixed": 3,
-   "regressed": 1
+   "open": 11,
+   "regressed": 2
   },
   "by_fixability": {
-   "fixable_with_current_tools": 10,
-   "partially_fixable": 3,
-   "tool_limit": 1
+   "fixable_with_current_tools": 12,
+   "partially_fixable": 4
   },
   "dna_root_cause_yes": [
    "DEV-004",
    "DEV-005",
    "DEV-009",
+   "DEV-016",
    "DEV-013"
   ],
   "dna_root_cause_partial_or_possible": [
+   "DEV-001",
+   "DEV-015",
    "DEV-006",
    "DEV-007",
    "DEV-011",
@@ -46,7 +48,7 @@
    "DEV-001",
    "DEV-002",
    "DEV-003",
-   "DEV-004",
+   "DEV-015",
    "DEV-005"
   ],
   "iteration_2": {
@@ -117,6 +119,215 @@
     ]
    },
    "note": "Genel ssim_gray_mean arttı; 6 shotta shot-SSIM düştü (aşağıda); DEV-003 ifade eklemesi tek başına -0.0023 (geri alındı), kalan düşüşler DEV-004 baş yeniden konumlandırma/piksel hizası kaynaklı olabilir (ablasyonda baş ölçekleme ifade açıkken +0.0035 katkı verdi)."
+  },
+  "iteration_3": {
+   "renderer": "three.js 0.187.0 (Chromium headless shell + SwiftShader WebGL2)",
+   "status_changes": {
+    "DEV-001": "wont_fix -> open",
+    "DEV-011": "open -> regressed"
+   },
+   "new": [
+    "DEV-015",
+    "DEV-016"
+   ],
+   "measurements_added": [
+    "DEV-002",
+    "DEV-005",
+    "DEV-008"
+   ],
+   "metrics_before": {
+    "ssim_ffmpeg_all": 0.454637,
+    "ssim_gray_mean": 0.238,
+    "psnr_db": 14.266299,
+    "palette_distance_rgb": 25.43,
+    "motion_energy_corr": 0.7797
+   },
+   "metrics_after": {
+    "ssim_ffmpeg_all": 0.453067,
+    "ssim_gray_mean": 0.2933,
+    "psnr_db": 13.454109,
+    "palette_distance_rgb": 28.97,
+    "motion_energy_corr": 0.8078
+   },
+   "improvement_ssim_pct": 23.235,
+   "per_shot": {
+    "improved_ssim_gray": 22,
+    "worse_ssim_gray": 3,
+    "most_improved": [
+     {
+      "shot": "SHOT-010",
+      "rec": "REC-SHOT-009",
+      "kind": "interior_observatory",
+      "ssim_gray": [
+       0.2598,
+       0.4872
+      ],
+      "ssim_ffmpeg": [
+       0.4601,
+       0.4694
+      ],
+      "psnr": [
+       15.2,
+       14.243
+      ]
+     },
+     {
+      "shot": "SHOT-003",
+      "rec": "REC-SHOT-003",
+      "kind": "exterior_rooftop_site",
+      "ssim_gray": [
+       0.1618,
+       0.3028
+      ],
+      "ssim_ffmpeg": [
+       0.4818,
+       0.4933
+      ],
+      "psnr": [
+       15.959,
+       15.733
+      ]
+     },
+     {
+      "shot": "SHOT-021",
+      "rec": "REC-SHOT-020",
+      "kind": "interior_observatory",
+      "ssim_gray": [
+       0.3401,
+       0.4775
+      ],
+      "ssim_ffmpeg": [
+       0.4544,
+       0.4622
+      ],
+      "psnr": [
+       15.213,
+       14.752
+      ]
+     },
+     {
+      "shot": "SHOT-005",
+      "rec": "REC-SHOT-005",
+      "kind": "exterior_rooftop_site",
+      "ssim_gray": [
+       0.0997,
+       0.2297
+      ],
+      "ssim_ffmpeg": [
+       0.4783,
+       0.4487
+      ],
+      "psnr": [
+       13.576,
+       13.599
+      ]
+     },
+     {
+      "shot": "SHOT-016",
+      "rec": "REC-SHOT-015",
+      "kind": "exterior_day_street",
+      "ssim_gray": [
+       0.2524,
+       0.3729
+      ],
+      "ssim_ffmpeg": [
+       0.5282,
+       0.5172
+      ],
+      "psnr": [
+       14.215,
+       14.717
+      ]
+     }
+    ],
+    "most_worsened": [
+     {
+      "shot": "SHOT-002",
+      "rec": "REC-SHOT-002",
+      "kind": "exterior_rooftop_site",
+      "ssim_gray": [
+       0.1209,
+       -0.0055
+      ],
+      "ssim_ffmpeg": [
+       0.4347,
+       0.382
+      ],
+      "psnr": [
+       13.579,
+       12.41
+      ]
+     },
+     {
+      "shot": "SHOT-013",
+      "rec": "REC-SHOT-012",
+      "kind": "interior_observatory",
+      "ssim_gray": [
+       0.2227,
+       0.1537
+      ],
+      "ssim_ffmpeg": [
+       0.4325,
+       0.453
+      ],
+      "psnr": [
+       14.653,
+       13.593
+      ]
+     },
+     {
+      "shot": "SHOT-007",
+      "rec": "REC-SHOT-007",
+      "kind": "exterior_rooftop_site",
+      "ssim_gray": [
+       0.1037,
+       0.0747
+      ],
+      "ssim_ffmpeg": [
+       0.4141,
+       0.3772
+      ],
+      "psnr": [
+       13.642,
+       12.694
+      ]
+     }
+    ],
+    "ssim_ffmpeg_up": [
+     "SHOT-013",
+     "SHOT-018",
+     "SHOT-015",
+     "SHOT-022",
+     "SHOT-014",
+     "SHOT-011",
+     "SHOT-023",
+     "SHOT-006",
+     "SHOT-025",
+     "SHOT-019",
+     "SHOT-017",
+     "SHOT-020",
+     "SHOT-021",
+     "SHOT-003",
+     "SHOT-010"
+    ],
+    "ssim_ffmpeg_down": [
+     "SHOT-002",
+     "SHOT-007",
+     "SHOT-009",
+     "SHOT-012",
+     "SHOT-026",
+     "SHOT-024",
+     "SHOT-001",
+     "SHOT-004",
+     "SHOT-016",
+     "SHOT-005"
+    ]
+   },
+   "render_seconds": 320.7,
+   "sec_per_frame": 0.193,
+   "trials": "validation/iter3_trials.json (5 tam render, örnek-kare denemeleri)",
+   "details": "validation/iter3_measurements.json",
+   "note": "ssim_gray_mean (compare.py) tüm kare istatistiksel SSIM'dir (160 px): büyük ölçekli parlaklık düzenine duyarlı; ffmpeg SSIM 8x8 blok yereldir. İkisi zıt yönde: iyileşme yalnız gri SSIM'de. R1-R4'te FG örtme hatası vardı (karakterler masa/gişe önünde), R5'te düzeltildi."
   }
  },
  "areas": {
@@ -179,6 +390,37 @@
       "d_sat_mean": -0.0424,
       "d_contrast_mean": -0.0355
      }
+    },
+    {
+     "tool": "python3 tools/compare.py (iterasyon 3)",
+     "path": "validation/metrics.json",
+     "value": {
+      "ssim_ffmpeg_all": 0.453067,
+      "ssim_gray_mean": 0.2933,
+      "psnr_db": 13.454109,
+      "palette_distance_rgb": 28.97,
+      "motion_energy_corr": 0.8078
+     }
+    },
+    {
+     "tool": "analysis/scripts/iter3/per_shot_compare.py",
+     "path": "validation/iter3_measurements.json",
+     "value": {
+      "shots_improved_ssim_gray": 22,
+      "shots_worse_ssim_gray": 3,
+      "ssim_ffmpeg_down": [
+       "SHOT-002",
+       "SHOT-007",
+       "SHOT-009",
+       "SHOT-012",
+       "SHOT-026",
+       "SHOT-024",
+       "SHOT-001",
+       "SHOT-004",
+       "SHOT-016",
+       "SHOT-005"
+      ]
+     }
     }
    ],
    "observations": [
@@ -189,6 +431,13 @@
       "validation/side_by_side/m2.jpg",
       "validation/side_by_side/m3.jpg",
       "validation/side_by_side/m4.jpg"
+     ]
+    },
+    {
+     "text": "İterasyon 3: ortam Three.js 3D (perspektif, gölge, PBR-benzeri altın, sis); karakter kartları ışıksız. Referansa göre proxy geometri sade; kafes/halat/piston ayrıntısı ve parçacıklar yok.",
+     "evidence": [
+      "validation/side_by_side/iter3_m1.jpg",
+      "validation/side_by_side/iter3_m2.jpg"
      ]
     }
    ],
@@ -204,7 +453,8 @@
    "unknowns": [],
    "deviations": [
     "DEV-001",
-    "DEV-008"
+    "DEV-008",
+    "DEV-015"
    ]
   },
   "anatomik_oranlar": {
@@ -316,6 +566,29 @@
      "value": {
       "counter_bbox": "ölçülmedi, yalnız değer eğrisi"
      }
+    },
+    {
+     "tool": "analysis/scripts/iter3/prop_crop.py",
+     "path": "validation/iter3_prop_crop.json",
+     "value": {
+      "reference_sign_frames_found": 60,
+      "reference_sign_frames_at_edge": 32,
+      "reference_plate_frames_found": 58,
+      "reference_plate_frames_at_edge": 1,
+      "iter2_sign_frames_found": 60,
+      "iter2_sign_frames_at_edge": 50,
+      "iter2_plate_frames_found": 60,
+      "iter2_plate_frames_at_edge": 12,
+      "iter3_sign_frames_found": 19,
+      "iter3_sign_frames_at_edge": 0,
+      "iter3_plate_frames_found": 60,
+      "iter3_plate_frames_at_edge": 35,
+      "n_frames": 60,
+      "iter2_any_cropped": true,
+      "iter3_all_inside": false,
+      "method": "360x640, her 4. kare; tabela: R>150,G<90,B<100 (y 0.10-0.42H, sol yarı); plaka: RGB>225 (y>=0.72H); bbox %1-99 yüzdelik; kenar <=1 px",
+      "tool": "analysis/scripts/iter3/prop_crop.py (validation/iter3_prop_crop.json)"
+     }
     }
    ],
    "observations": [
@@ -420,6 +693,12 @@
       "side_by_side/m2.jpg f940",
       "side_by_side/m1.jpg f360"
      ]
+    },
+    {
+     "text": "İterasyon 3: gerçek perspektif kamera ve 3D geometri; FOV 45° hypothesis, ufuk CAM-RULE-003'ten. Referansla perspektif uyumu sayısal ölçülmedi.",
+     "evidence": [
+      "reconstruction/threejs/scene_config.json#vfov_deg"
+     ]
     }
    ],
    "inferences": [],
@@ -475,6 +754,12 @@
      "text": "Güvenilir ölçülebilen 12 shotta dolly oranı ort. mutlak hata 0.90 %/s (SHOT-016 hariç 0.62); SHOT-001/024'te referans geri dönüşü render'da yok; render ölçümü güvenilir (peak ≥0.10), referans 14/26 shotta (SHOT-007/008 ayrı sayıldı) güvenilmez (parallaks).",
      "evidence": [
       "validation/val_measurements.json#cam_dolly"
+     ]
+    },
+    {
+     "text": "İterasyon 3: dolly gerçek kamera ötelemesi (paralaks), ölçek eğrisi MEC-CAM-001 ile aynı; sarsıntı setViewOffset (MEC-FXS-001).",
+     "evidence": [
+      "reconstruction/threejs/scene.js#makeCamera"
      ]
     }
    ],
@@ -619,6 +904,28 @@
       "median_offset_frames": 0.0,
       "matched": "102/125 (±4 kare)",
       "p90_abs_offset": 3.0
+     }
+    },
+    {
+     "tool": "analysis/scripts/iter3/per_shot_compare.py",
+     "path": "validation/iter3_measurements.json",
+     "value": {
+      "within_shot_motion_energy_ratio": {
+       "iter2": 0.26,
+       "iter3": 0.27
+      },
+      "within_shot_motion_corr_excl_cuts": {
+       "iter2": 0.3949,
+       "iter3": 0.5114
+      },
+      "median_per_shot_motion_corr": {
+       "iter2": 0.223,
+       "iter3": 0.209
+      },
+      "compare_py_motion_corr": [
+       0.7797,
+       0.8078
+      ]
      }
     }
    ],
@@ -794,11 +1101,18 @@
      "evidence": [
       "side_by_side/m3.jpg f1190/f1440"
      ]
+    },
+    {
+     "text": "İterasyon 3: '660 TON' yazısı düz düzlem olarak oluklu küreye gömülüyordu (f765, koordinatör gözlemi); küre yüzeyi kabuğuna (1.012R) taşındı. R1-R4'te karakterler FG masa/gişe önüne çiziliyordu (derinlik yazımı hatası); R5'te FG örtücüler derinlik testiyle karakter kartını örtüyor, SHOT-024 turistleri DNA'ya göre (EVT-EVENT-020) önde.",
+     "evidence": [
+      "validation/iter3_trials.json",
+      "validation/side_by_side/iter3_m2.jpg"
+     ]
     }
    ],
    "inferences": [],
    "unknowns": [
-    "Derinlik/geometri verisi yok (3D yok); penetrasyon ölçülemez."
+    "Penetrasyon sayısal ölçülmedi (3D sahne var ama referans derinliği yok)."
    ],
    "deviations": []
   },
@@ -828,6 +1142,61 @@
      "value": {
       "palette_distance_rgb": 29.07
      }
+    },
+    {
+     "tool": "analysis/scripts/iter3/color_check.py",
+     "path": "validation/iter3_color_check.json",
+     "value": {
+      "ref": {
+       "sat": 0.567,
+       "blue_frac": 0.386,
+       "gold_frac": 0.316
+      },
+      "render_silent.mp4": {
+       "sat": 0.527,
+       "blue_frac": 0.377,
+       "gold_frac": 0.327
+      },
+      "render_three_silent.mp4": {
+       "sat": 0.547,
+       "blue_frac": 0.371,
+       "gold_frac": 0.32
+      }
+     }
+    },
+    {
+     "tool": "analysis/scripts/iter3/light_dir.py",
+     "path": "validation/iter3_light_direction.json",
+     "value": {
+      "rooftop_LGT-KEY-001": {
+       "reference": {
+        "corr_x_mean": -0.128,
+        "corr_y_mean": 0.018,
+        "n_right_brighter": 0,
+        "n": 6
+       },
+       "output/render_three_silent.mp4": {
+        "corr_x_mean": -0.439,
+        "corr_y_mean": -0.278,
+        "n_right_brighter": 0,
+        "n": 6
+       }
+      },
+      "interior": {
+       "reference": {
+        "corr_x_mean": -0.147,
+        "corr_y_mean": -0.039,
+        "n_right_brighter": 2,
+        "n": 15
+       },
+       "output/render_three_silent.mp4": {
+        "corr_x_mean": -0.47,
+        "corr_y_mean": -0.263,
+        "n_right_brighter": 0,
+        "n": 13
+       }
+      }
+     }
     }
    ],
    "observations": [
@@ -840,10 +1209,11 @@
    ],
    "inferences": [],
    "unknowns": [
-    "Işık yönü/gölge sertliği/AO ölçülemedi (render'da yok)."
+    "Işık açısı/yoğunluğu ve AO ölçülmedi; render'da yön/yoğunluk hypothesis (scene_config.json)."
    ],
    "deviations": [
-    "DEV-008"
+    "DEV-008",
+    "DEV-016"
    ]
   },
   "sahne_devamliligi": {
@@ -1121,6 +1491,11 @@
     "component": "ENV (küre shot başına bbox, SHOT-022 küresiz alt set)",
     "finding": "eksik parametre",
     "deviation": "DEV-005"
+   },
+   {
+    "component": "LGT-KEY-001.direction_screen ('arka-sağ-üst', inferred_low)",
+    "finding": "altın maske yaygın gölge eğimi referansta sol parlak: corr(x,luma) çatı -0.128 (6 shotun 6'sı sol parlak), iç mekân -0.147; speküler gözlemine dayalı 'sağ' yönüyle çelişiyor (validation/iter3_light_direction.json)",
+    "deviation": "DEV-016"
    }
   ],
   "dna_suspect": [
@@ -1147,7 +1522,11 @@
   "Referansta kamera ölçeği 14/26 shotta (SHOT-007/008 ayrı sayıldı) güvenilir ölçülemedi (faz korelasyonu peak<0.10).",
   "Altın-küre maske metrikleri (genlik, alan, merkez) proxy'dir; kırpma/örtme nedeniyle mutlak değer değil iki video arası oran anlamlıdır.",
   "Karakter oranı ölçümü yalnız 4 kare; yüz-blob (saç dışı) tabanlı.",
-  "Render kesim listesindeki k409 fazlalığı referansın SHOTFIX-001'iyle aynı yanlış pozitif (sarsıntı); gerçek sapma değil."
+  "Render kesim listesindeki k409 fazlalığı referansın SHOTFIX-001'iyle aynı yanlış pozitif (sarsıntı); gerçek sapma değil.",
+  "compare.py ssim_gray_mean tüm-kare istatistiksel SSIM'dir (160 px, tek pencere): büyük ölçekli parlaklık/kontrast düzenine duyarlı, yerel yapıya değil; iterasyon 3 iyileşmesi yalnız bu metrikte.",
+  "Işık yönü/yoğunluğu ve birkaç materyal değeri örnek-kare metrikleriyle seçildi (validation/iter3_trials.json); hypothesis olarak işaretli, DNA değerinin yerine geçmez.",
+  "analysis/scripts/val/obj_pos.py altın maskesi 'üst %70' yerine sağ %30 sütunu kırpıyor (m[:, 0.7*W:]); iterasyon 1-2 DEV-005 merkez ölçümleri bu yanlılığı taşır. iter3 light_dir.py satır kırpmasıyla ölçer.",
+  "SwiftShader yazılım rasterleştiricisi kullanıldı (GPU yok); aynı girdiyle kare çıktısı deterministik (render_log, aynı 4 kare iki ayrı çalıştırmada md5 aynı; validation/iter3_trials.json#determinism)."
  ],
  "unknowns": [
   {
@@ -1164,20 +1543,28 @@
   }
  ],
  "tools_used": [
-  "python3 tools/compare.py",
-  "tools/graph_check.py --affected",
+  "analysis/scripts/iter3/*.py",
+  "analysis/scripts/val/*.py",
   "ffmpeg",
-  "analysis/scripts/val/*.py"
+  "python3 tools/compare.py",
+  "three.js 0.187.0 + playwright chromium headless shell (SwiftShader WebGL2)",
+  "tools/graph_check.py --affected"
  ],
  "artifacts": {
-  "scripts": "analysis/scripts/val/",
+  "scripts": [
+   "analysis/scripts/val/",
+   "analysis/scripts/iter2/",
+   "analysis/scripts/iter3/"
+  ],
   "side_by_side": [
    "validation/side_by_side/m1.jpg (f40,120,250,360,460,560)",
    "m2.jpg (f680,740,800,880,940,1000)",
    "m3.jpg (f1080,1190,1280,1340,1440,1600)",
    "m4.jpg (f620,1420,1510,1532,1630,1662)",
    "m5.jpg (f1042,1051,1059)",
-   "m6.jpg (f426,474,1100)"
+   "m6.jpg (f426,474,1100)",
+   "validation/side_by_side/iter3_m1.jpg (ref | iter2 | iter3)",
+   "validation/side_by_side/iter3_m2.jpg (ref | iter2 | iter3)"
   ]
  },
  "history": [
@@ -1202,8 +1589,20 @@
    "cuts_matched": "24/24",
    "improvement_ssim_pct": 9.627,
    "note": "iterasyon 2: DEV-009/004/010 fixed, DEV-005 kısmi (open), DEV-003 regressed (geri alındı); kaynak: tools/compare.py"
+  },
+  {
+   "iteration": 3,
+   "ssim_ffmpeg_all": 0.453067,
+   "ssim_gray_mean": 0.2933,
+   "psnr_db": 13.454109,
+   "motion_energy_correlation": 0.8078,
+   "palette_distance_rgb": 28.97,
+   "cuts_matched": "24/24",
+   "improvement_ssim_pct": 23.235,
+   "renderer": "three.js 0.187.0",
+   "note": "iterasyon 3: Three.js 2.5D; DEV-001 open (kısmi), DEV-011 regressed, yeni DEV-015/016; gri SSIM arttı, ffmpeg SSIM/PSNR/palet kötüleşti; kaynak: tools/compare.py"
   }
  ],
  "stop_recommended": false,
- "stop_reason": "iyileşme %9.627 (>= %1); iki iterasyon üst üste <%1 koşulu sağlanmadı; iterasyon 2/5"
+ "stop_reason": "iyileşme %23.235 (ssim_gray_mean, >= %1); iki iterasyon üst üste <%1 koşulu sağlanmadı; iterasyon 3/5. Not: ffmpeg SSIM/PSNR/palet bu iterasyonda kötüleşti (DEV-015)."
 }

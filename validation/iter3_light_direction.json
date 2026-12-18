@@ -1,0 +1,743 @@
+{
+ "generator": "analysis/scripts/iter3/light_dir.py",
+ "confidence": "measured",
+ "method": "180x320, shot orta %40 kareleri (adım 3), altın maske alanı >= %3; maske içinde corr(x, luma), corr(y, luma). corr_x>0: sağ parlak; corr_y<0: üst parlak",
+ "summary": {
+  "rooftop_LGT-KEY-001": {
+   "n_shots": 6,
+   "reference": {
+    "corr_x_mean": -0.128,
+    "corr_y_mean": 0.018,
+    "n_right_brighter": 0,
+    "n": 6
+   },
+   "output/render_silent.mp4": {
+    "corr_x_mean": -0.291,
+    "corr_y_mean": -0.282,
+    "n_right_brighter": 0,
+    "n": 6
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x_mean": -0.439,
+    "corr_y_mean": -0.278,
+    "n_right_brighter": 0,
+    "n": 6
+   }
+  },
+  "interior": {
+   "n_shots": 15,
+   "reference": {
+    "corr_x_mean": -0.147,
+    "corr_y_mean": -0.039,
+    "n_right_brighter": 2,
+    "n": 15
+   },
+   "output/render_silent.mp4": {
+    "corr_x_mean": -0.351,
+    "corr_y_mean": -0.289,
+    "n_right_brighter": 0,
+    "n": 13
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x_mean": -0.47,
+    "corr_y_mean": -0.263,
+    "n_right_brighter": 0,
+    "n": 13
+   }
+  },
+  "other_exterior": {
+   "n_shots": 0,
+   "reference": {
+    "corr_x_mean": null,
+    "corr_y_mean": null,
+    "n_right_brighter": 0,
+    "n": 0
+   },
+   "output/render_silent.mp4": {
+    "corr_x_mean": null,
+    "corr_y_mean": null,
+    "n_right_brighter": 0,
+    "n": 0
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x_mean": null,
+    "corr_y_mean": null,
+    "n_right_brighter": 0,
+    "n": 0
+   }
+  }
+ },
+ "shots": [
+  {
+   "id": "REC-SHOT-001",
+   "source_shots": [
+    "SHOT-001"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    0,
+    92
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.14,
+    "corr_y": -0.164,
+    "gold_area": 0.367,
+    "n": 13
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.307,
+    "corr_y": -0.384,
+    "gold_area": 0.375,
+    "n": 13
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.391,
+    "corr_y": -0.73,
+    "gold_area": 0.376,
+    "n": 13
+   }
+  },
+  {
+   "id": "REC-SHOT-002",
+   "source_shots": [
+    "SHOT-002"
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "frames": [
+    93,
+    149
+   ],
+   "group": "rooftop_LGT-KEY-001",
+   "reference": {
+    "corr_x": -0.158,
+    "corr_y": 0.302,
+    "gold_area": 0.338,
+    "n": 8
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.358,
+    "corr_y": -0.398,
+    "gold_area": 0.456,
+    "n": 8
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.47,
+    "corr_y": -0.515,
+    "gold_area": 0.457,
+    "n": 8
+   }
+  },
+  {
+   "id": "REC-SHOT-003",
+   "source_shots": [
+    "SHOT-003"
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "frames": [
+    150,
+    209
+   ],
+   "group": "rooftop_LGT-KEY-001",
+   "reference": {
+    "corr_x": -0.025,
+    "corr_y": 0.114,
+    "gold_area": 0.269,
+    "n": 9
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.069,
+    "corr_y": -0.269,
+    "gold_area": 0.187,
+    "n": 9
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.24,
+    "corr_y": -0.07,
+    "gold_area": 0.133,
+    "n": 9
+   }
+  },
+  {
+   "id": "REC-SHOT-004",
+   "source_shots": [
+    "SHOT-004"
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "frames": [
+    210,
+    284
+   ],
+   "group": "rooftop_LGT-KEY-001",
+   "reference": {
+    "corr_x": -0.113,
+    "corr_y": -0.027,
+    "gold_area": 0.367,
+    "n": 10
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.327,
+    "corr_y": -0.503,
+    "gold_area": 0.416,
+    "n": 10
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.507,
+    "corr_y": -0.524,
+    "gold_area": 0.406,
+    "n": 10
+   }
+  },
+  {
+   "id": "REC-SHOT-005",
+   "source_shots": [
+    "SHOT-005"
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "frames": [
+    285,
+    335
+   ],
+   "group": "rooftop_LGT-KEY-001",
+   "reference": {
+    "corr_x": -0.176,
+    "corr_y": -0.101,
+    "gold_area": 0.431,
+    "n": 7
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.381,
+    "corr_y": -0.5,
+    "gold_area": 0.493,
+    "n": 7
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.515,
+    "corr_y": -0.569,
+    "gold_area": 0.489,
+    "n": 7
+   }
+  },
+  {
+   "id": "REC-SHOT-006",
+   "source_shots": [
+    "SHOT-006"
+   ],
+   "proxy_kind": "exterior_panorama_day",
+   "frames": [
+    336,
+    380
+   ],
+   "group": "rooftop_LGT-KEY-001",
+   "reference": null,
+   "output/render_silent.mp4": null,
+   "output/render_three_silent.mp4": null
+  },
+  {
+   "id": "REC-SHOT-007",
+   "source_shots": [
+    "SHOT-007",
+    "SHOT-008"
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "frames": [
+    381,
+    431
+   ],
+   "group": "rooftop_LGT-KEY-001",
+   "reference": {
+    "corr_x": -0.131,
+    "corr_y": -0.135,
+    "gold_area": 0.388,
+    "n": 7
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.289,
+    "corr_y": 0.007,
+    "gold_area": 0.427,
+    "n": 7
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.419,
+    "corr_y": 0.06,
+    "gold_area": 0.46,
+    "n": 7
+   }
+  },
+  {
+   "id": "REC-SHOT-008",
+   "source_shots": [
+    "SHOT-009"
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "frames": [
+    432,
+    503
+   ],
+   "group": "rooftop_LGT-KEY-001",
+   "reference": {
+    "corr_x": -0.167,
+    "corr_y": -0.042,
+    "gold_area": 0.387,
+    "n": 10
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.324,
+    "corr_y": -0.031,
+    "gold_area": 0.447,
+    "n": 10
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.484,
+    "corr_y": -0.051,
+    "gold_area": 0.487,
+    "n": 10
+   }
+  },
+  {
+   "id": "REC-SHOT-009",
+   "source_shots": [
+    "SHOT-010"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    504,
+    604
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.419,
+    "corr_y": -0.103,
+    "gold_area": 0.316,
+    "n": 14
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.426,
+    "corr_y": -0.419,
+    "gold_area": 0.38,
+    "n": 14
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.693,
+    "corr_y": -0.38,
+    "gold_area": 0.311,
+    "n": 14
+   }
+  },
+  {
+   "id": "REC-SHOT-010",
+   "source_shots": [
+    "SHOT-011"
+   ],
+   "proxy_kind": "exterior_typhoon_night",
+   "frames": [
+    605,
+    652
+   ],
+   "group": "other_exterior",
+   "reference": null,
+   "output/render_silent.mp4": null,
+   "output/render_three_silent.mp4": null
+  },
+  {
+   "id": "REC-SHOT-011",
+   "source_shots": [
+    "SHOT-012"
+   ],
+   "proxy_kind": "exterior_rain_street",
+   "frames": [
+    653,
+    709
+   ],
+   "group": "other_exterior",
+   "reference": null,
+   "output/render_silent.mp4": null,
+   "output/render_three_silent.mp4": null
+  },
+  {
+   "id": "REC-SHOT-012",
+   "source_shots": [
+    "SHOT-013"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    710,
+    776
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.268,
+    "corr_y": -0.113,
+    "gold_area": 0.266,
+    "n": 10
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.405,
+    "corr_y": -0.338,
+    "gold_area": 0.33,
+    "n": 10
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.389,
+    "corr_y": -0.408,
+    "gold_area": 0.294,
+    "n": 10
+   }
+  },
+  {
+   "id": "REC-SHOT-013",
+   "source_shots": [
+    "SHOT-014"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    777,
+    829
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.216,
+    "corr_y": 0.104,
+    "gold_area": 0.289,
+    "n": 8
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.327,
+    "corr_y": 0.186,
+    "gold_area": 0.337,
+    "n": 8
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.284,
+    "corr_y": 0.093,
+    "gold_area": 0.331,
+    "n": 8
+   }
+  },
+  {
+   "id": "REC-SHOT-014",
+   "source_shots": [
+    "SHOT-015"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    830,
+    898
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.164,
+    "corr_y": 0.039,
+    "gold_area": 0.295,
+    "n": 10
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.159,
+    "corr_y": -0.041,
+    "gold_area": 0.288,
+    "n": 10
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.344,
+    "corr_y": -0.015,
+    "gold_area": 0.269,
+    "n": 10
+   }
+  },
+  {
+   "id": "REC-SHOT-015",
+   "source_shots": [
+    "SHOT-016"
+   ],
+   "proxy_kind": "exterior_day_street",
+   "frames": [
+    899,
+    961
+   ],
+   "group": "other_exterior",
+   "reference": null,
+   "output/render_silent.mp4": null,
+   "output/render_three_silent.mp4": null
+  },
+  {
+   "id": "REC-SHOT-016",
+   "source_shots": [
+    "SHOT-017"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    962,
+    1046
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.233,
+    "corr_y": -0.077,
+    "gold_area": 0.338,
+    "n": 12
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.381,
+    "corr_y": -0.328,
+    "gold_area": 0.36,
+    "n": 12
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.518,
+    "corr_y": -0.296,
+    "gold_area": 0.296,
+    "n": 12
+   }
+  },
+  {
+   "id": "REC-SHOT-017",
+   "source_shots": [
+    "SHOT-018"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    1047,
+    1103
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.244,
+    "corr_y": -0.171,
+    "gold_area": 0.367,
+    "n": 8
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.341,
+    "corr_y": -0.41,
+    "gold_area": 0.401,
+    "n": 8
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.4,
+    "corr_y": -0.32,
+    "gold_area": 0.348,
+    "n": 8
+   }
+  },
+  {
+   "id": "REC-SHOT-018",
+   "source_shots": [
+    "SHOT-019"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    1104,
+    1169
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.37,
+    "corr_y": -0.038,
+    "gold_area": 0.257,
+    "n": 9
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.298,
+    "corr_y": -0.387,
+    "gold_area": 0.321,
+    "n": 9
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.505,
+    "corr_y": -0.147,
+    "gold_area": 0.287,
+    "n": 9
+   }
+  },
+  {
+   "id": "REC-SHOT-019",
+   "source_shots": [
+    "SHOT-020"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    1170,
+    1219
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.276,
+    "corr_y": -0.127,
+    "gold_area": 0.388,
+    "n": 7
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.422,
+    "corr_y": -0.335,
+    "gold_area": 0.393,
+    "n": 7
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.574,
+    "corr_y": -0.299,
+    "gold_area": 0.373,
+    "n": 7
+   }
+  },
+  {
+   "id": "REC-SHOT-020",
+   "source_shots": [
+    "SHOT-021"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    1220,
+    1259
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.365,
+    "corr_y": -0.02,
+    "gold_area": 0.257,
+    "n": 6
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.312,
+    "corr_y": -0.395,
+    "gold_area": 0.33,
+    "n": 6
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.538,
+    "corr_y": -0.15,
+    "gold_area": 0.299,
+    "n": 6
+   }
+  },
+  {
+   "id": "REC-SHOT-021",
+   "source_shots": [
+    "SHOT-022"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    1260,
+    1304
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": 0.367,
+    "corr_y": -0.123,
+    "gold_area": 0.042,
+    "n": 6
+   },
+   "output/render_silent.mp4": null,
+   "output/render_three_silent.mp4": null
+  },
+  {
+   "id": "REC-SHOT-022",
+   "source_shots": [
+    "SHOT-023"
+   ],
+   "proxy_kind": "interior_observatory",
+   "frames": [
+    1305,
+    1382
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.242,
+    "corr_y": -0.078,
+    "gold_area": 0.38,
+    "n": 11
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.357,
+    "corr_y": -0.289,
+    "gold_area": 0.405,
+    "n": 11
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.503,
+    "corr_y": -0.252,
+    "gold_area": 0.376,
+    "n": 11
+   }
+  },
+  {
+   "id": "REC-SHOT-023",
+   "source_shots": [
+    "SHOT-024"
+   ],
+   "proxy_kind": "interior_ticket_booth",
+   "frames": [
+    1383,
+    1487
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.167,
+    "corr_y": 0.058,
+    "gold_area": 0.287,
+    "n": 14
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.419,
+    "corr_y": -0.293,
+    "gold_area": 0.316,
+    "n": 14
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.436,
+    "corr_y": -0.299,
+    "gold_area": 0.267,
+    "n": 14
+   }
+  },
+  {
+   "id": "REC-SHOT-024",
+   "source_shots": [
+    "SHOT-025"
+   ],
+   "proxy_kind": "interior_ticket_booth",
+   "frames": [
+    1488,
+    1534
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": 0.589,
+    "corr_y": 0.176,
+    "gold_area": 0.044,
+    "n": 7
+   },
+   "output/render_silent.mp4": null,
+   "output/render_three_silent.mp4": null
+  },
+  {
+   "id": "REC-SHOT-025",
+   "source_shots": [
+    "SHOT-026"
+   ],
+   "proxy_kind": "interior_ticket_booth",
+   "frames": [
+    1535,
+    1664
+   ],
+   "group": "interior",
+   "reference": {
+    "corr_x": -0.062,
+    "corr_y": 0.057,
+    "gold_area": 0.337,
+    "n": 18
+   },
+   "output/render_silent.mp4": {
+    "corr_x": -0.405,
+    "corr_y": -0.328,
+    "gold_area": 0.397,
+    "n": 18
+   },
+   "output/render_three_silent.mp4": {
+    "corr_x": -0.535,
+    "corr_y": -0.217,
+    "gold_area": 0.384,
+    "n": 18
+   }
+  }
+ ]
+}

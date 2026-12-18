@@ -99,5 +99,45 @@
       "available": true
     }
   },
-  "remotion_project": false
+  "remotion_project": false,
+  "node_render_stack": {
+    "three": {
+      "available": true,
+      "version": "0.187.0",
+      "path": "reconstruction/threejs/node_modules/three/package.json",
+      "evidence": "reconstruction/threejs/package.json (sürüm sabit) + npm install (registry.npmjs.org)"
+    },
+    "playwright": {
+      "available": true,
+      "version": "1.63.0",
+      "evidence": "node -e require('playwright') (önceden kurulu, global)"
+    },
+    "chromium_headless": {
+      "available": true,
+      "path": "/opt/pw-browsers/chromium-1243/chrome-linux64/chrome",
+      "version": "Google Chrome for Testing 158.0.8127.88",
+      "evidence": "playwright chromium.executablePath() + --version; 'playwright install' çalıştırılmadı"
+    },
+    "chromium_headless_shell": {
+      "available": true,
+      "path": "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+      "version": "Google Chrome for Testing 158.0.8127.88",
+      "evidence": "chromium.launch() varsayılan headless modu bu ikiliyi başlatıyor (render.mjs sırasında süreç listesinde gözlendi)"
+    },
+    "webgl2_swiftshader": {
+      "available": true,
+      "launch_args": [
+        "--use-gl=angle",
+        "--use-angle=swiftshader",
+        "--enable-unsafe-swiftshader",
+        "--ignore-gpu-blocklist"
+      ],
+      "context": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "evidence": "reconstruction/threejs/render_log.json (WEBGL_debug_renderer_info)"
+    },
+    "note": "tools/detect_tools.py bu yığını tespit etmiyor (bins listesinde yalnız PATH 'chromium'); bu bölüm analysis/scripts/iter3/add_threejs_tools.py ile eklendi"
+  }
 }

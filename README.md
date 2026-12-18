@@ -4,7 +4,7 @@ Bu repo tek bir referans videonun tersine mühendislik **sonuçlarını** içeri
 Sonuçları üreten motor (araçlar, şemalar, agent tanımları):
 https://github.com/rarnazan/tersinem-hendislik
 
-> Durum: **FAZ 6 iterasyon 2 tamam: DEV-009/004/010 düzeldi, DEV-005 kısmi, DEV-003 geri alındı (SSIM gri 0.217→0.238, PSNR 13.95→14.27 dB, palet 29.07→25.43)**.
+> Durum: **FAZ 6 iterasyon 3 tamam: yeniden üretim Three.js 2.5D'ye taşındı (gri SSIM 0.238→0.293; ffmpeg SSIM, PSNR ve palet biraz kötüleşti)**.
 > Referans video ve çıkarılan kareler bu repoda yoktur.
 
 ## Referans
@@ -47,6 +47,25 @@ dosyalarından parametre okuyarak videoyu Python + Pillow + ffmpeg ile **mekaniz
 (3D motor yok; ortamlar 2.5D proxy). Çıkan video referansın görüntüsünü birebir vermez; ölçümler `validation/metrics.json`'da.
 Render videoları (referanstan kopyalanan ses içerdiği için) bu repoda yoktur.
 
-## Yeniden üretilen video
+## Yeniden üretilen videolar
 
-`output/render_silent.mp4`: iterasyon 2 sonrası yeniden üretim (720x1280, 30 fps, 55.5 sn, sessiz). Görüntüler DNA parametrelerinden Python/Pillow ile çizildi; referans videodan kare kullanılmadı. Referansın sesi telif nedeniyle eklenmedi.
+Her iki video da 720x1280, 30 fps, 55.5 sn ve sessizdir. Görüntüler DNA parametrelerinden çizildi; referans videodan kare kullanılmadı. Referansın sesi telif nedeniyle eklenmedi.
+
+| Dosya | İterasyon | Renderer |
+|---|---|---|
+| `output/render_three_silent.mp4` | 3 | Three.js 0.187.0, headless Chromium (SwiftShader WebGL2): 3D ortam ve ışık, kameraya bakan 2D karakter kartları |
+| `output/render_silent.mp4` | 2 | Python + Pillow: düz 2.5D taslak |
+
+Three.js renderer'ın kodu `reconstruction/threejs/` altında (`npm install` sonra `node render.mjs`).
+
+Ölçümler (`tools/compare.py`, referansa karşı):
+
+| Ölçüm | İterasyon 2 | İterasyon 3 |
+|---|---|---|
+| SSIM (gri) | 0.238 | 0.293 |
+| SSIM (ffmpeg) | 0.455 | 0.453 |
+| PSNR | 14.27 dB | 13.45 dB |
+| Renk paleti mesafesi (düşük daha iyi) | 25.43 | 28.97 |
+| Hareket enerjisi korelasyonu | 0.780 | 0.808 |
+
+Genel görüntü düzeni referansa yaklaştı (25 sahnenin 22'sinde gri SSIM arttı). Ancak 3D ayrıntı referansla hizalı olmadığı için ffmpeg SSIM, PSNR ve palet biraz geriledi (DEV-015). Ayrıntılar: `validation/validation_report.json`, `validation/deviations.json`.

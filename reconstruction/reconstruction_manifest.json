@@ -1,9 +1,9 @@
 {
  "agent": "RECONSTRUCTION",
- "version": 2,
+ "version": 3,
  "status": "complete",
  "source_video": "input/reference.mp4",
- "goal": "Mekanizma düzeyinde yeniden üretim (zaman çizelgesi, kurgu, kamera, altyazı, hareket, renk). Referansın 3D render ortamı birebir üretilmedi ve bu iddia edilmez.",
+ "goal": "Mekanizma düzeyinde yeniden üretim, iterasyon 3: Three.js ile 2.5D. Ortam (mekân, set, prop) DNA geometrisinden gerçek 3D mesh (PBR-benzeri MeshStandardMaterial, yönlü ana ışık + PCF gölge haritası, hemisfer ortam ışığı, sis, emisif pratik ışıklar); karakterler kameraya bakan, ışıksız 2D kartlar (CHR-RENDER-001/STY-STRUCT-001 hipotezi); ön plan prop'ları karakterleri derinlik testiyle örter (ENV-LAYER-001/002). Zamanlama, kesimler, dolly, sarsıntı, top salınımı, sayaç, altyazı, küre ekran konumları params.json + mechanism_library formüllerinden okunur (yeniden türetilmedi). Referansın 3D varlıkları birebir değil: proxy geometri/doku; ışık yönü/yoğunluğu ve FOV hypothesis.",
  "tools_used": [
   {
    "name": "python3",
@@ -14,11 +14,6 @@
    "name": "numpy",
    "available": true,
    "role": "gradyan, küre sprite, derecelendirme istatistiği"
-  },
-  {
-   "name": "PIL",
-   "available": true,
-   "role": "kare çizimi (Pillow), metin, kompozit"
   },
   {
    "name": "ffmpeg",
@@ -34,6 +29,39 @@
    "name": "jsonschema",
    "available": true,
    "role": "REC bileşen şema kontrolü"
+  },
+  {
+   "name": "PIL",
+   "available": true,
+   "role": "ölçüm betikleri (örnek kare okuma), iter2 renderer"
+  },
+  {
+   "name": "node",
+   "available": true,
+   "role": "Three.js renderer sürücüsü (render.mjs, yerel HTTP sunucu)"
+  },
+  {
+   "name": "three",
+   "available": true,
+   "version": "0.187.0",
+   "role": "3D sahne, materyal, ışık, gölge, kamera (reconstruction/threejs/package.json ile sabit)"
+  },
+  {
+   "name": "playwright",
+   "available": true,
+   "role": "Chromium headless shell'i başlatma, kare başına page.evaluate"
+  },
+  {
+   "name": "chromium_headless_shell",
+   "available": true,
+   "version": "playwright chromium (headless)",
+   "role": "WebGL2 bağlamı"
+  },
+  {
+   "name": "webgl2_swiftshader",
+   "available": true,
+   "role": "yazılım rasterleştirici (--use-gl=angle --use-angle=swiftshader --enable-unsafe-swiftshader)",
+   "evidence": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   }
  ],
  "tools_unavailable_relevant": [
@@ -41,14 +69,15 @@
   "bpy",
   "manim",
   "sox",
-  "cv2",
-  "chromium"
+  "cv2"
  ],
  "pipeline": [
-  "reconstruction/scenes/build_params.py -> reconstruction/scenes/params.json",
-  "reconstruction/scenes/render.py -> ffmpeg rawvideo stdin -> output/render_silent.mp4",
-  "ffmpeg mux (referans ses kopyası) -> output/render.mp4",
-  "reconstruction/scenes/build_manifest.py -> bu dosya"
+  "reconstruction/scenes/build_params.py -> reconstruction/scenes/params.json (iterasyon 2'den, değişmedi)",
+  "reconstruction/threejs/export_timeline.py -> timeline.json (render.py modül olarak içe aktarılır; MEC-CAM-001/FXS-001/OSC-001/OSC-002/REA-001/TLP-001/CAP-001 formülleri kare başına)",
+  "reconstruction/threejs/build_scene_config.py -> scene_config.json (DNA'dan 3D'ye özgü parametreler; her değer value/confidence/source)",
+  "reconstruction/threejs/render.mjs -> index.html + scene.js + chars.js (Three.js) -> kare başına PNG -> ffmpeg libx264 -> output/render_three_silent.mp4",
+  "ffmpeg mux (referans ses kopyası) -> output/render_three.mp4",
+  "analysis/scripts/iter3/update_records.py -> bu dosya"
  ],
  "params": "reconstruction/scenes/params.json",
  "mechanism_code_execution": "render.py MEC-CAM-001, MEC-OSC-001, MEC-REA-001, MEC-TLP-001, MEC-FXS-001, MEC-OSC-002, MEC-CAP-001 formula.code alanlarını intelligence/mechanism_library.json'dan doğrudan exec eder; build_params.py MEC-EDT-001 ve MEC-CAP-001'i.",
@@ -128,7 +157,7 @@
   "reproduced": false,
   "source": "input/reference.mp4 ses izi (aac, stream copy)",
   "purpose": "yalnız dahili ses-görüntü senkron karşılaştırması",
-  "note": "Seslendirme/müzik yeniden üretilmedi; TTS/müzik aracı yok. Sessiz kopya: output/render_silent.mp4"
+  "note": "Seslendirme/müzik yeniden üretilmedi; TTS/müzik aracı yok. Sessiz kopya: output/render_three_silent.mp4"
  },
  "scenes": [
   {
@@ -148,13 +177,18 @@
     "patron"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-001",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
-    "ENV-PROP-001"
+    "ENV-PROP-001",
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -180,9 +214,32 @@
     "REC-SHOT-001.proxy_kind",
     "REC-SHOT-001.location"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 1.5197,
+    "sphere_depth": 8.4475,
+    "floor_y": -0.3465,
+    "grade_gain_rgb": [
+     1.2128,
+     1.2465,
+     1.3352
+    ],
+    "raw_gain_rgb": [
+     1.2128,
+     1.2465,
+     1.3352
+    ],
+    "light_exposure": 1.8189,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-002",
@@ -201,13 +258,18 @@
     "muhendis"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-002",
+    "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-002",
-    "ENV-PROP-001"
+    "ENV-PROP-001",
+    "LGT-KEY-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -228,9 +290,32 @@
     88.9
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.2513,
+    "sphere_depth": 12.514,
+    "floor_y": -0.6,
+    "grade_gain_rgb": [
+     1.3043,
+     1.2817,
+     1.3855
+    ],
+    "raw_gain_rgb": [
+     1.3043,
+     1.2817,
+     1.3855
+    ],
+    "light_exposure": 1.1714,
+    "key_dir_cam_space": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-003",
@@ -247,12 +332,17 @@
    "sub_set": null,
    "cast": [],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-003",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "ENV-PROP-004"
+    "ENV-PROP-004",
+    "LGT-KEY-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -276,9 +366,32 @@
     "REC-SHOT-003.dolly_rate",
     "REC-SHOT-003.dolly_max_scale"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.2513,
+    "sphere_depth": 12.514,
+    "floor_y": -15.0168,
+    "grade_gain_rgb": [
+     1.197,
+     1.2086,
+     1.3071
+    ],
+    "raw_gain_rgb": [
+     1.197,
+     1.2086,
+     1.3071
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-004",
@@ -298,15 +411,20 @@
     "muhendis"
    ],
    "components_used": [
-    "CAM-SHOT-004",
-    "ENV-LOC-001",
-    "ENV-MAP-001",
-    "CHR-TMPL-001",
+    "CAM-PERSP-001",
     "CAM-RULE-001",
+    "CAM-SHOT-004",
     "CHR-CAST-001",
     "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
+    "ENV-PROP-001",
     "ENV-PROP-006",
-    "ENV-PROP-001"
+    "LGT-KEY-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -327,9 +445,32 @@
     105.4
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.1336,
+    "sphere_depth": 11.8597,
+    "floor_y": -0.32,
+    "grade_gain_rgb": [
+     1.2096,
+     1.3266,
+     1.4
+    ],
+    "raw_gain_rgb": [
+     1.2096,
+     1.3266,
+     1.4789
+    ],
+    "light_exposure": 1.6898,
+    "key_dir_cam_space": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-005",
@@ -348,13 +489,18 @@
     "muhendis"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-005",
+    "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-002",
-    "ENV-PROP-001"
+    "ENV-PROP-001",
+    "LGT-KEY-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -375,9 +521,32 @@
     99.5
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 1.9441,
+    "sphere_depth": 10.8065,
+    "floor_y": -0.4608,
+    "grade_gain_rgb": [
+     1.1805,
+     1.2504,
+     1.4
+    ],
+    "raw_gain_rgb": [
+     1.1805,
+     1.2504,
+     1.5145
+    ],
+    "light_exposure": 1.7405,
+    "key_dir_cam_space": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-006",
@@ -394,12 +563,17 @@
    "sub_set": null,
    "cast": [],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-006",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-003",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "ENV-PROP-019"
+    "ENV-PROP-019",
+    "LGT-KEY-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -420,9 +594,32 @@
     150.9
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 71.96,
+    "sphere_depth": 12.514,
+    "floor_y": -25.186,
+    "grade_gain_rgb": [
+     1.3479,
+     1.1968,
+     1.3815
+    ],
+    "raw_gain_rgb": [
+     1.3479,
+     1.1968,
+     1.3815
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-007",
@@ -442,16 +639,21 @@
     "muhendis"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-007",
     "CAM-SHOT-008",
+    "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-002",
+    "ENV-PROP-001",
     "ENV-PROP-007",
     "ENV-SET-001",
-    "ENV-PROP-001"
+    "LGT-KEY-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -476,9 +678,32 @@
    "assumption_flags": [
     "REC-SHOT-007.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.2513,
+    "sphere_depth": 12.514,
+    "floor_y": -0.4336,
+    "grade_gain_rgb": [
+     1.2448,
+     1.2702,
+     1.4
+    ],
+    "raw_gain_rgb": [
+     1.2448,
+     1.2702,
+     1.5093
+    ],
+    "light_exposure": 1.728,
+    "key_dir_cam_space": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "fg_occlusion": true,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-008",
@@ -497,15 +722,20 @@
     "patron"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-009",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
+    "ENV-PROP-001",
     "ENV-PROP-007",
     "ENV-PROP-008",
-    "ENV-PROP-001"
+    "LGT-KEY-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -529,9 +759,32 @@
    "assumption_flags": [
     "REC-SHOT-008.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.2513,
+    "sphere_depth": 12.514,
+    "floor_y": -0.3598,
+    "grade_gain_rgb": [
+     1.1725,
+     1.2879,
+     1.4
+    ],
+    "raw_gain_rgb": [
+     1.1725,
+     1.2879,
+     1.5747
+    ],
+    "light_exposure": 1.7803,
+    "key_dir_cam_space": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "fg_occlusion": true,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-009",
@@ -550,15 +803,20 @@
     "patron"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-010",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "CHR-VAR-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
+    "ENV-PROP-001",
     "ENV-PROP-009",
-    "CHR-VAR-001",
-    "ENV-PROP-001"
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -583,9 +841,32 @@
    "assumption_flags": [
     "REC-SHOT-009.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.0073,
+    "sphere_depth": 11.1579,
+    "floor_y": -0.3011,
+    "grade_gain_rgb": [
+     1.2219,
+     1.3208,
+     1.3767
+    ],
+    "raw_gain_rgb": [
+     1.2219,
+     1.3208,
+     1.3767
+    ],
+    "light_exposure": 1.1661,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-010",
@@ -602,11 +883,16 @@
    "sub_set": null,
    "cast": [],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-011",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-004",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001"
+    "LGT-KEY-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -627,9 +913,32 @@
     147.8
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 71.96,
+    "sphere_depth": 12.514,
+    "floor_y": -25.186,
+    "grade_gain_rgb": [
+     1.0959,
+     1.109,
+     1.1345
+    ],
+    "raw_gain_rgb": [
+     1.0959,
+     1.109,
+     1.1345
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-011",
@@ -646,12 +955,17 @@
    "sub_set": null,
    "cast": [],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-012",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-005",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "ENV-PROP-020"
+    "ENV-PROP-020",
+    "LGT-KEY-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -674,9 +988,32 @@
    "assumption_flags": [
     "REC-SHOT-011.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 71.96,
+    "sphere_depth": 12.514,
+    "floor_y": -1.6,
+    "grade_gain_rgb": [
+     1.1114,
+     1.267,
+     1.4
+    ],
+    "raw_gain_rgb": [
+     1.1114,
+     1.267,
+     1.5606
+    ],
+    "light_exposure": 1.7857,
+    "key_dir_cam_space": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-012",
@@ -695,14 +1032,19 @@
     "patron"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-013",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
+    "ENV-PROP-001",
     "ENV-PROP-010",
-    "ENV-PROP-001"
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -728,9 +1070,32 @@
    "assumption_flags": [
     "REC-SHOT-012.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.2513,
+    "sphere_depth": 12.514,
+    "floor_y": -0.4659,
+    "grade_gain_rgb": [
+     1.0906,
+     1.0698,
+     1.4
+    ],
+    "raw_gain_rgb": [
+     1.0906,
+     1.0698,
+     1.6907
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-013",
@@ -751,15 +1116,20 @@
     "isci"
    ],
    "components_used": [
-    "CAM-SHOT-014",
-    "ENV-LOC-002",
-    "ENV-MAP-001",
-    "CHR-TMPL-001",
+    "CAM-PERSP-001",
     "CAM-RULE-001",
+    "CAM-SHOT-014",
     "CHR-CAST-001",
     "CHR-CAST-003",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "ENV-PROP-001",
     "ENV-PROP-011",
-    "ENV-PROP-001"
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -782,9 +1152,32 @@
     70.8
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.1908,
+    "sphere_depth": 12.1779,
+    "floor_y": -0.4371,
+    "grade_gain_rgb": [
+     1.0373,
+     1.0681,
+     1.2416
+    ],
+    "raw_gain_rgb": [
+     1.0373,
+     1.0681,
+     1.2416
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-014",
@@ -805,15 +1198,20 @@
     "isci"
    ],
    "components_used": [
-    "CAM-SHOT-015",
-    "ENV-LOC-002",
-    "ENV-MAP-001",
-    "CHR-TMPL-001",
+    "CAM-PERSP-001",
     "CAM-RULE-001",
+    "CAM-SHOT-015",
     "CHR-CAST-001",
     "CHR-CAST-002",
     "CHR-CAST-003",
-    "ENV-PROP-001"
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "ENV-PROP-001",
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -838,9 +1236,32 @@
    "assumption_flags": [
     "REC-SHOT-014.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.3735,
+    "sphere_depth": 13.1934,
+    "floor_y": -0.356,
+    "grade_gain_rgb": [
+     1.2047,
+     1.1467,
+     1.1849
+    ],
+    "raw_gain_rgb": [
+     1.2047,
+     1.1467,
+     1.1849
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-015",
@@ -860,13 +1281,18 @@
     "turist_green"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-016",
+    "CHR-CAST-004",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-006",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-004",
-    "ENV-PROP-021"
+    "ENV-PROP-021",
+    "LGT-KEY-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -889,9 +1315,32 @@
    "assumption_flags": [
     "REC-SHOT-015.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 8,
+    "sphere_depth": 12.514,
+    "floor_y": -1.5228,
+    "grade_gain_rgb": [
+     1.1421,
+     1.1765,
+     1.2849
+    ],
+    "raw_gain_rgb": [
+     1.1421,
+     1.1765,
+     1.2849
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-016",
@@ -911,15 +1360,20 @@
     "muhendis"
    ],
    "components_used": [
-    "CAM-SHOT-017",
-    "ENV-LOC-002",
-    "ENV-MAP-001",
-    "CHR-TMPL-001",
+    "CAM-PERSP-001",
     "CAM-RULE-001",
+    "CAM-SHOT-017",
     "CHR-CAST-001",
     "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
+    "ENV-PROP-001",
     "ENV-PROP-012",
-    "ENV-PROP-001"
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -941,9 +1395,32 @@
     80.1
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.2384,
+    "sphere_depth": 12.4424,
+    "floor_y": -0.3358,
+    "grade_gain_rgb": [
+     1.4,
+     1.3975,
+     1.2207
+    ],
+    "raw_gain_rgb": [
+     1.4193,
+     1.3975,
+     1.2207
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-017",
@@ -962,14 +1439,19 @@
     "patron"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-018",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
+    "ENV-PROP-001",
     "ENV-PROP-012",
-    "ENV-PROP-001"
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -993,9 +1475,32 @@
    "assumption_flags": [
     "REC-SHOT-017.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.0948,
+    "sphere_depth": 11.6445,
+    "floor_y": -0.3625,
+    "grade_gain_rgb": [
+     1.2168,
+     1.2228,
+     1.4
+    ],
+    "raw_gain_rgb": [
+     1.2168,
+     1.2228,
+     1.4516
+    ],
+    "light_exposure": 1.3106,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-018",
@@ -1014,15 +1519,20 @@
     "muhendis"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-019",
+    "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-002",
+    "ENV-PROP-001",
     "ENV-PROP-013",
     "ENV-SET-002",
-    "ENV-PROP-001"
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -1046,9 +1556,32 @@
    "assumption_flags": [
     "REC-SHOT-018.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.0907,
+    "sphere_depth": 11.6215,
+    "floor_y": -0.412,
+    "grade_gain_rgb": [
+     1.1761,
+     1.1965,
+     1.2986
+    ],
+    "raw_gain_rgb": [
+     1.1761,
+     1.1965,
+     1.2986
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-019",
@@ -1067,13 +1600,18 @@
     "patron"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-020",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
-    "ENV-PROP-001"
+    "ENV-PROP-001",
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -1094,9 +1632,32 @@
     73.6
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.176,
+    "sphere_depth": 12.0955,
+    "floor_y": -0.4773,
+    "grade_gain_rgb": [
+     1.2805,
+     1.3505,
+     1.181
+    ],
+    "raw_gain_rgb": [
+     1.2805,
+     1.3505,
+     1.181
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-020",
@@ -1115,15 +1676,20 @@
     "muhendis"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-021",
+    "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-002",
+    "ENV-PROP-001",
     "ENV-PROP-013",
     "ENV-SET-002",
-    "ENV-PROP-001"
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -1145,9 +1711,32 @@
     89.0
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 1.9956,
+    "sphere_depth": 11.0929,
+    "floor_y": -0.457,
+    "grade_gain_rgb": [
+     1.1255,
+     1.0967,
+     1.2151
+    ],
+    "raw_gain_rgb": [
+     1.1255,
+     1.0967,
+     1.2151
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-021",
@@ -1169,13 +1758,18 @@
     "turist_orange"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-022",
+    "CHR-CAST-004",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-004",
-    "ENV-PROP-001"
+    "ENV-PROP-001",
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -1199,9 +1793,32 @@
    "assumption_flags": [
     "REC-SHOT-021.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.2513,
+    "sphere_depth": 12.514,
+    "floor_y": -0.3377,
+    "grade_gain_rgb": [
+     1.244,
+     1.2977,
+     1.1804
+    ],
+    "raw_gain_rgb": [
+     1.244,
+     1.2977,
+     1.1804
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-022",
@@ -1220,14 +1837,19 @@
     "patron"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-023",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
+    "ENV-PROP-001",
     "ENV-PROP-015",
-    "ENV-PROP-001"
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -1249,9 +1871,32 @@
     76.2
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.0948,
+    "sphere_depth": 11.6445,
+    "floor_y": -0.4008,
+    "grade_gain_rgb": [
+     1.303,
+     1.3062,
+     1.4
+    ],
+    "raw_gain_rgb": [
+     1.303,
+     1.3062,
+     1.5854
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": false,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-023",
@@ -1272,15 +1917,20 @@
     "turist_teal"
    ],
    "components_used": [
-    "CAM-SHOT-024",
-    "ENV-LOC-007",
-    "ENV-MAP-001",
-    "CHR-TMPL-001",
+    "CAM-PERSP-001",
     "CAM-RULE-001",
+    "CAM-SHOT-024",
     "CHR-CAST-001",
     "CHR-CAST-004",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "ENV-LOC-007",
+    "ENV-MAP-001",
+    "ENV-PROP-001",
     "ENV-PROP-016",
-    "ENV-PROP-001"
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -1305,9 +1955,35 @@
     "REC-SHOT-023.dolly_rate",
     "REC-SHOT-023.dolly_max_scale"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 3.029,
+    "sphere_depth": 16.8371,
+    "floor_y": -0.7062,
+    "grade_gain_rgb": [
+     1.4,
+     1.3645,
+     1.1392
+    ],
+    "raw_gain_rgb": [
+     1.4503,
+     1.3645,
+     1.1392
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": true,
+    "front_roles": [
+     "turist_yellow",
+     "turist_teal"
+    ]
+   }
   },
   {
    "id": "REC-SHOT-024",
@@ -1328,13 +2004,18 @@
     "turist_pink"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-025",
+    "CHR-CAST-004",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-007",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-004",
-    "ENV-PROP-016"
+    "ENV-PROP-016",
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -1356,9 +2037,32 @@
     124.8
    ],
    "assumption_flags": [],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.2513,
+    "sphere_depth": 12.514,
+    "floor_y": -0.5954,
+    "grade_gain_rgb": [
+     0.7534,
+     0.8202,
+     0.8595
+    ],
+    "raw_gain_rgb": [
+     0.7534,
+     0.8202,
+     0.8595
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": true,
+    "front_roles": []
+   }
   },
   {
    "id": "REC-SHOT-025",
@@ -1377,14 +2081,19 @@
     "patron"
    ],
    "components_used": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-026",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-007",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
+    "ENV-PROP-001",
     "ENV-PROP-016",
-    "ENV-PROP-001"
+    "LGT-AMB-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "mechanisms_used": [
     "MEC-EDT-001",
@@ -1409,16 +2118,39 @@
    "assumption_flags": [
     "REC-SHOT-025.dolly_rate"
    ],
-   "tool": "python3+PIL+numpy -> ffmpeg",
-   "script": "reconstruction/scenes/render.py",
-   "output": "output/render.mp4"
+   "tool": "three.js 0.187.0 (WebGL2/SwiftShader, Chromium headless) -> ffmpeg",
+   "script": "reconstruction/threejs/scene.js (+chars.js, render.mjs)",
+   "output": "output/render_three.mp4",
+   "threejs": {
+    "char_card_depth": 2.1422,
+    "sphere_depth": 11.9076,
+    "floor_y": -0.5187,
+    "grade_gain_rgb": [
+     1.3108,
+     1.2292,
+     1.1294
+    ],
+    "raw_gain_rgb": [
+     1.3108,
+     1.2292,
+     1.1294
+    ],
+    "light_exposure": 1,
+    "key_dir_cam_space": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "fg_occlusion": true,
+    "front_roles": []
+   }
   }
  ],
  "components": [
   {
    "id": "REC-SHOT-001",
-   "type": "proxy_scene",
-   "function": "SHOT-001 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-001 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 0,
     "camera_scale": 1.0
@@ -1450,27 +2182,53 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "inferred_low"
+    },
+    "char_card_depth": {
+     "value": 1.5197,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.2128,
+      1.2465,
+      1.3352
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-001",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -1493,14 +2251,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-002",
-   "type": "proxy_scene",
-   "function": "SHOT-002 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-002 için Three.js 2.5D sahne (exterior_rooftop_site): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 93,
     "camera_scale": 1.0
@@ -1532,27 +2300,53 @@
     "proxy_kind": {
      "value": "exterior_rooftop_site",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.2513,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.3043,
+      1.2817,
+      1.3855
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.8,
+      0.9,
+      0.7
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-002",
+    "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-002",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "LGT-KEY-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -1575,14 +2369,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-003",
-   "type": "proxy_scene",
-   "function": "SHOT-003 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-003 için Three.js 2.5D sahne (exterior_rooftop_site): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 150,
     "camera_scale": 1.0
@@ -1612,26 +2416,52 @@
     "proxy_kind": {
      "value": "exterior_rooftop_site",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.2513,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.197,
+      1.2086,
+      1.3071
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.8,
+      0.9,
+      0.7
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-003",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
     "ENV-PROP-004",
-    "MEC-EDT-001",
+    "LGT-KEY-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -1654,14 +2484,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-004",
-   "type": "proxy_scene",
-   "function": "SHOT-004 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-004 için Three.js 2.5D sahne (exterior_rooftop_site): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 210,
     "camera_scale": 1.0
@@ -1694,29 +2534,55 @@
     "proxy_kind": {
      "value": "exterior_rooftop_site",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.1336,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.2096,
+      1.3266,
+      1.4
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.8,
+      0.9,
+      0.7
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
-    "CAM-SHOT-004",
-    "ENV-LOC-001",
-    "ENV-MAP-001",
-    "CHR-TMPL-001",
+    "CAM-PERSP-001",
     "CAM-RULE-001",
+    "CAM-SHOT-004",
     "CHR-CAST-001",
     "CHR-CAST-002",
-    "ENV-PROP-006",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "ENV-LOC-001",
+    "ENV-MAP-001",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "ENV-PROP-006",
+    "LGT-KEY-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -1739,14 +2605,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-005",
-   "type": "proxy_scene",
-   "function": "SHOT-005 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-005 için Three.js 2.5D sahne (exterior_rooftop_site): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 285,
     "camera_scale": 1.0
@@ -1778,27 +2654,53 @@
     "proxy_kind": {
      "value": "exterior_rooftop_site",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 1.9441,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.1805,
+      1.2504,
+      1.4
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.8,
+      0.9,
+      0.7
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-005",
+    "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-002",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "LGT-KEY-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -1821,14 +2723,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-006",
-   "type": "proxy_scene",
-   "function": "SHOT-006 için 2.5D proxy sahne (exterior_panorama_day): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-006 için Three.js 2.5D sahne (exterior_panorama_day): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 336,
     "camera_scale": 1.0
@@ -1858,26 +2770,52 @@
     "proxy_kind": {
      "value": "exterior_panorama_day",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 71.96,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.3479,
+      1.1968,
+      1.3815
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.8,
+      0.9,
+      0.7
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-006",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-003",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
     "ENV-PROP-019",
-    "MEC-EDT-001",
+    "LGT-KEY-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -1900,14 +2838,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-007",
-   "type": "proxy_scene",
-   "function": "SHOT-007+SHOT-008 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-007 için Three.js 2.5D sahne (exterior_rooftop_site): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 381,
     "camera_scale": 1.0
@@ -1939,33 +2887,60 @@
     "proxy_kind": {
      "value": "exterior_rooftop_site",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.2513,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.2448,
+      1.2702,
+      1.4
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.8,
+      0.9,
+      0.7
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-007",
     "CAM-SHOT-008",
+    "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-002",
+    "ENV-PROP-001",
     "ENV-PROP-007",
     "ENV-SET-001",
-    "ENV-PROP-001",
-    "MEC-EDT-001",
+    "LGT-KEY-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
-    "MEC-LGT-001",
-    "MEC-SYN-001",
+    "MEC-EDT-001",
     "MEC-FXS-001",
-    "MEC-PHY-001"
+    "MEC-LGT-001",
+    "MEC-PHY-001",
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
-    "altyazı kamera dışında en üst katman"
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
+    "altyazı kamera dışında en üst katman",
+    "FG prop'lar (ENV-LAYER-001/002) karakter kartını derinlik testiyle örter"
    ],
    "time_range": {
     "start_frame": 381,
@@ -1987,14 +2962,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-008",
-   "type": "proxy_scene",
-   "function": "SHOT-009 için 2.5D proxy sahne (exterior_rooftop_site): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-009 için Three.js 2.5D sahne (exterior_rooftop_site): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 432,
     "camera_scale": 1.0
@@ -2026,31 +3011,58 @@
     "proxy_kind": {
      "value": "exterior_rooftop_site",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.2513,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.1725,
+      1.2879,
+      1.4
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.8,
+      0.9,
+      0.7
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-009",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-001",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
+    "ENV-PROP-001",
     "ENV-PROP-007",
     "ENV-PROP-008",
-    "ENV-PROP-001",
-    "MEC-EDT-001",
+    "LGT-KEY-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
+    "MEC-OSC-002",
+    "MEC-STY-001",
     "MEC-SYN-001",
-    "MEC-OSC-002"
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
-    "altyazı kamera dışında en üst katman"
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
+    "altyazı kamera dışında en üst katman",
+    "FG prop'lar (ENV-LAYER-001/002) karakter kartını derinlik testiyle örter"
    ],
    "time_range": {
     "start_frame": 432,
@@ -2072,14 +3084,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-009",
-   "type": "proxy_scene",
-   "function": "SHOT-010 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-010 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 504,
     "camera_scale": 1.0
@@ -2111,31 +3133,57 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.0073,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.2219,
+      1.3208,
+      1.3767
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-010",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "CHR-VAR-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
-    "ENV-PROP-009",
-    "CHR-VAR-001",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "ENV-PROP-009",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
+    "MEC-PRP-001",
+    "MEC-STY-001",
     "MEC-SYN-001",
     "MEC-TLP-001",
-    "MEC-PRP-001"
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2158,14 +3206,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-010",
-   "type": "proxy_scene",
-   "function": "SHOT-011 için 2.5D proxy sahne (exterior_typhoon_night): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-011 için Three.js 2.5D sahne (exterior_typhoon_night): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 605,
     "camera_scale": 1.0
@@ -2195,25 +3253,51 @@
     "proxy_kind": {
      "value": "exterior_typhoon_night",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 71.96,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.0959,
+      1.109,
+      1.1345
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.8,
+      0.9,
+      0.7
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-011",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-004",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "MEC-EDT-001",
+    "LGT-KEY-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2236,14 +3320,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-011",
-   "type": "proxy_scene",
-   "function": "SHOT-012 için 2.5D proxy sahne (exterior_rain_street): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-012 için Three.js 2.5D sahne (exterior_rain_street): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 653,
     "camera_scale": 1.0
@@ -2273,26 +3367,52 @@
     "proxy_kind": {
      "value": "exterior_rain_street",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 71.96,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.1114,
+      1.267,
+      1.4
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.8,
+      0.9,
+      0.7
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-012",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-005",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
     "ENV-PROP-020",
-    "MEC-EDT-001",
+    "LGT-KEY-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2315,14 +3435,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-012",
-   "type": "proxy_scene",
-   "function": "SHOT-013 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-013 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 710,
     "camera_scale": 1.0
@@ -2354,31 +3484,57 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.2513,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.0906,
+      1.0698,
+      1.4
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-013",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
-    "ENV-PROP-010",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "ENV-PROP-010",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001",
     "MEC-OSC-001",
     "MEC-PHY-001",
-    "MEC-PRP-001"
+    "MEC-PRP-001",
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2401,14 +3557,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-013",
-   "type": "proxy_scene",
-   "function": "SHOT-014 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-014 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 777,
     "camera_scale": 1.0
@@ -2442,31 +3608,57 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.1908,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.0373,
+      1.0681,
+      1.2416
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
-    "CAM-SHOT-014",
-    "ENV-LOC-002",
-    "ENV-MAP-001",
-    "CHR-TMPL-001",
+    "CAM-PERSP-001",
     "CAM-RULE-001",
+    "CAM-SHOT-014",
     "CHR-CAST-001",
     "CHR-CAST-003",
-    "ENV-PROP-011",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "ENV-PROP-011",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001",
     "MEC-OSC-001",
-    "MEC-PHY-001"
+    "MEC-PHY-001",
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2489,14 +3681,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-014",
-   "type": "proxy_scene",
-   "function": "SHOT-015 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-015 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 830,
     "camera_scale": 1.0
@@ -2530,31 +3732,57 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.3735,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.2047,
+      1.1467,
+      1.1849
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
-    "CAM-SHOT-015",
-    "ENV-LOC-002",
-    "ENV-MAP-001",
-    "CHR-TMPL-001",
+    "CAM-PERSP-001",
     "CAM-RULE-001",
+    "CAM-SHOT-015",
     "CHR-CAST-001",
     "CHR-CAST-002",
     "CHR-CAST-003",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001",
     "MEC-OSC-001",
-    "MEC-PHY-001"
+    "MEC-PHY-001",
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2577,14 +3805,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-015",
-   "type": "proxy_scene",
-   "function": "SHOT-016 için 2.5D proxy sahne (exterior_day_street): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-016 için Three.js 2.5D sahne (exterior_day_street): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 899,
     "camera_scale": 1.0
@@ -2617,27 +3855,53 @@
     "proxy_kind": {
      "value": "exterior_day_street",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 8,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.1421,
+      1.1765,
+      1.2849
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.8,
+      0.9,
+      0.7
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-016",
+    "CHR-CAST-004",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-006",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-004",
     "ENV-PROP-021",
-    "MEC-EDT-001",
+    "LGT-KEY-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2660,14 +3924,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-016",
-   "type": "proxy_scene",
-   "function": "SHOT-017 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-017 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 962,
     "camera_scale": 1.0
@@ -2700,30 +3974,56 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.2384,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.4,
+      1.3975,
+      1.2207
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
-    "CAM-SHOT-017",
-    "ENV-LOC-002",
-    "ENV-MAP-001",
-    "CHR-TMPL-001",
+    "CAM-PERSP-001",
     "CAM-RULE-001",
+    "CAM-SHOT-017",
     "CHR-CAST-001",
     "CHR-CAST-002",
-    "ENV-PROP-012",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "ENV-LOC-002",
+    "ENV-MAP-001",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "ENV-PROP-012",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
+    "MEC-REA-001",
+    "MEC-STY-001",
     "MEC-SYN-001",
-    "MEC-REA-001"
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2746,14 +4046,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-017",
-   "type": "proxy_scene",
-   "function": "SHOT-018 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-018 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 1047,
     "camera_scale": 1.0
@@ -2785,29 +4095,55 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.0948,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.2168,
+      1.2228,
+      1.4
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-018",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
-    "ENV-PROP-012",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "ENV-PROP-012",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
+    "MEC-REA-001",
+    "MEC-STY-001",
     "MEC-SYN-001",
-    "MEC-REA-001"
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2830,14 +4166,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-018",
-   "type": "proxy_scene",
-   "function": "SHOT-019 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-019 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 1104,
     "camera_scale": 1.0
@@ -2869,30 +4215,56 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.0907,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.1761,
+      1.1965,
+      1.2986
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-019",
+    "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-002",
+    "ENV-PROP-001",
     "ENV-PROP-013",
     "ENV-SET-002",
-    "ENV-PROP-001",
-    "MEC-EDT-001",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
+    "MEC-PRP-001",
+    "MEC-STY-001",
     "MEC-SYN-001",
-    "MEC-PRP-001"
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2915,14 +4287,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-019",
-   "type": "proxy_scene",
-   "function": "SHOT-020 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-020 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 1170,
     "camera_scale": 1.0
@@ -2954,27 +4336,53 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.176,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.2805,
+      1.3505,
+      1.181
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-020",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -2997,14 +4405,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-020",
-   "type": "proxy_scene",
-   "function": "SHOT-021 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-021 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 1220,
     "camera_scale": 1.0
@@ -3036,30 +4454,56 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 1.9956,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.1255,
+      1.0967,
+      1.2151
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-021",
+    "CHR-CAST-002",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-002",
+    "ENV-PROP-001",
     "ENV-PROP-013",
     "ENV-SET-002",
-    "ENV-PROP-001",
-    "MEC-EDT-001",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
+    "MEC-PRP-001",
+    "MEC-STY-001",
     "MEC-SYN-001",
-    "MEC-PRP-001"
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -3082,14 +4526,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-021",
-   "type": "proxy_scene",
-   "function": "SHOT-022 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-022 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 1260,
     "camera_scale": 1.0
@@ -3124,28 +4578,54 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.2513,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.244,
+      1.2977,
+      1.1804
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-022",
+    "CHR-CAST-004",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-004",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
+    "MEC-NAR-001",
+    "MEC-STY-001",
     "MEC-SYN-001",
-    "MEC-NAR-001"
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -3168,14 +4648,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-022",
-   "type": "proxy_scene",
-   "function": "SHOT-023 için 2.5D proxy sahne (interior_observatory): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-023 için Three.js 2.5D sahne (interior_observatory): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 1305,
     "camera_scale": 1.0
@@ -3207,29 +4697,55 @@
     "proxy_kind": {
      "value": "interior_observatory",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.0948,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.303,
+      1.3062,
+      1.4
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-023",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-002",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
-    "ENV-PROP-015",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "ENV-PROP-015",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
+    "MEC-PRP-001",
+    "MEC-STY-001",
     "MEC-SYN-001",
-    "MEC-PRP-001"
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
     "altyazı kamera dışında en üst katman"
    ],
    "time_range": {
@@ -3252,14 +4768,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-023",
-   "type": "proxy_scene",
-   "function": "SHOT-024 için 2.5D proxy sahne (interior_ticket_booth): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-024 için Three.js 2.5D sahne (interior_ticket_booth): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 1383,
     "camera_scale": 1.0
@@ -3293,31 +4819,58 @@
     "proxy_kind": {
      "value": "interior_ticket_booth",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 3.029,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.4,
+      1.3645,
+      1.1392
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
-    "CAM-SHOT-024",
-    "ENV-LOC-007",
-    "ENV-MAP-001",
-    "CHR-TMPL-001",
+    "CAM-PERSP-001",
     "CAM-RULE-001",
+    "CAM-SHOT-024",
     "CHR-CAST-001",
     "CHR-CAST-004",
-    "ENV-PROP-016",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
+    "ENV-LOC-007",
+    "ENV-MAP-001",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "ENV-PROP-016",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
+    "MEC-PRP-001",
+    "MEC-STY-001",
     "MEC-SYN-001",
-    "MEC-PRP-001"
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
-    "altyazı kamera dışında en üst katman"
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
+    "altyazı kamera dışında en üst katman",
+    "FG prop'lar (ENV-LAYER-001/002) karakter kartını derinlik testiyle örter; önde (örtülmeyen) roller: ['turist_yellow', 'turist_teal']"
    ],
    "time_range": {
     "start_frame": 1383,
@@ -3339,14 +4892,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
   },
   {
    "id": "REC-SHOT-024",
-   "type": "proxy_scene",
-   "function": "SHOT-025 için 2.5D proxy sahne (interior_ticket_booth): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-025 için Three.js 2.5D sahne (interior_ticket_booth): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 1488,
     "camera_scale": 1.0
@@ -3380,29 +4943,56 @@
     "proxy_kind": {
      "value": "interior_ticket_booth",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.2513,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      0.7534,
+      0.8202,
+      0.8595
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-025",
+    "CHR-CAST-004",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-007",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-004",
     "ENV-PROP-016",
-    "MEC-EDT-001",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
+    "MEC-NAR-001",
+    "MEC-STY-001",
     "MEC-SYN-001",
-    "MEC-NAR-001"
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
-    "altyazı kamera dışında en üst katman"
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
+    "altyazı kamera dışında en üst katman",
+    "FG prop'lar (ENV-LAYER-001/002) karakter kartını derinlik testiyle örter"
    ],
    "time_range": {
     "start_frame": 1488,
@@ -3424,14 +5014,24 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_high"
   },
   {
    "id": "REC-SHOT-025",
-   "type": "proxy_scene",
-   "function": "SHOT-026 için 2.5D proxy sahne (interior_ticket_booth): mekanizma düzeyinde kurgu/kamera/altyazı/hareket/renk yeniden üretimi",
+   "type": "threejs_scene",
+   "function": "SHOT-026 için Three.js 2.5D sahne (interior_ticket_booth): DNA mekân geometrisi 3D mesh + ışıksız karakter kartı; kurgu/kamera/altyazı/hareket/renk mekanizmaları params.json + timeline.json'dan",
    "initial_state": {
     "frame": 1535,
     "camera_scale": 1.0
@@ -3463,31 +5063,58 @@
     "proxy_kind": {
      "value": "interior_ticket_booth",
      "confidence": "observed"
+    },
+    "char_card_depth": {
+     "value": 2.1422,
+     "unit": "sahne birimi (küre çapı 5.5 m ölçeğinde)",
+     "confidence": "inferred_low"
+    },
+    "grade_gain_rgb": {
+     "value": [
+      1.3108,
+      1.2292,
+      1.1294
+     ],
+     "confidence": "inferred_low"
+    },
+    "key_light_dir_cam_space": {
+     "value": [
+      -0.5,
+      0.35,
+      1.0
+     ],
+     "confidence": "hypothesis"
     }
    },
    "trigger": "kesim (MEC-EDT-001, referans kesim karesi)",
    "dependencies": [
+    "CAM-PERSP-001",
+    "CAM-RULE-001",
     "CAM-SHOT-026",
+    "CHR-CAST-001",
+    "CHR-RENDER-001",
+    "CHR-TMPL-001",
     "ENV-LOC-007",
     "ENV-MAP-001",
-    "CHR-TMPL-001",
-    "CAM-RULE-001",
-    "CHR-CAST-001",
-    "ENV-PROP-016",
     "ENV-PROP-001",
-    "MEC-EDT-001",
+    "ENV-PROP-016",
+    "LGT-AMB-001",
     "MEC-CAM-001",
     "MEC-CAP-001",
-    "MEC-STY-001",
+    "MEC-EDT-001",
     "MEC-LGT-001",
-    "MEC-SYN-001",
+    "MEC-NAR-001",
     "MEC-PRP-001",
-    "MEC-NAR-001"
+    "MEC-STY-001",
+    "MEC-SYN-001",
+    "STY-SHADE-002",
+    "STY-STRUCT-001"
    ],
    "constraints": [
-    "3D geometri yok: Pillow 2D proxy",
-    "karakter ışıksız düz dolgu, gölgesiz (MEC-STY-001)",
-    "altyazı kamera dışında en üst katman"
+    "3D ortam: Three.js mesh (MeshStandardMaterial), DirectionalLight + PCF gölge, HemisphereLight, Fog",
+    "karakter: kameraya bakan ışıksız kart (MeshBasicMaterial), gölge atmaz (STY-STRUCT-001)",
+    "altyazı kamera dışında en üst katman",
+    "FG prop'lar (ENV-LAYER-001/002) karakter kartını derinlik testiyle örter"
    ],
    "time_range": {
     "start_frame": 1535,
@@ -3509,6 +5136,16 @@
      "source": "tool",
      "ref": "analysis/lighting_measurements.json",
      "note": "hedef ortalama RGB"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/scene_config.json",
+     "note": "3D parametreleri (value/confidence/source)"
+    },
+    {
+     "source": "tool",
+     "ref": "reconstruction/threejs/render_log.json",
+     "note": "kart derinliği, kazanç, pozlama"
     }
    ],
    "confidence": "inferred_low"
@@ -3968,6 +5605,188 @@
     "ENV-PROP-007"
    ],
    "reason": "SHOT-009'da maket bbox ölçülmedi"
+  },
+  {
+   "name": "threejs.char_depth_over_sphere_depth",
+   "value": 0.1799,
+   "confidence": "inferred_low",
+   "source": [
+    "CAM-SHOT-002.band_scale_top_mid_low",
+    "CAM-SHOT-004.band_scale_top_mid_low",
+    "CAM-SHOT-005.band_scale_top_mid_low",
+    "CAM-SHOT-020.band_scale_top_mid_low",
+    "CAM-SHOT-021.band_scale_top_mid_low",
+    "CAM-SHOT-023.band_scale_top_mid_low"
+   ],
+   "reason": "ln(S_top)/ln(S_mid) medyanı, n=6 değer=[0.216, 0.0, 0.218, 0.151, 0.0, 0.209]; üst bant=küre/arka duvar varsayımı"
+  },
+  {
+   "name": "threejs.vfov_deg",
+   "value": 45.0,
+   "confidence": "hypothesis",
+   "source": "CAM-PERSP-001",
+   "reason": "CAM-PERSP-001.fov_deg=null (hypothesis); FOV yalnız derinlik/paralaks ölçeğini etkiler, ekran yerleşimi ölçülen kesirlerden"
+  },
+  {
+   "name": "threejs.high_angle_pitch_deg",
+   "value": -50.0,
+   "confidence": "hypothesis",
+   "source": "CAM-RULE-003",
+   "reason": "CAM-RULE-003.exceptions SHOT-003 'yüksek açı' (observed); açı değeri ölçülmedi"
+  },
+  {
+   "name": "threejs.key_light.dir_vector_cam_space",
+   "value": [
+    -0.8,
+    0.9,
+    0.7
+   ],
+   "confidence": "hypothesis",
+   "source": "LGT-KEY-001",
+   "reason": "Ölçümle seçildi, LGT-KEY-001 metniyle ('arka-sağ-üst', inferred_low) ÇELİŞİR. Denemeler (örnek kareler, analysis/scripts/iter3/sample_eval.py, gri SSIM): arka-sağ-üst [0.55,1,-0.9] küre ön yüzünü kararttı (düşük); ön taraf x taraması +0.5 -> 0.1929, 0 -> 0.2024, -0.4 -> 0.2196, -0.8 -> 0.2328. Bağımsız doğrudan ölçüm (analysis/scripts/iter3/light_dir.py, validation/iter3_light_direction.json): referansta altın maske içi parlaklık soldan sağa azalıyor, corr(x,luma) çatı shotlarında -0.128 (6/6 shot sol parlak), iç mekânda -0.147 (15 shotun 13'ü). Yani yaygın gölgelendirme ışığın ekran-SOLUNDAN geldiğini gösteriyor; DNA metnindeki 'sağ-üst' speküler gözlemiyle uyuşmuyor. Açı ölçülmedi (LGT unknowns)"
+  },
+  {
+   "name": "threejs.key_light.dir_vector_cam_space_interior",
+   "value": [
+    -0.5,
+    0.35,
+    1.0
+   ],
+   "confidence": "hypothesis",
+   "source": "LGT-PRAC-001",
+   "reason": "İç mekân (gözlem katı, gişe) ana ışık yönü DNA'da yok: LGT-KEY-001 yalnız k93-503 dış mekân güneşi; iç mekân LGT-AMB-001 + LGT-PRAC-001 (tavan ışıkları). Daha alçak/önden ışık: referans altın maske dikey parlaklık eğimi ~0 (corr(y,luma) iç mekân -0.038; dış yön [-0.8,0.9,0.7] ile render -0.409, bu değerle -0.301; scratchpad ldpng). Örnek karelerde (83) iç mekân shotlarında gri SSIM ort. +0.03, yerel SSIM ~nötr; aynı değer çatı shotlarında gri SSIM'i düşürdüğü için dış mekâna uygulanmadı (validation/iter3_trials.json R5)"
+  },
+  {
+   "name": "threejs.gold_roughness_metalness",
+   "value": [
+    0.4,
+    0.25
+   ],
+   "confidence": "hypothesis",
+   "source": "STY-SHADE-002",
+   "reason": "STY-SHADE-002.roughness_metalness=null; 'metalik altın, speküler parlama' gözlemi; ortam haritası (IBL) olmadığından yüksek metaliklik küreyi karartıyor -> 0.25"
+  },
+  {
+   "name": "threejs.default_roughness_metalness",
+   "value": [
+    0.8,
+    0.0
+   ],
+   "confidence": "hypothesis",
+   "source": "STY-SHADE-002",
+   "reason": "ortam yüzeyleri için"
+  },
+  {
+   "name": "threejs.light_intensity",
+   "value": {
+    "key": 2.5,
+    "hemi": 1.2
+   },
+   "confidence": "hypothesis",
+   "source": "LGT-EXP-*",
+   "reason": "LGT unknowns: yoğunluk geri çıkarılamaz; luma hedefi shot başı derecelendirme kazancıyla (MEC-LGT-001, params.grade) eşlenir"
+  },
+  {
+   "name": "threejs.sphere_label.elev_over_r",
+   "value": 0.34,
+   "confidence": "inferred_low",
+   "source": "CAM-RULE-002.background_anchor (yazı y %20-35) + ENV-SPH medyan cy~0.37H, r~0.28H",
+   "reason": "(0.37-0.275)/0.28; shot başına yazı konumu ölçülmedi"
+  },
+  {
+   "name": "threejs.sphere_label.phi_len",
+   "value": 1.6,
+   "confidence": "hypothesis",
+   "source": null,
+   "reason": "etiket kabuğu açısal genişliği (rad); yazı genişliği ~1.05R (f765 görsel)"
+  },
+  {
+   "name": "threejs.sphere_label.theta_len",
+   "value": 0.4,
+   "confidence": "hypothesis",
+   "source": null,
+   "reason": "etiket kabuğu açısal yüksekliği (rad)"
+  },
+  {
+   "name": "threejs.exterior_sky_light_from_palette",
+   "value": true,
+   "confidence": "hypothesis",
+   "source": null,
+   "reason": "dış mekân hemisfer gök rengi = shot baskın mavi rengi (render #3'te sıcak ortalama renkten türetiliyordu; mavi kazanç 1.4 sınırına takılıyordu: render_log rawGain)"
+  },
+  {
+   "name": "threejs.interior_hemi_factor",
+   "value": 1.5,
+   "confidence": "hypothesis",
+   "source": null,
+   "reason": "iç mekân mavi ortam ışığı çarpanı (LGT-AMB-001 mavi ortam, observed); yoğunluk ölçülmedi"
+  },
+  {
+   "name": "threejs.atmospheric_perspective.fog_far_over_ref_depth",
+   "value": 6.0,
+   "confidence": "hypothesis",
+   "source": null,
+   "reason": "sis mesafesi ölçülmedi"
+  },
+  {
+   "name": "threejs.exterior_ref_depth_m",
+   "value": 400.0,
+   "confidence": "hypothesis",
+   "source": "ENV-LOC-003/004/006",
+   "reason": "dış mekân kule derinliği; ölçek yalnız paralaksı etkiler"
+  },
+  {
+   "name": "threejs.street_camera_height_m",
+   "value": 1.6,
+   "confidence": "hypothesis",
+   "source": "ENV-LOC-005",
+   "reason": "SHOT-012 sokak kamerası yüksekliği ölçülmedi"
+  },
+  {
+   "name": "threejs.fg_depth_factors",
+   "value": {
+    "table": 0.72,
+    "models": 0.8,
+    "booth_counter": 0.8,
+    "booth_sign": 0.85,
+    "info_props": 1.12,
+    "board": 1.02,
+    "chips": 1.3
+   },
+   "confidence": "hypothesis",
+   "source": "ENV-LAYER-001",
+   "reason": "ENV-LAYER-001/002 katman SIRASI gözlendi (FG/MG/BG); oranlar ölçülmedi. Karakter kartı derinliği=1.0"
+  },
+  {
+   "name": "threejs.floor_height_clamp_m_over_char_depth",
+   "value": [
+    0.15,
+    0.6
+   ],
+   "confidence": "hypothesis",
+   "source": null,
+   "reason": "zemin yüksekliği karakter ayak noktasından; kesik (masa/gişe arkası) shotlarda sınırlandı"
+  },
+  {
+   "name": "threejs.sphere_plate_count",
+   "value": 22,
+   "confidence": "hypothesis",
+   "source": "ENV-PROP-001.geometry ('yatay altın plaka katmanları', observed); sayı ölçülmedi; render.py bant periyodu r/11 ile aynı",
+   "reason": ""
+  },
+  {
+   "name": "threejs.sphere_groove_inset",
+   "value": 0.985,
+   "confidence": "hypothesis",
+   "source": null,
+   "reason": "plaka arası oluk derinliği (yarıçap oranı); ölçülmedi. 0.95 denemesi örnek karelerde yerel SSIM'i düşürdü (faz uyumsuz doku)"
+  },
+  {
+   "name": "threejs.rain_segments",
+   "value": 170,
+   "confidence": "hypothesis",
+   "source": "ENV-LOC-004/005",
+   "reason": "render.py ile aynı yoğunluk (iter2)"
   }
  ],
  "interpretation_tables": {
@@ -4029,12 +5848,12 @@
  },
  "not_reproduced": [
   {
-   "item": "3D sahne geometrisi (kafes, halat, piston, gözlem katı, şehir)",
-   "reason": "Blender/bpy/3D motor yok (available_tools); 2D proxy şekillerle temsil edildi"
+   "item": "Referansın 3D varlıkları birebir (halat demeti ayrıntısı, amortisör pistonları ENV-PROP-003, vinç kancası/disk plakalar ENV-PROP-004, gözlem katı mimarisi, şehir siluetinin gerçek modelleri)",
+   "reason": "Three.js ile proxy geometri üretildi; varlık modelleri ve shot başına kamera pozu/FOV ölçülmedi (CAM-PERSP-001 fov null)"
   },
   {
-   "item": "PBR-benzeri materyaller, cast shadow, AO, atmosfer perspektifi (MEC-STY-001 env_3d)",
-   "reason": "ışık/gölge simülasyonu aracı yok; yalnız shot başına ortalama renk derecelendirmesi"
+   "item": "AO, IBL/ortam yansımaları, hacimsel bulut/sis, şimşek, ıslak zemin yansıması, yaprak/toz parçacıkları",
+   "reason": "WebGL2/SwiftShader ile mümkün ama DNA parametreleri ölçülmedi; uygulanmadı (yağmur yalnız çizgi, sis yalnız mesafe sisi)"
   },
   {
    "item": "Gerçek karakter çizimleri (ifade swap'ları CHR-EXPR-001..009, kostüm detayları, el pozları)",
@@ -4071,6 +5890,10 @@
   {
    "item": "Mizah ritmi (MEC-HUM-001) ve gerilim eğrisi sürekli modeli",
    "reason": "possible_mechanism; görsel atımlar yalnız yeşil yüz/turist durumu olarak temsil edildi"
+  },
+  {
+   "item": "Karakterler arası derinlik farkı (CHR-OBS-012: SHOT-024 dolly'sinde turist x1.86, levha x1.94, patron x1.70)",
+   "reason": "tüm roller tek kart derinliğinde (Dc); yalnız FG örtme sırası rol bazında (SHOT-024 turistler önde)"
   }
  ],
  "unknowns": [
@@ -4089,23 +5912,35 @@
   {
    "param": "kol uzunluğu (CHR-CAST-001.arm_length=null)",
    "how_to_resolve": "kol açık pozlu karelerde ölçüm"
+  },
+  {
+   "param": "ana ışık yönü açısı, ışık yoğunlukları, gölge açısı (LGT-KEY-001 shadow_angle_deg null)",
+   "how_to_resolve": "LIGHTING agent: küre speküler konumu + yaygın gölge eğimi + gölge yönü ölçümü (bkz. validation/iter3_light_direction.json)"
+  },
+  {
+   "param": "kamera FOV ve shot başına kamera pozu (CAM-PERSP-001)",
+   "how_to_resolve": "CAMERA agent: ufuk/kaçış noktası ve bilinen ölçek (küre 5.5 m) ile shot başına poz kestirimi"
+  },
+  {
+   "param": "FG derinlik oranları (masa/gişe/levha) ve rol başına karakter derinliği",
+   "how_to_resolve": "CHR-OBS-012 türü dolly ölçek oranlarının diğer shotlarda ölçümü"
   }
  ],
  "scope_coverage": {
-  "sahne_geometrisi": "proxy (2D gradyan + perspektif zemin + silüet)",
-  "karakter_yapilandirma": "proxy (CHR-TMPL-001 oranları, CHR-CAST renkleri)",
-  "materyaller": "not_reproduced (düz renk; ortam shot ortalama rengine derecelendirildi)",
+  "sahne_geometrisi": "partial (Three.js 3D mesh: mekân, kafes, korkuluk, kule, gişe, masa/maket, küre; proxy, varlık ayrıntısı yok)",
+  "karakter_yapilandirma": "proxy (CHR-TMPL-001 oranları, CHR-CAST renkleri; ışıksız 3D kart, CHR-RENDER-001)",
+  "materyaller": "partial (MeshStandardMaterial PBR-benzeri; altın metalik; canvas dokuları: çıta, pencere, ekran, zemin yazısı; değerler hypothesis)",
   "rig": "not_reproduced (yalnız gövde eğimi/bacak fazı)",
   "zaman_cizelgesi": "reproduced (referans kesimleri; türetilmiş kesimler kaydedildi)",
   "fiziksel_etkilesimler": "reproduced (MEC-OSC-001/002, MEC-REA-001, MEC-FXS-001 formülleri)",
-  "kamera": "reproduced (MEC-CAM-001 doğrusal dolly, MEC-FXS-001 sarsıntı); tilt/pan yok",
-  "isiklandirma": "partial (MEC-LGT-001 basamak derecelendirme; ışık/gölge yok)",
+  "kamera": "reproduced (PerspectiveCamera; MEC-CAM-001 dolly gerçek öteleme + paralaks; MEC-FXS-001 sarsıntı setViewOffset); tilt/pan yok; FOV hypothesis",
+  "isiklandirma": "partial (DirectionalLight + PCF sert gölge, HemisphereLight, Fog, emisif pratikler + MEC-LGT-001 shot kazancı; yön/yoğunluk hypothesis)",
   "ses_senkronu": "reference_audio_muxed (dahili karşılaştırma); altyazı MEC-CAP-001 ile kelime zamanına kilitli",
   "kurgu_sirasi": "reproduced (25 shot, sert kesim)"
  },
  "output": {
-  "video": "output/render.mp4",
-  "video_silent": "output/render_silent.mp4",
+  "video": "output/render_three.mp4",
+  "video_silent": "output/render_three_silent.mp4",
   "ffprobe_render": [
    {
     "codec_name": "h264",
@@ -4142,28 +5977,428 @@
    "frames": 1665
   }
  },
- "render_time_s": 39.0,
+ "render_time_s": 320.7,
  "render_log": {
-  "render_seconds": 39.0,
-  "total_seconds": 39.1,
-  "frames": 1665,
-  "outputs": {
-   "silent": "output/render_silent.mp4",
-   "with_reference_audio": "output/render.mp4"
+  "renderer": "three.js",
+  "three_version": "0.187.0",
+  "browser": "playwright chromium (headless)",
+  "webgl": {
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
   },
-  "font": "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf",
-  "caption_font_size_px": 46.55,
-  "caption_stroke_px": 6
+  "frames": 1665,
+  "render_seconds": 320.7,
+  "sec_per_frame": 0.193,
+  "outputs": {
+   "silent": "output/render_three_silent.mp4",
+   "with_reference_audio": "output/render_three.mp4"
+  },
+  "file": "reconstruction/threejs/render_log.json",
+  "caption_font": "/usr/share/fonts/opentype/inter/Inter-ExtraBold.otf"
  },
  "self_check": {
   "tool": "tools/compare.py",
   "file": "validation/metrics.json",
   "note": "ölçüm; yorum/puanlama validation agent'ta",
-  "ssim_ffmpeg_all": 0.454637,
-  "psnr_ffmpeg_avg_db": 14.266299,
-  "ssim_gray_mean": 0.238,
+  "ssim_ffmpeg_all": 0.453067,
+  "psnr_ffmpeg_avg_db": 13.454109,
+  "ssim_gray_mean": 0.2933,
   "cuts_matched": "24/24",
-  "motion_energy_correlation": 0.7797,
-  "palette_distance_rgb": 25.43
+  "motion_energy_correlation": 0.8078,
+  "palette_distance_rgb": 28.97
+ },
+ "iteration": 3,
+ "renderer": {
+  "primary": "three.js 0.187.0 (WebGL2, Playwright Chromium headless shell, ANGLE/SwiftShader yazılım GPU)",
+  "webgl": {
+   "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+   "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+  },
+  "deterministic": "kare kare: t = frame/30; her kare renderFrame(f) -> canvas toDataURL PNG -> ffmpeg image2pipe (gerçek zamanlı değil)",
+  "previous_iteration_renderer": {
+   "script": "reconstruction/scenes/render.py (Pillow 2.5D taslak)",
+   "outputs": [
+    "output/render.mp4",
+    "output/render_silent.mp4"
+   ],
+   "note": "karşılaştırma için korunuyor; iterasyon 2 ölçümleri validation/metrics_iter2.json"
+  }
+ },
+ "threejs": {
+  "version": "0.187.0",
+  "package": "reconstruction/threejs/package.json (three sabit sürüm)",
+  "files": [
+   "reconstruction/threejs/package.json",
+   "reconstruction/threejs/export_timeline.py",
+   "reconstruction/threejs/timeline.json",
+   "reconstruction/threejs/build_scene_config.py",
+   "reconstruction/threejs/scene_config.json",
+   "reconstruction/threejs/index.html",
+   "reconstruction/threejs/scene.js",
+   "reconstruction/threejs/chars.js",
+   "reconstruction/threejs/render.mjs",
+   "reconstruction/threejs/render_log.json",
+   "reconstruction/threejs/probe_gains.mjs",
+   "reconstruction/threejs/PROGRESS.txt"
+  ],
+  "dna_components_produced_in_3d": [
+   {
+    "id": "ENV-LOC-001",
+    "how": "çatı şantiyesi: zemin düzlemi, kırmızı çelik kafes (kutu kirişler), sarı korkuluk, gök gradyanı"
+   },
+   {
+    "id": "ENV-LOC-002",
+    "how": "gözlem katı: lacivert duvar silindiri, zemin, tavan halkası, cam korkuluk, halat demeti"
+   },
+   {
+    "id": "ENV-LOC-003",
+    "how": "panorama: bölümlü kule (Taipei-101 benzeri) + dağ/gök katmanları, ağaç kümesi"
+   },
+   {
+    "id": "ENV-LOC-004",
+    "how": "tayfun gecesi: kule + emisif pencere dokuları, yağmur çizgileri (kare tohumlu)"
+   },
+   {
+    "id": "ENV-LOC-005",
+    "how": "yağmurlu sokak: cepheler (emisif pencereler), ıslak zemin, sis, devrilen ağaç"
+   },
+   {
+    "id": "ENV-LOC-006",
+    "how": "gündüz sokak: kule + gökdelenler, yaprak parçaları"
+   },
+   {
+    "id": "ENV-LOC-007",
+    "how": "bilet gişesi seti (ENV-PROP-016 ile)"
+   },
+   {
+    "id": "ENV-SET-001",
+    "how": "ahşap masa + gri/yeşil kule maketleri + vantilatör (FG; maket sallanması/kırılması timeline'dan)"
+   },
+   {
+    "id": "ENV-SET-002",
+    "how": "kaide + KULE/TOP oklu pano"
+   },
+   {
+    "id": "ENV-PROP-001",
+    "how": "altın küre: 22 plaka katmanlı küre + oluklar, '660 TON' küre yüzeyi kabuğuna basılı (penetrasyonsuz), MEC-OSC-001 salınımı"
+   },
+   {
+    "id": "ENV-PROP-002",
+    "how": "askı halatları (silindir demetleri)"
+   },
+   {
+    "id": "ENV-PROP-007",
+    "how": "kule maketleri (bölümlü kutular, pivotlu sallanma)"
+   },
+   {
+    "id": "ENV-PROP-008",
+    "how": "masa vantilatörü (silindir + gövde)"
+   },
+   {
+    "id": "ENV-PROP-009",
+    "how": "yıl çipleri (MEC-TLP-001 kayması)"
+   },
+   {
+    "id": "ENV-PROP-010",
+    "how": "SAPMA ekranı (canvas dokulu kutu, MOT-CNT-001 değerleri)"
+   },
+   {
+    "id": "ENV-PROP-011",
+    "how": "kement halat (torus)"
+   },
+   {
+    "id": "ENV-PROP-013",
+    "how": "KULE/TOP oklu pano + kaide"
+   },
+   {
+    "id": "ENV-PROP-015",
+    "how": "fatura kartı"
+   },
+   {
+    "id": "ENV-PROP-016",
+    "how": "gişe tezgâhı (çıta dokulu kutu) + BİLET tabelası + MERAK ETMEYİN plakası (FG örtücü)"
+   },
+   {
+    "id": "ENV-PROP-017",
+    "how": "duvar bilgi ekranları '660 TON / 5,5 METRE' (emisif)"
+   },
+   {
+    "id": "ENV-PROP-018",
+    "how": "zemin yazısı TAIPEI 101 (zemin düzlemi dokusu)"
+   },
+   {
+    "id": "ENV-PROP-019",
+    "how": "'TAYVAN 2004' tepe yazısı"
+   },
+   {
+    "id": "ENV-LAYER-001",
+    "how": "iç mekân derinlik katmanları: küre Dsph, karakter kartı Dc, FG tezgâh 0.8·Dc (oranlar hypothesis)"
+   },
+   {
+    "id": "ENV-LAYER-002",
+    "how": "çatı derinlik katmanları: FG masa 0.72·Dc + maketler 0.8·Dc"
+   },
+   {
+    "id": "ENV-LAYER-003",
+    "how": "dış mekân FG/MG/BG katmanları (ağaç, kule, dağ/gök; yağmur kamera-yerel)"
+   },
+   {
+    "id": "LGT-KEY-001",
+    "how": "DirectionalLight + PCF gölge haritası (sert kenar: shadow_edge=hard); yön hypothesis (metinle çelişen ölçüm, bkz. DEV-016)"
+   },
+   {
+    "id": "LGT-AMB-001",
+    "how": "HemisphereLight: iç mekânda baskın lacivert tonu, dışta baskın gök mavisi"
+   },
+   {
+    "id": "LGT-PRAC-001",
+    "how": "emisif pencere/neon dokuları (tayfun, yağmurlu sokak)"
+   },
+   {
+    "id": "STY-SHADE-002",
+    "how": "MeshStandardMaterial (PBR-benzeri), altın metalik/pürüzlülük hypothesis, sis = atmosfer perspektifi"
+   },
+   {
+    "id": "STY-STRUCT-001",
+    "how": "3D ortam + 2D toon karakter kartı + 2D altyazı katman yapısı"
+   },
+   {
+    "id": "CAM-PERSP-001",
+    "how": "PerspectiveCamera (vfov 45° hypothesis), ufuk CAM-RULE-003'ten"
+   },
+   {
+    "id": "CAM-INF-002",
+    "how": "dolly = kamera ötelemesi dz = Dref·(1-1/S) (paralaks üretir); sarsıntı setViewOffset"
+   },
+   {
+    "id": "CHR-RENDER-001",
+    "how": "karakterler kameraya bakan ışıksız düzlem kart (MeshBasicMaterial, canvas dokusu); gölge atmaz"
+   }
+  ],
+  "screen_space_layers": [
+   "altyazı (MEC-CAP-001) canvas 2D, kamera dışında en üst katman",
+   "karakter çizimi canvas 2D -> kart dokusu (chars.js, render.py draw_char portu)"
+  ],
+  "fg_occlusion": {
+   "value": {
+    "occluders": [
+     "ENV-SET-001 ahşap masa + maketler + vantilatör (SHOT-007..009; ENV-LAYER-002 FG)",
+     "ENV-PROP-016 gişe tezgâhı + üst şerit + BİLET tabelası + MERAK ETMEYİN plakası (SHOT-024..026; ENV-LAYER-001 FG)"
+    ],
+    "method": "FG örtücüler katman 1'de yalnız-derinlik geçişiyle derinlik tamponuna yazılır; karakter kartı (Dc) derinlik testli çizilir"
+   },
+   "front_roles_by_shot": {
+    "SHOT-024": [
+     "turist"
+    ]
+   },
+   "confidence": "observed",
+   "source": [
+    "ENV-LAYER-001.foreground",
+    "ENV-LAYER-002.foreground",
+    "ENV-OBS-010 (patron tezgâh arkasında)",
+    "EVT-EVENT-020 (önde turist kuyruğu)",
+    "EVT-EVENT-007 (patron masada maketin arkasında)",
+    "ENV-OBS-011 (SHOT-025 ters açı: turistler tezgâhın arkasında, pencere önünde)"
+   ],
+   "note": "SHOT-024'te turistler tezgâhın önünde (örtülmez), patron arkasında. CHR-OBS-012 dolly ölçek oranları (turist x1.86, levha x1.94, patron x1.70) farklı derinlikleri gösterir; tek kart derinliği (Dc) bu farkı üretmez (bilinen kalan sapma)."
+  },
+  "grade": "shot başına renk kazancı (MEC-LGT-001, render.py grade_gains formülü, karakter kapsama telafili, [0.7,1.4] sınırlı); kazanç sınır dışındaysa ışık pozlama çarpanı (en çok 4 tur)",
+  "hypotheses_and_low_confidence": [
+   {
+    "name": "threejs.char_depth_over_sphere_depth",
+    "value": 0.1799,
+    "confidence": "inferred_low",
+    "source": [
+     "CAM-SHOT-002.band_scale_top_mid_low",
+     "CAM-SHOT-004.band_scale_top_mid_low",
+     "CAM-SHOT-005.band_scale_top_mid_low",
+     "CAM-SHOT-020.band_scale_top_mid_low",
+     "CAM-SHOT-021.band_scale_top_mid_low",
+     "CAM-SHOT-023.band_scale_top_mid_low"
+    ],
+    "reason": "ln(S_top)/ln(S_mid) medyanı, n=6 değer=[0.216, 0.0, 0.218, 0.151, 0.0, 0.209]; üst bant=küre/arka duvar varsayımı"
+   },
+   {
+    "name": "threejs.vfov_deg",
+    "value": 45.0,
+    "confidence": "hypothesis",
+    "source": "CAM-PERSP-001",
+    "reason": "CAM-PERSP-001.fov_deg=null (hypothesis); FOV yalnız derinlik/paralaks ölçeğini etkiler, ekran yerleşimi ölçülen kesirlerden"
+   },
+   {
+    "name": "threejs.high_angle_pitch_deg",
+    "value": -50.0,
+    "confidence": "hypothesis",
+    "source": "CAM-RULE-003",
+    "reason": "CAM-RULE-003.exceptions SHOT-003 'yüksek açı' (observed); açı değeri ölçülmedi"
+   },
+   {
+    "name": "threejs.key_light.dir_vector_cam_space",
+    "value": [
+     -0.8,
+     0.9,
+     0.7
+    ],
+    "confidence": "hypothesis",
+    "source": "LGT-KEY-001",
+    "reason": "Ölçümle seçildi, LGT-KEY-001 metniyle ('arka-sağ-üst', inferred_low) ÇELİŞİR. Denemeler (örnek kareler, analysis/scripts/iter3/sample_eval.py, gri SSIM): arka-sağ-üst [0.55,1,-0.9] küre ön yüzünü kararttı (düşük); ön taraf x taraması +0.5 -> 0.1929, 0 -> 0.2024, -0.4 -> 0.2196, -0.8 -> 0.2328. Bağımsız doğrudan ölçüm (analysis/scripts/iter3/light_dir.py, validation/iter3_light_direction.json): referansta altın maske içi parlaklık soldan sağa azalıyor, corr(x,luma) çatı shotlarında -0.128 (6/6 shot sol parlak), iç mekânda -0.147 (15 shotun 13'ü). Yani yaygın gölgelendirme ışığın ekran-SOLUNDAN geldiğini gösteriyor; DNA metnindeki 'sağ-üst' speküler gözlemiyle uyuşmuyor. Açı ölçülmedi (LGT unknowns)"
+   },
+   {
+    "name": "threejs.key_light.dir_vector_cam_space_interior",
+    "value": [
+     -0.5,
+     0.35,
+     1.0
+    ],
+    "confidence": "hypothesis",
+    "source": "LGT-PRAC-001",
+    "reason": "İç mekân (gözlem katı, gişe) ana ışık yönü DNA'da yok: LGT-KEY-001 yalnız k93-503 dış mekân güneşi; iç mekân LGT-AMB-001 + LGT-PRAC-001 (tavan ışıkları). Daha alçak/önden ışık: referans altın maske dikey parlaklık eğimi ~0 (corr(y,luma) iç mekân -0.038; dış yön [-0.8,0.9,0.7] ile render -0.409, bu değerle -0.301; scratchpad ldpng). Örnek karelerde (83) iç mekân shotlarında gri SSIM ort. +0.03, yerel SSIM ~nötr; aynı değer çatı shotlarında gri SSIM'i düşürdüğü için dış mekâna uygulanmadı (validation/iter3_trials.json R5)"
+   },
+   {
+    "name": "threejs.gold_roughness_metalness",
+    "value": [
+     0.4,
+     0.25
+    ],
+    "confidence": "hypothesis",
+    "source": "STY-SHADE-002",
+    "reason": "STY-SHADE-002.roughness_metalness=null; 'metalik altın, speküler parlama' gözlemi; ortam haritası (IBL) olmadığından yüksek metaliklik küreyi karartıyor -> 0.25"
+   },
+   {
+    "name": "threejs.default_roughness_metalness",
+    "value": [
+     0.8,
+     0.0
+    ],
+    "confidence": "hypothesis",
+    "source": "STY-SHADE-002",
+    "reason": "ortam yüzeyleri için"
+   },
+   {
+    "name": "threejs.light_intensity",
+    "value": {
+     "key": 2.5,
+     "hemi": 1.2
+    },
+    "confidence": "hypothesis",
+    "source": "LGT-EXP-*",
+    "reason": "LGT unknowns: yoğunluk geri çıkarılamaz; luma hedefi shot başı derecelendirme kazancıyla (MEC-LGT-001, params.grade) eşlenir"
+   },
+   {
+    "name": "threejs.sphere_label.elev_over_r",
+    "value": 0.34,
+    "confidence": "inferred_low",
+    "source": "CAM-RULE-002.background_anchor (yazı y %20-35) + ENV-SPH medyan cy~0.37H, r~0.28H",
+    "reason": "(0.37-0.275)/0.28; shot başına yazı konumu ölçülmedi"
+   },
+   {
+    "name": "threejs.sphere_label.phi_len",
+    "value": 1.6,
+    "confidence": "hypothesis",
+    "source": null,
+    "reason": "etiket kabuğu açısal genişliği (rad); yazı genişliği ~1.05R (f765 görsel)"
+   },
+   {
+    "name": "threejs.sphere_label.theta_len",
+    "value": 0.4,
+    "confidence": "hypothesis",
+    "source": null,
+    "reason": "etiket kabuğu açısal yüksekliği (rad)"
+   },
+   {
+    "name": "threejs.exterior_sky_light_from_palette",
+    "value": true,
+    "confidence": "hypothesis",
+    "source": null,
+    "reason": "dış mekân hemisfer gök rengi = shot baskın mavi rengi (render #3'te sıcak ortalama renkten türetiliyordu; mavi kazanç 1.4 sınırına takılıyordu: render_log rawGain)"
+   },
+   {
+    "name": "threejs.interior_hemi_factor",
+    "value": 1.5,
+    "confidence": "hypothesis",
+    "source": null,
+    "reason": "iç mekân mavi ortam ışığı çarpanı (LGT-AMB-001 mavi ortam, observed); yoğunluk ölçülmedi"
+   },
+   {
+    "name": "threejs.atmospheric_perspective.fog_far_over_ref_depth",
+    "value": 6.0,
+    "confidence": "hypothesis",
+    "source": null,
+    "reason": "sis mesafesi ölçülmedi"
+   },
+   {
+    "name": "threejs.exterior_ref_depth_m",
+    "value": 400.0,
+    "confidence": "hypothesis",
+    "source": "ENV-LOC-003/004/006",
+    "reason": "dış mekân kule derinliği; ölçek yalnız paralaksı etkiler"
+   },
+   {
+    "name": "threejs.street_camera_height_m",
+    "value": 1.6,
+    "confidence": "hypothesis",
+    "source": "ENV-LOC-005",
+    "reason": "SHOT-012 sokak kamerası yüksekliği ölçülmedi"
+   },
+   {
+    "name": "threejs.fg_depth_factors",
+    "value": {
+     "table": 0.72,
+     "models": 0.8,
+     "booth_counter": 0.8,
+     "booth_sign": 0.85,
+     "info_props": 1.12,
+     "board": 1.02,
+     "chips": 1.3
+    },
+    "confidence": "hypothesis",
+    "source": "ENV-LAYER-001",
+    "reason": "ENV-LAYER-001/002 katman SIRASI gözlendi (FG/MG/BG); oranlar ölçülmedi. Karakter kartı derinliği=1.0"
+   },
+   {
+    "name": "threejs.floor_height_clamp_m_over_char_depth",
+    "value": [
+     0.15,
+     0.6
+    ],
+    "confidence": "hypothesis",
+    "source": null,
+    "reason": "zemin yüksekliği karakter ayak noktasından; kesik (masa/gişe arkası) shotlarda sınırlandı"
+   },
+   {
+    "name": "threejs.sphere_plate_count",
+    "value": 22,
+    "confidence": "hypothesis",
+    "source": "ENV-PROP-001.geometry ('yatay altın plaka katmanları', observed); sayı ölçülmedi; render.py bant periyodu r/11 ile aynı",
+    "reason": ""
+   },
+   {
+    "name": "threejs.sphere_groove_inset",
+    "value": 0.985,
+    "confidence": "hypothesis",
+    "source": null,
+    "reason": "plaka arası oluk derinliği (yarıçap oranı); ölçülmedi. 0.95 denemesi örnek karelerde yerel SSIM'i düşürdü (faz uyumsuz doku)"
+   },
+   {
+    "name": "threejs.rain_segments",
+    "value": 170,
+    "confidence": "hypothesis",
+    "source": "ENV-LOC-004/005",
+    "reason": "render.py ile aynı yoğunluk (iter2)"
+   }
+  ],
+  "known_render_bug_fixed_in_iteration": "R1-R4: FG örtme çalışmıyordu (derinlik, depthTest kapalı tam-ekran geçişte gl_FragDepth ile yazılmak isteniyordu; GL bu durumda derinlik tamponunu güncellemez). R5: FG örtücüler katman 1'de yalnız-derinlik geçişi.",
+  "trials": "validation/iter3_trials.json"
+ },
+ "previous_iteration_output": {
+  "video": "output/render.mp4",
+  "video_silent": "output/render_silent.mp4",
+  "renderer": "Pillow (reconstruction/scenes/render.py)"
+ },
+ "schema_check": {
+  "schema": "schemas/atomic_component.schema.json",
+  "components": 25,
+  "errors": 0
  }
 }

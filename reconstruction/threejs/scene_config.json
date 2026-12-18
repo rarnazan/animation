@@ -1,0 +1,241 @@
+{
+ "generator": "reconstruction/threejs/build_scene_config.py",
+ "sphere_world_diameter_m": {
+  "value": 5.5,
+  "confidence": "observed",
+  "source": "ENV-PROP-001.world_diameter_label",
+  "note": "küre derinliği = (çap/2)·f_px / r_px (ENV-SPH-NNN ölçülen r ile)"
+ },
+ "char_depth_over_sphere_depth": {
+  "value": 0.1799,
+  "confidence": "inferred_low",
+  "source": [
+   "CAM-SHOT-002.band_scale_top_mid_low",
+   "CAM-SHOT-004.band_scale_top_mid_low",
+   "CAM-SHOT-005.band_scale_top_mid_low",
+   "CAM-SHOT-020.band_scale_top_mid_low",
+   "CAM-SHOT-021.band_scale_top_mid_low",
+   "CAM-SHOT-023.band_scale_top_mid_low"
+  ],
+  "note": "ln(S_top)/ln(S_mid) medyanı, n=6 değer=[0.216, 0.0, 0.218, 0.151, 0.0, 0.209]; üst bant=küre/arka duvar varsayımı"
+ },
+ "vfov_deg": {
+  "value": 45.0,
+  "confidence": "hypothesis",
+  "source": "CAM-PERSP-001",
+  "note": "CAM-PERSP-001.fov_deg=null (hypothesis); FOV yalnız derinlik/paralaks ölçeğini etkiler, ekran yerleşimi ölçülen kesirlerden"
+ },
+ "horizon_y_frac": {
+  "value": 0.585,
+  "confidence": "observed",
+  "source": "CAM-RULE-003.horizon_y",
+  "note": "kamera eğimi = atan((h-0.5)·H/f) yukarı (göz hizası-hafif alt açı)"
+ },
+ "high_angle_pitch_deg": {
+  "value": -50.0,
+  "confidence": "hypothesis",
+  "source": "CAM-RULE-003",
+  "note": "CAM-RULE-003.exceptions SHOT-003 'yüksek açı' (observed); açı değeri ölçülmedi"
+ },
+ "key_light": {
+  "direction_text": "arka-sağ-üst (topun sağ-üst speküleri, üst-orta parlama)",
+  "direction_confidence": "inferred_low",
+  "dir_vector_cam_space": {
+   "value": [
+    -0.8,
+    0.9,
+    0.7
+   ],
+   "confidence": "hypothesis",
+   "source": "LGT-KEY-001",
+   "note": "Ölçümle seçildi, LGT-KEY-001 metniyle ('arka-sağ-üst', inferred_low) ÇELİŞİR. Denemeler (örnek kareler, analysis/scripts/iter3/sample_eval.py, gri SSIM): arka-sağ-üst [0.55,1,-0.9] küre ön yüzünü kararttı (düşük); ön taraf x taraması +0.5 -> 0.1929, 0 -> 0.2024, -0.4 -> 0.2196, -0.8 -> 0.2328. Bağımsız doğrudan ölçüm (analysis/scripts/iter3/light_dir.py, validation/iter3_light_direction.json): referansta altın maske içi parlaklık soldan sağa azalıyor, corr(x,luma) çatı shotlarında -0.128 (6/6 shot sol parlak), iç mekânda -0.147 (15 shotun 13'ü). Yani yaygın gölgelendirme ışığın ekran-SOLUNDAN geldiğini gösteriyor; DNA metnindeki 'sağ-üst' speküler gözlemiyle uyuşmuyor. Açı ölçülmedi (LGT unknowns)"
+  },
+  "dir_vector_cam_space_interior": {
+   "value": [
+    -0.5,
+    0.35,
+    1.0
+   ],
+   "confidence": "hypothesis",
+   "source": "LGT-PRAC-001",
+   "note": "İç mekân (gözlem katı, gişe) ana ışık yönü DNA'da yok: LGT-KEY-001 yalnız k93-503 dış mekân güneşi; iç mekân LGT-AMB-001 + LGT-PRAC-001 (tavan ışıkları). Daha alçak/önden ışık: referans altın maske dikey parlaklık eğimi ~0 (corr(y,luma) iç mekân -0.038; dış yön [-0.8,0.9,0.7] ile render -0.409, bu değerle -0.301; scratchpad ldpng). Örnek karelerde (83) iç mekân shotlarında gri SSIM ort. +0.03, yerel SSIM ~nötr; aynı değer çatı shotlarında gri SSIM'i düşürdüğü için dış mekâna uygulanmadı (validation/iter3_trials.json R5)"
+  },
+  "shadow_edge": "hard",
+  "shadow_edge_confidence": "observed",
+  "source": "LGT-KEY-001"
+ },
+ "cast_shadows_env": {
+  "value": true,
+  "confidence": "observed",
+  "source": "STY-SHADE-002.cast_shadows"
+ },
+ "character_cast_shadow": {
+  "value": false,
+  "confidence": "observed",
+  "source": "STY-STRUCT-001"
+ },
+ "character_lit": {
+  "value": false,
+  "confidence": "measured",
+  "source": "LGT-CHAR-001.directional_shading / lighting_response",
+  "note": "MeshBasicMaterial (ışıksız)"
+ },
+ "env_material_model": {
+  "value": "MeshStandardMaterial",
+  "confidence": "inferred_high",
+  "source": "STY-SHADE-002.model (PBR benzeri stilize 3D)"
+ },
+ "gold_roughness_metalness": {
+  "value": [
+   0.4,
+   0.25
+  ],
+  "confidence": "hypothesis",
+  "source": "STY-SHADE-002",
+  "note": "STY-SHADE-002.roughness_metalness=null; 'metalik altın, speküler parlama' gözlemi; ortam haritası (IBL) olmadığından yüksek metaliklik küreyi karartıyor -> 0.25"
+ },
+ "default_roughness_metalness": {
+  "value": [
+   0.8,
+   0.0
+  ],
+  "confidence": "hypothesis",
+  "source": "STY-SHADE-002",
+  "note": "ortam yüzeyleri için"
+ },
+ "light_intensity": {
+  "value": {
+   "key": 2.5,
+   "hemi": 1.2
+  },
+  "confidence": "hypothesis",
+  "source": "LGT-EXP-*",
+  "note": "LGT unknowns: yoğunluk geri çıkarılamaz; luma hedefi shot başı derecelendirme kazancıyla (MEC-LGT-001, params.grade) eşlenir"
+ },
+ "interior_ambient_hue": {
+  "value": "blue/navy",
+  "confidence": "observed",
+  "source": "LGT-AMB-001.ambient_hue + ENV-LOC-002.walls",
+  "use_navy_hue": true,
+  "note": "hemisfer gök rengi = baskın lacivertin tonu (max kanal 255, %20 beyaz); duvar albedosu = baskın lacivert (sıcak ortalama ile karıştırılmadan). Gerekçe: iter3 ilk test karelerinde mavi piksel oranı ölçümü (analysis/scripts/iter3/color_check.py) SHOT-013/023/001'de ref 0.37/0.34/0.28 iken 0.03/0.04/0.02"
+ },
+ "sphere_label": {
+  "elev_over_r": {
+   "value": 0.34,
+   "confidence": "inferred_low",
+   "source": "CAM-RULE-002.background_anchor (yazı y %20-35) + ENV-SPH medyan cy~0.37H, r~0.28H",
+   "note": "(0.37-0.275)/0.28; shot başına yazı konumu ölçülmedi"
+  },
+  "phi_len": {
+   "value": 1.6,
+   "confidence": "hypothesis",
+   "source": null,
+   "note": "etiket kabuğu açısal genişliği (rad); yazı genişliği ~1.05R (f765 görsel)"
+  },
+  "theta_len": {
+   "value": 0.4,
+   "confidence": "hypothesis",
+   "source": null,
+   "note": "etiket kabuğu açısal yüksekliği (rad)"
+  }
+ },
+ "exterior_sky_light_from_palette": {
+  "value": true,
+  "confidence": "hypothesis",
+  "source": null,
+  "note": "dış mekân hemisfer gök rengi = shot baskın mavi rengi (render #3'te sıcak ortalama renkten türetiliyordu; mavi kazanç 1.4 sınırına takılıyordu: render_log rawGain)"
+ },
+ "interior_hemi_factor": {
+  "value": 1.5,
+  "confidence": "hypothesis",
+  "source": null,
+  "note": "iç mekân mavi ortam ışığı çarpanı (LGT-AMB-001 mavi ortam, observed); yoğunluk ölçülmedi"
+ },
+ "atmospheric_perspective": {
+  "value": true,
+  "confidence": "observed",
+  "source": "STY-SHADE-002",
+  "fog_far_over_ref_depth": {
+   "value": 6.0,
+   "confidence": "hypothesis",
+   "source": null,
+   "note": "sis mesafesi ölçülmedi"
+  }
+ },
+ "exterior_ref_depth_m": {
+  "value": 400.0,
+  "confidence": "hypothesis",
+  "source": "ENV-LOC-003/004/006",
+  "note": "dış mekân kule derinliği; ölçek yalnız paralaksı etkiler"
+ },
+ "street_camera_height_m": {
+  "value": 1.6,
+  "confidence": "hypothesis",
+  "source": "ENV-LOC-005",
+  "note": "SHOT-012 sokak kamerası yüksekliği ölçülmedi"
+ },
+ "fg_depth_factors": {
+  "value": {
+   "table": 0.72,
+   "models": 0.8,
+   "booth_counter": 0.8,
+   "booth_sign": 0.85,
+   "info_props": 1.12,
+   "board": 1.02,
+   "chips": 1.3
+  },
+  "confidence": "hypothesis",
+  "source": "ENV-LAYER-001",
+  "note": "ENV-LAYER-001/002 katman SIRASI gözlendi (FG/MG/BG); oranlar ölçülmedi. Karakter kartı derinliği=1.0"
+ },
+ "fg_occlusion": {
+  "value": {
+   "occluders": [
+    "ENV-SET-001 ahşap masa + maketler + vantilatör (SHOT-007..009; ENV-LAYER-002 FG)",
+    "ENV-PROP-016 gişe tezgâhı + üst şerit + BİLET tabelası + MERAK ETMEYİN plakası (SHOT-024..026; ENV-LAYER-001 FG)"
+   ],
+   "method": "FG örtücüler katman 1'de yalnız-derinlik geçişiyle derinlik tamponuna yazılır; karakter kartı (Dc) derinlik testli çizilir"
+  },
+  "front_roles_by_shot": {
+   "SHOT-024": [
+    "turist"
+   ]
+  },
+  "confidence": "observed",
+  "source": [
+   "ENV-LAYER-001.foreground",
+   "ENV-LAYER-002.foreground",
+   "ENV-OBS-010 (patron tezgâh arkasında)",
+   "EVT-EVENT-020 (önde turist kuyruğu)",
+   "EVT-EVENT-007 (patron masada maketin arkasında)",
+   "ENV-OBS-011 (SHOT-025 ters açı: turistler tezgâhın arkasında, pencere önünde)"
+  ],
+  "note": "SHOT-024'te turistler tezgâhın önünde (örtülmez), patron arkasında. CHR-OBS-012 dolly ölçek oranları (turist x1.86, levha x1.94, patron x1.70) farklı derinlikleri gösterir; tek kart derinliği (Dc) bu farkı üretmez (bilinen kalan sapma)."
+ },
+ "floor_height_clamp_m_over_char_depth": {
+  "value": [
+   0.15,
+   0.6
+  ],
+  "confidence": "hypothesis",
+  "source": null,
+  "note": "zemin yüksekliği karakter ayak noktasından; kesik (masa/gişe arkası) shotlarda sınırlandı"
+ },
+ "sphere_plate_count": {
+  "value": 22,
+  "confidence": "hypothesis",
+  "source": "ENV-PROP-001.geometry ('yatay altın plaka katmanları', observed); sayı ölçülmedi; render.py bant periyodu r/11 ile aynı"
+ },
+ "sphere_groove_inset": {
+  "value": 0.985,
+  "confidence": "hypothesis",
+  "source": null,
+  "note": "plaka arası oluk derinliği (yarıçap oranı); ölçülmedi. 0.95 denemesi örnek karelerde yerel SSIM'i düşürdü (faz uyumsuz doku)"
+ },
+ "rain_segments": {
+  "value": 170,
+  "confidence": "hypothesis",
+  "source": "ENV-LOC-004/005",
+  "note": "render.py ile aynı yoğunluk (iter2)"
+ }
+}

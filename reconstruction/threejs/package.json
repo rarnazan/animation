@@ -1,0 +1,9 @@
+{
+  "name": "tersine-threejs-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FAZ 5 iterasyon 3: Three.js 2.5D deterministik kare kare renderer (headless Chromium + SwiftShader WebGL2)",
+  "type": "module",
+  "scripts": { "render": "node render.mjs" },
+  "dependencies": { "three": "0.187.0" }
+}

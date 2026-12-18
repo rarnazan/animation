@@ -1,0 +1,589 @@
+{
+ "generator": "analysis/scripts/iter3/per_shot_compare.py",
+ "confidence": "measured",
+ "reference": "input/reference.mp4",
+ "iter2": "output/render.mp4",
+ "iter3": "output/render_three.mp4",
+ "frames": 1665,
+ "summary": {
+  "ssim_gray_mean": {
+   "iter2": 0.238,
+   "iter3": 0.2933
+  },
+  "ssim_ffmpeg_mean_Yall": {
+   "iter2": 0.4546,
+   "iter3": 0.4531
+  },
+  "psnr_mean": {
+   "iter2": 14.495,
+   "iter3": 13.674
+  },
+  "shots_improved_ssim_gray": 22,
+  "shots_worse_ssim_gray": 3,
+  "within_shot_motion_energy_ratio": {
+   "iter2": 0.26,
+   "iter3": 0.27
+  },
+  "within_shot_motion_corr_excl_cuts": {
+   "iter2": 0.3949,
+   "iter3": 0.5114
+  },
+  "median_per_shot_motion_corr": {
+   "iter2": 0.223,
+   "iter3": 0.209
+  }
+ },
+ "per_shot": [
+  {
+   "id": "REC-SHOT-002",
+   "source_shots": [
+    "SHOT-002"
+   ],
+   "frames": [
+    93,
+    149
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "ssim_gray_iter2": 0.1209,
+   "ssim_gray_iter3": -0.0055,
+   "ssim_gray_delta": -0.1264,
+   "ssim_ffmpeg_iter2": 0.4347,
+   "ssim_ffmpeg_iter3": 0.382,
+   "psnr_iter2": 13.579,
+   "psnr_iter3": 12.41,
+   "motion_energy_ratio_iter2": 0.29,
+   "motion_energy_ratio_iter3": 0.222,
+   "motion_corr_iter2": 0.057,
+   "motion_corr_iter3": 0.081
+  },
+  {
+   "id": "REC-SHOT-012",
+   "source_shots": [
+    "SHOT-013"
+   ],
+   "frames": [
+    710,
+    776
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.2227,
+   "ssim_gray_iter3": 0.1537,
+   "ssim_gray_delta": -0.0689,
+   "ssim_ffmpeg_iter2": 0.4325,
+   "ssim_ffmpeg_iter3": 0.453,
+   "psnr_iter2": 14.653,
+   "psnr_iter3": 13.593,
+   "motion_energy_ratio_iter2": 0.397,
+   "motion_energy_ratio_iter3": 0.412,
+   "motion_corr_iter2": 0.824,
+   "motion_corr_iter3": 0.887
+  },
+  {
+   "id": "REC-SHOT-007",
+   "source_shots": [
+    "SHOT-007",
+    "SHOT-008"
+   ],
+   "frames": [
+    381,
+    431
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "ssim_gray_iter2": 0.1037,
+   "ssim_gray_iter3": 0.0747,
+   "ssim_gray_delta": -0.029,
+   "ssim_ffmpeg_iter2": 0.4141,
+   "ssim_ffmpeg_iter3": 0.3772,
+   "psnr_iter2": 13.642,
+   "psnr_iter3": 12.694,
+   "motion_energy_ratio_iter2": 0.311,
+   "motion_energy_ratio_iter3": 0.422,
+   "motion_corr_iter2": 0.878,
+   "motion_corr_iter3": 0.885
+  },
+  {
+   "id": "REC-SHOT-008",
+   "source_shots": [
+    "SHOT-009"
+   ],
+   "frames": [
+    432,
+    503
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "ssim_gray_iter2": 0.1141,
+   "ssim_gray_iter3": 0.116,
+   "ssim_gray_delta": 0.0019,
+   "ssim_ffmpeg_iter2": 0.426,
+   "ssim_ffmpeg_iter3": 0.3806,
+   "psnr_iter2": 13.569,
+   "psnr_iter3": 12.708,
+   "motion_energy_ratio_iter2": 0.202,
+   "motion_energy_ratio_iter3": 0.17,
+   "motion_corr_iter2": 0.235,
+   "motion_corr_iter3": 0.213
+  },
+  {
+   "id": "REC-SHOT-017",
+   "source_shots": [
+    "SHOT-018"
+   ],
+   "frames": [
+    1047,
+    1103
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.3765,
+   "ssim_gray_iter3": 0.3804,
+   "ssim_gray_delta": 0.0039,
+   "ssim_ffmpeg_iter2": 0.3984,
+   "ssim_ffmpeg_iter3": 0.4341,
+   "psnr_iter2": 14.572,
+   "psnr_iter3": 13.385,
+   "motion_energy_ratio_iter2": 0.485,
+   "motion_energy_ratio_iter3": 0.28,
+   "motion_corr_iter2": 0.485,
+   "motion_corr_iter3": 0.543
+  },
+  {
+   "id": "REC-SHOT-011",
+   "source_shots": [
+    "SHOT-012"
+   ],
+   "frames": [
+    653,
+    709
+   ],
+   "proxy_kind": "exterior_rain_street",
+   "ssim_gray_iter2": 0.1927,
+   "ssim_gray_iter3": 0.2013,
+   "ssim_gray_delta": 0.0086,
+   "ssim_ffmpeg_iter2": 0.4729,
+   "ssim_ffmpeg_iter3": 0.408,
+   "psnr_iter2": 17.051,
+   "psnr_iter3": 14.267,
+   "motion_energy_ratio_iter2": 0.143,
+   "motion_energy_ratio_iter3": 0.394,
+   "motion_corr_iter2": 0.425,
+   "motion_corr_iter3": -0.136
+  },
+  {
+   "id": "REC-SHOT-025",
+   "source_shots": [
+    "SHOT-026"
+   ],
+   "frames": [
+    1535,
+    1664
+   ],
+   "proxy_kind": "interior_ticket_booth",
+   "ssim_gray_iter2": 0.223,
+   "ssim_gray_iter3": 0.2329,
+   "ssim_gray_delta": 0.0099,
+   "ssim_ffmpeg_iter2": 0.399,
+   "ssim_ffmpeg_iter3": 0.3929,
+   "psnr_iter2": 12.996,
+   "psnr_iter3": 12.495,
+   "motion_energy_ratio_iter2": 0.091,
+   "motion_energy_ratio_iter3": 0.07,
+   "motion_corr_iter2": -0.229,
+   "motion_corr_iter3": -0.235
+  },
+  {
+   "id": "REC-SHOT-014",
+   "source_shots": [
+    "SHOT-015"
+   ],
+   "frames": [
+    830,
+    898
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.399,
+   "ssim_gray_iter3": 0.4198,
+   "ssim_gray_delta": 0.0208,
+   "ssim_ffmpeg_iter2": 0.4066,
+   "ssim_ffmpeg_iter3": 0.4373,
+   "psnr_iter2": 14.772,
+   "psnr_iter3": 13.991,
+   "motion_energy_ratio_iter2": 0.414,
+   "motion_energy_ratio_iter3": 0.562,
+   "motion_corr_iter2": 0.033,
+   "motion_corr_iter3": 0.143
+  },
+  {
+   "id": "REC-SHOT-021",
+   "source_shots": [
+    "SHOT-022"
+   ],
+   "frames": [
+    1260,
+    1304
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.2861,
+   "ssim_gray_iter3": 0.3175,
+   "ssim_gray_delta": 0.0315,
+   "ssim_ffmpeg_iter2": 0.5015,
+   "ssim_ffmpeg_iter3": 0.5532,
+   "psnr_iter2": 15.33,
+   "psnr_iter3": 14.997,
+   "motion_energy_ratio_iter2": 0.127,
+   "motion_energy_ratio_iter3": 0.09,
+   "motion_corr_iter2": -0.2,
+   "motion_corr_iter3": -0.206
+  },
+  {
+   "id": "REC-SHOT-013",
+   "source_shots": [
+    "SHOT-014"
+   ],
+   "frames": [
+    777,
+    829
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.406,
+   "ssim_gray_iter3": 0.4403,
+   "ssim_gray_delta": 0.0343,
+   "ssim_ffmpeg_iter2": 0.4141,
+   "ssim_ffmpeg_iter3": 0.4415,
+   "psnr_iter2": 14.632,
+   "psnr_iter3": 14.04,
+   "motion_energy_ratio_iter2": 0.47,
+   "motion_energy_ratio_iter3": 0.588,
+   "motion_corr_iter2": 0.841,
+   "motion_corr_iter3": 0.865
+  },
+  {
+   "id": "REC-SHOT-023",
+   "source_shots": [
+    "SHOT-024"
+   ],
+   "frames": [
+    1383,
+    1487
+   ],
+   "proxy_kind": "interior_ticket_booth",
+   "ssim_gray_iter2": 0.0644,
+   "ssim_gray_iter3": 0.1041,
+   "ssim_gray_delta": 0.0397,
+   "ssim_ffmpeg_iter2": 0.354,
+   "ssim_ffmpeg_iter3": 0.3434,
+   "psnr_iter2": 12.512,
+   "psnr_iter3": 11.35,
+   "motion_energy_ratio_iter2": 0.24,
+   "motion_energy_ratio_iter3": 0.179,
+   "motion_corr_iter2": 0.133,
+   "motion_corr_iter3": 0.141
+  },
+  {
+   "id": "REC-SHOT-010",
+   "source_shots": [
+    "SHOT-011"
+   ],
+   "frames": [
+    605,
+    652
+   ],
+   "proxy_kind": "exterior_typhoon_night",
+   "ssim_gray_iter2": 0.0388,
+   "ssim_gray_iter3": 0.0867,
+   "ssim_gray_delta": 0.0479,
+   "ssim_ffmpeg_iter2": 0.5168,
+   "ssim_ffmpeg_iter3": 0.5195,
+   "psnr_iter2": 16.434,
+   "psnr_iter3": 16.078,
+   "motion_energy_ratio_iter2": 0.164,
+   "motion_energy_ratio_iter3": 0.087,
+   "motion_corr_iter2": 0.074,
+   "motion_corr_iter3": -0.111
+  },
+  {
+   "id": "REC-SHOT-022",
+   "source_shots": [
+    "SHOT-023"
+   ],
+   "frames": [
+    1305,
+    1382
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.3619,
+   "ssim_gray_iter3": 0.4129,
+   "ssim_gray_delta": 0.0511,
+   "ssim_ffmpeg_iter2": 0.4121,
+   "ssim_ffmpeg_iter3": 0.4354,
+   "psnr_iter2": 14.121,
+   "psnr_iter3": 13.161,
+   "motion_energy_ratio_iter2": 0.491,
+   "motion_energy_ratio_iter3": 0.254,
+   "motion_corr_iter2": 0.441,
+   "motion_corr_iter3": 0.436
+  },
+  {
+   "id": "REC-SHOT-006",
+   "source_shots": [
+    "SHOT-006"
+   ],
+   "frames": [
+    336,
+    380
+   ],
+   "proxy_kind": "exterior_panorama_day",
+   "ssim_gray_iter2": 0.6837,
+   "ssim_gray_iter3": 0.7401,
+   "ssim_gray_delta": 0.0564,
+   "ssim_ffmpeg_iter2": 0.6703,
+   "ssim_ffmpeg_iter3": 0.6718,
+   "psnr_iter2": 18.797,
+   "psnr_iter3": 18.525,
+   "motion_energy_ratio_iter2": 0.166,
+   "motion_energy_ratio_iter3": 1.063,
+   "motion_corr_iter2": -0.024,
+   "motion_corr_iter3": 0.053
+  },
+  {
+   "id": "REC-SHOT-024",
+   "source_shots": [
+    "SHOT-025"
+   ],
+   "frames": [
+    1488,
+    1534
+   ],
+   "proxy_kind": "interior_ticket_booth",
+   "ssim_gray_iter2": 0.0465,
+   "ssim_gray_iter3": 0.1063,
+   "ssim_gray_delta": 0.0598,
+   "ssim_ffmpeg_iter2": 0.5726,
+   "ssim_ffmpeg_iter3": 0.574,
+   "psnr_iter2": 11.254,
+   "psnr_iter3": 10.894,
+   "motion_energy_ratio_iter2": 0.352,
+   "motion_energy_ratio_iter3": 0.31,
+   "motion_corr_iter2": 0.152,
+   "motion_corr_iter3": 0.131
+  },
+  {
+   "id": "REC-SHOT-001",
+   "source_shots": [
+    "SHOT-001"
+   ],
+   "frames": [
+    0,
+    92
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.1573,
+   "ssim_gray_iter3": 0.2317,
+   "ssim_gray_delta": 0.0743,
+   "ssim_ffmpeg_iter2": 0.6097,
+   "ssim_ffmpeg_iter3": 0.6095,
+   "psnr_iter2": 15.572,
+   "psnr_iter3": 13.599,
+   "motion_energy_ratio_iter2": 0.201,
+   "motion_energy_ratio_iter3": 0.143,
+   "motion_corr_iter2": 0.717,
+   "motion_corr_iter3": 0.728
+  },
+  {
+   "id": "REC-SHOT-018",
+   "source_shots": [
+    "SHOT-019"
+   ],
+   "frames": [
+    1104,
+    1169
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.387,
+   "ssim_gray_iter3": 0.4635,
+   "ssim_gray_delta": 0.0765,
+   "ssim_ffmpeg_iter2": 0.4452,
+   "ssim_ffmpeg_iter3": 0.4521,
+   "psnr_iter2": 15.254,
+   "psnr_iter3": 14.555,
+   "motion_energy_ratio_iter2": 0.552,
+   "motion_energy_ratio_iter3": 0.344,
+   "motion_corr_iter2": 0.232,
+   "motion_corr_iter3": 0.237
+  },
+  {
+   "id": "REC-SHOT-016",
+   "source_shots": [
+    "SHOT-017"
+   ],
+   "frames": [
+    962,
+    1046
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.3072,
+   "ssim_gray_iter3": 0.3964,
+   "ssim_gray_delta": 0.0891,
+   "ssim_ffmpeg_iter2": 0.3749,
+   "ssim_ffmpeg_iter3": 0.3985,
+   "psnr_iter2": 14.326,
+   "psnr_iter3": 13.245,
+   "motion_energy_ratio_iter2": 0.456,
+   "motion_energy_ratio_iter3": 0.327,
+   "motion_corr_iter2": 0.18,
+   "motion_corr_iter3": 0.235
+  },
+  {
+   "id": "REC-SHOT-019",
+   "source_shots": [
+    "SHOT-020"
+   ],
+   "frames": [
+    1170,
+    1219
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.4185,
+   "ssim_gray_iter3": 0.5097,
+   "ssim_gray_delta": 0.0912,
+   "ssim_ffmpeg_iter2": 0.4318,
+   "ssim_ffmpeg_iter3": 0.4441,
+   "psnr_iter2": 15.854,
+   "psnr_iter3": 14.578,
+   "motion_energy_ratio_iter2": 0.686,
+   "motion_energy_ratio_iter3": 0.367,
+   "motion_corr_iter2": 0.62,
+   "motion_corr_iter3": 0.646
+  },
+  {
+   "id": "REC-SHOT-004",
+   "source_shots": [
+    "SHOT-004"
+   ],
+   "frames": [
+    210,
+    284
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "ssim_gray_iter2": 0.1346,
+   "ssim_gray_iter3": 0.2343,
+   "ssim_gray_delta": 0.0997,
+   "ssim_ffmpeg_iter2": 0.4714,
+   "ssim_ffmpeg_iter3": 0.4309,
+   "psnr_iter2": 13.277,
+   "psnr_iter3": 13.245,
+   "motion_energy_ratio_iter2": 0.338,
+   "motion_energy_ratio_iter3": 0.305,
+   "motion_corr_iter2": 0.125,
+   "motion_corr_iter3": 0.132
+  },
+  {
+   "id": "REC-SHOT-015",
+   "source_shots": [
+    "SHOT-016"
+   ],
+   "frames": [
+    899,
+    961
+   ],
+   "proxy_kind": "exterior_day_street",
+   "ssim_gray_iter2": 0.2524,
+   "ssim_gray_iter3": 0.3729,
+   "ssim_gray_delta": 0.1204,
+   "ssim_ffmpeg_iter2": 0.5282,
+   "ssim_ffmpeg_iter3": 0.5172,
+   "psnr_iter2": 14.215,
+   "psnr_iter3": 14.717,
+   "motion_energy_ratio_iter2": 0.091,
+   "motion_energy_ratio_iter3": 0.114,
+   "motion_corr_iter2": 0.347,
+   "motion_corr_iter3": 0.387
+  },
+  {
+   "id": "REC-SHOT-005",
+   "source_shots": [
+    "SHOT-005"
+   ],
+   "frames": [
+    285,
+    335
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "ssim_gray_iter2": 0.0997,
+   "ssim_gray_iter3": 0.2297,
+   "ssim_gray_delta": 0.13,
+   "ssim_ffmpeg_iter2": 0.4783,
+   "ssim_ffmpeg_iter3": 0.4487,
+   "psnr_iter2": 13.576,
+   "psnr_iter3": 13.599,
+   "motion_energy_ratio_iter2": 0.475,
+   "motion_energy_ratio_iter3": 0.351,
+   "motion_corr_iter2": 0.339,
+   "motion_corr_iter3": 0.341
+  },
+  {
+   "id": "REC-SHOT-020",
+   "source_shots": [
+    "SHOT-021"
+   ],
+   "frames": [
+    1220,
+    1259
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.3401,
+   "ssim_gray_iter3": 0.4775,
+   "ssim_gray_delta": 0.1374,
+   "ssim_ffmpeg_iter2": 0.4544,
+   "ssim_ffmpeg_iter3": 0.4622,
+   "psnr_iter2": 15.213,
+   "psnr_iter3": 14.752,
+   "motion_energy_ratio_iter2": 0.522,
+   "motion_energy_ratio_iter3": 0.327,
+   "motion_corr_iter2": 0.043,
+   "motion_corr_iter3": -0.008
+  },
+  {
+   "id": "REC-SHOT-003",
+   "source_shots": [
+    "SHOT-003"
+   ],
+   "frames": [
+    150,
+    209
+   ],
+   "proxy_kind": "exterior_rooftop_site",
+   "ssim_gray_iter2": 0.1618,
+   "ssim_gray_iter3": 0.3028,
+   "ssim_gray_delta": 0.141,
+   "ssim_ffmpeg_iter2": 0.4818,
+   "ssim_ffmpeg_iter3": 0.4933,
+   "psnr_iter2": 15.959,
+   "psnr_iter3": 15.733,
+   "motion_energy_ratio_iter2": 0.072,
+   "motion_energy_ratio_iter3": 0.059,
+   "motion_corr_iter2": -0.344,
+   "motion_corr_iter3": -0.284
+  },
+  {
+   "id": "REC-SHOT-009",
+   "source_shots": [
+    "SHOT-010"
+   ],
+   "frames": [
+    504,
+    604
+   ],
+   "proxy_kind": "interior_observatory",
+   "ssim_gray_iter2": 0.2598,
+   "ssim_gray_iter3": 0.4872,
+   "ssim_gray_delta": 0.2274,
+   "ssim_ffmpeg_iter2": 0.4601,
+   "ssim_ffmpeg_iter3": 0.4694,
+   "psnr_iter2": 15.2,
+   "psnr_iter3": 14.243,
+   "motion_energy_ratio_iter2": 0.412,
+   "motion_energy_ratio_iter3": 0.388,
+   "motion_corr_iter2": 0.223,
+   "motion_corr_iter3": 0.209
+  }
+ ]
+}
